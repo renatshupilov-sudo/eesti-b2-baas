@@ -1,0 +1,352 @@
+{
+ "id": "d018",
+ "day": 18,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Naabrid aitavad naabreid",
+ "title_ru": "Соседи помогают соседям",
+ "topic": "ühiskond",
+ "goal_ru": "Аудирование: радиорепортаж о добровольцах и два коротких диалога (партиципаторный бюджет, языковое кафе). Грамматика — «без»: -ta и -mata.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "vabatahtlik",
+     "ru": "доброволец; добровольный",
+     "example": "Vabatahtlikud aitasid eakatel lund rookida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vabatahtlik/1",
+     "audio_file": "audio/e6de58fa21fbd750.mp3",
+     "audio_file_m": "audio/478d03edd4851942.mp3"
+    },
+    {
+     "et": "kogukond",
+     "ru": "сообщество, община",
+     "example": "Küla kogukond korraldab igal suvel ühise peo.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kogukond/1",
+     "audio_file": "audio/319f8ae2d583e635.mp3",
+     "audio_file_m": "audio/d8d04edc642b408c.mp3"
+    },
+    {
+     "et": "abivajaja",
+     "ru": "нуждающийся в помощи",
+     "example": "Toidupank jagab toiduaineid abivajajatele.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/abivajaja/1",
+     "audio_file": "audio/271c42ab6175fd46.mp3",
+     "audio_file_m": "audio/66d1a36b99680960.mp3"
+    },
+    {
+     "et": "eakas",
+     "ru": "пожилой человек",
+     "example": "Paljud eakad elavad üksi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eakas/1",
+     "audio_file": "audio/75b94db2e71535fa.mp3",
+     "audio_file_m": "audio/679f5b16a333303a.mp3"
+    },
+    {
+     "et": "talgud",
+     "ru": "толока, совместная работа на общее благо",
+     "example": "Laupäeval toimuvad pargis talgud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/talgud/1",
+     "audio_file": "audio/7f2d37f0ae4c62cd.mp3",
+     "audio_file_m": "audio/66415bb0aa871674.mp3"
+    },
+    {
+     "et": "kodanikualgatus",
+     "ru": "гражданская инициатива",
+     "example": "Pargi korrastamine sai alguse kodanikualgatusest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kodanikualgatus/1",
+     "audio_file": "audio/7fd78c1594494f33.mp3",
+     "audio_file_m": "audio/3455e15db2c7aeac.mp3"
+    },
+    {
+     "et": "kaasav eelarve",
+     "ru": "партиципаторный бюджет (жители решают, на что потратить часть денег)",
+     "example": "Kaasava eelarve kaudu otsustavad elanikud, millist projekti linn rahastab.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kaasav%20eelarve/1",
+     "audio_file": "audio/fed9470cbce25a04.mp3",
+     "audio_file_m": "audio/dbfbba73337a18a4.mp3"
+    },
+    {
+     "et": "üksildus",
+     "ru": "одиночество",
+     "example": "Üksildus on eakate seas sagedane probleem.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BCksildus/1",
+     "audio_file": "audio/1f969fce37dc9d61.mp3",
+     "audio_file_m": "audio/d68f16f24bfd6f06.mp3"
+    },
+    {
+     "et": "sidus",
+     "ru": "сплочённый",
+     "example": "Sidusas ühiskonnas tunnevad inimesed, et neid kuulatakse.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sidus/1",
+     "audio_file": "audio/24c4ecf9fbfcf26d.mp3",
+     "audio_file_m": "audio/452dade4d03dee7c.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 12,
+   "title": "Raadiolugu: naabrusabi",
+   "plays": 2,
+   "instruction_et": "Kuulake raadiolugu kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Радиорепортаж (около 3 минут) с тремя голосами: журналист, основатель группы и доброволец. Следите, КТО говорит: вопросы иногда спрашивают о мнении конкретного человека.",
+   "transcript": "Ajakirjanik: Tartu Annelinnas on juba kolm aastat tegutsenud naabrusabi rühm, kuhu kuulub praegu üle saja vabatahtliku. Rühma üks asutajaid on Andres Saar.\nAndres: Kõik algas tegelikult ühest teatest trepikojas. Meie majas elas eakas proua, kes ei saanud pärast operatsiooni ise poes käia. Panin seinale kuulutuse, et otsin inimesi, kes oleksid valmis teda aitama. Juba järgmisel päeval helistas mulle viis naabrit.\nAjakirjanik: Millega te praegu tegelete?\nAndres: Toome eakatele poest toitu ja apteegist ravimeid, aitame lumetöödel ja korraldame kord kuus kogukonnaõhtu. Viimasel ajal on palju küsitud ka abi digiasjadega: kuidas kasutada internetipanka või panna end arsti vastuvõtule kirja.\nAjakirjanik: Rühma liikmete seas on igas vanuses inimesi. Olga Ivanova liitus vabatahtlikega eelmisel sügisel.\nOlga: Kolisin Tartusse tööle ega tundnud siin peaaegu kedagi. Vabatahtlikuna sain kiiresti uusi tuttavaid ja ka mu eesti keel on paranenud, sest räägime omavahel ainult eesti keeles. Tihti tundub mulle, et saan ise rohkem, kui annan.\nAjakirjanik: Kas vabatahtlikke on alati piisavalt?\nAndres: Kahjuks mitte. Talvel on abivajajaid rohkem, aga paljud vabatahtlikud on siis ise haiged või väsinud. Seepärast otsime praegu eriti neid, kes saaksid aidata nädala sees päeval. Ka linn on meid toetanud: saame tasuta kasutada linnaosakeskuse ruume.\nAjakirjanik: Mida soovitate neile, kes tahaksid midagi sarnast alustada?\nAndres: Alustage väikselt. Ei pea kohe looma ühingut ega kirjutama projekte. Piisab, kui panete oma majas üles ühe kuulutuse ja vaatate, kes vastab.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kui kaua on naabrusabi rühm tegutsenud?",
+     "options": [
+      "üks aasta",
+      "kolm aastat",
+      "viis aastat"
+     ],
+     "answer": 1,
+     "explain_ru": "«on juba kolm aastat tegutsenud naabrusabi rühm»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas rühm alguse sai?",
+     "options": [
+      "Linn kutsus elanikke vabatahtlikuks.",
+      "Andres pani trepikotta kuulutuse.",
+      "Eakas proua helistas Andresele."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kõik algas tegelikult ühest teatest trepikojas … Panin seinale kuulutuse»."
+    },
+    {
+     "kind": "tf",
+     "q": "Andres sai juba järgmisel päeval viis vastust.",
+     "answer": true,
+     "explain_ru": "«Juba järgmisel päeval helistas mulle viis naabrit»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millist abi on viimasel ajal eriti palju küsitud?",
+     "options": [
+      "abi lumetöödel",
+      "abi digiasjadega",
+      "abi kolimisel"
+     ],
+     "answer": 1,
+     "explain_ru": "«Viimasel ajal on palju küsitud ka abi digiasjadega: … internetipanka …»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida on Olga vabatahtlikuna tegutsedes saanud?",
+     "options": [
+      "uusi tuttavaid ja parema eesti keele",
+      "töökoha linnavalitsuses",
+      "tasu oma töö eest"
+     ],
+     "answer": 0,
+     "explain_ru": "«sain kiiresti uusi tuttavaid ja ka mu eesti keel on paranenud»."
+    },
+    {
+     "kind": "mc",
+     "q": "Keda rühm praegu eriti otsib?",
+     "options": [
+      "autojuhte",
+      "neid, kes saavad aidata tööpäevadel päeval",
+      "noori"
+     ],
+     "answer": 1,
+     "explain_ru": "«otsime praegu eriti neid, kes saaksid aidata nädala sees päeval» — nädala sees = в будни."
+    },
+    {
+     "kind": "tf",
+     "q": "Linn maksab vabatahtlikele töötasu.",
+     "answer": false,
+     "explain_ru": "О деньгах речи нет: «saame tasuta kasutada linnaosakeskuse ruume» — город даёт бесплатно помещения."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitab Andres neile, kes tahavad midagi sarnast alustada?",
+     "options": [
+      "luua kohe ühing",
+      "alustada väikselt",
+      "kirjutada kõigepealt projekt"
+     ],
+     "answer": 1,
+     "explain_ru": "«Alustage väikselt. Ei pea kohe looma ühingut ega kirjutama projekte»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/b9206406219bab81.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog 1",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa oled kaasava eelarve hääletusel juba osalenud?\nMees: Ei ole. Mis seal sel aastal valida on?\nNaine: Viis ideed. Mina toetan pargi uut mänguväljakut, aga ka matkarada jõe ääres on tore mõte.\nMees: Kui kaua saab hääletada?\nNaine: Pühapäevani. Hääletada saavad kõik vähemalt kuueteistaastased, kelle elukoht on registreeritud meie linnas.\nMees: Siis teen seda täna õhtul. Mulle meeldib, et elanikud saavad ise otsustada, kuhu osa linna rahast läheb.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mitu ideed on sel aastal valida?",
+     "options": [
+      "kolm",
+      "viis",
+      "seitse"
+     ],
+     "answer": 1,
+     "explain_ru": "«Viis ideed»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kes saavad hääletada?",
+     "options": [
+      "ainult täisealised",
+      "vähemalt 16-aastased linna elanikud",
+      "kõik, kes linnas töötavad"
+     ],
+     "answer": 1,
+     "explain_ru": "«kõik vähemalt kuueteistaastased, kelle elukoht on registreeritud meie linnas»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis mehele kaasava eelarve juures meeldib?",
+     "options": [
+      "Elanikud otsustavad ise osa linna raha kasutamise üle.",
+      "Hääletada saab terve aasta.",
+      "Kõik ideed saavad raha."
+     ],
+     "answer": 0,
+     "explain_ru": "«elanikud saavad ise otsustada, kuhu osa linna rahast läheb»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/62ebbbfd29f88ce0.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog 2",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mari: Andres, kas sa tuled neljapäeval keelekohvikusse appi?\nAndres: Võiksin küll, aga mida ma seal tegema pean?\nMari: Mitte midagi keerulist. Istud ühe laua taga ja vestled eesti keeles nendega, kes keelt õpivad. Igal korral on teema ette antud, seekord räägime tööotsimisest.\nAndres: Mul pole ju õpetaja haridust.\nMari: Seda polegi vaja. Oluline on, et räägid rahulikult ega paranda iga viga. Algus on kell kuus, aga vabatahtlikud saavad kokku pool tundi varem.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis on seekordne teema?",
+     "options": [
+      "tööotsimine",
+      "eesti grammatika",
+      "vaba aeg"
+     ],
+     "answer": 0,
+     "explain_ru": "«seekord räägime tööotsimisest»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peab Andres Mari sõnul tegema?",
+     "options": [
+      "õpetama grammatikat",
+      "rääkima rahulikult ja mitte iga viga parandama",
+      "valmistama ette teema"
+     ],
+     "answer": 1,
+     "explain_ru": "«Oluline on, et räägid rahulikult ega paranda iga viga»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis kell peavad vabatahtlikud kohal olema?",
+     "options": [
+      "17.30",
+      "18.00",
+      "18.30"
+     ],
+     "answer": 0,
+     "explain_ru": "«Algus on kell kuus, aga vabatahtlikud saavad kokku pool tundi varem» → 18.00 − 30 минут = 17.30."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/d6e2838fc14958b3.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Ilma: -ta ja -mata",
+   "rule_ru": "«Без чего» — абессив -ta (к основе родительного): tasu → tasuta, abi → abita, kaart → kaardita. Часто вместе с ilma: ilma rahata. «Не сделав / без того чтобы» — форма -mata от ma-инфинитива: lugema → lugemata, sööma → söömata. jääma + -mata = «не состояться, остаться несделанным»: Koosolek jäi toimumata. Ta jäi küsimusele vastamata.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Vabatahtlikud töötavad ___.",
+     "answer": [
+      "tasuta"
+     ],
+     "explain_ru": "Без оплаты → абессив: tasu → tasuta.",
+     "hint": "tasu"
+    },
+    {
+     "kind": "gap",
+     "q": "Ära kirjuta lepingule alla seda ___!",
+     "answer": [
+      "lugemata"
+     ],
+     "explain_ru": "Не прочитав → -mata: lugema → lugemata.",
+     "hint": "lugema"
+    },
+    {
+     "kind": "gap",
+     "q": "Koosolek jäi kahjuks ___.",
+     "answer": [
+      "toimumata"
+     ],
+     "explain_ru": "jääma + -mata: toimuma → toimumata (не состоялось).",
+     "hint": "toimuma"
+    },
+    {
+     "kind": "mc",
+     "q": "Ta läks tööle hommikust ___.",
+     "options": [
+      "söömata",
+      "sööta",
+      "süües"
+     ],
+     "answer": 0,
+     "explain_ru": "söömata = не позавтракав. «süües» — des-форма: во время еды."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lause on õige?",
+     "options": [
+      "Ta jäi küsimusele vastamata.",
+      "Ta jäi küsimusele vastamatu.",
+      "Ta jäi küsimusele vastata."
+     ],
+     "answer": 0,
+     "explain_ru": "jääma + -mata: vastama → vastamata."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. В репортаже с несколькими голосами важно, КТО что говорит: мнение Ольги и предложения Андреса — разные вопросы. Ловушки: «nädala sees» = в будни; «tasuta ruumid» — бесплатные помещения, а не зарплата. Если в диалогах были ошибки со временем, повторите: pool tundi varem/hiljem, veerand, kolmveerand."
+  }
+ ],
+ "minutes": 35
+}

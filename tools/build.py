@@ -3,9 +3,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 from jsonschema import Draft202012Validator
 from lessons_01_07 import L as A
 from lessons_08_14 import L as B
+from lessons_15_21 import L as W3
 ROOT = sys.argv[1]
 C = os.path.join(ROOT, "content")
-lessons = A + B
+lessons = A + B + W3
 from extras import EXPLAIN, GRAMMAR, ADVICE, REPLACE_MAIN, D014_INTRO
 from extras2 import VOCAB, PHRASE_TASKS, D001_GRAMMAR, JUPITER
 from extras3 import SHORT, D007
@@ -50,7 +51,7 @@ for l in lessons:
     if l["id"]=="d001":
         for b in l["blocks"]:
             if b["type"]=="phrases": b["instruction_ru"] = "Эти связки нужны в письме. Напишите 2–3 предложения о своей работе, используя минимум три связки."
-    l["version"] = 5  # 2026.11.26-2: ссылки на словарь во всех уроках
+    if l["day"] <= 14: l["version"] = 5  # 2026.11.26-2: ссылки на словарь во всех уроках
     for b in l["blocks"]:
         if b["type"]=="vocab":
             for it in b["items"]:
@@ -108,11 +109,11 @@ for l in lessons:
     entries.append({k: l[k] for k in ("id","day","version","skill","title","title_ru","topic","minutes")} | {"file": fn, "sha256": hashlib.sha256(data).hexdigest()})
 manifest = {
  "schemaVersion": "1.0",
- "contentVersion": "2026.11.26-5",
- "updatedAt": "2026-11-26",
+ "contentVersion": "2026.11.29-1",
+ "updatedAt": "2026-11-29",
  "language": "et", "level": "B2", "cycleDays": len(lessons),
  "dictionary": {"name": "EKI Sõnaveeb", "urlTemplate": SONAVEEB},
- "changelog": [{"version": "2026.11.26-5", "date": "2026-11-26", "ru": "Вместо диктантов из отдельных предложений — короткие диалоги с вопросами. Урок 7: длинная лекция «Eesti mets» (около 5–6 минут). Выбор мужского или женского голоса, речь по умолчанию медленнее на 20%."},{"version": "2026.11.26-4", "date": "2026-11-26", "ru": "Слова заменены на лексику уровня B2. Связки и фразы проверяются автоматически. В уроке 1 вместо порядка слов — словообразование. Итог урока с советом. Ссылки на живое аудирование ERR Jupiter. План тем."},{"version": "2026.11.26-3", "date": "2026-11-26", "ru": "Настоящая эстонская озвучка (TartuNLP Neurokõne) для аудирования, диктантов и слов вместо голоса телефона."},{"version": "2026.11.26-2", "date": "2026-11-26", "ru": "Убрана устная часть. Уроки 4 и 9 заменены на аудирование и чтение. К словам добавлены ссылки на словарь EKI (Sõnaveeb)."},{"version": "2026.11.26-1", "date": "2026-11-26", "ru": "Первая версия: 14 уроков (2 недели), все 4 части экзамена + грамматика и мини-пробный экзамен."}],
+ "changelog": [{"version": "2026.11.29-1", "date": "2026-11-29", "ru": "Неделя 3: семь новых уроков (дни 15–21) — экономика, политика и государство, СМИ, общество, безопасность и оборона, семья и демография, путешествия. Длинное радиоинтервью «Kuidas sünnib seadus?» (около 6 минут), короткие диалоги в каждом уроке, мини-пробный экзамен в день 21."},{"version": "2026.11.26-5", "date": "2026-11-26", "ru": "Вместо диктантов из отдельных предложений — короткие диалоги с вопросами. Урок 7: длинная лекция «Eesti mets» (около 5–6 минут). Выбор мужского или женского голоса, речь по умолчанию медленнее на 20%."},{"version": "2026.11.26-4", "date": "2026-11-26", "ru": "Слова заменены на лексику уровня B2. Связки и фразы проверяются автоматически. В уроке 1 вместо порядка слов — словообразование. Итог урока с советом. Ссылки на живое аудирование ERR Jupiter. План тем."},{"version": "2026.11.26-3", "date": "2026-11-26", "ru": "Настоящая эстонская озвучка (TartuNLP Neurokõne) для аудирования, диктантов и слов вместо голоса телефона."},{"version": "2026.11.26-2", "date": "2026-11-26", "ru": "Убрана устная часть. Уроки 4 и 9 заменены на аудирование и чтение. К словам добавлены ссылки на словарь EKI (Sõnaveeb)."},{"version": "2026.11.26-1", "date": "2026-11-26", "ru": "Первая версия: 14 уроков (2 недели), все 4 части экзамена + грамматика и мини-пробный экзамен."}],
  "exam": {
   "parts": [
    {"skill": "kirjutamine", "name": "Kirjutamine", "minutes": "80", "points": 25, "format_ru": "2 текста: письмо (около 140 слов) и рассуждение/мнение (около 180 слов)."},
@@ -137,10 +138,10 @@ for e in Draft202012Validator(ms).iter_errors(manifest):
     errs += 1; print("manifest", list(e.path), e.message)
 manifest["topicPlan"] = [
  {"topic": "loodus", "ru": "природа", "status": "partly", "lessons": ["d007"]},
- {"topic": "majandus", "ru": "экономика", "status": "planned"},
+ {"topic": "majandus", "ru": "экономика", "status": "done", "lessons": ["d015"]},
  {"topic": "keskkond ja kliima", "ru": "экология и климат", "status": "partly", "lessons": ["d006"]},
- {"topic": "poliitika ja riik", "ru": "политика и государство", "status": "planned"},
- {"topic": "ühiskond", "ru": "общество", "status": "planned"},
+ {"topic": "poliitika ja riik", "ru": "политика и государство", "status": "done", "lessons": ["d016"]},
+ {"topic": "ühiskond", "ru": "общество", "status": "done", "lessons": ["d018"]},
  {"topic": "teadus ja tehnoloogia", "ru": "наука и технологии", "status": "partly", "lessons": ["d011"]},
  {"topic": "töö ja karjäär", "ru": "работа и карьера", "status": "done", "lessons": ["d001"]},
  {"topic": "haridus", "ru": "образование", "status": "done", "lessons": ["d004", "d008"]},
@@ -148,10 +149,10 @@ manifest["topicPlan"] = [
  {"topic": "linn, transport, eluase", "ru": "город, транспорт, жильё", "status": "done", "lessons": ["d002", "d009", "d013"]},
  {"topic": "kultuur ja ajalugu", "ru": "культура и история", "status": "partly", "lessons": ["d010"]},
  {"topic": "tarbimine ja raha", "ru": "потребление и деньги", "status": "partly", "lessons": ["d003"]},
- {"topic": "meedia", "ru": "СМИ", "status": "planned"},
- {"topic": "turvalisus ja riigikaitse", "ru": "безопасность и оборона", "status": "planned"},
- {"topic": "perekond ja demograafia", "ru": "семья и демография", "status": "planned"},
- {"topic": "reisimine ja turism", "ru": "путешествия и туризм", "status": "planned"}
+ {"topic": "meedia", "ru": "СМИ", "status": "done", "lessons": ["d017"]},
+ {"topic": "turvalisus ja riigikaitse", "ru": "безопасность и оборона", "status": "done", "lessons": ["d019"]},
+ {"topic": "perekond ja demograafia", "ru": "семья и демография", "status": "done", "lessons": ["d020"]},
+ {"topic": "reisimine ja turism", "ru": "путешествия и туризм", "status": "done", "lessons": ["d021"]}
 ]
 json.dump(manifest, open(os.path.join(C, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 print("lessons", len(lessons), "errors", errs)

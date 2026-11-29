@@ -1,0 +1,296 @@
+{
+ "id": "d015",
+ "day": 15,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Miks palgatõus ei tundu tõusuna?",
+ "title_ru": "Почему рост зарплаты не ощущается",
+ "topic": "majandus",
+ "goal_ru": "Чтение экономической статьи: цены, зарплаты, кредиты. Грамматика — косвенное наклонение (-vat), которое постоянно встречается в новостях.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "hinnatõus",
+     "ru": "рост цен",
+     "example": "Toiduainete hinnatõus on viimastel kuudel aeglustunud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hinnat%C3%B5us/1",
+     "audio_file": "audio/03cab5649da0ac82.mp3",
+     "audio_file_m": "audio/41a9ee95065c07eb.mp3"
+    },
+    {
+     "et": "ostujõud",
+     "ru": "покупательная способность",
+     "example": "Kui palgad tõusevad hindadest aeglasemalt, väheneb inimeste ostujõud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ostuj%C3%B5ud/1",
+     "audio_file": "audio/c5836f3c358ea6af.mp3",
+     "audio_file_m": "audio/8982ae9ada7bc84f.mp3"
+    },
+    {
+     "et": "sissetulek",
+     "ru": "доход",
+     "example": "Pere sissetulek ei ole viimasel aastal kasvanud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sissetulek/1",
+     "audio_file": "audio/5b160460b9c8c959.mp3",
+     "audio_file_m": "audio/a7ce0290e4ca5c06.mp3"
+    },
+    {
+     "et": "kokku hoidma",
+     "ru": "экономить",
+     "example": "Paljud pered hoiavad kokku meelelahutuse arvelt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kokku%20hoidma/1",
+     "audio_file": "audio/1c200280b85370d9.mp3",
+     "audio_file_m": "audio/7fc67bd5cd35fd69.mp3"
+    },
+    {
+     "et": "intressimäär",
+     "ru": "процентная ставка",
+     "example": "Intressimäärade langus teeb laenu odavamaks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/intressim%C3%A4%C3%A4r/1",
+     "audio_file": "audio/6a9052e001eb7b45.mp3",
+     "audio_file_m": "audio/a360176d8ca38998.mp3"
+    },
+    {
+     "et": "majanduskasv",
+     "ru": "экономический рост",
+     "example": "Ekspordi vähenemine pidurdas majanduskasvu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/majanduskasv/1",
+     "audio_file": "audio/72f931dd8f4046e7.mp3",
+     "audio_file_m": "audio/6ad196dbac5365b4.mp3"
+    },
+    {
+     "et": "toimetulek",
+     "ru": "материальное положение, способность сводить концы с концами",
+     "example": "Pensionäride toimetulek on muutunud raskemaks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/toimetulek/1",
+     "audio_file": "audio/0b37760d8e8ff67f.mp3",
+     "audio_file_m": "audio/284421873af822b4.mp3"
+    },
+    {
+     "et": "konkurentsivõime",
+     "ru": "конкурентоспособность",
+     "example": "Kõrged energiahinnad vähendavad ettevõtete konkurentsivõimet.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/konkurentsiv%C3%B5ime/1",
+     "audio_file": "audio/4c5e2311db4d76ee.mp3",
+     "audio_file_m": "audio/62811ad0bd3bd1fe.mp3"
+    },
+    {
+     "et": "tagasihoidlik",
+     "ru": "скромный, умеренный",
+     "example": "Palgatõus oli sel aastal tagasihoidlik.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tagasihoidlik/1",
+     "audio_file": "audio/0d61afdf75417efa.mp3",
+     "audio_file_m": "audio/843a811285a439fb.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa lugesid, et analüütikud ootavad järgmisel aastal hinnatõusu aeglustumist?\nMees: Lugesin. Aga minu arved pole sellest küll väiksemaks jäänud. Kodulaen läks pool aastat tagasi kallimaks.\nNaine: Kas sa oled mõelnud pangaga uuesti läbi rääkida? Mina sain marginaali vähendada, kui viisin palga teise panka.\nMees: Ei ole veel. Pean kõigepealt vaatama, kui palju lepingu muutmine maksab.\nNaine: Küsi pakkumist vähemalt kahest pangast. Võrdlemine on ju tasuta.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis juhtus mehe kodulaenuga?",
+     "options": [
+      "See läks kallimaks.",
+      "See sai makstud.",
+      "See jäi samaks."
+     ],
+     "answer": 0,
+     "explain_ru": "«Kodulaen läks pool aastat tagasi kallimaks» — кредит подорожал полгода назад."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas sai naine marginaali vähendada?",
+     "options": [
+      "Ta maksis osa laenust ette.",
+      "Ta viis oma palga teise panka.",
+      "Ta võttis uue laenu."
+     ],
+     "answer": 1,
+     "explain_ru": "«Mina sain marginaali vähendada, kui viisin palga teise panka»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida naine mehele soovitab?",
+     "options": [
+      "Oodata järgmise aastani.",
+      "Küsida pakkumist vähemalt kahest pangast.",
+      "Lepingut mitte muuta."
+     ],
+     "answer": 1,
+     "explain_ru": "«Küsi pakkumist vähemalt kahest pangast» — сравнить предложения хотя бы двух банков."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/7755b0575bbcd9f0.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "Сначала прочитайте текст целиком, затем отвечайте. Ответы идут в порядке текста. В вопросах — синонимы, а не те же слова, что в тексте.",
+   "text": "Miks palgatõus ei tundu tõusuna?\n\nStatistika järgi on keskmine palk viimase viie aastaga tõusnud ligi kolmandiku võrra. Ometi ütleb iga teine küsitlusele vastanu, et tema elu ei ole sellest paremaks läinud. Majandusteadlaste sõnul pole selles midagi imelikku: oluline ei ole palga suurus, vaid see, mida selle eest osta saab.\n\nKui hinnad tõusevad sama kiiresti kui palgad, jääb inimeste ostujõud samaks. Kui aga hinnad kasvavad kiiremini, muutub elu tegelikult kallimaks, kuigi palgalehel on suurem summa. Just nii juhtus mõni aasta tagasi, kui energia- ja toiduhinnad järsult tõusid. «Paljud pered tundsid, et peavad iga kuu rohkem kokku hoidma, ja see mälestus on püsinud,» selgitab majandusanalüütik Kristi Mets.\n\nTeine põhjus on see, et keskmine palk ei räägi kõigist ühtemoodi. Kõige rohkem on palgad tõusnud info- ja kommunikatsioonitehnoloogia ning finantssektoris. Teeninduses, kaubanduses ja kultuurivaldkonnas on tõus olnud tagasihoidlikum. Lisaks elavad paljud inimesed pensionist või toetustest, mis ei kasva alati samas tempos.\n\nKolmandaks mõjutavad inimeste toimetulekut laenud. Kodulaenu intress sõltub Euroopa Keskpanga otsustest. Kui intressimäärad tõusevad, suureneb igakuine makse ka siis, kui sissetulek jääb samaks. «Laenumakse kasv võib ühe pere eelarvest ära süüa kogu palgatõusu,» märgib Mets.\n\nAnalüütikud rõhutavad siiski, et olukord ei ole lootusetu. Viimasel aastal on hinnatõus aeglustunud ja palgad on kasvanud sellest kiiremini. Kui see suund jätkub, peaksid inimesed seda paari aasta jooksul ka oma rahakotis tundma. Seni soovitavad eksperdid pidada eelarvet ja regulaarselt teenuste hindu võrrelda, sest lepingute ülevaatamine aitab sageli säästa rohkem, kui arvatakse.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida näitas küsitlus?",
+     "options": [
+      "Pooled vastanutest ei tunne, et nende elu oleks paranenud.",
+      "Enamik vastanutest on oma palgaga rahul.",
+      "Kolmandik vastanutest on palgatõusu saanud."
+     ],
+     "answer": 0,
+     "explain_ru": "«iga teine küsitlusele vastanu» — каждый второй, то есть половина, говорит, что жизнь не стала лучше. «kolmandiku võrra» относится к росту зарплаты, а не к опросу."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on majandusteadlaste arvates kõige olulisem?",
+     "options": [
+      "palga suurus",
+      "see, mida palga eest osta saab",
+      "maksude suurus"
+     ],
+     "answer": 1,
+     "explain_ru": "«oluline ei ole palga suurus, vaid see, mida selle eest osta saab» — конструкция ei ole …, vaid … («не …, а …»)."
+    },
+    {
+     "kind": "tf",
+     "q": "Kui palgad ja hinnad tõusevad ühe kiirusega, väheneb ostujõud.",
+     "answer": false,
+     "explain_ru": "«Kui hinnad tõusevad sama kiiresti kui palgad, jääb inimeste ostujõud samaks» — покупательная способность остаётся прежней, а не уменьшается."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks tunnevad paljud pered siiani, et elu on kallim?",
+     "options": [
+      "Nad mäletavad aega, mil energia ja toit järsult kallinesid.",
+      "Nende palgad on langenud.",
+      "Nad on kaotanud töö."
+     ],
+     "answer": 0,
+     "explain_ru": "«kui energia- ja toiduhinnad järsult tõusid … see mälestus on püsinud» — воспоминание о резком росте цен осталось."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises valdkonnas on palgad tõusnud kõige vähem?",
+     "options": [
+      "IKT-sektoris",
+      "finantssektoris",
+      "kaubanduses"
+     ],
+     "answer": 2,
+     "explain_ru": "«Teeninduses, kaubanduses ja kultuurivaldkonnas on tõus olnud tagasihoidlikum» — tagasihoidlik = скромный. ИКТ и финансы, наоборот, выросли больше всего."
+    },
+    {
+     "kind": "tf",
+     "q": "Pensionid ja toetused kasvavad alati sama kiiresti kui palgad.",
+     "answer": false,
+     "explain_ru": "«pensionist või toetustest, mis ei kasva alati samas tempos» — не всегда растут тем же темпом."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks võib pere tunda end vaesemana, kuigi sissetulek ei muutu?",
+     "options": [
+      "Maksud on tõusnud.",
+      "Laenumakse suureneb intressimäärade tõusu tõttu.",
+      "Pank on lepingu lõpetanud."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui intressimäärad tõusevad, suureneb igakuine makse ka siis, kui sissetulek jääb samaks»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida eksperdid soovitavad?",
+     "options": [
+      "pidada eelarvet ja võrrelda teenuste hindu",
+      "võtta uus laen",
+      "vahetada töökohta"
+     ],
+     "answer": 0,
+     "explain_ru": "«soovitavad eksperdid pidada eelarvet ja regulaarselt teenuste hindu võrrelda»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Kaudne kõneviis (-vat)",
+   "rule_ru": "Косвенное наклонение передаёт чужие слова, за которые говорящий не ручается (очень часто в новостях: «по словам…, говорят, что…»). Образуется от основы ma-инфинитива + -vat: tõusma → tõusvat, olema → olevat, tulema → tulevat, teadma → teadvat. Лицо и число не меняются: ma/ta/nad olevat. Прошедшее время: olevat + -nud (olevat tõusnud). Отрицание: ei olevat, ei tõusvat.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Analüütikute sõnul ___ hinnatõus aeglustunud.",
+     "answer": [
+      "olevat"
+     ],
+     "explain_ru": "Прошедшее в косвенном наклонении: olevat + -nud форма (aeglustunud).",
+     "hint": "olema"
+    },
+    {
+     "kind": "gap",
+     "q": "Ajalehe teatel ___ elektri hind järgmisel kuul.",
+     "answer": [
+      "tõusvat"
+     ],
+     "explain_ru": "tõusma → основа tõus- + -vat = tõusvat.",
+     "hint": "tõusma"
+    },
+    {
+     "kind": "gap",
+     "q": "Kristi Metsa sõnul ___ pered rohkem kokku hoidma.",
+     "answer": [
+      "pidavat"
+     ],
+     "explain_ru": "pidama → pida- + -vat = pidavat; лицо (pered) форму не меняет.",
+     "hint": "pidama"
+    },
+    {
+     "kind": "mc",
+     "q": "Ta ütles, et ta ei tea sellest midagi. → Ta ___ sellest midagi.",
+     "options": [
+      "ei teadvat",
+      "ei teavat",
+      "ei teaks"
+     ],
+     "answer": 0,
+     "explain_ru": "teadma → tead- + -vat = teadvat. «ei teaks» — условное наклонение (не знал бы)."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lause on kaudses kõneviisis?",
+     "options": [
+      "Palgad olevat tõusnud.",
+      "Palgad oleksid tõusnud.",
+      "Palgad on tõusnud."
+     ],
+     "answer": 0,
+     "explain_ru": "-vat — признак косвенного наклонения. -ksid — условное наклонение, «on tõusnud» — обычное изъявительное."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное в экономических текстах: разница между ростом зарплаты и ростом покупательной способности (ostujõud), конструкция «ei ole …, vaid …» и сравнения (kiiremini, tagasihoidlikum). В новостях часто встречается косвенное наклонение: «Hinnad olevat tõusnud» = говорят, что цены выросли. Если в чтении были ошибки, найдите в тексте предложение-доказательство к каждому вопросу и подчеркните синоним (tagasihoidlik ≈ väike)."
+  }
+ ],
+ "minutes": 35
+}

@@ -1,0 +1,310 @@
+{
+ "id": "d016",
+ "day": 16,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Kuidas sünnib seadus?",
+ "title_ru": "Как рождается закон",
+ "topic": "poliitika ja riik",
+ "goal_ru": "Длинное аудирование (около 6 минут), как в последних заданиях экзамена: радиоинтервью о том, как в Эстонии принимают законы. Грамматика — падежи saav (-ks) и olev (-na).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "eelnõu",
+     "ru": "законопроект",
+     "example": "Valitsus saatis eelnõu Riigikogule.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eeln%C3%B5u/1",
+     "audio_file": "audio/708cdee96e5c1e27.mp3",
+     "audio_file_m": "audio/129baa4224dc78ce.mp3"
+    },
+    {
+     "et": "algatama",
+     "ru": "инициировать, вносить (законопроект)",
+     "example": "Seaduse muutmise algatas sotsiaalkomisjon.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/algatama/1",
+     "audio_file": "audio/c29467b5122dd18f.mp3",
+     "audio_file_m": "audio/dd4768dd58ced37b.mp3"
+    },
+    {
+     "et": "kooskõlastama",
+     "ru": "согласовывать",
+     "example": "Ministeerium kooskõlastab eelnõu teiste ministeeriumidega.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/koosk%C3%B5lastama/1",
+     "audio_file": "audio/2d098042de872d99.mp3",
+     "audio_file_m": "audio/c5e5168f20496be2.mp3"
+    },
+    {
+     "et": "huvirühm",
+     "ru": "группа интересов",
+     "example": "Eelnõu arutati läbi ka huvirühmade esindajatega.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/huvir%C3%BChm/1",
+     "audio_file": "audio/35c917993bc8f058.mp3",
+     "audio_file_m": "audio/93591586ec3cf2b3.mp3"
+    },
+    {
+     "et": "muudatusettepanek",
+     "ru": "поправка",
+     "example": "Opositsioon esitas eelnõule kakskümmend muudatusettepanekut.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/muudatusettepanek/1",
+     "audio_file": "audio/b41da379a6567c1e.mp3",
+     "audio_file_m": "audio/41f22172df6ca25f.mp3"
+    },
+    {
+     "et": "vastu võtma (seadust)",
+     "ru": "принимать (закон)",
+     "example": "Riigikogu võttis seaduse vastu 58 poolthäälega.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vastu%20v%C3%B5tma/1",
+     "audio_file": "audio/182565c4c5eb92c9.mp3",
+     "audio_file_m": "audio/3b2c18aeecc1cc6f.mp3"
+    },
+    {
+     "et": "välja kuulutama",
+     "ru": "провозглашать, подписывать (закон — о президенте)",
+     "example": "President keeldus seadust välja kuulutamast.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4lja%20kuulutama/1",
+     "audio_file": "audio/06221b4907765a47.mp3",
+     "audio_file_m": "audio/a2ff41b561d3f7e8.mp3"
+    },
+    {
+     "et": "jõustuma",
+     "ru": "вступать в силу",
+     "example": "Uus seadus jõustub järgmise aasta 1. jaanuaril.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/j%C3%B5ustuma/1",
+     "audio_file": "audio/01c4b316ffb20749.mp3",
+     "audio_file_m": "audio/2b0bd09750327722.mp3"
+    },
+    {
+     "et": "pöördumine",
+     "ru": "обращение",
+     "example": "Pöördumisele andis allkirja üle kolme tuhande inimese.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B6%C3%B6rdumine/1",
+     "audio_file": "audio/47e9b8dedc8ca0a8.mp3",
+     "audio_file_m": "audio/dcde98a3d7b47834.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 22,
+   "title": "Raadiointervjuu: kuidas sünnib seadus",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Длинный текст (около 6 минут): сначала 1–2 минуты на чтение вопросов. Во время первого прослушивания отмечайте ответы, во время второго — проверяйте. Вопросы идут в порядке текста.",
+   "transcript": "Saatejuht: Tere, head kuulajad! Saates «Riik ja meie» räägime täna sellest, kuidas Eestis sünnib seadus. Stuudios on politoloog Mari Kask. Tere tulemast!\nMari: Tere! Mul on hea meel, et see teema lõpuks põhjalikumalt jutuks tuleb.\nSaatejuht: Paljud arvavad, et seaduse kirjutab mõni ametnik ühe päevaga valmis ja Riigikogu vajutab lihtsalt nuppu. Kui palju selles tõtt on?\nMari: Väga vähe. Tavaliselt kulub idee tekkimisest seaduse jõustumiseni vähemalt pool aastat, keerulisemate seaduste puhul isegi mitu aastat. Enamiku eelnõudest valmistavad küll ette ministeeriumid, aga see on alles algus. Kõigepealt tuleb selgitada, milline probleem on vaja lahendada ja kas selleks on üldse uut seadust vaja. Mõnikord selgub, et piisab olemasoleva seaduse paremast rakendamisest.\nSaatejuht: Kes võivad eelnõu Riigikogule esitada?\nMari: Seadust saavad algatada valitsus, Riigikogu liikmed, fraktsioonid ja komisjonid. Põhiseaduse muutmist võib algatada ka president. Kõige rohkem eelnõusid tuleb siiski valitsuselt.\nSaatejuht: Ja enne kui eelnõu Toompeale jõuab, saavad sellest teada ka teised?\nMari: Jah, ja see on minu meelest kogu protsessi üks tähtsamaid osi. Ministeerium saadab eelnõu kooskõlastamiseks teistele ministeeriumidele ja arvamuse avaldamiseks huvirühmadele, näiteks ettevõtjate liitudele, ametiühingutele või omavalitsustele. Eelnõud on avalikult kättesaadavad ka eelnõude infosüsteemis, nii et iga kodanik võib neid lugeda ja oma ettepanekud saata.\nSaatejuht: Aga kas keegi neid ettepanekuid ka loeb?\nMari: Loeb küll. Ministeerium peab koostama tabeli, kus on kirjas, milliste ettepanekutega arvestati ja miks mõned tagasi lükati. Muidugi ei tähenda see, et iga soov täidetakse. Aga põhjendama peab.\nSaatejuht: Kas see ei tähenda, et suurtel ja jõukatel huvirühmadel on liiga palju mõju?\nMari: See oht on olemas. Suurtel ettevõtjate liitudel on oma juristid, kes oskavad eelnõusid põhjalikult kommenteerida, samal ajal kui väikesel külaseltsil sellist võimalust ei ole. Seepärast on oluline, et kaasamine oleks läbipaistev: avalikult peab olema näha, kes milliseid ettepanekuid tegi ja mida nendega tehti. Ajakirjanikud ja kodanikuühendused jälgivad seda üsna tähelepanelikult.\nSaatejuht: Räägime nüüd Riigikogust. Mis seal eelnõuga juhtub?\nMari: Esmalt määratakse eelnõule juhtivkomisjon, näiteks majanduskomisjon või sotsiaalkomisjon. Komisjon on koht, kus tehakse kõige rohkem sisulist tööd. Seejärel toimub esimene lugemine. Seal tutvustatakse eelnõu ja saadikud saavad esitada küsimusi. Pärast esimest lugemist on aega muudatusettepanekute tegemiseks. Tavaliselt on see kümme tööpäeva, aga suuremate eelnõude puhul võidakse tähtaega pikendada.\nSaatejuht: Ja teine lugemine?\nMari: Teiseks lugemiseks on komisjon ettepanekud läbi arutanud ja kutsunud sageli kohale ka eksperte ning huvirühmade esindajaid. Täiskogu istungil võib hääletusele panna ka need muudatusettepanekud, mida komisjon ei toetanud. Kolmandal lugemisel toimub lõpphääletus. Enamiku seaduste vastuvõtmiseks piisab sellest, kui poolthääli on rohkem kui vastuhääli. Mõne väga olulise seaduse, näiteks valimisseaduste, muutmiseks on aga vaja vähemalt viitkümmend üht poolthäält.\nSaatejuht: Kas eelnõu võib menetluse käigus ka kaduma minna?\nMari: Võib küll. Kui mõni fraktsioon või komisjon teeb esimesel lugemisel ettepaneku eelnõu tagasi lükata ja see saab piisavalt toetust, langeb eelnõu menetlusest välja. Samuti langevad välja eelnõud, mida Riigikogu ei jõua enne oma volituste lõppu vastu võtta. Uus koosseis peab need siis uuesti algatama.\nSaatejuht: Kas pärast hääletust hakkab seadus kohe kehtima?\nMari: Ei hakka. Vastuvõetud seaduse peab välja kuulutama Vabariigi President. Kui president leiab, et seadus on vastuolus põhiseadusega, võib ta jätta selle välja kuulutamata ja saata Riigikogule tagasi. Kui Riigikogu võtab seaduse muutmata kujul uuesti vastu, saab president pöörduda Riigikohtu poole. Seda juhtub küll harva, aga see näitab, et süsteemis on mitu kaitsemehhanismi.\nSaatejuht: Ja millal seadus lõpuks jõustub?\nMari: Pärast väljakuulutamist avaldatakse seadus Riigi Teatajas. Üldjuhul jõustub see kümnendal päeval pärast avaldamist, kui seaduses endas ei ole kirjas mõnda teist kuupäeva. Suuremate muudatuste puhul jäetakse inimestele ja ettevõtetele sageli pikem aeg kohanemiseks.\nSaatejuht: Lõpetuseks: kas tavalisel inimesel on võimalik seaduste tegemist mõjutada ka väljaspool valimisi?\nMari: Kindlasti. Lisaks eelnõudele arvamuse avaldamisele saab kirjutada oma valimisringkonna saadikule või komisjonile. Kui ühise pöördumise allkirjastab vähemalt tuhat inimest, kes on kuueteistaastased või vanemad, peab Riigikogu selle läbi arutama. Nii on mitu ideed jõudnud ka seaduseks. Minu soovitus on lihtne: ärge oodake, kuni seadus on juba vastu võetud. Kõige rohkem saab mõjutada siis, kui eelnõu alles valmib.\nSaatejuht: Suur tänu, Mari Kask!\nMari: Aitäh kutsumast!",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kui kaua kulub tavaliselt idee tekkimisest seaduse jõustumiseni?",
+     "options": [
+      "mõni nädal",
+      "vähemalt pool aastat",
+      "alati mitu aastat"
+     ],
+     "answer": 1,
+     "explain_ru": "«Tavaliselt kulub idee tekkimisest seaduse jõustumiseni vähemalt pool aastat» — несколько лет только для сложных законов («keerulisemate seaduste puhul»)."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tuleb Mari Kase sõnul teha kõigepealt?",
+     "options": [
+      "selgitada, milline probleem vajab lahendamist",
+      "koguda allkirju",
+      "kirjutada seaduse tekst"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõigepealt tuleb selgitada, milline probleem on vaja lahendada ja kas selleks on üldse uut seadust vaja»."
+    },
+    {
+     "kind": "tf",
+     "q": "Põhiseaduse muutmist võib algatada ka president.",
+     "answer": true,
+     "explain_ru": "«Põhiseaduse muutmist võib algatada ka president»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kellelt tuleb kõige rohkem eelnõusid?",
+     "options": [
+      "fraktsioonidelt",
+      "valitsuselt",
+      "presidendilt"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kõige rohkem eelnõusid tuleb siiski valitsuselt»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peab ministeerium tegema saadud ettepanekutega?",
+     "options": [
+      "kõik ettepanekud täitma",
+      "koostama tabeli ja põhjendama, miks mõni ettepanek tagasi lükati",
+      "avaldama need Riigi Teatajas"
+     ],
+     "answer": 1,
+     "explain_ru": "«Ministeerium peab koostama tabeli, kus on kirjas, milliste ettepanekutega arvestati ja miks mõned tagasi lükati … ei tähenda, et iga soov täidetakse»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida on Mari Kase sõnul vaja, et suured huvirühmad ei saaks liiga palju mõju?",
+     "options": [
+      "Väikesed seltsid ei tohi ettepanekuid teha.",
+      "Kaasamine peab olema läbipaistev.",
+      "Ettepanekuid tohivad teha ainult juristid."
+     ],
+     "answer": 1,
+     "explain_ru": "«on oluline, et kaasamine oleks läbipaistev: avalikult peab olema näha, kes milliseid ettepanekuid tegi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kus tehakse Mari Kase sõnul kõige rohkem sisulist tööd?",
+     "options": [
+      "täiskogu istungil",
+      "juhtivkomisjonis",
+      "presidendi kantseleis"
+     ],
+     "answer": 1,
+     "explain_ru": "«Komisjon on koht, kus tehakse kõige rohkem sisulist tööd» — речь о ведущей комиссии (juhtivkomisjon)."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis toimub kolmandal lugemisel?",
+     "options": [
+      "Eelnõu tutvustatakse esimest korda.",
+      "Toimub lõpphääletus.",
+      "Tehakse muudatusettepanekuid."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kolmandal lugemisel toimub lõpphääletus». Представление законопроекта — на первом чтении, поправки — после первого."
+    },
+    {
+     "kind": "tf",
+     "q": "Iga seaduse vastuvõtmiseks on vaja vähemalt 51 poolthäält.",
+     "answer": false,
+     "explain_ru": "«Enamiku seaduste vastuvõtmiseks piisab sellest, kui poolthääli on rohkem kui vastuhääli». 51 голос нужен только для некоторых важных законов (например, о выборах)."
+    },
+    {
+     "kind": "tf",
+     "q": "Kui Riigikogu volitused lõpevad, jätkab uus koosseis kõigi pooleli jäänud eelnõude menetlemist automaatselt.",
+     "answer": false,
+     "explain_ru": "«langevad välja eelnõud, mida Riigikogu ei jõua enne oma volituste lõppu vastu võtta. Uus koosseis peab need siis uuesti algatama» — автоматически не продолжаются."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida saab president teha, kui Riigikogu võtab seaduse muutmata kujul uuesti vastu?",
+     "options": [
+      "pöörduda Riigikohtu poole",
+      "korraldada rahvahääletuse",
+      "seaduse ise ümber kirjutada"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kui Riigikogu võtab seaduse muutmata kujul uuesti vastu, saab president pöörduda Riigikohtu poole»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal seadus üldjuhul jõustub?",
+     "options": [
+      "hääletuse päeval",
+      "kümnendal päeval pärast Riigi Teatajas avaldamist",
+      "järgmise aasta alguses"
+     ],
+     "answer": 1,
+     "explain_ru": "«Üldjuhul jõustub see kümnendal päeval pärast avaldamist» — если в самом законе не указана другая дата."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitab Mari Kask kuulajatele?",
+     "options": [
+      "oodata järgmisi valimisi",
+      "mõjutada eelnõu siis, kui see alles valmib",
+      "kirjutada presidendile"
+     ],
+     "answer": 1,
+     "explain_ru": "«ärge oodake, kuni seadus on juba vastu võetud. Kõige rohkem saab mõjutada siis, kui eelnõu alles valmib»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/91055a3598969e4c.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Saav ja olev kääne: -ks ja -na",
+   "rule_ru": "Saav (транслатив, -ks) — кем/чем СТАНОВЯТСЯ, во что превращается: Ta valiti esimeheks. Eelnõu muutus seaduseks. Также срок «к какому времени»: järgmiseks kuuks. Olev (эссив, -na) — в качестве кого/чего, кем являются (временно): Ta töötab nõunikuna. Lapsena elasin Tartus. Оба окончания присоединяются к основе родительного падежа: esimees → esimehe → esimeheks / esimehena.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Mari Kask valiti komisjoni ___.",
+     "answer": [
+      "esimeheks"
+     ],
+     "explain_ru": "valima KELLEKS → транслатив. esimees → родит. esimehe → esimeheks.",
+     "hint": "esimees"
+    },
+    {
+     "kind": "gap",
+     "q": "Enne poliitikasse tulekut töötas ta ___.",
+     "answer": [
+      "õpetajana"
+     ],
+     "explain_ru": "töötama KELLENA → эссив -na: õpetajana.",
+     "hint": "õpetaja"
+    },
+    {
+     "kind": "gap",
+     "q": "Eelnõu muutus ___ alles kahe aasta pärast.",
+     "answer": [
+      "seaduseks"
+     ],
+     "explain_ru": "muutuma MILLEKS → транслатив: seadus → seaduse → seaduseks.",
+     "hint": "seadus"
+    },
+    {
+     "kind": "mc",
+     "q": "Ta on Riigikogus töötanud ___ juba kaheksa aastat.",
+     "options": [
+      "saadikuna",
+      "saadikuks",
+      "saadikut"
+     ],
+     "answer": 0,
+     "explain_ru": "В качестве кого работает → эссив -na: saadikuna."
+    },
+    {
+     "kind": "mc",
+     "q": "Eelnõu peab olema valmis ___.",
+     "options": [
+      "järgmiseks kuuks",
+      "järgmisena kuuna",
+      "järgmise kuuga"
+     ],
+     "answer": 0,
+     "explain_ru": "Срок «к какому времени» → транслатив: järgmiseks kuuks (к следующему месяцу)."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Путь закона: идея → министерство → согласование и мнения групп интересов → Riigikogu (ведущая комиссия, три чтения) → президент провозглашает → Riigi Teataja → вступление в силу. В длинном тексте ответы идут по порядку: если пропустили один ответ, не задерживайтесь — переходите к следующему вопросу. Ловушки этого текста: «enamik» (большинство) против «iga» (каждый), «tavaliselt» против «alati». Откройте расшифровку и найдите эти места."
+  }
+ ],
+ "minutes": 35
+}

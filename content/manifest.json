@@ -1,15 +1,20 @@
 {
  "schemaVersion": "1.0",
- "contentVersion": "2026.11.26-5",
- "updatedAt": "2026-11-26",
+ "contentVersion": "2026.11.29-1",
+ "updatedAt": "2026-11-29",
  "language": "et",
  "level": "B2",
- "cycleDays": 14,
+ "cycleDays": 21,
  "dictionary": {
   "name": "EKI Sõnaveeb",
   "urlTemplate": "https://sonaveeb.ee/search/unif/dlall/dsall/{word}/1"
  },
  "changelog": [
+  {
+   "version": "2026.11.29-1",
+   "date": "2026-11-29",
+   "ru": "Неделя 3: семь новых уроков (дни 15–21) — экономика, политика и государство, СМИ, общество, безопасность и оборона, семья и демография, путешествия. Длинное радиоинтервью «Kuidas sünnib seadus?» (около 6 минут), короткие диалоги в каждом уроке, мини-пробный экзамен в день 21."
+  },
   {
    "version": "2026.11.26-5",
    "date": "2026-11-26",
@@ -257,6 +262,90 @@
    "minutes": 38,
    "file": "lessons/d014.json",
    "sha256": "882fe87522eb3d2d64fcf7eb221970eee36ec91ea1a87d5070b658898519e196"
+  },
+  {
+   "id": "d015",
+   "day": 15,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Miks palgatõus ei tundu tõusuna?",
+   "title_ru": "Почему рост зарплаты не ощущается",
+   "topic": "majandus",
+   "minutes": 35,
+   "file": "lessons/d015.json",
+   "sha256": "3925898c9708c6312f391b36222d8269cbb27904d959c79971c9b9e6d8c2a454"
+  },
+  {
+   "id": "d016",
+   "day": 16,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Kuidas sünnib seadus?",
+   "title_ru": "Как рождается закон",
+   "topic": "poliitika ja riik",
+   "minutes": 35,
+   "file": "lessons/d016.json",
+   "sha256": "adcd73950a293fd4b86cc744a45d000e348490198d5cc13cf59864def19b0bd4"
+  },
+  {
+   "id": "d017",
+   "day": 17,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kas sotsiaalmeediast saab usaldusväärseid uudiseid?",
+   "title_ru": "Можно ли доверять новостям из соцсетей",
+   "topic": "meedia",
+   "minutes": 40,
+   "file": "lessons/d017.json",
+   "sha256": "fbf044977b6ff482b7c273ba3eb0c4f8a3d6619993be02ae9ed96794b9724ee1"
+  },
+  {
+   "id": "d018",
+   "day": 18,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Naabrid aitavad naabreid",
+   "title_ru": "Соседи помогают соседям",
+   "topic": "ühiskond",
+   "minutes": 35,
+   "file": "lessons/d018.json",
+   "sha256": "6908d3f09007c80ee7b83256828867d4359758d920f1571a64f4d6df5355672f"
+  },
+  {
+   "id": "d019",
+   "day": 19,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Kas teie kodu on kriisiks valmis?",
+   "title_ru": "Готов ли ваш дом к кризису",
+   "topic": "turvalisus ja riigikaitse",
+   "minutes": 37,
+   "file": "lessons/d019.json",
+   "sha256": "67cb3320ee8248b9da2a6f5c96e12c1bf23bc936ade6cff5d5de4cf3676a81dd"
+  },
+  {
+   "id": "d020",
+   "day": 20,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kiri vallavalitsusele: lasteaiakoht",
+   "title_ru": "Письмо в волостную управу: место в детском саду",
+   "topic": "perekond ja demograafia",
+   "minutes": 40,
+   "file": "lessons/d020.json",
+   "sha256": "08259f9b1237458312d7e8cb0adaa2f29f12b027b185421160eb969af8bc3acd"
+  },
+  {
+   "id": "d021",
+   "day": 21,
+   "version": 1,
+   "skill": "proovieksam",
+   "title": "Väike proovieksam: reisimine",
+   "title_ru": "Мини-пробный экзамен: путешествия",
+   "topic": "reisimine ja turism",
+   "minutes": 40,
+   "file": "lessons/d021.json",
+   "sha256": "cca6e6bd74de0ba807fb64bc2459a13dabfc0f51e81c36d42ea93c809958c2b9"
   }
  ],
  "modules": [
@@ -383,6 +472,69 @@
      "title": "Ettepaneku tegemine",
      "topic": "eluase ja kogukond",
      "minutes": 6
+    },
+    {
+     "lesson": "d015",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "majandus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d016",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "poliitika ja riik",
+     "minutes": 5
+    },
+    {
+     "lesson": "d017",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "meedia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d017",
+     "block": 2,
+     "title": "Arutluse seostajad",
+     "topic": "meedia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d018",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "ühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d019",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "turvalisus ja riigikaitse",
+     "minutes": 5
+    },
+    {
+     "lesson": "d020",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "perekond ja demograafia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d020",
+     "block": 3,
+     "title": "Ametliku kirja väljendid",
+     "topic": "perekond ja demograafia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d021",
+     "block": 1,
+     "title": "Sõnavara",
+     "topic": "reisimine ja turism",
+     "minutes": 4
     }
    ]
   },
@@ -502,6 +654,69 @@
      "title": "2. Kuulamine",
      "topic": "kordamine",
      "minutes": 7
+    },
+    {
+     "lesson": "d015",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "majandus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d016",
+     "block": 1,
+     "title": "Raadiointervjuu: kuidas sünnib seadus",
+     "topic": "poliitika ja riik",
+     "minutes": 22
+    },
+    {
+     "lesson": "d017",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "meedia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d018",
+     "block": 1,
+     "title": "Raadiolugu: naabrusabi",
+     "topic": "ühiskond",
+     "minutes": 12
+    },
+    {
+     "lesson": "d018",
+     "block": 2,
+     "title": "Lühidialoog 1",
+     "topic": "ühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d018",
+     "block": 3,
+     "title": "Lühidialoog 2",
+     "topic": "ühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d019",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "turvalisus ja riigikaitse",
+     "minutes": 5
+    },
+    {
+     "lesson": "d020",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "perekond ja demograafia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d021",
+     "block": 3,
+     "title": "2. Kuulamine",
+     "topic": "reisimine ja turism",
+     "minutes": 7
     }
    ]
   },
@@ -607,6 +822,55 @@
      "title": "Kordamine: segaülesanne",
      "topic": "kordamine",
      "minutes": 5
+    },
+    {
+     "lesson": "d015",
+     "block": 3,
+     "title": "Kaudne kõneviis (-vat)",
+     "topic": "majandus",
+     "minutes": 6
+    },
+    {
+     "lesson": "d016",
+     "block": 2,
+     "title": "Saav ja olev kääne: -ks ja -na",
+     "topic": "poliitika ja riik",
+     "minutes": 5
+    },
+    {
+     "lesson": "d017",
+     "block": 4,
+     "title": "Relatiivlaused: mis, kes ja nende vormid",
+     "topic": "meedia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d018",
+     "block": 4,
+     "title": "Ilma: -ta ja -mata",
+     "topic": "ühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d019",
+     "block": 3,
+     "title": "Mitmuse osastav",
+     "topic": "turvalisus ja riigikaitse",
+     "minutes": 6
+    },
+    {
+     "lesson": "d020",
+     "block": 2,
+     "title": "Oma, enda ja ise",
+     "topic": "perekond ja demograafia",
+     "minutes": 6
+    },
+    {
+     "lesson": "d021",
+     "block": 5,
+     "title": "Kordamine: 3. nädala grammatika",
+     "topic": "reisimine ja turism",
+     "minutes": 4
     }
    ]
   },
@@ -656,6 +920,27 @@
      "title": "3. Lugemine",
      "topic": "kordamine",
      "minutes": 10
+    },
+    {
+     "lesson": "d015",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "majandus",
+     "minutes": 16
+    },
+    {
+     "lesson": "d019",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "turvalisus ja riigikaitse",
+     "minutes": 18
+    },
+    {
+     "lesson": "d021",
+     "block": 4,
+     "title": "3. Lugemine",
+     "topic": "reisimine ja turism",
+     "minutes": 10
     }
    ]
   },
@@ -691,6 +976,27 @@
      "title": "1. Kirjutamine (lühike)",
      "topic": "kordamine",
      "minutes": 12
+    },
+    {
+     "lesson": "d017",
+     "block": 3,
+     "title": "Kirjutamine: arvamuskirjutis",
+     "topic": "meedia",
+     "minutes": 17
+    },
+    {
+     "lesson": "d020",
+     "block": 4,
+     "title": "Kirjutamine: ametlik kiri",
+     "topic": "perekond ja demograafia",
+     "minutes": 16
+    },
+    {
+     "lesson": "d021",
+     "block": 2,
+     "title": "1. Kirjutamine (lühike)",
+     "topic": "reisimine ja turism",
+     "minutes": 11
     }
    ]
   }
@@ -708,7 +1014,10 @@
   {
    "topic": "majandus",
    "ru": "экономика",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d015"
+   ]
   },
   {
    "topic": "keskkond ja kliima",
@@ -721,12 +1030,18 @@
   {
    "topic": "poliitika ja riik",
    "ru": "политика и государство",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d016"
+   ]
   },
   {
    "topic": "ühiskond",
    "ru": "общество",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d018"
+   ]
   },
   {
    "topic": "teadus ja tehnoloogia",
@@ -790,22 +1105,34 @@
   {
    "topic": "meedia",
    "ru": "СМИ",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d017"
+   ]
   },
   {
    "topic": "turvalisus ja riigikaitse",
    "ru": "безопасность и оборона",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d019"
+   ]
   },
   {
    "topic": "perekond ja demograafia",
    "ru": "семья и демография",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d020"
+   ]
   },
   {
    "topic": "reisimine ja turism",
    "ru": "путешествия и туризм",
-   "status": "planned"
+   "status": "done",
+   "lessons": [
+    "d021"
+   ]
   }
  ]
 }
