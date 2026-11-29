@@ -1,0 +1,304 @@
+{
+ "id": "d020",
+ "day": 20,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kiri vallavalitsusele: lasteaiakoht",
+ "title_ru": "Письмо в волостную управу: место в детском саду",
+ "topic": "perekond ja demograafia",
+ "goal_ru": "Официальное письмо (около 140 слов), как первое задание письменной части: семья ищет место в детском саду. Грамматика — oma, enda, ise.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "sündimus",
+     "ru": "рождаемость",
+     "example": "Sündimus on Eestis viimastel aastatel langenud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%BCndimus/1",
+     "audio_file": "audio/74119a437e4ce5fa.mp3",
+     "audio_file_m": "audio/78cdfcfab2f51b56.mp3"
+    },
+    {
+     "et": "rahvastiku vananemine",
+     "ru": "старение населения",
+     "example": "Rahvastiku vananemine suurendab koormust tervishoiule.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/rahvastiku%20vananemine/1",
+     "audio_file": "audio/0d9ba565b1cc0d25.mp3",
+     "audio_file_m": "audio/7eddb4343764f259.mp3"
+    },
+    {
+     "et": "vanemahüvitis",
+     "ru": "родительское пособие",
+     "example": "Vanemahüvitise suurus sõltub varasemast sissetulekust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vanemah%C3%BCvitis/1",
+     "audio_file": "audio/6255ca84cbceba54.mp3",
+     "audio_file_m": "audio/1b81323603b26747.mp3"
+    },
+    {
+     "et": "lasteaiakoht",
+     "ru": "место в детском саду",
+     "example": "Mõnes vallas tuleb lasteaiakohta oodata üle aasta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lasteaiakoht/1",
+     "audio_file": "audio/85554bb70cee9268.mp3",
+     "audio_file_m": "audio/6f5327a04fb9f434.mp3"
+    },
+    {
+     "et": "elukaaslane",
+     "ru": "спутник жизни, партнёр (без брака)",
+     "example": "Ta elab koos elukaaslase ja kahe lapsega.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/elukaaslane/1",
+     "audio_file": "audio/017640d7cfa6e74a.mp3",
+     "audio_file_m": "audio/4298f94262773acc.mp3"
+    },
+    {
+     "et": "ühildama",
+     "ru": "совмещать",
+     "example": "Paindlik tööaeg aitab ühildada töö- ja pereelu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BChildama/1",
+     "audio_file": "audio/a0d7636759067c1d.mp3",
+     "audio_file_m": "audio/e54eca4282d3d414.mp3"
+    },
+    {
+     "et": "väljaränne",
+     "ru": "эмиграция",
+     "example": "Noorte väljaränne on maapiirkondade jaoks suur mure.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4ljar%C3%A4nne/1",
+     "audio_file": "audio/7d867423dbab4c08.mp3",
+     "audio_file_m": "audio/4fed5c37cd73d26a.mp3"
+    },
+    {
+     "et": "suurpere",
+     "ru": "многодетная семья",
+     "example": "Suurpered saavad riigilt lisatoetust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/suurpere/1",
+     "audio_file": "audio/86fbf442e755c8f3.mp3",
+     "audio_file_m": "audio/c5f17d40340de525.mp3"
+    },
+    {
+     "et": "lapsehoid",
+     "ru": "присмотр за детьми (услуга)",
+     "example": "Lapsehoid on lasteaiast paindlikum lahendus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lapsehoid/1",
+     "audio_file": "audio/344a517aab6db76b.mp3",
+     "audio_file_m": "audio/e7834a7bce0c2399.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kuidas teil beebiga läheb? Kas sa oled juba tööle tagasi läinud?\nMees: Ei ole. Olen juba kaks kuud lapsega kodus ja selle ajaga on mu naine saanud oma magistritöö lõpetada.\nNaine: Tubli! Mu vend ütles, et ta ei julgenud kaua kodus olla, sest kartis, et ülemus pole sellega rahul.\nMees: Mul vedas: meie firmas on see täiesti tavaline. Juhataja ise oli eelmisel aastal kolm kuud lapsega kodus.\nNaine: Tore kuulda, et suhtumine muutub.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida on mehe naine selle ajaga teinud?",
+     "options": [
+      "käinud tööl",
+      "lõpetanud oma magistritöö",
+      "reisinud"
+     ],
+     "answer": 1,
+     "explain_ru": "«selle ajaga on mu naine saanud oma magistritöö lõpetada»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks naise vend kaua kodus ei olnud?",
+     "options": [
+      "Tal oli vähe raha.",
+      "Ta kartis, et ülemus ei ole rahul.",
+      "Tema naine ei tahtnud."
+     ],
+     "answer": 1,
+     "explain_ru": "«ei julgenud kaua kodus olla, sest kartis, et ülemus pole sellega rahul»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on mehe firmas tavaline?",
+     "options": [
+      "et isad jäävad lapsega koju",
+      "et kõik töötavad kodust",
+      "et juhataja töötab öösiti"
+     ],
+     "answer": 0,
+     "explain_ru": "«meie firmas on see täiesti tavaline. Juhataja ise oli … kolm kuud lapsega kodus»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/c751695b49cb7cb0.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Oma, enda ja ise",
+   "rule_ru": "oma — «свой»: владелец = подлежащее. Mari viis oma lapse lasteaeda (своего). Mari viis tema lapse lasteaeda — ЧУЖОГО ребёнка (другой женщины). enda — родительный падеж от ise; как «свой» часто взаимозаменяемо с oma: oma/enda lapsepõlvest. Формы ise: endale (себе), endast (о себе, из себя), endaga (с собой), enda vastu (по отношению к себе).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mari viis ___ lapse lasteaeda. (Mari enda lapse)",
+     "options": [
+      "oma",
+      "tema",
+      "ise"
+     ],
+     "answer": 0,
+     "explain_ru": "Ребёнок принадлежит подлежащему (Mari) → oma. «tema lapse» означало бы ребёнка другого человека."
+    },
+    {
+     "kind": "gap",
+     "q": "Ta räägib tihti ___ lapsepõlvest.",
+     "answer": [
+      "oma",
+      "enda"
+     ],
+     "explain_ru": "Свой → oma или enda: оба варианта правильные.",
+     "hint": "ise"
+    },
+    {
+     "kind": "gap",
+     "q": "Isa mõtleb rohkem lastele kui ___.",
+     "answer": [
+      "endale"
+     ],
+     "explain_ru": "mõtlema + KELLELE → аллатив от ise: endale.",
+     "hint": "ise"
+    },
+    {
+     "kind": "mc",
+     "q": "Andres ja Olga kolisid ___ vanemate juurde. (oma vanemate)",
+     "options": [
+      "oma",
+      "nende",
+      "ise"
+     ],
+     "answer": 0,
+     "explain_ru": "Владелец = подлежащее (Andres ja Olga) → oma. «nende» — родители других людей."
+    },
+    {
+     "kind": "mc",
+     "q": "Ole ___ vastu aus.",
+     "options": [
+      "enda",
+      "endale",
+      "endast"
+     ],
+     "answer": 0,
+     "explain_ru": "Послелог vastu требует родительного: enda vastu (по отношению к себе)."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "phrases",
+   "minutes": 5,
+   "title": "Ametliku kirja väljendid",
+   "instruction_ru": "Формулы официального письма: выберите или впишите — ответ проверится автоматически. Потом используйте их в письме.",
+   "phrases": [
+    "Lugupeetud … ! (Уважаемый/-ая …!)",
+    "Pöördun teie poole seoses … (Обращаюсь к вам в связи с …)",
+    "Sooviksin teada, … (Хотел(а) бы узнать …)",
+    "Palun andke teada, … (Пожалуйста, сообщите …)",
+    "Oleksin väga tänulik, kui … (Был(а) бы очень благодарен/-на, если …)",
+    "Lugupidamisega (С уважением)"
+   ],
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kuidas alustada ametlikku kirja vallavalitsusele?",
+     "options": [
+      "Lugupeetud vallavalitsus!",
+      "Hei, vald!",
+      "Kallis vallavalitsus!"
+     ],
+     "answer": 0,
+     "explain_ru": "В официальном письме — Lugupeetud …! «Kallis» — только для близких."
+    },
+    {
+     "kind": "gap",
+     "q": "Pöördun teie ___ seoses lasteaiakohaga.",
+     "answer": [
+      "poole"
+     ],
+     "explain_ru": "Устойчивое выражение: pöörduma kellegi poole — обращаться к кому-либо."
+    },
+    {
+     "kind": "gap",
+     "q": "Palun ___ teada, millal koht vabaneb.",
+     "answer": [
+      "andke"
+     ],
+     "explain_ru": "teada andma — сообщать; вежливая просьба на «вы»: Palun andke teada."
+    },
+    {
+     "kind": "gap",
+     "q": "Oleksin väga ___, kui leiaksite meile ajutise lahenduse.",
+     "answer": [
+      "tänulik"
+     ],
+     "explain_ru": "Oleksin tänulik, kui … — «был(а) бы благодарен/-на, если …» (условное наклонение в обеих частях)."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lõpetus sobib ametlikku kirja?",
+     "options": [
+      "Lugupidamisega",
+      "Kallistades",
+      "Tsau!"
+     ],
+     "answer": 0,
+     "explain_ru": "Lugupidamisega — «с уважением». Kallistades и Tsau — неформальные."
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 16,
+   "title": "Kirjutamine: ametlik kiri",
+   "prompt_et": "Teie pere kolis hiljuti uude valda. Teie kolmeaastane laps ei saanud kohta kodu lähedal asuvasse lasteaeda. Kirjutage vallavalitsusele kiri. Kirjutage:\n• kes te olete ja milline on teie olukord;\n• miks on lasteaiakoht kodu lähedal teile oluline;\n• mida te vallavalitsuselt palute või ettepanekuks teete.",
+   "prompt_ru": "На экзамене письмо — первое задание части «kirjutamine» (около 140 слов). Оставьте 20 минут на письмо и 3 минуты на проверку. Конкретные детали (даты, расстояние, возраст ребёнка) делают письмо убедительным.",
+   "words": {
+    "min": 120,
+    "max": 160
+   },
+   "checklist": [
+    "Официальное обращение: Lugupeetud vallavalitsus!",
+    "Первое предложение называет повод письма (Pöördun teie poole seoses …)",
+    "Раскрыты все три пункта задания",
+    "Есть конкретные детали (дата заявления, возраст ребёнка, расстояние)",
+    "Просьба в условном наклонении (Sooviksin …, Oleksin tänulik, kui …)",
+    "Заключение и подпись: Lugupidamisega + имя",
+    "Абзацы, 120–160 слов"
+   ],
+   "phrases": [
+    "Pöördun teie poole seoses …",
+    "Meie pere kolis … ",
+    "Kahjuks selgus, et …",
+    "Kuna …, ei ole meil võimalik …",
+    "Sooviksin teada, …",
+    "Oleksin väga tänulik, kui …",
+    "Ootan teie vastust.",
+    "Lugupidamisega"
+   ],
+   "model": "Lugupeetud vallavalitsus!\n\nPöördun teie poole seoses lasteaiakohaga. Meie pere kolis septembris Koidu valda ja oleme siin ka oma elukoha registreerinud. Meie poeg Mark on kolmeaastane ja käis meie eelmises elukohas juba aasta aega lasteaias.\n\nEsitasime lasteaiakoha taotluse juba augustis, kuid saime vastuse, et kodu lähedal asuvas Päikese lasteaias vabu kohti ei ole. Meile pakuti kohta lasteaias, mis asub meie kodust kahekümne kilomeetri kaugusel. Kuna meil on ainult üks auto ja abikaasa töötab vahetustega, ei ole meil võimalik last iga päev nii kaugele viia.\n\nMõlemad vanemad käivad tööl ja lähedal ei ela ühtegi sugulast, kes saaks last hoida. Sooviksin seetõttu teada, millal võiks Päikese lasteaias koht vabaneda. Oleksin väga tänulik, kui leiaksite ajutise lahenduse, näiteks lapsehoiu või koha mõnes teises lähedal asuvas lasteaias.\n\nOotan teie vastust.\n\nLugupidamisega\nNimi Perekonnanimi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните письмо с образцом по чек-листу. Проверьте три частые ошибки: «pöörduma kellegi POOLE» (не «kellegile»), запятая перед kuna/kuid/et, порядок слов после «Kuna …, » — главное предложение начинается с глагола (…, EI OLE meil võimalik …). И помните: oma — когда владелец = подлежащее."
+  }
+ ],
+ "minutes": 40
+}

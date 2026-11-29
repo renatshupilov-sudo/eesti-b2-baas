@@ -1,0 +1,299 @@
+{
+ "id": "d017",
+ "day": 17,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kas sotsiaalmeediast saab usaldusväärseid uudiseid?",
+ "title_ru": "Можно ли доверять новостям из соцсетей",
+ "topic": "meedia",
+ "goal_ru": "Письмо-рассуждение (arvamuskirjutis) о СМИ, около 180 слов, как второе задание письменной части экзамена. Связки «с одной стороны — с другой стороны», придаточные с mis/kes.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "väärinfo",
+     "ru": "ложная информация",
+     "example": "Kriisi ajal levib sotsiaalmeedias palju väärinfot.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4%C3%A4rinfo/1",
+     "audio_file": "audio/635b0b734d18d93d.mp3",
+     "audio_file_m": "audio/669d7c68b7f0237a.mp3"
+    },
+    {
+     "et": "usaldusväärne",
+     "ru": "надёжный, заслуживающий доверия",
+     "example": "Usaldusväärne uudis viitab alati oma allikatele.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/usaldusv%C3%A4%C3%A4rne/1",
+     "audio_file": "audio/3bfd244c172c53d1.mp3",
+     "audio_file_m": "audio/6b57dfba099575ba.mp3"
+    },
+    {
+     "et": "allikakriitika",
+     "ru": "критическая оценка источников",
+     "example": "Allikakriitikat õpetatakse juba põhikoolis.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/allikakriitika/1",
+     "audio_file": "audio/979a4d18e4b20f55.mp3",
+     "audio_file_m": "audio/d7f82385318bee8f.mp3"
+    },
+    {
+     "et": "kallutatud",
+     "ru": "предвзятый",
+     "example": "Artikkel oli kallutatud, sest seal esitati ainult ühe poole arvamus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kallutatud/1",
+     "audio_file": "audio/f03c49cc13c687ad.mp3",
+     "audio_file_m": "audio/bc77673dd009acd0.mp3"
+    },
+    {
+     "et": "faktikontroll",
+     "ru": "проверка фактов",
+     "example": "Toimetus tegi enne avaldamist põhjaliku faktikontrolli.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/faktikontroll/1",
+     "audio_file": "audio/343594d256594c33.mp3",
+     "audio_file_m": "audio/dea49da360e7d3e0.mp3"
+    },
+    {
+     "et": "klikimagnet",
+     "ru": "кликбейт",
+     "example": "Pealkiri oli tüüpiline klikimagnet: põnev, aga eksitav.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/klikimagnet/1",
+     "audio_file": "audio/47d8afe051b14329.mp3",
+     "audio_file_m": "audio/01f542aa2e3e6279.mp3"
+    },
+    {
+     "et": "levitama",
+     "ru": "распространять",
+     "example": "Valeuudiseid levitatakse sageli teadlikult.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/levitama/1",
+     "audio_file": "audio/936a64a790ee7a46.mp3",
+     "audio_file_m": "audio/868a775dcfe2b7eb.mp3"
+    },
+    {
+     "et": "meediapädevus",
+     "ru": "медиаграмотность",
+     "example": "Meediapädevus aitab eristada reklaami ajakirjandusest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/meediap%C3%A4devus/1",
+     "audio_file": "audio/971f07ef7229ed07.mp3",
+     "audio_file_m": "audio/e756be872935ba4c.mp3"
+    },
+    {
+     "et": "väljaanne",
+     "ru": "издание",
+     "example": "Uudist kinnitasid ka teised väljaanded.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4ljaanne/1",
+     "audio_file": "audio/c59114ea92902274.mp3",
+     "audio_file_m": "audio/90a01d65491ec433.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa nägid seda postitust, et alates märtsist kaotatakse linnas tasuta ühistransport?\nMees: Nägin küll, seda jagati eile sadu kordi. Aga ma kontrollisin linnavalitsuse kodulehte ja seal pole sellest sõnagi.\nNaine: Tõesti? Mina jagasin seda juba oma perele.\nMees: Siis tasuks neile kirjutada, et see on väärinfo. Täna hommikul ilmus uudisteportaalis ka linnapea kommentaar: tasuta sõit jääb alles vähemalt aasta lõpuni.\nNaine: Hea teada. Edaspidi vaatan enne jagamist allika üle.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida väideti postituses?",
+     "options": [
+      "Piletid lähevad kallimaks.",
+      "Tasuta ühistransport kaotatakse märtsist.",
+      "Mõned bussiliinid suletakse."
+     ],
+     "answer": 1,
+     "explain_ru": "«alates märtsist kaotatakse linnas tasuta ühistransport» — kaotama = отменять."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas mees infot kontrollis?",
+     "options": [
+      "Ta vaatas linnavalitsuse kodulehte.",
+      "Ta helistas linnapeale.",
+      "Ta küsis kolleegidelt."
+     ],
+     "answer": 0,
+     "explain_ru": "«ma kontrollisin linnavalitsuse kodulehte ja seal pole sellest sõnagi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida naine edaspidi teeb?",
+     "options": [
+      "Ta ei kasuta enam sotsiaalmeediat.",
+      "Ta kontrollib enne jagamist allikat.",
+      "Ta kirjutab linnapeale."
+     ],
+     "answer": 1,
+     "explain_ru": "«Edaspidi vaatan enne jagamist allika üle» — üle vaatama = проверить."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/426dc192dd480d89.mp3"
+  },
+  {
+   "type": "phrases",
+   "minutes": 5,
+   "title": "Arutluse seostajad",
+   "instruction_ru": "Связки для рассуждения: впишите подходящую — ответ проверится автоматически. Потом используйте не меньше трёх из них в своём тексте.",
+   "phrases": [
+    "Ühelt poolt …, teiselt poolt … (с одной стороны …, с другой …)",
+    "seevastu (напротив, зато)",
+    "kuigi (хотя)",
+    "siiski / sellegipoolest (всё же / тем не менее)",
+    "pole kahtlust, et … (нет сомнения, что …)",
+    "kokkuvõtteks (в заключение)"
+   ],
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "___ poolt on sotsiaalmeedia kiire, teiselt poolt levib seal palju väärinfot.",
+     "answer": [
+      "Ühelt",
+      "ühelt"
+     ],
+     "explain_ru": "Пара «Ühelt poolt …, teiselt poolt …» — с одной стороны …, с другой стороны …"
+    },
+    {
+     "kind": "gap",
+     "q": "Ajalehed kontrollivad fakte. Sotsiaalmeedias ___ võib igaüks avaldada mida tahes.",
+     "answer": [
+      "seevastu"
+     ],
+     "explain_ru": "seevastu — «напротив, зато»: противопоставляет газеты и соцсети."
+    },
+    {
+     "kind": "gap",
+     "q": "___ uudisteportaalid on tasulised, loen neid iga päev.",
+     "answer": [
+      "Kuigi",
+      "kuigi"
+     ],
+     "explain_ru": "kuigi — «хотя»: уступка (платные, но всё равно читаю)."
+    },
+    {
+     "kind": "gap",
+     "q": "Allikas tundus usaldusväärne. ___ tasub infot alati kontrollida.",
+     "answer": [
+      "Siiski",
+      "Sellegipoolest",
+      "siiski",
+      "sellegipoolest"
+     ],
+     "explain_ru": "Siiski / Sellegipoolest — «всё же, тем не менее». После связки на первом месте глагол идёт вторым: Siiski tasub …"
+    },
+    {
+     "kind": "mc",
+     "q": "Milline väljend sobib arvamuskirjutise viimasesse lõiku?",
+     "options": [
+      "Kokkuvõtteks võib öelda, et …",
+      "Esiteks …",
+      "Näiteks …"
+     ],
+     "answer": 0,
+     "explain_ru": "Kokkuvõtteks — «в заключение»: начинает последний абзац. Esiteks и Näiteks — для основной части."
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: arvamuskirjutis",
+   "prompt_et": "Üha rohkem inimesi loeb uudiseid ainult sotsiaalmeediast. Kirjutage arvamuskirjutis teemal «Kas sotsiaalmeediast saab usaldusväärseid uudiseid?». Kirjutage:\n• miks inimesed eelistavad uudiseid lugeda sotsiaalmeediast;\n• millised ohud sellega kaasnevad;\n• kuidas eristada usaldusväärset infot väärinfost.",
+   "prompt_ru": "На экзамене это второй текст письменной части (около 180 слов). Структура: вступление → 2–3 абзаца с аргументами и примерами → вывод. Оставьте 3 минуты на проверку окончаний и порядка слов.",
+   "words": {
+    "min": 160,
+    "max": 200
+   },
+   "checklist": [
+    "Есть заголовок и вступление, где понятна тема",
+    "Раскрыты все три пункта задания, каждый — в отдельном абзаце",
+    "Собственное мнение выражено ясно (minu arvates, olen veendunud, et …)",
+    "Минимум три связки: ühelt poolt / teiselt poolt, seevastu, kuigi, siiski",
+    "Хотя бы один конкретный пример",
+    "Последний абзац — вывод (Kokkuvõtteks …)",
+    "160–200 слов"
+   ],
+   "phrases": [
+    "Pole kahtlust, et …",
+    "Ühelt poolt …, teiselt poolt …",
+    "Minu arvates …",
+    "Lisaks sellele …",
+    "Seevastu …",
+    "Esiteks …, teiseks …",
+    "Kokkuvõtteks võib öelda, et …"
+   ],
+   "model": "Kas sotsiaalmeediast saab usaldusväärseid uudiseid?\n\nTänapäeval loeb suur osa inimestest uudiseid eelkõige sotsiaalmeediast. Pole kahtlust, et see on mugav: info jõuab meieni kiiresti ja tasuta ning sõbrad jagavad just neid teemasid, mis meile huvi pakuvad. Paljud noored ei ava enam üldse uudisteportaale, vaid saavad kogu info oma telefonist.\n\nTeiselt poolt kaasneb sellega mitu ohtu. Sotsiaalmeedias võib igaüks avaldada mida tahes ja keegi ei kontrolli, kas see vastab tõele. Lisaks näitavad algoritmid meile peamiselt seda, millega oleme juba nõus, mistõttu jääb maailmapilt ühekülgseks. Kõige ohtlikum on aga teadlikult levitatav väärinfo, mis võib kriisi ajal tekitada paanikat.\n\nMinu arvates ei pea sotsiaalmeediat siiski täielikult vältima. Oluline on õppida eristama usaldusväärset infot väärinfost. Esiteks tasub vaadata, kes on postituse autor ja kas sama uudist kajastavad ka teised väljaanded. Teiseks peaks olema ettevaatlik liiga emotsionaalsete pealkirjadega, sest need on sageli klikimagnetid. Kahtluse korral tasub uudist otsida mõnest tunnustatud väljaandest.\n\nKokkuvõtteks võib öelda, et sotsiaalmeedia võib olla hea lisaallikas, kuid see ei asenda professionaalset ajakirjandust. Enne jagamist tasub alati mõelda, kas oleme info üle kontrollinud. Iga lugeja vastutab ju selle eest, mida ta edasi saadab.",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Relatiivlaused: mis, kes ja nende vormid",
+   "rule_ru": "В придаточном предложении mis/kes ставится в тот падеж, которого требует глагол ПРИДАТОЧНОГО: artikkel, MILLEST kõik räägivad (rääkima millest); ajakirjanik, KELLELE andsin intervjuu (andma kellele); allikad, MIDA võib usaldada (usaldama mida — партитив); sõnum, MILLE saatsin (полный объект → родительный). Принадлежность: portaal, MILLE uudiseid loen — «чьи новости».",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "See on artikkel, ___ kõik räägivad.",
+     "answer": [
+      "millest"
+     ],
+     "explain_ru": "rääkima + MILLEST (элатив) → millest."
+    },
+    {
+     "kind": "gap",
+     "q": "Ajakirjanik, ___ ma intervjuu andsin, helistas uuesti.",
+     "answer": [
+      "kellele"
+     ],
+     "explain_ru": "andma + KELLELE (аллатив) → kellele."
+    },
+    {
+     "kind": "gap",
+     "q": "Portaal, ___ uudiseid ma iga päev loen, muutus tasuliseks.",
+     "answer": [
+      "mille"
+     ],
+     "explain_ru": "«чьи новости» → родительный: mille uudiseid."
+    },
+    {
+     "kind": "mc",
+     "q": "Need on allikad, ___ võib usaldada.",
+     "options": [
+      "mida",
+      "mis",
+      "millele"
+     ],
+     "answer": 0,
+     "explain_ru": "usaldama требует партитива (usaldan allikat) → mida."
+    },
+    {
+     "kind": "mc",
+     "q": "Sõnum, ___ ma eile saatsin, ei jõudnud kohale.",
+     "options": [
+      "mille",
+      "mida",
+      "mis"
+     ],
+     "answer": 0,
+     "explain_ru": "Ma saatsin sõnumi — законченное действие, полный объект → родительный: mille."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните свой текст с образцом по чек-листу. Частые ошибки в рассуждении: нет собственного мнения, все пункты в одном абзаце, нет вывода. Проверьте порядок слов после связок в начале предложения (Siiski TASUB …, Seevastu VÕIB …) и падеж mis/kes в придаточных. Если чек-лист выполнен меньше чем на 80%, перепишите один абзац ещё раз завтра утром."
+  }
+ ],
+ "minutes": 40
+}

@@ -1,0 +1,307 @@
+{
+ "id": "d021",
+ "day": 21,
+ "version": 1,
+ "skill": "proovieksam",
+ "title": "Väike proovieksam: reisimine",
+ "title_ru": "Мини-пробный экзамен: путешествия",
+ "topic": "reisimine ja turism",
+ "goal_ru": "Письмо, аудирование и чтение в сжатом виде по таймеру, тема — путешествия и туризм. Итог третьей недели и повторение грамматики недели.",
+ "blocks": [
+  {
+   "type": "intro",
+   "minutes": 1,
+   "title": "Reeglid",
+   "text": "Работайте без словаря и подсказок, как на экзамене. Не открывайте расшифровку и образцы до конца урока. Порядок частей как на настоящем экзамене: письмо → аудирование → чтение. Аудиотекст звучит только один раз."
+  },
+  {
+   "type": "vocab",
+   "minutes": 4,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "sihtkoht",
+     "ru": "пункт назначения",
+     "example": "Saaremaa on suviti populaarne sihtkoht.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sihtkoht/1",
+     "audio_file": "audio/89c01e2e925a7edf.mp3",
+     "audio_file_m": "audio/2451dbfef0c1026d.mp3"
+    },
+    {
+     "et": "majutus",
+     "ru": "проживание, размещение",
+     "example": "Majutus ja hommikusöök on hinna sees.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/majutus/1",
+     "audio_file": "audio/8eb9cbf89cb91e25.mp3",
+     "audio_file_m": "audio/aa12f6d5c21e6d5e.mp3"
+    },
+    {
+     "et": "broneering",
+     "ru": "бронирование",
+     "example": "Broneeringu saab tasuta tühistada kuni kaks päeva ette.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/broneering/1",
+     "audio_file": "audio/d3d0937e04ee8f86.mp3",
+     "audio_file_m": "audio/c9e12350e5b0ec8c.mp3"
+    },
+    {
+     "et": "väljalend",
+     "ru": "вылет",
+     "example": "Väljalend hilineb ilmastikuolude tõttu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4ljalend/1",
+     "audio_file": "audio/1e7831549b021479.mp3",
+     "audio_file_m": "audio/324a9ee782d759b1.mp3"
+    },
+    {
+     "et": "ligipääsetav",
+     "ru": "доступный (в т.ч. для людей с инвалидностью)",
+     "example": "Muuseum on ratastooliga liikujatele täielikult ligipääsetav.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ligip%C3%A4%C3%A4setav/1",
+     "audio_file": "audio/e80d64c7c3d65906.mp3",
+     "audio_file_m": "audio/005548894be52a7a.mp3"
+    },
+    {
+     "et": "laudtee",
+     "ru": "дощатая тропа",
+     "example": "Raba laudtee on kevadel osaliselt vee all.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/laudtee/1",
+     "audio_file": "audio/190ecedf55153816.mp3",
+     "audio_file_m": "audio/55efea60178e4db3.mp3"
+    },
+    {
+     "et": "turismihooaeg",
+     "ru": "туристический сезон",
+     "example": "Turismihooaeg kestab Pärnus maist septembrini.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/turismihooaeg/1",
+     "audio_file": "audio/da12cb16356c82fa.mp3",
+     "audio_file_m": "audio/037afcb4680c8cb1.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 11,
+   "title": "1. Kirjutamine (lühike)",
+   "prompt_et": "Broneerisite Pärnu hotellis toa kaheks ööks, 14.–16. juulini. Teie plaanid muutusid. Kirjutage hotellile lühike kiri:\n• paluge muuta broneeringu kuupäevi;\n• küsige, kas hotellis on parkla;\n• tänage ja lõpetage viisakalt.",
+   "words": {
+    "min": 60,
+    "max": 90
+   },
+   "checklist": [
+    "Обращение: Tere! / Lugupeetud …",
+    "Номер или даты бронирования",
+    "Новые даты и вежливая просьба (Kas oleks võimalik …?)",
+    "Вопрос о парковке",
+    "Благодарность и подпись"
+   ],
+   "phrases": [
+    "Broneerisin teie hotellis …",
+    "Kahjuks muutusid minu plaanid.",
+    "Kas oleks võimalik …?",
+    "Sooviksin teada, kas …",
+    "Tänan ette!"
+   ],
+   "model": "Tere!\n\nBroneerisin teie hotellis kaheks ööks toa, 14.–16. juulini (broneeringu number 2087). Kahjuks muutusid minu plaanid. Kas oleks võimalik broneering nädala võrra edasi lükata, 21.–23. juulile?\n\nKui need kuupäevad ei sobi, palun pakkuge mõni muu aeg juulis.\n\nSaabume autoga, seega sooviksin ka teada, kas hotellis on parkla ja kas parkimine on tasuline.\n\nTänan ette ja ootan teie vastust!\n\nParimate soovidega\nNimi Perekonnanimi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "listening",
+   "minutes": 7,
+   "title": "2. Kuulamine",
+   "plays": 1,
+   "instruction_ru": "Как первое задание на экзамене — текст звучит только ОДИН раз. Сначала прочитайте вопросы (1 минута).",
+   "transcript": "Head kuulajad, järgnevad reisiuudised.\nSel suvel puhkas Eestis rohkem välisturiste kui kahel eelmisel aastal. Kõige enam külastajaid tuli Soomest, Lätist ja Saksamaalt. Turismiettevõtjate sõnul on eriti kasvanud nende reisijate arv, kes eelistavad linnade asemel loodust: matkaradu, rabasid ja saari.\nSaarte parvlaevadel muutub alates esmaspäevast sõiduplaan. Talvel väljuvad laevad mandrisadamast kord tunnis ja viimane laev väljub kell kakskümmend kaks. Pileteid soovitatakse osta ette internetist, sest nädalavahetustel on laevad sageli täis.\nLennujaamas lõpevad järgmisel nädalal turvakontrolli ala ehitustööd. Seni palutakse reisijatel tulla lennujaama vähemalt kaks tundi enne väljalendu.\nJa lõpetuseks hea uudis matkajatele: Lõuna-Eestis avati uus kaheksa kilomeetri pikkune laudtee, mis on ratastooliga liikujatele osaliselt ligipääsetav. Raja alguses asuvas külastuskeskuses saab laenutada ka räätsasid.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kust tuli suvel kõige rohkem turiste?",
+     "options": [
+      "Soomest, Lätist ja Saksamaalt",
+      "Rootsist, Soomest ja Leedust",
+      "Lätist, Poolast ja Saksamaalt"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõige enam külastajaid tuli Soomest, Lätist ja Saksamaalt»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida eelistab üha rohkem reisijaid?",
+     "options": [
+      "suurlinnu",
+      "loodust",
+      "spaahotelle"
+     ],
+     "answer": 1,
+     "explain_ru": "«eelistavad linnade asemel loodust» — asemel = вместо."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis kell väljub talvel viimane laev?",
+     "options": [
+      "kell 20.00",
+      "kell 21.00",
+      "kell 22.00"
+     ],
+     "answer": 2,
+     "explain_ru": "«viimane laev väljub kell kakskümmend kaks» = 22.00."
+    },
+    {
+     "kind": "tf",
+     "q": "Laevapileteid soovitatakse osta sadamast.",
+     "answer": false,
+     "explain_ru": "«Pileteid soovitatakse osta ette internetist»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui palju aega enne väljalendu tuleks praegu lennujaama tulla?",
+     "options": [
+      "vähemalt tund",
+      "vähemalt kaks tundi",
+      "vähemalt kolm tundi"
+     ],
+     "answer": 1,
+     "explain_ru": "«tulla lennujaama vähemalt kaks tundi enne väljalendu»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida saab külastuskeskuses laenutada?",
+     "options": [
+      "jalgrattaid",
+      "räätsasid",
+      "telke"
+     ],
+     "answer": 1,
+     "explain_ru": "«külastuskeskuses saab laenutada ka räätsasid» — räätsad = снегоступы/болотоступы."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/03f984e65071435f.mp3",
+   "audio_file_m": "audio/c06e8c590a78c1a0.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 10,
+   "title": "3. Lugemine",
+   "instruction_ru": "Прочитайте текст и ответьте на вопросы. Время — 10 минут.",
+   "text": "Aeglane reisimine\n\nVeel kümme aastat tagasi tähendas puhkus paljude jaoks odavat lennupiletit ja nädalavahetust võõras suurlinnas. Nüüd räägitakse üha sagedamini aeglasest reisimisest. Selle mõte on lihtne: vähem sihtkohti, rohkem aega.\n\nAeglane reisija ei püüa nädalaga läbida viit linna. Ta valib ühe piirkonna, elab seal kauem ja liigub võimalikult palju rongi, jalgratta või jalgsi. Nii jõuab ta rääkida kohalike inimestega, käia turul ja leida kohti, mida reisijuhtides ei mainita.\n\nTartu reisiblogija Liis Mägi ütleb, et hakkas aeglaselt reisima kogemata. «Minu lend tühistati ja pidin Itaaliast koju sõitma rongiga. Teekond võttis neli päeva, aga see oli mu elu parim reis,» meenutab ta. Nüüd sõidab ta igal suvel kuuks ajaks mõnda väikesesse külla ja teeb sealt kaugtööd.\n\nAeglase reisimise pooldajad rõhutavad, et see on keskkonnasõbralikum ja sageli ka odavam, sest pikemaks ajaks üüritud korter maksab ööpäeva kohta vähem kui hotell. Kriitikud vastavad, et kõigil ei ole võimalik kuuks ajaks töölt eemal olla ning rongipiletid võivad Euroopas olla lennupiletitest kallimad.\n\nMägi tunnistab, et aeglane reisimine ei sobi igaühele. «Aga isegi nädalase puhkuse võib veeta ühes kohas,» lisab ta. «Oluline ei ole kilomeetrid, vaid see, mida sa näed ja koged.»",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis on aeglase reisimise põhimõte?",
+     "options": [
+      "võimalikult palju linnu lühikese ajaga",
+      "vähem sihtkohti, rohkem aega",
+      "reisida ainult lennukiga"
+     ],
+     "answer": 1,
+     "explain_ru": "«Selle mõte on lihtne: vähem sihtkohti, rohkem aega»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas jõudis Liis Mägi aeglase reisimiseni?",
+     "options": [
+      "Ta luges sellest raamatust.",
+      "Tema lend tühistati ja ta sõitis koju rongiga.",
+      "Ta kaotas töö."
+     ],
+     "answer": 1,
+     "explain_ru": "«Minu lend tühistati ja pidin Itaaliast koju sõitma rongiga»; kogemata = случайно."
+    },
+    {
+     "kind": "tf",
+     "q": "Liis Mägi puhkab igal suvel kuu aega ega tööta sel ajal.",
+     "answer": false,
+     "explain_ru": "«sõidab ta igal suvel kuuks ajaks mõnda väikesesse külla ja teeb sealt kaugtööd» — она работает удалённо."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on aeglane reisimine pooldajate arvates odavam?",
+     "options": [
+      "Rongipiletid on odavamad.",
+      "Pikemaks ajaks üüritud korter on ööpäeva kohta odavam kui hotell.",
+      "Toit on maal odavam."
+     ],
+     "answer": 1,
+     "explain_ru": "«pikemaks ajaks üüritud korter maksab ööpäeva kohta vähem kui hotell». Про поезда как раз говорят критики — что они могут быть дороже."
+    },
+    {
+     "kind": "tf",
+     "q": "Kriitikute sõnul on rongiga reisimine alati odavam kui lennukiga.",
+     "answer": false,
+     "explain_ru": "«rongipiletid võivad Euroopas olla lennupiletitest kallimad» — наоборот, могут быть дороже."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 4,
+   "title": "Kordamine: 3. nädala grammatika",
+   "rule_ru": "Повторение тем недели: косвенное наклонение (-vat), транслатив/эссив (-ks/-na), mis/kes в придаточных, -ta/-mata, партитив множественного числа.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Hotelli teatel ___ kõik toad juba broneeritud.",
+     "answer": [
+      "olevat"
+     ],
+     "explain_ru": "Чужие слова (hotelli teatel) → косвенное наклонение: olevat.",
+     "hint": "olema"
+    },
+    {
+     "kind": "gap",
+     "q": "Ta töötas suvel ___.",
+     "answer": [
+      "giidina"
+     ],
+     "explain_ru": "В качестве кого → эссив -na: giid → giidi → giidina.",
+     "hint": "giid"
+    },
+    {
+     "kind": "gap",
+     "q": "Läksime matkale ___ ja eksisime ära.",
+     "answer": [
+      "kaardita"
+     ],
+     "explain_ru": "Без чего → абессив: kaart → kaardi → kaardita.",
+     "hint": "kaart"
+    },
+    {
+     "kind": "mc",
+     "q": "Need on saared, ___ ma tahaksin külastada.",
+     "options": [
+      "mida",
+      "mis",
+      "millele"
+     ],
+     "answer": 0,
+     "explain_ru": "külastama требует партитива (külastan saart) → mida."
+    },
+    {
+     "kind": "mc",
+     "q": "Rannas oli palju ___.",
+     "options": [
+      "turiste",
+      "turistid",
+      "turisti"
+     ],
+     "answer": 0,
+     "explain_ru": "palju + партитив множественного числа: turist → turiste."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Tulemus",
+   "text": "Теперь откройте образцы и расшифровку. Проходной балл экзамена — 60% от общей суммы, и ни одна часть не может быть 0. Отметьте, в какой части результат ниже 60%: в следующем круге уделите ей больше внимания. Третья неделя пройдена: экономика, политика, СМИ, общество, безопасность, семья, путешествия. Новые уроки приходят автоматически с обновлениями базы."
+  }
+ ],
+ "minutes": 40
+}
