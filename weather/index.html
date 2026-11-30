@@ -105,6 +105,7 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--rain); outl
 .chart-title span:last-child { color: var(--text-2); font-variant-numeric: tabular-nums; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; overflow: visible; }
+.chart .hit { touch-action: pan-y; cursor: crosshair; }
 .chart svg text { font-size: 12px; fill: var(--text-2); font-variant-numeric: tabular-nums; }
 .tip {
   position: absolute; pointer-events: none; background: var(--surface); color: var(--text);
@@ -1023,8 +1024,17 @@ function hourChart(el, o) {
   };
   hit.addEventListener("pointermove", move);
   hit.addEventListener("pointerdown", move);
-  hit.addEventListener("pointerleave", () => { hourCharts.forEach(c => (c.el.querySelector(".hover").style.display = "none")); $("hourTip").style.opacity = 0; });
+  hit.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hideHourHover(); });
 }
+function hideHourHover() {
+  hourCharts.forEach(c => (c.el.querySelector(".hover").style.display = "none"));
+  $("hourTip").style.opacity = 0;
+}
+// касание вне графиков прячет подсказки
+document.addEventListener("pointerdown", ev => {
+  if (ev.target.closest && ev.target.closest(".chart")) return;
+  hideHover(); hideHourHover();
+});
 function hourHover(i, src) {
   const h = lastData.hourly;
   hourCharts.forEach(c => {
@@ -1160,7 +1170,8 @@ function drawChart(el, slots, o) {
   };
   hit.addEventListener("pointermove", move);
   hit.addEventListener("pointerdown", move);
-  hit.addEventListener("pointerleave", hideHover);
+  // мышь: прятать при уходе; палец: оставить подсказку до касания в другом месте
+  hit.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hideHover(); });
 }
 function showHover(i, src, ev) {
   const s = lastData.slots[i];
