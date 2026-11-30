@@ -141,11 +141,13 @@ th { color: var(--text-2); font-weight: 600; }
 .leaflet-container { font: inherit; }
 .modes button { font-weight: 600; }
 .modes button[aria-pressed="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
-.temp-scale { display: flex; margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
-.temp-scale span { flex: 1; text-align: center; }
-.temp-scale span i { display: block; height: 10px; margin-bottom: 2px; }
-.temp-scale span:first-child i { border-radius: 5px 0 0 5px; }
-.temp-scale span:last-child i { border-radius: 0 5px 5px 0; }
+.temp-scale { margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.temp-scale .tbar { height: 10px; border-radius: 5px; }
+.temp-scale .tmarks { position: relative; height: 16px; }
+.temp-scale .tmarks span { position: absolute; top: 2px; transform: translateX(-50%); }
+.temp-scale .tmarks span:first-child { transform: none; }
+.temp-scale .tmarks span:last-child { transform: translateX(-100%); }
+.temp-ovl { image-rendering: auto; }
 .tlabel { font-size: 11px; font-weight: 700; color: #191919; text-align: center; line-height: 16px; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; pointer-events: none; font-variant-numeric: tabular-nums; }
 .zoom-far .tlabel { display: none; }
@@ -354,7 +356,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v7 · 30.11.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v8 · 30.11.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -508,7 +510,7 @@ const STR = {
     howInstall: "📲 Как установить приложение",
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
-    tempNote: "Цвет клеток — температура у земли (около 50 км на клетку): синие холоднее, красные теплее. Нажмите ▶, чтобы увидеть, как за сутки движется холодный и тёплый воздух.",
+    tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
     tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
@@ -596,7 +598,7 @@ const STR = {
     howInstall: "📲 Kuidas rakendust paigaldada",
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
-    tempNote: "Ruutude värv näitab õhutemperatuuri maapinna lähedal (ruut umbes 50 km): sinised on külmemad, punased soojemad. Vajuta ▶, et näha, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
+    tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
     tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
@@ -1300,12 +1302,24 @@ const BASEMAPS = {
   topo: { name: "Рельеф", url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", opt: { subdomains: "abc", maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a>' } },
 };
-// Температура: синие — холоднее, серый — около нуля, красные — теплее
-const TEMP_STEPS = [-20, -15, -10, -5, -2, -1, 1, 2, 5, 10, 15, 20, 25];
-const TEMP_COLORS = ["#0e3d7e", "#1757ac", "#2370cd", "#519ced", "#84b9f3", "#b6d5f8", "#cfcfcf",
-  "#f8c9ae", "#f5a47d", "#ef7a4b", "#de5527", "#b8370f", "#8a2207", "#5e1503"];
-function tempColor(v) { let i = 0; while (i < TEMP_STEPS.length && v >= TEMP_STEPS[i]) i++; return TEMP_COLORS[i]; }
-const TGRID_N = 11, TGRID_DLAT = 0.45, TGRID_DLON_KM = 50, TGRID_REFRESH_MS = 60 * 60 * 1000;
+// Плавная шкала: точки-опоры (°C → цвет), между ними цвет смешивается
+const TEMP_STOPS = [[-25, "#0e3d7e"], [-15, "#1757ac"], [-10, "#2370cd"], [-5, "#519ced"], [-2, "#84b9f3"], [-0.5, "#b6d5f8"],
+  [0, "#d4d4d4"], [0.5, "#f8d2bd"], [3, "#f8c9ae"], [7, "#f5a47d"], [12, "#ef7a4b"], [17, "#de5527"], [22, "#b8370f"], [28, "#8a2207"], [35, "#5e1503"]];
+const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+const STOP_RGB = TEMP_STOPS.map(([v, c]) => [v, hexRgb(c)]);
+function tempRgb(v) {
+  if (v <= STOP_RGB[0][0]) return STOP_RGB[0][1];
+  for (let i = 1; i < STOP_RGB.length; i++) {
+    const [v1, c1] = STOP_RGB[i];
+    if (v <= v1) {
+      const [v0, c0] = STOP_RGB[i - 1], f = (v - v0) / (v1 - v0);
+      return [0, 1, 2].map(j => Math.round(c0[j] + (c1[j] - c0[j]) * f));
+    }
+  }
+  return STOP_RGB[STOP_RGB.length - 1][1];
+}
+// Сетка 19×19 точек через ~25 км, почасовой прогноз на сутки
+const TGRID_N = 19, TGRID_DLAT = 0.225, TGRID_DLON_KM = 25, TGRID_REFRESH_MS = 60 * 60 * 1000, TGRID_UPS = 8;
 const GRID_N = 9;                 // 9×9 точек прогноза
 const GRID_DLAT = 0.375, GRID_DLON_KM = 42;
 const GRID_REFRESH_MS = 30 * 60 * 1000;
@@ -1317,7 +1331,7 @@ const radar = (() => {
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
   let mode = "precip";
-  let tgrid = null, tCells = [], tLabels = [], tLayer = null, tAt = 0, tFrames = [];
+  let tgrid = null, tOverlay = null, tLabels = [], tLayer = null, tAt = 0, tCur = 0, tPopup = null;
 
   function init() {
     if (!window.L) { $("radarMsg").innerHTML = '<span class="err">' + esc(t("mapFail")) + "</span>"; return; }
@@ -1331,6 +1345,14 @@ const radar = (() => {
     tLayer = L.layerGroup();
     map.on("zoomend", () => map.getContainer().classList.toggle("zoom-far", map.getZoom() < 6));
     $("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+    // нажатие на карту в режиме температуры — температура в этой точке
+    map.on("click", e => {
+      if (mode !== "temp" || !tgrid) return;
+      const v = tempAt(e.latlng.lat, e.latlng.lng, tCur);
+      if (v == null) return;
+      tPopup = L.popup({ closeButton: false, autoPan: false }).setLatLng(e.latlng)
+        .setContent("<b>" + fmtT(Math.round(v * 10) / 10) + "</b> · " + fmtTime(tgrid.times[tCur])).openOn(map);
+    });
     tempScale();
     cityMarker = L.circleMarker([PLACE.lat, PLACE.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#191919", fillOpacity: 1 }).addTo(map);
     cityLabel("right");
@@ -1369,7 +1391,7 @@ const radar = (() => {
     cityLabel("right");
     gridAt = 0; grid = null;
     gridLayer.clearLayers(); gridCells = [];
-    tAt = 0; tgrid = null; tLayer.clearLayers(); tCells = []; tLabels = [];
+    tAt = 0; tgrid = null; tLayer.clearLayers(); tOverlay = null; tLabels = [];
     reload();
   }
   function reload() {
@@ -1396,8 +1418,23 @@ const radar = (() => {
     reload();
   }
   function tempScale() {
-    const lbl = ["", "−15", "", "−5", "", "", "0", "", "", "+10", "", "+20", "", ""];
-    $("scaleTemp").innerHTML = TEMP_COLORS.map((c, i) => '<span><i style="background:' + c + '"></i>' + lbl[i] + "</span>").join("");
+    // шкала от −20 до +25 одним плавным градиентом
+    const lo = -20, hi = 25, stops = [];
+    for (let v = lo; v <= hi; v += 1) stops.push("rgb(" + tempRgb(v).join(",") + ") " + ((v - lo) / (hi - lo) * 100).toFixed(1) + "%");
+    const marks = [-20, -10, 0, 10, 20];
+    $("scaleTemp").innerHTML = '<div class="tbar" style="background:linear-gradient(90deg,' + stops.join(",") + ')"></div>' +
+      '<div class="tmarks">' + marks.map(m => '<span style="left:' + ((m - lo) / (hi - lo) * 100) + '%">' + (m > 0 ? "+" : "") + String(m).replace("-", "−") + "</span>").join("") + "</div>";
+  }
+  // температура в произвольной точке — билинейная интерполяция по сетке
+  function tempAt(lat, lon, k) {
+    const g = tgrid, N = TGRID_N, h = (N - 1) / 2;
+    const fr = (lat - PLACE.lat) / TGRID_DLAT + h, fc = (lon - PLACE.lon) / g.dLon + h;
+    if (fr < 0 || fc < 0 || fr > N - 1 || fc > N - 1) return null;
+    const r0 = Math.min(N - 2, Math.floor(fr)), c0 = Math.min(N - 2, Math.floor(fc)), dr = fr - r0, dc = fc - c0;
+    const T = (r, c) => g.temps[r * N + c][k];
+    const a = T(r0, c0), b = T(r0, c0 + 1), c = T(r0 + 1, c0), d = T(r0 + 1, c0 + 1);
+    if ([a, b, c, d].some(x => x == null)) return null;
+    return a * (1 - dr) * (1 - dc) + b * (1 - dr) * dc + c * dr * (1 - dc) + d * dr * dc;
   }
   async function loadTemp() {
     if (tgrid && Date.now() - tAt < TGRID_REFRESH_MS) return;
@@ -1412,14 +1449,21 @@ const radar = (() => {
     try {
       const j = await getJSON(API + "?" + p);
       const arr = Array.isArray(j) ? j : [j];
-      tgrid = { pts, times: arr[0].hourly.time, temps: arr.map(x => x.hourly.temperature_2m) };
+      tgrid = { pts, dLon, times: arr[0].hourly.time, temps: arr.map(x => x.hourly.temperature_2m) };
       tAt = Date.now();
       tLayer.clearLayers();
-      tCells = pts.map(pt => L.rectangle(
-        [[pt.lat - TGRID_DLAT / 2, pt.lon - dLon / 2], [pt.lat + TGRID_DLAT / 2, pt.lon + dLon / 2]],
-        { stroke: false, fillOpacity: 0.55, interactive: false }).addTo(tLayer));
-      tLabels = pts.map(pt => L.marker([pt.lat, pt.lon], { interactive: false, keyboard: false,
-        icon: L.divIcon({ className: "", iconSize: [40, 16], iconAnchor: [20, 8], html: '<div class="tlabel"></div>' }) }).addTo(tLayer));
+      // плавная заливка: картинка, растянутая от первой до последней точки сетки
+      const lat0 = PLACE.lat - h * TGRID_DLAT, lat1 = PLACE.lat + h * TGRID_DLAT;
+      const lon0 = PLACE.lon - h * dLon, lon1 = PLACE.lon + h * dLon;
+      tOverlay = L.imageOverlay("data:,", [[lat0, lon0], [lat1, lon1]], { opacity: 0.6, interactive: false, className: "temp-ovl" }).addTo(tLayer);
+      // подписи — на каждой третьей точке, чтобы не налезали друг на друга
+      tLabels = [];
+      pts.forEach((pt, n) => {
+        const r = Math.floor(n / TGRID_N), c = n % TGRID_N;
+        if ((r - h) % 3 || (c - h) % 3) return;
+        tLabels.push({ n, m: L.marker([pt.lat, pt.lon], { interactive: false, keyboard: false,
+          icon: L.divIcon({ className: "", iconSize: [40, 16], iconAnchor: [20, 8], html: '<div class="tlabel"></div>' }) }).addTo(tLayer) });
+      });
     } catch (e) {
       console.error(e);
       tgrid = null;
@@ -1439,13 +1483,33 @@ const radar = (() => {
     if (timeline.length) show(0);
     else $("frameTime").textContent = t("noData");
   }
+  let tCanvas = null;
   function paintTemp(k) {
-    tgrid.temps.forEach((arr, n) => {
-      const v = arr[k];
-      tCells[n].setStyle({ fillColor: tempColor(v), fillOpacity: v == null ? 0 : 0.55 });
-      const el = tLabels[n].getElement();
+    tCur = k;
+    const N = TGRID_N, S = TGRID_UPS, W = (N - 1) * S + 1;
+    if (!tCanvas) { tCanvas = document.createElement("canvas"); tCanvas.width = tCanvas.height = W; }
+    const ctx = tCanvas.getContext("2d"), img = ctx.createImageData(W, W);
+    const T = (r, c) => tgrid.temps[r * N + c][k];
+    for (let py = 0; py < W; py++) {
+      const fr = (N - 1) - py / S;            // верх картинки — север (последняя строка сетки)
+      const r0 = Math.min(N - 2, Math.floor(fr)), dr = fr - r0;
+      for (let px = 0; px < W; px++) {
+        const fc = px / S, c0 = Math.min(N - 2, Math.floor(fc)), dc = fc - c0;
+        const a = T(r0, c0), b = T(r0, c0 + 1), c = T(r0 + 1, c0), d = T(r0 + 1, c0 + 1);
+        const o = (py * W + px) * 4;
+        if (a == null || b == null || c == null || d == null) { img.data[o + 3] = 0; continue; }
+        const v = a * (1 - dr) * (1 - dc) + b * (1 - dr) * dc + c * dr * (1 - dc) + d * dr * dc;
+        const rgb = tempRgb(v);
+        img.data[o] = rgb[0]; img.data[o + 1] = rgb[1]; img.data[o + 2] = rgb[2]; img.data[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    tOverlay.setUrl(tCanvas.toDataURL());
+    tLabels.forEach(({ n, m }) => {
+      const v = tgrid.temps[n][k], el = m.getElement();
       if (el) el.firstChild.textContent = v == null ? "" : (Math.round(v) > 0 ? "+" : "") + String(Math.round(v)).replace("-", "−");
     });
+    if (tPopup) { map.closePopup(tPopup); tPopup = null; }
   }
 
   async function loadRadar() {
