@@ -55,6 +55,7 @@
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 html, body { margin: 0; }
 body {
   background: var(--bg); color: var(--text);
@@ -138,6 +139,16 @@ th { color: var(--text-2); font-weight: 600; }
 .radar-scale .bar { height: 8px; flex: 0 1 220px; border-radius: 4px;
   background: linear-gradient(90deg, #88ddee, #0099cc, #0077aa, #005588, #ffee00, #ffaa00, #ff4400, #c10000); }
 .leaflet-container { font: inherit; }
+.modes button { font-weight: 600; }
+.modes button[aria-pressed="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
+.temp-scale { display: flex; margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.temp-scale span { flex: 1; text-align: center; }
+.temp-scale span i { display: block; height: 10px; margin-bottom: 2px; }
+.temp-scale span:first-child i { border-radius: 5px 0 0 5px; }
+.temp-scale span:last-child i { border-radius: 0 5px 5px 0; }
+.tlabel { font-size: 11px; font-weight: 700; color: #191919; text-align: center; line-height: 16px; white-space: nowrap;
+  text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; pointer-events: none; font-variant-numeric: tabular-nums; }
+.zoom-far .tlabel { display: none; }
 .move-arrow svg { display: block; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
 .msg { color: var(--text-2); font-size: 14px; }
 .err { color: var(--serious-ink); }
@@ -325,6 +336,10 @@ footer a { color: inherit; }
 
   <section class="card" aria-labelledby="h-radar">
     <h2 id="h-radar" data-i="hRadar">Радар и прогноз осадков</h2>
+    <div class="maps modes" id="modes" role="group" aria-label="Слой">
+      <button type="button" data-m="precip" aria-pressed="true" data-i="modePrecip">🌧 Осадки</button>
+      <button type="button" data-m="temp" aria-pressed="false" data-i="modeTemp">🌡 Температура</button>
+    </div>
     <div class="maps" id="maps" role="group" aria-label="Вид карты" data-i-aria="mapsAria"></div>
     <div id="map" role="region" aria-label="Карта радара" data-i-aria="mapAria"></div>
     <div class="radar-ctl">
@@ -333,7 +348,8 @@ footer a { color: inherit; }
       <span class="radar-time" id="frameTime">—</span>
       <span class="tag" id="frameTag" hidden data-i="tagFc">прогноз</span>
     </div>
-    <div class="radar-scale"><span data-i="scaleLo">слабые</span><span class="bar"></span><span data-i="scaleHi">ливень</span></div>
+    <div class="radar-scale" id="scalePrecip"><span data-i="scaleLo">слабые</span><span class="bar"></span><span data-i="scaleHi">ливень</span></div>
+    <div class="temp-scale" id="scaleTemp" hidden></div>
     <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
@@ -416,7 +432,7 @@ const STR = {
     lgDry: "сухо", lgLight: "слабые", lgMod: "умеренные", lgHeavy: "сильные", lgSnow: "снег",
     whereNote: "Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.",
     h2h: "Ближайшие 2 часа", chTemp: "Температура, °C", chPrecip: "Осадки за 15 минут, мм", chGust: "Порывы ветра, м/с",
-    table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Радар и прогноз осадков",
+    table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
     footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
@@ -490,6 +506,9 @@ const STR = {
     installMenu: "Если кнопки нет: в Chrome откройте меню ⋮ и выберите «Установить приложение» или «Добавить на главный экран».",
     howInstall: "📲 Как установить приложение",
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
+    modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
+    tempNote: "Цвет клеток — температура у земли (около 50 км на клетку): синие холоднее, красные теплее. Нажмите ▶, чтобы увидеть, как за сутки движется холодный и тёплый воздух.",
+    tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
     d14note: "Чем дальше день, тем менее точен прогноз: после 7 дней это скорее общая тенденция.",
@@ -501,7 +520,7 @@ const STR = {
     lgDry: "kuiv", lgLight: "nõrgad", lgMod: "mõõdukad", lgHeavy: "tugevad", lgSnow: "lumi",
     whereNote: "Ringil olevad punktid näitavad, kas valitud kohast 40 km kaugusel praegu sajab. Keskel olev nool näitab, kuhu tuul umbes 1,5 km kõrgusel pilvi kannab.",
     h2h: "Järgmised 2 tundi", chTemp: "Temperatuur, °C", chPrecip: "Sademed 15 minuti kohta, mm", chGust: "Tuulepuhangud, m/s",
-    table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Radar ja sademete prognoos",
+    table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
     footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
@@ -575,6 +594,9 @@ const STR = {
     installMenu: "Kui nuppu pole: ava Chrome'is menüü ⋮ ja vali „Installi rakendus“ või „Lisa avaekraanile“.",
     howInstall: "📲 Kuidas rakendust paigaldada",
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
+    modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
+    tempNote: "Ruutude värv näitab õhutemperatuuri maapinna lähedal (ruut umbes 50 km): sinised on külmemad, punased soojemad. Vajuta ▶, et näha, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
+    tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
     d14note: "Mida kaugem päev, seda ebatäpsem prognoos: pärast 7 päeva näitab see pigem üldist suunda.",
@@ -1277,6 +1299,12 @@ const BASEMAPS = {
   topo: { name: "Рельеф", url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", opt: { subdomains: "abc", maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a>' } },
 };
+// Температура: синие — холоднее, серый — около нуля, красные — теплее
+const TEMP_STEPS = [-20, -15, -10, -5, -2, -1, 1, 2, 5, 10, 15, 20, 25];
+const TEMP_COLORS = ["#0e3d7e", "#1757ac", "#2370cd", "#519ced", "#84b9f3", "#b6d5f8", "#cfcfcf",
+  "#f8c9ae", "#f5a47d", "#ef7a4b", "#de5527", "#b8370f", "#8a2207", "#5e1503"];
+function tempColor(v) { let i = 0; while (i < TEMP_STEPS.length && v >= TEMP_STEPS[i]) i++; return TEMP_COLORS[i]; }
+const TGRID_N = 11, TGRID_DLAT = 0.45, TGRID_DLON_KM = 50, TGRID_REFRESH_MS = 60 * 60 * 1000;
 const GRID_N = 9;                 // 9×9 точек прогноза
 const GRID_DLAT = 0.375, GRID_DLON_KM = 42;
 const GRID_REFRESH_MS = 30 * 60 * 1000;
@@ -1287,6 +1315,8 @@ const radar = (() => {
   let grid = null, gridCells = [], gridLayer = null, gridAt = 0;
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
+  let mode = "precip";
+  let tgrid = null, tCells = [], tLabels = [], tLayer = null, tAt = 0, tFrames = [];
 
   function init() {
     if (!window.L) { $("radarMsg").innerHTML = '<span class="err">' + esc(t("mapFail")) + "</span>"; return; }
@@ -1297,6 +1327,10 @@ const radar = (() => {
     $("maps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBase(b.dataset.k); });
     setBase(baseKey);
     gridLayer = L.layerGroup().addTo(map);
+    tLayer = L.layerGroup();
+    map.on("zoomend", () => map.getContainer().classList.toggle("zoom-far", map.getZoom() < 6));
+    $("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
+    tempScale();
     cityMarker = L.circleMarker([PLACE.lat, PLACE.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#191919", fillOpacity: 1 }).addTo(map);
     cityLabel("right");
     ringCircle = L.circle([PLACE.lat, PLACE.lon], { radius: RING_KM * 1000, color: "#555", weight: 1.5, dashArray: "4 6", fill: false, interactive: false }).addTo(map);
@@ -1312,6 +1346,7 @@ const radar = (() => {
   function relabel() {
     if (!map) return;
     mapButtons();
+    tempScale();
     cityLabel(lastLabelDir);
     radarMsg();
     if (timeline.length) show(pos); else $("frameTime").textContent = t("noData");
@@ -1333,9 +1368,84 @@ const radar = (() => {
     cityLabel("right");
     gridAt = 0; grid = null;
     gridLayer.clearLayers(); gridCells = [];
+    tAt = 0; tgrid = null; tLayer.clearLayers(); tCells = []; tLabels = [];
     reload();
   }
-  function reload() { return Promise.all([loadRadar(), loadGrid()]).then(buildTimeline); }
+  function reload() {
+    if (mode === "temp") return loadTemp().then(buildTempTimeline);
+    return Promise.all([loadRadar(), loadGrid()]).then(buildTimeline);
+  }
+
+  // ── Режим «Температура»: сетка 11×11 точек, почасовой прогноз на сутки
+  function setMode(m) {
+    if (m === mode) return;
+    mode = m; stop();
+    $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
+    $("scalePrecip").hidden = m === "temp";
+    $("scaleTemp").hidden = m !== "temp";
+    if (m === "temp") {
+      radarLayers.forEach(l => l.setOpacity(0));
+      gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
+      tLayer.addTo(map);
+      map.setView([PLACE.lat, PLACE.lon], 6);
+    } else {
+      map.removeLayer(tLayer);
+      map.setView([PLACE.lat, PLACE.lon], 7);
+    }
+    reload();
+  }
+  function tempScale() {
+    const lbl = ["", "−15", "", "−5", "", "", "0", "", "", "+10", "", "+20", "", ""];
+    $("scaleTemp").innerHTML = TEMP_COLORS.map((c, i) => '<span><i style="background:' + c + '"></i>' + lbl[i] + "</span>").join("");
+  }
+  async function loadTemp() {
+    if (tgrid && Date.now() - tAt < TGRID_REFRESH_MS) return;
+    const dLon = TGRID_DLON_KM / (111.2 * Math.cos(PLACE.lat * Math.PI / 180));
+    const h = (TGRID_N - 1) / 2, pts = [];
+    for (let r = 0; r < TGRID_N; r++) for (let c = 0; c < TGRID_N; c++)
+      pts.push({ lat: +(PLACE.lat + (r - h) * TGRID_DLAT).toFixed(3), lon: +(PLACE.lon + (c - h) * dLon).toFixed(3) });
+    const p = new URLSearchParams({
+      latitude: pts.map(x => x.lat).join(","), longitude: pts.map(x => x.lon).join(","),
+      hourly: "temperature_2m", forecast_hours: "25", timeformat: "unixtime", timezone: "auto",
+    });
+    try {
+      const j = await getJSON(API + "?" + p);
+      const arr = Array.isArray(j) ? j : [j];
+      tgrid = { pts, times: arr[0].hourly.time, temps: arr.map(x => x.hourly.temperature_2m) };
+      tAt = Date.now();
+      tLayer.clearLayers();
+      tCells = pts.map(pt => L.rectangle(
+        [[pt.lat - TGRID_DLAT / 2, pt.lon - dLon / 2], [pt.lat + TGRID_DLAT / 2, pt.lon + dLon / 2]],
+        { stroke: false, fillOpacity: 0.55, interactive: false }).addTo(tLayer));
+      tLabels = pts.map(pt => L.marker([pt.lat, pt.lon], { interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "", iconSize: [40, 16], iconAnchor: [20, 8], html: '<div class="tlabel"></div>' }) }).addTo(tLayer));
+    } catch (e) {
+      console.error(e);
+      tgrid = null;
+    }
+  }
+  function buildTempTimeline() {
+    if (mode !== "temp") return;
+    stop();
+    timeline = [];
+    if (tgrid) {
+      const i0 = slotIndex(tgrid.times, Date.now() / 1000);
+      for (let k = i0; k < tgrid.times.length; k++) timeline.push({ kind: "temp", time: tgrid.times[k], k });
+    }
+    nowPos = 0;
+    $("frame").max = Math.max(0, timeline.length - 1);
+    radarMsg();
+    if (timeline.length) show(0);
+    else $("frameTime").textContent = t("noData");
+  }
+  function paintTemp(k) {
+    tgrid.temps.forEach((arr, n) => {
+      const v = arr[k];
+      tCells[n].setStyle({ fillColor: tempColor(v), fillOpacity: v == null ? 0 : 0.55 });
+      const el = tLabels[n].getElement();
+      if (el) el.firstChild.textContent = v == null ? "" : (Math.round(v) > 0 ? "+" : "") + String(Math.round(v)).replace("-", "−");
+    });
+  }
 
   async function loadRadar() {
     try {
@@ -1382,6 +1492,7 @@ const radar = (() => {
   }
 
   function buildTimeline() {
+    if (mode !== "precip") return;
     stop();
     timeline = radarFrames.map((f, i) => ({ kind: "radar", time: f.time, i }));
     nowPos = Math.max(0, timeline.length - 1);
@@ -1401,6 +1512,10 @@ const radar = (() => {
   }
 
   function radarMsg() {
+    if (mode === "temp") {
+      $("radarMsg").innerHTML = (tgrid ? "" : '<span class="err">' + esc(t("tempNA")) + "</span> ") + esc(t("tempNote"));
+      return;
+    }
     const msgs = [];
     if (!radarFrames.length) msgs.push('<span class="err">' + esc(t("radarNA")) + "</span>");
     if (!grid) msgs.push('<span class="err">' + esc(t("gridNA")) + "</span>");
@@ -1418,6 +1533,14 @@ const radar = (() => {
     if (!timeline.length) return;
     pos = (i + timeline.length) % timeline.length;
     const f = timeline[pos];
+    if (f.kind === "temp") {
+      paintTemp(f.k);
+      $("frame").value = pos;
+      const hrs = Math.round((f.time - Date.now() / 1000) / 3600);
+      $("frameTime").textContent = fmtTime(f.time) + (pos === 0 ? t("nowSfx") : hrs > 0 ? t("inHours", hrs) : "");
+      $("frameTag").hidden = pos === 0;
+      return;
+    }
     radarLayers.forEach((l, n) => l.setOpacity(f.kind === "radar" && n === f.i ? 0.75 : 0));
     if (f.kind === "fc") paintGrid(f.k);
     else gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
@@ -1430,7 +1553,7 @@ const radar = (() => {
   function play() {
     if (!timeline.length) return;
     $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", t("pause"));
-    timer = setInterval(() => show(pos + 1), 700);
+    timer = setInterval(() => show(pos + 1), mode === "temp" ? 500 : 700);
   }
   function stop() {
     clearInterval(timer); timer = null;
