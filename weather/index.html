@@ -356,7 +356,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v8 · 30.11.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v9 · 30.11.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -510,7 +510,7 @@ const STR = {
     howInstall: "📲 Как установить приложение",
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
-    tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
+    tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
     tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
@@ -598,7 +598,7 @@ const STR = {
     howInstall: "📲 Kuidas rakendust paigaldada",
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
-    tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
+    tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
     tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
@@ -1303,8 +1303,8 @@ const BASEMAPS = {
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a>' } },
 };
 // Плавная шкала: точки-опоры (°C → цвет), между ними цвет смешивается
-const TEMP_STOPS = [[-25, "#0e3d7e"], [-15, "#1757ac"], [-10, "#2370cd"], [-5, "#519ced"], [-2, "#84b9f3"], [-0.5, "#b6d5f8"],
-  [0, "#d4d4d4"], [0.5, "#f8d2bd"], [3, "#f8c9ae"], [7, "#f5a47d"], [12, "#ef7a4b"], [17, "#de5527"], [22, "#b8370f"], [28, "#8a2207"], [35, "#5e1503"]];
+const TEMP_STOPS = [[-30, "#3d0a5c"], [-22, "#6b3fc4"], [-15, "#3b5fd9"], [-10, "#2f8de6"], [-5, "#35bfe3"], [-2, "#6fd8d4"],
+  [0, "#7fdcb4"], [3, "#8fd776"], [7, "#c3df55"], [12, "#f2d43a"], [17, "#f6a33a"], [22, "#ec622b"], [27, "#c92a2a"], [35, "#7a0f14"]];
 const hexRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 const STOP_RGB = TEMP_STOPS.map(([v, c]) => [v, hexRgb(c)]);
 function tempRgb(v) {
@@ -1419,9 +1419,9 @@ const radar = (() => {
   }
   function tempScale() {
     // шкала от −20 до +25 одним плавным градиентом
-    const lo = -20, hi = 25, stops = [];
+    const lo = -25, hi = 30, stops = [];
     for (let v = lo; v <= hi; v += 1) stops.push("rgb(" + tempRgb(v).join(",") + ") " + ((v - lo) / (hi - lo) * 100).toFixed(1) + "%");
-    const marks = [-20, -10, 0, 10, 20];
+    const marks = [-25, -15, -5, 0, 10, 20, 30];
     $("scaleTemp").innerHTML = '<div class="tbar" style="background:linear-gradient(90deg,' + stops.join(",") + ')"></div>' +
       '<div class="tmarks">' + marks.map(m => '<span style="left:' + ((m - lo) / (hi - lo) * 100) + '%">' + (m > 0 ? "+" : "") + String(m).replace("-", "−") + "</span>").join("") + "</div>";
   }
@@ -1455,7 +1455,7 @@ const radar = (() => {
       // плавная заливка: картинка, растянутая от первой до последней точки сетки
       const lat0 = PLACE.lat - h * TGRID_DLAT, lat1 = PLACE.lat + h * TGRID_DLAT;
       const lon0 = PLACE.lon - h * dLon, lon1 = PLACE.lon + h * dLon;
-      tOverlay = L.imageOverlay("data:,", [[lat0, lon0], [lat1, lon1]], { opacity: 0.6, interactive: false, className: "temp-ovl" }).addTo(tLayer);
+      tOverlay = L.imageOverlay("data:,", [[lat0, lon0], [lat1, lon1]], { opacity: 0.72, interactive: false, className: "temp-ovl" }).addTo(tLayer);
       // подписи — на каждой третьей точке, чтобы не налезали друг на друга
       tLabels = [];
       pts.forEach((pt, n) => {
@@ -1490,6 +1490,7 @@ const radar = (() => {
     if (!tCanvas) { tCanvas = document.createElement("canvas"); tCanvas.width = tCanvas.height = W; }
     const ctx = tCanvas.getContext("2d"), img = ctx.createImageData(W, W);
     const T = (r, c) => tgrid.temps[r * N + c][k];
+    const vals = new Float32Array(W * W);
     for (let py = 0; py < W; py++) {
       const fr = (N - 1) - py / S;            // верх картинки — север (последняя строка сетки)
       const r0 = Math.min(N - 2, Math.floor(fr)), dr = fr - r0;
@@ -1499,8 +1500,17 @@ const radar = (() => {
         const o = (py * W + px) * 4;
         if (a == null || b == null || c == null || d == null) { img.data[o + 3] = 0; continue; }
         const v = a * (1 - dr) * (1 - dc) + b * (1 - dr) * dc + c * dr * (1 - dc) + d * dr * dc;
+        vals[py * W + px] = v;
         const rgb = tempRgb(v);
         img.data[o] = rgb[0]; img.data[o + 1] = rgb[1]; img.data[o + 2] = rgb[2]; img.data[o + 3] = 255;
+      }
+    }
+    // белая линия 0°: там, где соседние пиксели по разные стороны от нуля
+    for (let py = 0; py < W - 1; py++) for (let px = 0; px < W - 1; px++) {
+      const v = vals[py * W + px];
+      if ((v > 0) !== (vals[py * W + px + 1] > 0) || (v > 0) !== (vals[(py + 1) * W + px] > 0)) {
+        const o = (py * W + px) * 4;
+        img.data[o] = img.data[o + 1] = img.data[o + 2] = 255;
       }
     }
     ctx.putImageData(img, 0, 0);
