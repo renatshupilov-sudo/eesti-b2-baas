@@ -6,6 +6,14 @@
 <title>Погода Нарва</title>
 <meta name="description" content="Радар осадков, откуда идёт дождь, ветер и изменение температуры в Нарве на ближайшие 2 часа.">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="theme-color" content="#1757ac">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Погода">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root {
   --bg: #f4f5f7;
@@ -156,6 +164,15 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .langs button:first-child { border-radius: 10px 0 0 10px; }
 .langs button:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
 @media (max-width: 420px) { #refresh { font-size: 0; padding: 8px 12px; } #refresh::before { content: "↻"; font-size: 18px; } }
+.install { display: flex; gap: 12px; align-items: center; background: var(--info-bg); color: var(--info-ink);
+  border: 1px solid var(--info-mark); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
+.install img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
+.install p { margin: 0; flex: 1; font-size: 14px; }
+.install .acts { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.install .primary { background: var(--info-mark); color: #fff; border-color: var(--info-mark); font-weight: 600; }
+@media (max-width: 480px) { .install { flex-wrap: wrap; } .install .acts { width: 100%; } .install .primary { flex: 1; } }
+/* запуск как приложение: учесть «чёлку» и полосы системы */
+@media (display-mode: standalone) { .wrap { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); } }
 footer { color: var(--text-2); font-size: 12px; padding: 8px 0 24px; }
 footer a { color: inherit; }
 
@@ -182,6 +199,15 @@ footer a { color: inherit; }
       <button id="refresh" type="button" data-i="refresh" data-i-aria="refreshAria" aria-label="Обновить">↻ Обновить</button>
     </div>
   </header>
+
+  <div class="install" id="installCard" hidden>
+    <img src="icons/icon-192.png" alt="">
+    <p id="installText"></p>
+    <div class="acts">
+      <button type="button" class="primary" id="btnInstall" hidden data-i="install">Установить</button>
+      <button type="button" id="btnInstallClose" data-i="later">Позже</button>
+    </div>
+  </div>
 
   <div class="place">
     <button id="btnGps" type="button" aria-pressed="false" data-i="gps">📍 Моё место</button>
@@ -405,6 +431,10 @@ const STR = {
     geoFail: "Не удалось определить местоположение.", searching: "Ищу…",
     notFound: "Ничего не найдено. Попробуйте написать по-другому (например, Tallinn или Таллин).",
     searchFail: m => "Поиск не удался (" + m + ").",
+    install: "📲 Установить", later: "Позже",
+    installText: "Установите «Погоду» как приложение: иконка на экране, открывается без браузера и без интернета показывает последний прогноз.",
+    installIos: "Чтобы установить на iPhone: нажмите «Поделиться» (квадрат со стрелкой) и выберите «На экран „Домой“».",
+    offline: tm => "Нет интернета · показан прогноз от " + tm,
   },
   et: {
     title: "Ilm", loading: "Laadimine…", refresh: "↻ Uuenda", refreshAria: "Uuenda",
@@ -480,6 +510,10 @@ const STR = {
     geoFail: "Asukohta ei õnnestunud määrata.", searching: "Otsin…",
     notFound: "Midagi ei leitud. Proovi kirjutada teisiti (nt Tallinn).",
     searchFail: m => "Otsing ebaõnnestus (" + m + ").",
+    install: "📲 Paigalda", later: "Hiljem",
+    installText: "Paigalda „Ilm“ rakendusena: ikoon avakuval, avaneb ilma brauserita ja näitab ka ilma internetita viimast prognoosi.",
+    installIos: "iPhone'is paigaldamiseks vajuta „Jaga“ (ruut noolega) ja vali „Lisa avakuvale“.",
+    offline: tm => "Internet puudub · näidatakse prognoosi kella " + tm + " seisuga",
   },
 };
 const t = (k, ...a) => { const v = STR[LANG][k]; return typeof v === "function" ? v(...a) : v; };
@@ -525,6 +559,7 @@ function setLang(l) {
   radar.relabel();
   if (lastData) render(lastData);
   if (!$("placeMsg").hidden) placeMsg("");
+  if (!$("installCard").hidden) showInstall();
 }
 setTZ(TZ);
 
@@ -563,9 +598,11 @@ function ringUrl() {
   });
   return API + "?" + p;
 }
-async function getJSON(url) {
+let offlineSaved = 0; // время сохранённого прогноза, если он пришёл из памяти приложения (без сети)
+async function getJSON(url, track) {
   const r = await fetch(url, { cache: "no-store" });
   if (!r.ok) throw new Error("HTTP " + r.status);
+  if (track) offlineSaved = r.headers.get("x-wx-offline") ? +r.headers.get("x-wx-saved") || 1 : 0;
   const j = await r.json();
   if (j && j.error) throw new Error(j.reason || "API error");
   return j;
@@ -597,19 +634,24 @@ async function load() {
   const seq = ++loadSeq;
   $("updated").textContent = t("updating");
   try {
-    const [c, ringRaw] = await Promise.all([getJSON(centerUrl()), getJSON(ringUrl()).catch(() => null)]);
+    const [c, ringRaw] = await Promise.all([getJSON(centerUrl(), true), getJSON(ringUrl()).catch(() => null)]);
     if (seq !== loadSeq) return;  // место сменили, пока шёл запрос
     if (c.timezone) setTZ(c.timezone);
     const ring = Array.isArray(ringRaw) ? ringRaw : ringRaw ? [ringRaw] : null;
     lastData = analyse(c, ring);
     render(lastData);
-    lastUpdated = Date.now() / 1000;
-    $("updated").textContent = t("updatedAt", fmtTime(lastUpdated));
+    lastUpdated = offlineSaved ? offlineSaved / 1000 : Date.now() / 1000;
+    showUpdated();
   } catch (e) {
     console.error(e);
     $("updated").innerHTML = '<span class="err">' + esc(t("loadErr", e.message)) + "</span>";
   }
 }
+
+function showUpdated() {
+  $("updated").textContent = offlineSaved ? t("offline", fmtTime(lastUpdated)) : t("updatedAt", fmtTime(lastUpdated));
+}
+addEventListener("online", () => load());
 
 function analyse(c, ring) {
   const now = Date.now() / 1000;
@@ -652,7 +694,7 @@ function render(d) {
   renderTable(d.slots);
   renderDays(d);
   radar.setSteer(d.steer, d.ring);
-  if (lastUpdated) $("updated").textContent = t("updatedAt", fmtTime(lastUpdated));
+  if (lastUpdated) showUpdated();
 }
 
 function renderNow(d) {
@@ -1224,9 +1266,40 @@ async function searchPlace(q) {
   } catch (e) { placeMsg('<span class="err">' + esc(t("searchFail", e.message)) + "</span>"); }
 }
 
+// ───────── Приложение (PWA): установка и работа без сети ─────────
+let installPrompt = null;
+const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function showInstall() {
+  if (standalone() || store.get("wx.installHidden") === "1") return;
+  if (installPrompt) {
+    $("installText").textContent = t("installText");
+    $("btnInstall").hidden = false;
+    $("installCard").hidden = false;
+  } else if (isIos) {
+    $("installText").textContent = t("installText") + " " + t("installIos");
+    $("btnInstall").hidden = true;
+    $("installCard").hidden = false;
+  }
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; showInstall(); });
+addEventListener("appinstalled", () => { installPrompt = null; $("installCard").hidden = true; });
+$("btnInstall").addEventListener("click", async () => {
+  if (!installPrompt) return;
+  installPrompt.prompt();
+  await installPrompt.userChoice.catch(() => null);
+  installPrompt = null;
+  $("installCard").hidden = true;
+});
+$("btnInstallClose").addEventListener("click", () => { $("installCard").hidden = true; store.set("wx.installHidden", "1"); });
+if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+  addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e)));
+}
+
 // ───────── Запуск ─────────
 applyStatic();
 renderPlaceName();
+showInstall();
 $("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 radar.init();
 load();
