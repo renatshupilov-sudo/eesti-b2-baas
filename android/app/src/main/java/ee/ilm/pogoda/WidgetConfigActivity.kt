@@ -1,0 +1,174 @@
+package ee.ilm.pogoda
+
+import android.Manifest
+import android.app.Activity
+import android.appwidget.AppWidgetManager
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.graphics.Color
+import android.graphics.drawable.GradientDrawable
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.ViewGroup.LayoutParams.MATCH_PARENT
+import android.view.ViewGroup.LayoutParams.WRAP_CONTENT
+import android.widget.Button
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import android.widget.RadioButton
+import android.widget.RadioGroup
+import android.widget.ScrollView
+import android.widget.SeekBar
+import android.widget.Switch
+import android.widget.TextView
+import android.widget.Toast
+
+/** Настройки виджета: открываются при добавлении и долгим нажатием на виджет. */
+class WidgetConfigActivity : Activity() {
+    private var widgetId = AppWidgetManager.INVALID_APPWIDGET_ID
+    private lateinit var preview: FrameLayout
+    private lateinit var alphaLabel: TextView
+    private lateinit var seek: SeekBar
+    private lateinit var light: RadioButton
+    private lateinit var swAlarm: Switch
+    private lateinit var swHours: Switch
+    private lateinit var swSec: Switch
+    private lateinit var rbGps: RadioButton
+
+    override fun onCreate(state: Bundle?) {
+        super.onCreate(state)
+        widgetId = intent?.extras?.getInt(AppWidgetManager.EXTRA_APPWIDGET_ID, AppWidgetManager.INVALID_APPWIDGET_ID)
+            ?: AppWidgetManager.INVALID_APPWIDGET_ID
+        // если закрыть без «Готово» — виджет не добавляется
+        setResult(RESULT_CANCELED, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
+        if (widgetId == AppWidgetManager.INVALID_APPWIDGET_ID) { finish(); return }
+
+        val prefs = Prefs(this)
+        val dp = resources.displayMetrics.density
+        fun px(v: Int) = (v * dp).toInt()
+        fun card(): LinearLayout = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(px(16), px(12), px(16), px(12))
+            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 14 * dp }
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = px(10) }
+        }
+        fun label(text: String, bold: Boolean = true) = TextView(this).apply {
+            this.text = text; textSize = 15f; setTextColor(0xFF191919.toInt())
+            if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
+        }
+
+        val col = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(px(16), px(28), px(16), px(24))
+            setBackgroundColor(0xFFF4F5F7.toInt())
+        }
+        col.addView(TextView(this).apply {
+            text = getString(R.string.config_title); textSize = 22f; setTextColor(0xFF191919.toInt())
+            setTypeface(typeface, android.graphics.Typeface.BOLD); setPadding(0, 0, 0, px(12))
+        })
+
+        // превью на «обоях»
+        preview = FrameLayout(this).apply {
+            background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
+                intArrayOf(0xFFF6B26B.toInt(), 0xFFE0707A.toInt(), 0xFF365C8D.toInt())).apply { cornerRadius = 20 * dp }
+            setPadding(px(10), px(14), px(10), px(14))
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, px(200)).apply { bottomMargin = px(12) }
+        }
+        col.addView(preview)
+
+        // прозрачность
+        val cAlpha = card()
+        alphaLabel = label("")
+        seek = SeekBar(this).apply { max = 100; progress = prefs.alpha(widgetId); setPadding(px(4), px(10), px(4), px(4)) }
+        cAlpha.addView(alphaLabel); cAlpha.addView(seek)
+        col.addView(cAlpha)
+
+        // цвет фона
+        val cBg = card()
+        cBg.addView(label(getString(R.string.cfg_bg)))
+        val rgBg = RadioGroup(this).apply { orientation = RadioGroup.HORIZONTAL }
+        val dark = RadioButton(this).apply { text = getString(R.string.cfg_dark); id = View.generateViewId() }
+        light = RadioButton(this).apply { text = getString(R.string.cfg_light); id = View.generateViewId() }
+        rgBg.addView(dark); rgBg.addView(light)
+        rgBg.check(if (prefs.light(widgetId)) light.id else dark.id)
+        cBg.addView(rgBg)
+        col.addView(cBg)
+
+        // что показывать
+        val cSw = card()
+        swAlarm = Switch(this).apply { text = getString(R.string.cfg_alarm); isChecked = prefs.showAlarm(widgetId); textSize = 15f; minHeight = px(44) }
+        swHours = Switch(this).apply { text = getString(R.string.cfg_hours); isChecked = prefs.showHours(widgetId); textSize = 15f; minHeight = px(44) }
+        swSec = Switch(this).apply { text = getString(R.string.cfg_seconds); isChecked = prefs.seconds(widgetId); textSize = 15f; minHeight = px(44) }
+        cSw.addView(swAlarm); cSw.addView(swHours); cSw.addView(swSec)
+        col.addView(cSw)
+
+        // место
+        val cPlace = card()
+        cPlace.addView(label(getString(R.string.cfg_place)))
+        val rgPlace = RadioGroup(this)
+        rbGps = RadioButton(this).apply { text = getString(R.string.cfg_gps); id = View.generateViewId() }
+        val rbNarva = RadioButton(this).apply { text = getString(R.string.cfg_narva); id = View.generateViewId() }
+        rgPlace.addView(rbGps); rgPlace.addView(rbNarva)
+        rgPlace.check(if (prefs.useGps) rbGps.id else rbNarva.id)
+        cPlace.addView(rgPlace)
+        col.addView(cPlace)
+
+        col.addView(TextView(this).apply {
+            text = getString(R.string.cfg_hint); textSize = 13f; setTextColor(0xFF5F6368.toInt()); setPadding(px(4), px(2), px(4), px(12))
+        })
+        col.addView(Button(this).apply {
+            text = getString(R.string.cfg_done); textSize = 16f; setTextColor(Color.WHITE)
+            background = GradientDrawable().apply { setColor(0xFF1757AC.toInt()); cornerRadius = 14 * dp }
+            layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, px(52))
+            setOnClickListener { save() }
+        })
+
+        setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(0xFFF4F5F7.toInt()) })
+
+        val upd = { updatePreview() }
+        seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(s: SeekBar?, v: Int, fromUser: Boolean) = upd()
+            override fun onStartTrackingTouch(s: SeekBar?) {}
+            override fun onStopTrackingTouch(s: SeekBar?) {}
+        })
+        rgBg.setOnCheckedChangeListener { _, _ -> upd() }
+        listOf(swAlarm, swHours, swSec).forEach { it.setOnCheckedChangeListener { _, _ -> upd() } }
+        rgPlace.setOnCheckedChangeListener { _, checked ->
+            if (checked == rbGps.id && !Loc.hasPermission(this))
+                requestPermissions(arrayOf(Manifest.permission.ACCESS_COARSE_LOCATION, Manifest.permission.ACCESS_FINE_LOCATION), 1)
+        }
+        updatePreview()
+        if (prefs.forecastJson == null) WeatherWorker.runNow(this)
+    }
+
+    override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
+        if (res.none { it == PackageManager.PERMISSION_GRANTED }) Toast.makeText(this, R.string.cfg_gps_denied, Toast.LENGTH_LONG).show()
+        else Loc.refresh(this)
+    }
+
+    private fun look() = WidgetLook(seek.progress, light.isChecked, swAlarm.isChecked, swHours.isChecked, swSec.isChecked)
+
+    private fun updatePreview() {
+        alphaLabel.text = getString(R.string.cfg_alpha) + ": " + seek.progress + "%"
+        preview.removeAllViews()
+        val v = WeatherWidget.build(this, widgetId, look()).apply(this, preview)
+        preview.addView(v, FrameLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT, Gravity.CENTER))
+    }
+
+    private fun save() {
+        val l = look()
+        val prefs = Prefs(this)
+        prefs.saveWidget(widgetId, l.alpha, l.light, l.alarm, l.hours, l.seconds)
+        val gpsWanted = rbGps.isChecked && Loc.hasPermission(this)
+        val placeChanged = prefs.useGps != gpsWanted
+        prefs.useGps = gpsWanted
+        val finishUp = {
+            WeatherWidget.render(this, AppWidgetManager.getInstance(this), widgetId)
+            WeatherWorker.schedule(this)
+            if (placeChanged || prefs.forecastJson == null) WeatherWorker.runNow(this)
+            setResult(RESULT_OK, Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId))
+            finish()
+        }
+        if (gpsWanted) Loc.refresh(this) { runOnUiThread { WeatherWorker.runNow(this); finishUp() } } else finishUp()
+    }
+}

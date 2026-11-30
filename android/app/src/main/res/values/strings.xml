@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Погода</string>
+    <string name="widget_name">Погода и часы</string>
+    <string name="widget_desc">Часы, будильник, погода и прогноз по часам</string>
+    <string name="config_title">Настройка виджета</string>
+    <string name="cfg_alpha">Прозрачность фона</string>
+    <string name="cfg_bg">Цвет фона</string>
+    <string name="cfg_dark">Тёмный</string>
+    <string name="cfg_light">Светлый</string>
+    <string name="cfg_alarm">Ближайший будильник</string>
+    <string name="cfg_hours">Прогноз по часам</string>
+    <string name="cfg_seconds">Секунды</string>
+    <string name="cfg_place">Место</string>
+    <string name="cfg_gps">Моё место (GPS)</string>
+    <string name="cfg_narva">Нарва</string>
+    <string name="cfg_done">Готово</string>
+    <string name="cfg_hint">Нажатие на часы открывает будильник, на погоду — приложение. Настройки можно открыть снова долгим нажатием на виджет.</string>
+    <string name="cfg_gps_denied">Нет доступа к местоположению — будет показана Нарва.</string>
+    <string name="narva">Нарва</string>
+    <string name="now">сейчас</string>
+    <string name="loading">Загрузка…</string>
+    <string name="no_data">Нет данных — проверьте интернет</string>
+    <string name="wind_ms">%1$d м/с</string>
+    <string name="rain">Дождь</string>
+    <string name="snow">Снег</string>
+    <string name="rain_l">дождь</string>
+    <string name="snow_l">снег</string>
+    <string name="precip_from">%1$s с %2$s</string>
+    <string name="precip_now">Сейчас идёт %1$s</string>
+    <string name="precip_until">%1$s до %2$s</string>
+    <string name="no_precip">Без осадков ближайшие 2 часа</string>
+    <string name="comes_from">идёт %1$s</string>
+    <string-array name="dir_from">
+        <item>с севера</item><item>с северо-востока</item><item>с востока</item><item>с юго-востока</item>
+        <item>с юга</item><item>с юго-запада</item><item>с запада</item><item>с северо-запада</item>
+    </string-array>
+    <string name="web_offline">Нет интернета. Откройте приложение снова, когда появится сеть.</string>
+</resources>

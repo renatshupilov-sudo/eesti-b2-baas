@@ -1,0 +1,133 @@
+package ee.ilm.pogoda
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.appwidget.AppWidgetManager
+import android.appwidget.AppWidgetProvider
+import android.content.ComponentName
+import android.content.Context
+import android.content.Intent
+import android.provider.AlarmClock
+import android.view.View
+import android.widget.RemoteViews
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
+
+class WeatherWidget : AppWidgetProvider() {
+
+    override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
+        ids.forEach { render(ctx, mgr, it) }
+        WeatherWorker.schedule(ctx)
+        // прогноз старше 30 минут — обновить сразу
+        if (System.currentTimeMillis() - Prefs(ctx).forecastAt > 30 * 60 * 1000L) WeatherWorker.runNow(ctx)
+    }
+
+    override fun onReceive(ctx: Context, intent: Intent) {
+        super.onReceive(ctx, intent)
+        when (intent.action) {
+            AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED,
+            Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> renderAll(ctx)
+        }
+    }
+
+    override fun onDeleted(ctx: Context, ids: IntArray) {
+        val p = Prefs(ctx)
+        ids.forEach { p.deleteWidget(it) }
+    }
+
+    override fun onDisabled(ctx: Context) = WeatherWorker.cancel(ctx)
+
+    companion object {
+        private val TEXT_IDS = intArrayOf(R.id.alarm, R.id.w_icon, R.id.w_temp, R.id.w_place, R.id.w_hilo, R.id.summary, R.id.wind)
+        private val H_T = intArrayOf(R.id.h0_t, R.id.h1_t, R.id.h2_t, R.id.h3_t, R.id.h4_t, R.id.h5_t)
+        private val H_I = intArrayOf(R.id.h0_i, R.id.h1_i, R.id.h2_i, R.id.h3_i, R.id.h4_i, R.id.h5_i)
+        private val H_V = intArrayOf(R.id.h0_v, R.id.h1_v, R.id.h2_v, R.id.h3_v, R.id.h4_v, R.id.h5_v)
+
+        fun renderAll(ctx: Context) {
+            val mgr = AppWidgetManager.getInstance(ctx)
+            mgr.getAppWidgetIds(ComponentName(ctx, WeatherWidget::class.java)).forEach { render(ctx, mgr, it) }
+        }
+
+        fun render(ctx: Context, mgr: AppWidgetManager, id: Int) {
+            mgr.updateAppWidget(id, build(ctx, id))
+        }
+
+        /** Собирает вид виджета. Используется и для превью в настройках. */
+        fun build(ctx: Context, id: Int, override: WidgetLook? = null): RemoteViews {
+            val prefs = Prefs(ctx)
+            val look = override ?: WidgetLook(prefs.alpha(id), prefs.light(id), prefs.showAlarm(id), prefs.showHours(id), prefs.seconds(id))
+            val v = RemoteViews(ctx.packageName, if (look.light) R.layout.widget_light else R.layout.widget_dark)
+
+            // фон: цвет и прозрачность (0% — сплошной, 100% — только текст)
+            v.setInt(R.id.bg, "setColorFilter", if (look.light) 0xFFF4F5F7.toInt() else 0xFF172034.toInt())
+            v.setInt(R.id.bg, "setImageAlpha", Math.round(255 * (100 - look.alpha) / 100f))
+
+            // секунды
+            v.setViewVisibility(R.id.clock, if (look.seconds) View.GONE else View.VISIBLE)
+            v.setViewVisibility(R.id.clock_sec, if (look.seconds) View.VISIBLE else View.GONE)
+
+            // ближайший будильник из приложения «Часы»
+            val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            val next = am.nextAlarmClock
+            if (look.alarm && next != null) {
+                val f = SimpleDateFormat("HH:mm · EE", Locale.getDefault())
+                v.setTextViewText(R.id.alarm, "⏰ " + f.format(Date(next.triggerTime)))
+                v.setViewVisibility(R.id.alarm, View.VISIBLE)
+            } else {
+                v.setViewVisibility(R.id.alarm, View.GONE)
+            }
+
+            // нажатие на часы → будильник; на остальное → приложение
+            val alarmIntent = Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            v.setOnClickPendingIntent(R.id.clock_area, PendingIntent.getActivity(ctx, 1, alarmIntent, flags))
+            val appIntent = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            val appPi = PendingIntent.getActivity(ctx, 2, appIntent, flags)
+            v.setOnClickPendingIntent(R.id.weather_area, appPi)
+            v.setOnClickPendingIntent(R.id.hours, appPi)
+            v.setOnClickPendingIntent(R.id.bottom, appPi)
+
+            // погода
+            v.setViewVisibility(R.id.hours, if (look.hours) View.VISIBLE else View.GONE)
+            val json = prefs.forecastJson
+            val fc = try { json?.let { Forecast(it, ctx) } } catch (e: Exception) { null }
+            if (fc == null) {
+                v.setTextViewText(R.id.w_icon, "")
+                v.setTextViewText(R.id.w_temp, "—")
+                v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
+                v.setTextViewText(R.id.w_hilo, "")
+                v.setTextViewText(R.id.summary, ctx.getString(if (json == null) R.string.loading else R.string.no_data))
+                v.setTextViewText(R.id.wind, "")
+                H_T.indices.forEach { v.setTextViewText(H_T[it], ""); v.setTextViewText(H_I[it], ""); v.setTextViewText(H_V[it], "") }
+                return v
+            }
+            val tz = TimeZone.getTimeZone(fc.tz)
+            val hm = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { timeZone = tz }
+            val hh = SimpleDateFormat("HH", Locale.getDefault()).apply { timeZone = tz }
+            v.setTextViewText(R.id.w_icon, wmoIcon(fc.code))
+            v.setTextViewText(R.id.w_temp, fmtTemp(fc.temp))
+            v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
+            v.setTextViewText(R.id.w_hilo, if (fc.tmax != null && fc.tmin != null) "↑ ${fmtTemp(fc.tmax)} ↓ ${fmtTemp(fc.tmin)}" else "")
+            v.setTextViewText(R.id.summary, fc.summary { hm.format(Date(it * 1000)) })
+            v.setTextViewText(R.id.wind, "💨 " + ctx.getString(R.string.wind_ms, Math.round(fc.wind).toInt()))
+
+            // 6 часов: «сейчас» и следующие
+            val now = System.currentTimeMillis() / 1000
+            var start = 0
+            for (i in fc.hours.indices) if (fc.hours[i].first <= now) start = i
+            for (k in 0 until 6) {
+                val h = fc.hours.getOrNull(start + k)
+                if (h == null) { v.setTextViewText(H_T[k], ""); v.setTextViewText(H_I[k], ""); v.setTextViewText(H_V[k], ""); continue }
+                v.setTextViewText(H_T[k], if (k == 0) ctx.getString(R.string.now) else hh.format(Date(h.first * 1000)))
+                v.setTextViewText(H_I[k], wmoIcon(h.second))
+                v.setTextViewText(H_V[k], fmtTemp(if (k == 0) fc.temp else h.third))
+            }
+            return v
+        }
+    }
+}
+
+/** Внешний вид виджета: прозрачность в процентах, светлый фон, что показывать. */
+data class WidgetLook(val alpha: Int, val light: Boolean, val alarm: Boolean, val hours: Boolean, val seconds: Boolean)

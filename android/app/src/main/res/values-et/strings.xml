@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Ilm</string>
+    <string name="widget_name">Ilm ja kell</string>
+    <string name="widget_desc">Kell, äratus, ilm ja tunniprognoos</string>
+    <string name="config_title">Vidina seaded</string>
+    <string name="cfg_alpha">Tausta läbipaistvus</string>
+    <string name="cfg_bg">Tausta värv</string>
+    <string name="cfg_dark">Tume</string>
+    <string name="cfg_light">Hele</string>
+    <string name="cfg_alarm">Järgmine äratus</string>
+    <string name="cfg_hours">Tunniprognoos</string>
+    <string name="cfg_seconds">Sekundid</string>
+    <string name="cfg_place">Asukoht</string>
+    <string name="cfg_gps">Minu asukoht (GPS)</string>
+    <string name="cfg_narva">Narva</string>
+    <string name="cfg_done">Valmis</string>
+    <string name="cfg_hint">Kella puudutus avab äratuse, ilma puudutus rakenduse. Seaded saab uuesti avada vidinat pikalt vajutades.</string>
+    <string name="cfg_gps_denied">Asukohale ligipääs puudub — näidatakse Narvat.</string>
+    <string name="narva">Narva</string>
+    <string name="now">praegu</string>
+    <string name="loading">Laadimine…</string>
+    <string name="no_data">Andmed puuduvad — kontrolli internetti</string>
+    <string name="wind_ms">%1$d m/s</string>
+    <string name="rain">Vihm</string>
+    <string name="snow">Lumi</string>
+    <string name="rain_l">vihma</string>
+    <string name="snow_l">lund</string>
+    <string name="precip_from">%1$s alates %2$s</string>
+    <string name="precip_now">Praegu sajab %1$s</string>
+    <string name="precip_until">%1$s kuni %2$s</string>
+    <string name="no_precip">Järgmised 2 tundi sademeteta</string>
+    <string name="comes_from">tuleb %1$s</string>
+    <string-array name="dir_from">
+        <item>põhja poolt</item><item>kirde poolt</item><item>ida poolt</item><item>kagu poolt</item>
+        <item>lõuna poolt</item><item>edela poolt</item><item>lääne poolt</item><item>loode poolt</item>
+    </string-array>
+    <string name="web_offline">Internet puudub. Ava rakendus uuesti, kui võrk on olemas.</string>
+</resources>

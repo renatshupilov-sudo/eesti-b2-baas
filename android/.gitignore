@@ -1,0 +1,10 @@
+.gradle/
+build/
+app/build/
+local.properties
+*.iml
+.idea/
+
+# ключ подписи и пароли — не в репозиторий
+keystore/
+keystore.properties
