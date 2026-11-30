@@ -173,6 +173,30 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 @media (max-width: 480px) { .install { flex-wrap: wrap; } .install .acts { width: 100%; } .install .primary { flex: 1; } }
 /* запуск как приложение: учесть «чёлку» и полосы системы */
 @media (display-mode: standalone) { .wrap { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); } }
+/* 14 дней */
+.d14 { display: grid; grid-template-columns: 92px 30px 40px 1fr 40px 86px 58px; align-items: center; gap: 6px 8px;
+  padding: 7px 6px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; font-size: 14px; }
+.d14:last-child { border-bottom: none; }
+.d14 .dn b { display: block; font-size: 14px; }
+.d14 .dn span { color: var(--text-2); font-size: 12px; }
+.d14 .ic { font-size: 22px; text-align: center; }
+.d14 .lo { color: var(--text-2); text-align: right; }
+.d14 .hi { font-weight: 700; }
+.d14 .pr, .d14 .gu { color: var(--text-2); font-size: 13px; text-align: right; }
+.d14.today { background: var(--info-bg); border-radius: 10px; border-bottom-color: transparent; }
+.d14.weekend .dn b { color: var(--serious-ink); }
+.rng { position: relative; height: 8px; border-radius: 4px; background: var(--surface-2); }
+.rng i { position: absolute; top: 0; bottom: 0; border-radius: 4px; background: linear-gradient(90deg, #4b9bf0, #f2a600, #e4602a); }
+.rng b { position: absolute; top: -4px; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%;
+  background: var(--surface); border: 3px solid var(--info-mark); box-sizing: border-box; }
+.d14 .dn .nowtxt { color: var(--info-ink); font-weight: 700; }
+.d14 .pr small { display: block; font-size: 11px; }
+.nowtag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
+  background: var(--info-mark); color: #fff; margin-left: 4px; vertical-align: 1px; }
+@media (max-width: 520px) {
+  .d14 { grid-template-columns: 74px 26px 34px 1fr 34px 58px; gap: 4px 6px; font-size: 13px; }
+  .d14 .gu { display: none; }
+}
 footer { color: var(--text-2); font-size: 12px; padding: 8px 0 24px; }
 footer a { color: inherit; }
 
@@ -272,6 +296,22 @@ footer a { color: inherit; }
     <div class="days" id="days"><p class="msg" data-i="loading">Загрузка…</p></div>
   </section>
 
+  <section class="card" aria-labelledby="h-hourly">
+    <h2 id="h-hourly" data-i="hHourly">Почасовой прогноз</h2>
+    <p class="msg" style="margin:0 0 6px" data-i="hourlyNote"></p>
+    <div class="chart-title"><span data-i="chTemp">Температура, °C</span><span id="hourRange"></span></div>
+    <div class="chart" id="hourTemp"></div>
+    <div class="chart-title"><span data-i="chHourPrecip">Осадки за час, мм</span><span id="hourTotal"></span></div>
+    <div class="chart" id="hourPrecip"></div>
+    <div class="tip" id="hourTip" role="presentation"></div>
+  </section>
+
+  <section class="card" aria-labelledby="h-14">
+    <h2 id="h-14" data-i="h14">Прогноз на 14 дней</h2>
+    <div id="days14"><p class="msg" data-i="loading">Загрузка…</p></div>
+    <p class="msg" style="margin:10px 0 0" data-i="d14note"></p>
+  </section>
+
   <section class="card" aria-labelledby="h-radar">
     <h2 id="h-radar" data-i="hRadar">Радар и прогноз осадков</h2>
     <div class="maps" id="maps" role="group" aria-label="Вид карты" data-i-aria="mapsAria"></div>
@@ -287,6 +327,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
+  <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -435,6 +476,11 @@ const STR = {
     installText: "Установите «Погоду» как приложение: иконка на экране, открывается без браузера и без интернета показывает последний прогноз.",
     installIos: "Чтобы установить на iPhone: нажмите «Поделиться» (квадрат со стрелкой) и выберите «На экран „Домой“».",
     offline: tm => "Нет интернета · показан прогноз от " + tm,
+    installMenu: "Если кнопки нет: в Chrome откройте меню ⋮ и выберите «Установить приложение» или «Добавить на главный экран».",
+    howInstall: "📲 Как установить приложение",
+    hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
+    chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
+    d14note: "Чем дальше день, тем менее точен прогноз: после 7 дней это скорее общая тенденция.",
   },
   et: {
     title: "Ilm", loading: "Laadimine…", refresh: "↻ Uuenda", refreshAria: "Uuenda",
@@ -514,6 +560,11 @@ const STR = {
     installText: "Paigalda „Ilm“ rakendusena: ikoon avakuval, avaneb ilma brauserita ja näitab ka ilma internetita viimast prognoosi.",
     installIos: "iPhone'is paigaldamiseks vajuta „Jaga“ (ruut noolega) ja vali „Lisa avakuvale“.",
     offline: tm => "Internet puudub · näidatakse prognoosi kella " + tm + " seisuga",
+    installMenu: "Kui nuppu pole: ava Chrome'is menüü ⋮ ja vali „Installi rakendus“ või „Lisa avaekraanile“.",
+    howInstall: "📲 Kuidas rakendust paigaldada",
+    hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
+    chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
+    d14note: "Mida kaugem päev, seda ebatäpsem prognoos: pärast 7 päeva näitab see pigem üldist suunda.",
   },
 };
 const t = (k, ...a) => { const v = STR[LANG][k]; return typeof v === "function" ? v(...a) : v; };
@@ -580,10 +631,10 @@ function centerUrl() {
     current: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
     minutely_15: "temperature_2m,precipitation,snowfall,wind_gusts_10m",
     past_minutely_15: "2", forecast_minutely_15: "10",
-    hourly: "weather_code,wind_speed_850hPa,wind_direction_850hPa",
-    past_hours: "1", forecast_hours: "3",
+    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa",
+    past_hours: "6", forecast_hours: "25",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant",
-    forecast_days: "4",
+    forecast_days: "15",
     wind_speed_unit: "ms", timeformat: "unixtime", timezone: "auto",
   });
   return API + "?" + p;
@@ -683,7 +734,7 @@ function analyse(c, ring) {
       return { ...pt, now: nowP, snow: isSnow(nowP, nowS), next, level: intensity(nowP, isSnow(nowP, nowS)) };
     });
   }
-  return { cur: c.current, slots, steer, codes2h, ring: ringRes, daily: c.daily };
+  return { cur: c.current, slots, steer, codes2h, ring: ringRes, daily: c.daily, hourly: c.hourly };
 }
 
 function render(d) {
@@ -693,6 +744,8 @@ function render(d) {
   renderCharts(d.slots);
   renderTable(d.slots);
   renderDays(d);
+  renderHourly(d);
+  render14(d);
   radar.setSteer(d.steer, d.ring);
   if (lastUpdated) showUpdated();
 }
@@ -878,6 +931,155 @@ function renderDays(d) {
       "<ul>" + adviceFor(dd, i, dd.temperature_2m_max[i - 1]).map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></article>";
   }
   $("days").innerHTML = html;
+}
+
+// ───────── Почасовой прогноз с зоной «сейчас» ─────────
+const SNOW_CODES = new Set([71, 73, 75, 77, 85, 86]);
+let hourCharts = [];
+function renderHourly(d) {
+  const h = d.hourly;
+  if (!h || !h.temperature_2m) return;
+  const now = Date.now() / 1000;
+  const N = h.time.length;
+  // доля часа для точного положения отметки «сейчас»
+  let ni = 0;
+  for (let i = 0; i < N; i++) if (h.time[i] <= now) ni = i;
+  const frac = Math.min(1, Math.max(0, (now - h.time[ni]) / 3600));
+  const step = ($("hourTemp").clientWidth || 600) < 520 ? 6 : 3;
+  const temps = h.temperature_2m, prs = h.precipitation.map(v => v || 0);
+  hourCharts = [];
+  hourChart($("hourTemp"), { h, N, ni, frac, step, kind: "line", vals: temps, height: 170, icons: true });
+  hourChart($("hourPrecip"), { h, N, ni, frac, step, kind: "bar", vals: prs, height: 90 });
+  const fut = temps.slice(ni);
+  $("hourRange").textContent = fmtT(Math.min(...fut)) + " … " + fmtT(Math.max(...fut));
+  $("hourTotal").textContent = t("total", fmtNum(Math.round(prs.slice(ni).reduce((a, v) => a + v, 0) * 10) / 10));
+}
+function hourChart(el, o) {
+  const W = Math.max(280, el.clientWidth || 600), H = o.height;
+  const m = { l: 34, r: 10, t: o.icons ? 50 : 14, b: 20 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const bw = iw / o.N;
+  const x = i => m.l + bw * i + bw / 2;
+  let lo, hi;
+  if (o.kind === "line") { lo = Math.min(...o.vals) - 0.5; hi = Math.max(...o.vals) + 0.5; }
+  else { lo = 0; hi = Math.max(1, ...o.vals); }
+  const ticks = niceTicks(lo, hi, o.kind === "line" ? 3 : 2);
+  lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const y = v => m.t + ih - ((v - lo) / (hi - lo || 1)) * ih;
+  const nowX = x(o.ni) + o.frac * bw;
+  let g = "";
+  // прошедшие часы — затенённая зона
+  const top = o.icons ? 22 : m.t - 6;
+  g += '<rect x="' + m.l + '" y="' + top + '" width="' + Math.max(0, nowX - m.l) + '" height="' + (m.t + ih - top) + '" fill="var(--surface-2)"/>';
+  ticks.forEach(tk => {
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(tk) + '" y2="' + y(tk) + '" stroke="var(--grid)"/>';
+    g += '<text x="' + (m.l - 6) + '" y="' + (y(tk) + 4) + '" text-anchor="end">' + fmtNum(tk) + "</text>";
+  });
+  if (o.kind === "line" && lo < 0 && hi > 0)
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)" stroke-dasharray="4 3"/>';
+  for (let i = 0; i < o.N; i++) {
+    const hr = +fmtTime(o.h.time[i]).slice(0, 2);
+    if (hr % o.step === 0) {
+      g += '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + fmtTime(o.h.time[i]) + "</text>";
+      if (o.icons) g += '<text x="' + x(i) + '" y="' + (m.t - 8) + '" text-anchor="middle" style="font-size:16px">' + wmo(o.h.weather_code[i])[1] + "</text>";
+    }
+  }
+  if (o.kind === "line") {
+    const dpath = o.vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+    g += '<path d="' + dpath + '" fill="none" stroke="var(--temp)" stroke-width="2" stroke-linejoin="round"/>';
+  } else {
+    const w = Math.max(2, bw - 2);
+    o.vals.forEach((v, i) => {
+      if (v < 0.05) return;
+      const yy = y(v), x0 = x(i) - w / 2, base = y(0), r = Math.min(3, w / 2, base - yy);
+      const fill = SNOW_CODES.has(o.h.weather_code[i]) ? "var(--snow)" : "var(--rain)";
+      g += '<path d="M' + x0 + "," + base + "V" + (yy + r) + "Q" + x0 + "," + yy + " " + (x0 + r) + "," + yy + "H" + (x0 + w - r) +
+        "Q" + (x0 + w) + "," + yy + " " + (x0 + w) + "," + (yy + r) + "V" + base + 'Z" fill="' + fill + '"/>';
+    });
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)"/>';
+  }
+  // отметка «сейчас»
+  g += '<line x1="' + nowX + '" x2="' + nowX + '" y1="' + (o.icons ? 18 : top) + '" y2="' + (m.t + ih) + '" stroke="var(--info-mark)" stroke-width="2"/>';
+  if (o.kind === "line") {
+    const tNow = o.vals[o.ni] + (o.vals[Math.min(o.N - 1, o.ni + 1)] - o.vals[o.ni]) * o.frac;
+    g += '<circle cx="' + nowX + '" cy="' + y(tNow) + '" r="5" fill="var(--info-mark)" stroke="var(--surface)" stroke-width="2"/>';
+    const lbl = t("now");
+    const lw = lbl.length * 7 + 14;
+    const lx = Math.min(W - m.r - lw, Math.max(m.l, nowX - lw / 2));
+    g += '<rect x="' + lx + '" y="0" width="' + lw + '" height="18" rx="9" fill="var(--info-mark)"/>' +
+      '<text x="' + (lx + lw / 2) + '" y="13" text-anchor="middle" style="fill:#fff;font-weight:700;font-size:11px">' + lbl + "</text>";
+  }
+  g += '<g class="hover" style="display:none"><line class="hx" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--text-2)"/>' +
+    (o.kind === "line" ? '<circle class="hp" r="4" fill="var(--temp)" stroke="var(--surface)" stroke-width="2"/>' : "") + "</g>";
+  g += '<rect x="' + m.l + '" y="0" width="' + iw + '" height="' + H + '" fill="transparent" class="hit"/>';
+  el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(t("hHourly")) + '">' + g + "</svg>";
+  const ch = { el, x, y, vals: o.vals, o };
+  hourCharts.push(ch);
+  const hit = el.querySelector(".hit");
+  const move = ev => {
+    const r = el.getBoundingClientRect();
+    const i = Math.max(0, Math.min(o.N - 1, Math.floor((ev.clientX - r.left - m.l) / bw)));
+    hourHover(i, ch);
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", () => { hourCharts.forEach(c => (c.el.querySelector(".hover").style.display = "none")); $("hourTip").style.opacity = 0; });
+}
+function hourHover(i, src) {
+  const h = lastData.hourly;
+  hourCharts.forEach(c => {
+    const g = c.el.querySelector(".hover"); g.style.display = "";
+    const l = g.querySelector(".hx"); l.setAttribute("x1", c.x(i)); l.setAttribute("x2", c.x(i));
+    const p = g.querySelector(".hp"); if (p) { p.setAttribute("cx", c.x(i)); p.setAttribute("cy", c.y(c.vals[i])); }
+  });
+  const [desc, icon] = wmo(h.weather_code[i]);
+  const prob = h.precipitation_probability ? h.precipitation_probability[i] : null;
+  const tip = $("hourTip");
+  tip.innerHTML = "<b>" + fmtTime(h.time[i]) + "</b> " + icon + " " + esc(desc) + "<br>" +
+    '<span style="color:var(--temp)">●</span> ' + fmtT(h.temperature_2m[i]) + "<br>" +
+    '<span style="color:var(--rain)">■</span> ' + fmtNum(Math.round((h.precipitation[i] || 0) * 10) / 10) + " " + t("mm") + (prob != null ? " · " + prob + "%" : "") + "<br>" +
+    t("gusts") + " " + Math.round(h.wind_gusts_10m[i]) + " " + t("ms");
+  const card = tip.parentElement.getBoundingClientRect(), r = src.el.getBoundingClientRect();
+  const tw = tip.offsetWidth || 150;
+  let left = r.left - card.left + src.x(i) + 12;
+  if (left + tw > card.width - 8) left = r.left - card.left + src.x(i) - tw - 12;
+  tip.style.left = Math.max(4, left) + "px";
+  tip.style.top = (r.top - card.top + 4) + "px";
+  tip.style.opacity = 1;
+}
+
+// ───────── 14 дней ─────────
+function render14(d) {
+  const dd = d.daily;
+  if (!dd || !dd.time || !dd.time.length) { $("days14").innerHTML = '<p class="msg">' + esc(t("noDaily")) + "</p>"; return; }
+  const n = Math.min(15, dd.time.length);
+  const lo = Math.min(...dd.temperature_2m_min.slice(0, n)), hi = Math.max(...dd.temperature_2m_max.slice(0, n));
+  const pct = v => ((v - lo) / (hi - lo || 1)) * 100;
+  const wdShort = new Intl.DateTimeFormat(LOCALE[LANG], { weekday: "short", timeZone: TZ });
+  const dShort = new Intl.DateTimeFormat(LOCALE[LANG], { day: "numeric", month: "numeric", timeZone: TZ });
+  const wdNum = new Intl.DateTimeFormat("en-US", { weekday: "short", timeZone: TZ });
+  let html = "";
+  for (let i = 0; i < n; i++) {
+    const dt = new Date((dd.time[i] + 12 * 3600) * 1000);
+    const name = i === 0 ? t("today") : i === 1 ? t("dayNames")[0] : wdShort.format(dt).replace(".", "").replace(/^./, c => c.toUpperCase());
+    const weekend = /Sat|Sun/.test(wdNum.format(dt));
+    const tmin = dd.temperature_2m_min[i], tmax = dd.temperature_2m_max[i];
+    const [desc, icon] = wmo(dd.weather_code[i]);
+    const pr = dd.precipitation_sum[i] || 0, sn = dd.snowfall_sum[i] || 0;
+    const prob = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
+    const prTxt = sn >= 0.5 ? fmtNum(Math.round(sn * 10) / 10) + " " + t("cm") : pr >= 0.1 ? fmtNum(Math.round(pr * 10) / 10) + " " + t("mm") : "—";
+    let marker = "";
+    if (i === 0 && d.cur) marker = '<b style="left:' + Math.max(0, Math.min(100, pct(d.cur.temperature_2m))) + '%" title="' + esc(t("now")) + '"></b>';
+    html += '<div class="d14' + (i === 0 ? " today" : "") + (weekend ? " weekend" : "") + '">' +
+      '<div class="dn"><b>' + esc(name) + "</b>" + (i === 0 && d.cur ? '<span class="nowtxt">' + esc(t("now")) + " " + fmtT(d.cur.temperature_2m) + "</span>" : "<span>" + esc(dShort.format(dt)) + "</span>") + "</div>" +
+      '<div class="ic" title="' + esc(desc) + '">' + icon + "</div>" +
+      '<div class="lo">' + fmtT(tmin) + "</div>" +
+      '<div class="rng"><i style="left:' + pct(tmin) + "%;right:" + (100 - pct(tmax)) + '%"></i>' + marker + "</div>" +
+      '<div class="hi">' + fmtT(tmax) + "</div>" +
+      '<div class="pr">' + (sn >= 0.5 ? "❄ " : pr >= 0.1 ? "💧 " : "") + prTxt + (prob != null && prob >= 20 ? "<small>" + prob + "%</small>" : "") + "</div>" +
+      '<div class="gu">💨 ' + Math.round(dd.wind_gusts_10m_max[i]) + "</div></div>";
+  }
+  $("days14").innerHTML = html;
 }
 
 // ───────── Графики (SVG, без библиотек) ─────────
@@ -1270,17 +1472,14 @@ async function searchPlace(q) {
 let installPrompt = null;
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-function showInstall() {
-  if (standalone() || store.get("wx.installHidden") === "1") return;
-  if (installPrompt) {
-    $("installText").textContent = t("installText");
-    $("btnInstall").hidden = false;
-    $("installCard").hidden = false;
-  } else if (isIos) {
-    $("installText").textContent = t("installText") + " " + t("installIos");
-    $("btnInstall").hidden = true;
-    $("installCard").hidden = false;
-  }
+// Chrome показывает своё окно установки не сразу (нужно немного пользоваться сайтом),
+// поэтому карточка видна всегда, а кнопка «Установить» появляется, когда Chrome готов.
+function showInstall(force) {
+  if (standalone()) { $("installCard").hidden = true; $("btnHowInstall").hidden = true; return; }
+  if (!force && store.get("wx.installHidden2") === "1") return;
+  $("installText").textContent = t("installText") + " " + (installPrompt ? "" : isIos ? t("installIos") : t("installMenu"));
+  $("btnInstall").hidden = !installPrompt;
+  $("installCard").hidden = false;
 }
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; showInstall(); });
 addEventListener("appinstalled", () => { installPrompt = null; $("installCard").hidden = true; });
@@ -1291,7 +1490,8 @@ $("btnInstall").addEventListener("click", async () => {
   installPrompt = null;
   $("installCard").hidden = true;
 });
-$("btnInstallClose").addEventListener("click", () => { $("installCard").hidden = true; store.set("wx.installHidden", "1"); });
+$("btnInstallClose").addEventListener("click", () => { $("installCard").hidden = true; store.set("wx.installHidden2", "1"); });
+$("btnHowInstall").addEventListener("click", () => { showInstall(true); scrollTo({ top: 0, behavior: "smooth" }); });
 if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e)));
 }
@@ -1310,7 +1510,7 @@ $("refresh").addEventListener("click", () => { load(); radar.reload(); });
 setInterval(() => { load(); radar.reload(); }, REFRESH_MS);
 document.addEventListener("visibilitychange", () => { if (!document.hidden && lastData && Date.now() / 1000 - lastData.slots[0].t > 20 * 60) { load(); radar.reload(); } });
 let rz;
-addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => lastData && renderCharts(lastData.slots), 150); });
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { if (lastData) { renderCharts(lastData.slots); renderHourly(lastData); } }, 150); });
 </script>
 </body>
 </html>
