@@ -105,6 +105,14 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--rain); outl
 .chart-title span:last-child { color: var(--text-2); font-variant-numeric: tabular-nums; }
 .chart { position: relative; }
 .chart svg { display: block; width: 100%; overflow: visible; }
+.sel { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; align-items: center; margin-top: 10px;
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+.sel .tm { grid-row: span 2; font-size: 22px; font-weight: 700; line-height: 1.1; }
+.sel .tm small { display: block; font-size: 12px; font-weight: 600; color: var(--text-2); }
+.sel .tm .nowtag { margin: 2px 0 0; font-size: 11px; }
+.sel .l1 { font-weight: 600; }
+.sel .l2 { color: var(--text-2); font-size: 14px; }
+.sel .hint { grid-column: 1 / -1; color: var(--text-2); font-size: 12px; margin-top: 4px; }
 .chart .hit { touch-action: pan-y; cursor: crosshair; }
 .chart svg text { font-size: 12px; fill: var(--text-2); font-variant-numeric: tabular-nums; }
 .tip {
@@ -285,6 +293,7 @@ footer a { color: inherit; }
     <div class="chart" id="precipChart"></div>
     <div class="chart-title"><span data-i="chGust">Порывы ветра, м/с</span><span id="gustMax"></span></div>
     <div class="chart" id="gustChart"></div>
+    <div class="sel" id="sel2h" aria-live="polite"></div>
     <div class="tip" id="tip" role="presentation"></div>
     <details>
       <summary data-i="table15">Таблица по 15 минутам</summary>
@@ -304,6 +313,7 @@ footer a { color: inherit; }
     <div class="chart" id="hourTemp"></div>
     <div class="chart-title"><span data-i="chHourPrecip">Осадки за час, мм</span><span id="hourTotal"></span></div>
     <div class="chart" id="hourPrecip"></div>
+    <div class="sel" id="selHour" aria-live="polite"></div>
     <div class="tip" id="hourTip" role="presentation"></div>
   </section>
 
@@ -479,6 +489,7 @@ const STR = {
     offline: tm => "Нет интернета · показан прогноз от " + tm,
     installMenu: "Если кнопки нет: в Chrome откройте меню ⋮ и выберите «Установить приложение» или «Добавить на главный экран».",
     howInstall: "📲 Как установить приложение",
+    selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
     d14note: "Чем дальше день, тем менее точен прогноз: после 7 дней это скорее общая тенденция.",
@@ -563,6 +574,7 @@ const STR = {
     offline: tm => "Internet puudub · näidatakse prognoosi kella " + tm + " seisuga",
     installMenu: "Kui nuppu pole: ava Chrome'is menüü ⋮ ja vali „Installi rakendus“ või „Lisa avaekraanile“.",
     howInstall: "📲 Kuidas rakendust paigaldada",
+    selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
     d14note: "Mida kaugem päev, seda ebatäpsem prognoos: pärast 7 päeva näitab see pigem üldist suunda.",
@@ -743,6 +755,7 @@ function render(d) {
   const info = renderWhere(d);
   renderAlerts(d, info);
   renderCharts(d.slots);
+  panel2h(null);
   renderTable(d.slots);
   renderDays(d);
   renderHourly(d);
@@ -953,6 +966,7 @@ function renderHourly(d) {
   hourChart($("hourPrecip"), { h, N, ni, frac, step, kind: "bar", vals: prs, height: 90 });
   const fut = temps.slice(ni);
   $("hourRange").textContent = fmtT(Math.min(...fut)) + " … " + fmtT(Math.max(...fut));
+  hourPanel(null);
   $("hourTotal").textContent = t("total", fmtNum(Math.round(prs.slice(ni).reduce((a, v) => a + v, 0) * 10) / 10));
 }
 function hourChart(el, o) {
@@ -1020,28 +1034,66 @@ function hourChart(el, o) {
   const move = ev => {
     const r = el.getBoundingClientRect();
     const i = Math.max(0, Math.min(o.N - 1, Math.floor((ev.clientX - r.left - m.l) / bw)));
-    hourHover(i, ch);
+    hourHover(i, ch, ev);
   };
   hit.addEventListener("pointermove", move);
   hit.addEventListener("pointerdown", move);
   hit.addEventListener("pointerleave", ev => { if (ev.pointerType === "mouse") hideHourHover(); });
 }
+// Панель под графиком: данные на выбранное время (по умолчанию — сейчас)
+function selPanel(id, o) {
+  const prob = o.prob != null && o.prob >= 0 ? " (" + o.prob + "%)" : "";
+  $(id).innerHTML =
+    '<div class="tm">' + (o.isNow ? '<small>' + esc(t("Now")) + "</small>" : "") + fmtTime(o.time) + "</div>" +
+    '<div class="l1">' + (o.icon || "") + " " + fmtT(o.temp) + (o.desc ? " · " + esc(o.desc) : "") + "</div>" +
+    '<div class="l2">' + (o.snow ? "❄ " + t("snowW") : "💧 " + t("precipW")) + " " + fmtNum(Math.round((o.precip || 0) * 10) / 10) + " " + t("mm") + prob +
+    " · 💨 " + t("gusts") + " " + Math.round(o.gust) + " " + t("ms") + "</div>" +
+    (o.isNow ? '<div class="hint">' + esc(t("selHint")) + "</div>" : "");
+}
+function hourPanel(i) {
+  const d = lastData, h = d.hourly;
+  if (i == null) {
+    // ничего не выбрано — последние фактические данные
+    const c = d.cur, [desc, icon] = wmo(c.weather_code);
+    selPanel("selHour", { isNow: true, time: Date.now() / 1000, icon, desc, temp: c.temperature_2m, precip: c.precipitation,
+      snow: SNOW_CODES.has(c.weather_code), gust: c.wind_gusts_10m });
+    return;
+  }
+  const [desc, icon] = wmo(h.weather_code[i]);
+  selPanel("selHour", { time: h.time[i], icon, desc, temp: h.temperature_2m[i], precip: h.precipitation[i],
+    prob: h.precipitation_probability ? h.precipitation_probability[i] : null, snow: SNOW_CODES.has(h.weather_code[i]), gust: h.wind_gusts_10m[i] });
+}
+function panel2h(i) {
+  const d = lastData;
+  if (i == null || i === 0) {
+    const c = d.cur, [desc, icon] = wmo(c.weather_code);
+    selPanel("sel2h", { isNow: true, time: Date.now() / 1000, icon, desc, temp: c.temperature_2m, precip: d.slots[0].precip,
+      snow: isSnow(d.slots[0].precip, d.slots[0].snow), gust: c.wind_gusts_10m });
+    return;
+  }
+  const s2 = d.slots[i];
+  selPanel("sel2h", { time: s2.t, temp: s2.temp, precip: s2.precip, snow: isSnow(s2.precip, s2.snow), gust: s2.gust });
+}
 function hideHourHover() {
   hourCharts.forEach(c => (c.el.querySelector(".hover").style.display = "none"));
   $("hourTip").style.opacity = 0;
+  if (lastData) hourPanel(null);
 }
 // касание вне графиков прячет подсказки
 document.addEventListener("pointerdown", ev => {
   if (ev.target.closest && ev.target.closest(".chart")) return;
   hideHover(); hideHourHover();
 });
-function hourHover(i, src) {
+function hourHover(i, src, ev) {
   const h = lastData.hourly;
   hourCharts.forEach(c => {
     const g = c.el.querySelector(".hover"); g.style.display = "";
     const l = g.querySelector(".hx"); l.setAttribute("x1", c.x(i)); l.setAttribute("x2", c.x(i));
     const p = g.querySelector(".hp"); if (p) { p.setAttribute("cx", c.x(i)); p.setAttribute("cy", c.y(c.vals[i])); }
   });
+  hourPanel(i);
+  // всплывающая подсказка — только для мыши; на телефоне данные в панели под графиком
+  if (!ev || ev.pointerType !== "mouse") { $("hourTip").style.opacity = 0; return; }
   const [desc, icon] = wmo(h.weather_code[i]);
   const prob = h.precipitation_probability ? h.precipitation_probability[i] : null;
   const tip = $("hourTip");
@@ -1183,6 +1235,8 @@ function showHover(i, src, ev) {
     const p = g.querySelector(".hp");
     if (p) { p.setAttribute("cx", xx); p.setAttribute("cy", c.y(c.vals[i])); }
   });
+  panel2h(i);
+  if (!ev || ev.pointerType !== "mouse") { $("tip").style.opacity = 0; return; }
   const tip = $("tip");
   const precipKind = isSnow(s.precip, s.snow) ? t("snowW") : t("precipW");
   tip.innerHTML = "<b>" + (i === 0 ? t("Now") : fmtTime(s.t)) + "</b><br>" +
@@ -1201,6 +1255,7 @@ function showHover(i, src, ev) {
 function hideHover() {
   charts.forEach(c => (c.el.querySelector(".hover").style.display = "none"));
   $("tip").style.opacity = 0;
+  if (lastData) panel2h(null);
 }
 function renderTable(slots) {
   $("table2h").innerHTML = "<table><thead><tr><th>" + t("thTime") + "</th><th>" + t("thTemp") + "</th><th>" + t("thPrecip") + "</th><th>" + t("thGust") + "</th></tr></thead><tbody>" +
