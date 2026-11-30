@@ -2,7 +2,7 @@
 // Страница: сначала сеть, без сети — сохранённая копия.
 // Прогноз и радар: сначала сеть, без сети — последний сохранённый ответ.
 // Leaflet с CDN: из кэша. Плитки карт не кэшируем (их слишком много).
-const VERSION = "wx-v6";
+const VERSION = "wx-v7";
 const SHELL = [
   "./",
   "./index.html",
@@ -36,7 +36,8 @@ async function stamp(res) {
 async function networkFirst(req, data) {
   const cache = await caches.open(VERSION);
   try {
-    const res = await fetch(req);
+    // страницу всегда сверяем с сервером, минуя HTTP-кэш браузера (GitHub Pages держит копию до 10 минут)
+    const res = await fetch(req, data ? undefined : { cache: "no-cache" });
     if (res.ok) cache.put(req, data ? await stamp(res.clone()) : res.clone());
     return res;
   } catch (err) {
