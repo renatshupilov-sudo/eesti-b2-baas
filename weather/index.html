@@ -150,6 +150,12 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .day ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .day li { margin: 3px 0; }
 @media (max-width: 760px) { .days { grid-template-columns: 1fr; } }
+.hdr-btns { display: flex; gap: 8px; align-items: center; }
+.langs { display: flex; }
+.langs button { padding: 8px 10px; font-weight: 600; font-size: 14px; }
+.langs button:first-child { border-radius: 10px 0 0 10px; }
+.langs button:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
+@media (max-width: 420px) { #refresh { font-size: 0; padding: 8px 12px; } #refresh::before { content: "↻"; font-size: 18px; } }
 footer { color: var(--text-2); font-size: 12px; padding: 8px 0 24px; }
 footer a { color: inherit; }
 
@@ -166,18 +172,23 @@ footer a { color: inherit; }
 <div class="wrap">
   <header>
     <div>
-      <h1>Погода · <span id="placeName">Нарва</span></h1>
-      <div class="sub" id="updated">Загрузка…</div>
+      <h1><span data-i="title">Погода</span> · <span id="placeName">Нарва</span></h1>
+      <div class="sub" id="updated" data-i="loading">Загрузка…</div>
     </div>
-    <button id="refresh" type="button" aria-label="Обновить">↻ Обновить</button>
+    <div class="hdr-btns">
+      <div class="langs" id="langs" role="group" aria-label="Keel / Язык">
+        <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="et" aria-pressed="false">ET</button>
+      </div>
+      <button id="refresh" type="button" data-i="refresh" data-i-aria="refreshAria" aria-label="Обновить">↻ Обновить</button>
+    </div>
   </header>
 
   <div class="place">
-    <button id="btnGps" type="button" aria-pressed="false">📍 Моё место</button>
+    <button id="btnGps" type="button" aria-pressed="false" data-i="gps">📍 Моё место</button>
     <button id="btnNarva" type="button" hidden>Нарва</button>
     <form id="searchForm" role="search">
-      <input type="search" id="q" placeholder="Другой город…" aria-label="Поиск города" autocomplete="off">
-      <button type="submit">Найти</button>
+      <input type="search" id="q" placeholder="Другой город…" aria-label="Поиск города" data-i-ph="searchPh" data-i-aria="searchAria" autocomplete="off">
+      <button type="submit" data-i="find">Найти</button>
     </form>
   </div>
   <div id="placeMsg" hidden aria-live="polite"></div>
@@ -185,7 +196,7 @@ footer a { color: inherit; }
   <div class="alerts" id="alerts" aria-live="polite"></div>
 
   <section class="card" aria-labelledby="h-now">
-    <h2 id="h-now">Сейчас</h2>
+    <h2 id="h-now" data-i="hNow">Сейчас</h2>
     <div class="now">
       <div class="now-temp" id="nowTemp">—</div>
       <div>
@@ -196,66 +207,60 @@ footer a { color: inherit; }
   </section>
 
   <section class="card" aria-labelledby="h-where">
-    <h2 id="h-where">Откуда идут осадки</h2>
+    <h2 id="h-where" data-i="hWhere">Откуда идут осадки</h2>
     <div class="where">
-      <svg class="compass" id="compass" viewBox="-100 -100 200 200" width="200" height="200" role="img" aria-label="Осадки вокруг выбранного места"></svg>
+      <svg class="compass" id="compass" viewBox="-100 -100 200 200" width="200" height="200" role="img" aria-label="Осадки вокруг выбранного места" data-i-aria="compassAria"></svg>
       <div>
         <p class="big" id="whereMain">—</p>
         <p id="whereSub" class="msg"></p>
         <div class="legend">
-          <span><i class="sw" style="background:var(--grid)"></i>сухо</span>
-          <span><i class="sw" style="background:#7fc4f5"></i>слабые</span>
-          <span><i class="sw" style="background:#257de0"></i>умеренные</span>
-          <span><i class="sw" style="background:#0e3d7e"></i>сильные</span>
-          <span><i class="sw" style="background:var(--snow)"></i>снег</span>
+          <span><i class="sw" style="background:var(--grid)"></i><span data-i="lgDry">сухо</span></span>
+          <span><i class="sw" style="background:#7fc4f5"></i><span data-i="lgLight">слабые</span></span>
+          <span><i class="sw" style="background:#257de0"></i><span data-i="lgMod">умеренные</span></span>
+          <span><i class="sw" style="background:#0e3d7e"></i><span data-i="lgHeavy">сильные</span></span>
+          <span><i class="sw" style="background:var(--snow)"></i><span data-i="lgSnow">снег</span></span>
         </div>
-        <p class="msg" style="margin-top:8px">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
+        <p class="msg" style="margin-top:8px" data-i="whereNote">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
       </div>
     </div>
   </section>
 
   <section class="card" aria-labelledby="h-2h">
-    <h2 id="h-2h">Ближайшие 2 часа</h2>
+    <h2 id="h-2h" data-i="h2h">Ближайшие 2 часа</h2>
     <p id="summary2h" style="margin:0 0 8px"></p>
-    <div class="chart-title"><span>Температура, °C</span><span id="tempDelta"></span></div>
+    <div class="chart-title"><span data-i="chTemp">Температура, °C</span><span id="tempDelta"></span></div>
     <div class="chart" id="tempChart"></div>
-    <div class="chart-title"><span>Осадки за 15 минут, мм</span><span id="precipTotal"></span></div>
+    <div class="chart-title"><span data-i="chPrecip">Осадки за 15 минут, мм</span><span id="precipTotal"></span></div>
     <div class="chart" id="precipChart"></div>
-    <div class="chart-title"><span>Порывы ветра, м/с</span><span id="gustMax"></span></div>
+    <div class="chart-title"><span data-i="chGust">Порывы ветра, м/с</span><span id="gustMax"></span></div>
     <div class="chart" id="gustChart"></div>
     <div class="tip" id="tip" role="presentation"></div>
     <details>
-      <summary>Таблица по 15 минутам</summary>
+      <summary data-i="table15">Таблица по 15 минутам</summary>
       <div id="table2h"></div>
     </details>
   </section>
 
   <section class="card" aria-labelledby="h-days">
-    <h2 id="h-days">Следующие 3 дня и советы</h2>
-    <div class="days" id="days"><p class="msg">Загрузка…</p></div>
+    <h2 id="h-days" data-i="hDays">Следующие 3 дня и советы</h2>
+    <div class="days" id="days"><p class="msg" data-i="loading">Загрузка…</p></div>
   </section>
 
   <section class="card" aria-labelledby="h-radar">
-    <h2 id="h-radar">Радар и прогноз осадков</h2>
-    <div class="maps" id="maps" role="group" aria-label="Вид карты"></div>
-    <div id="map" role="region" aria-label="Карта радара"></div>
+    <h2 id="h-radar" data-i="hRadar">Радар и прогноз осадков</h2>
+    <div class="maps" id="maps" role="group" aria-label="Вид карты" data-i-aria="mapsAria"></div>
+    <div id="map" role="region" aria-label="Карта радара" data-i-aria="mapAria"></div>
     <div class="radar-ctl">
       <button id="play" type="button" aria-label="Воспроизвести">▶</button>
-      <input type="range" id="frame" min="0" max="0" value="0" aria-label="Кадр радара">
+      <input type="range" id="frame" min="0" max="0" value="0" aria-label="Кадр радара" data-i-aria="frameAria">
       <span class="radar-time" id="frameTime">—</span>
-      <span class="tag" id="frameTag" hidden>прогноз</span>
+      <span class="tag" id="frameTag" hidden data-i="tagFc">прогноз</span>
     </div>
-    <div class="radar-scale"><span>слабые</span><span class="bar"></span><span>ливень</span></div>
-    <p class="msg" id="radarMsg" style="margin:8px 0 0">Загрузка радара…</p>
+    <div class="radar-scale"><span data-i="scaleLo">слабые</span><span class="bar"></span><span data-i="scaleHi">ливень</span></div>
+    <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
-  <footer>
-    Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз),
-    <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар),
-    карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim.
-    Официальные предупреждения: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">ilmateenistus.ee</a>.
-    Обновляется автоматически каждые 10 минут.
-  </footer>
+  <footer id="footer"></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -303,20 +308,225 @@ const WMO = {
 };
 
 const $ = id => document.getElementById(id);
-const nf1 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+const nf1 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 0 }); // в обоих языках десятичная запятая
 const fmtNum = v => nf1.format(v).replace("-", "−");
 const fmtT = v => (v > 0 ? "+" : "") + fmtNum(Math.round(v * 10) / 10) + "°";
 const fmtSigned = v => (v > 0 ? "+" : v < 0 ? "" : "±") + fmtNum(Math.round(v * 10) / 10);
 let timeFmt, dayFmt, dateFmt;
 function setTZ(tz) {
   try { new Intl.DateTimeFormat("ru-RU", { timeZone: tz }); TZ = tz; } catch (e) { TZ = "Europe/Tallinn"; }
-  timeFmt = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
-  dayFmt = new Intl.DateTimeFormat("ru-RU", { weekday: "long", timeZone: TZ });
-  dateFmt = new Intl.DateTimeFormat("ru-RU", { day: "numeric", month: "long", timeZone: TZ });
+  const loc = LOCALE[LANG];
+  timeFmt = new Intl.DateTimeFormat(loc, { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ });
+  dayFmt = new Intl.DateTimeFormat(loc, { weekday: "long", timeZone: TZ });
+  dateFmt = new Intl.DateTimeFormat(loc, { day: "numeric", month: "long", timeZone: TZ });
 }
-setTZ(TZ);
 const fmtTime = unix => timeFmt.format(new Date(unix * 1000));
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// ───────── Языки интерфейса: русский / эстонский ─────────
+let LANG = (() => {
+  const s = store.get("wx.lang");
+  if (s === "ru" || s === "et") return s;
+  return (navigator.language || "").toLowerCase().startsWith("et") ? "et" : "ru";
+})();
+const LOCALE = { ru: "ru-RU", et: "et-EE" };
+const STR = {
+  ru: {
+    title: "Погода", loading: "Загрузка…", refresh: "↻ Обновить", refreshAria: "Обновить",
+    gps: "📍 Моё место", searchPh: "Другой город…", searchAria: "Поиск города", find: "Найти",
+    hNow: "Сейчас", hWhere: "Откуда идут осадки", compassAria: "Осадки вокруг выбранного места",
+    lgDry: "сухо", lgLight: "слабые", lgMod: "умеренные", lgHeavy: "сильные", lgSnow: "снег",
+    whereNote: "Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.",
+    h2h: "Ближайшие 2 часа", chTemp: "Температура, °C", chPrecip: "Осадки за 15 минут, мм", chGust: "Порывы ветра, м/с",
+    table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Радар и прогноз осадков",
+    mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
+    tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
+    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
+    updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
+    loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
+    feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
+    pressure: hpa => "Давление <b>" + Math.round(hpa * 0.750062) + " мм рт. ст.</b>",
+    level: ["сухо", "слабые осадки", "умеренные осадки", "сильные осадки", "снег"], per15: " мм/15 мин",
+    nowFalling: k => "Сейчас идёт " + (k === "snow" ? "снег" : "дождь") + ".",
+    endsBy: t => " Закончится примерно к " + t + ".", noStop: " В ближайшие 2 часа не прекратится.",
+    startsAt: (k, t, from) => (k === "snow" ? "Снег" : "Дождь") + " начнётся около " + t + (from ? ", придёт " + from : "") + ".",
+    upwindMiss: d => "Осадки " + d.from + ", но сюда в ближайшие 2 часа, скорее всего, не дойдут.",
+    nearbyMiss: d => "Рядом есть осадки (" + d.from + "), но ветер несёт их мимо.",
+    noPrecip: "В ближайшие 2 часа осадков не ожидается.",
+    cloudsMove: (d, kmh) => "Облака движутся " + d.from + " " + d.to + ", около " + kmh + " км/ч",
+    eta: s => ". От края круга до города примерно " + s, h: "ч", min: "мин",
+    ringNA: " Данные по соседним районам временно недоступны.",
+    aThunder: ["Гроза", "В ближайшие часы возможна гроза. Держитесь подальше от открытых мест и деревьев."],
+    aStorm: g => ["Штормовой ветер", "Порывы до " + g + " м/с. Возможны поваленные деревья и обрывы проводов."],
+    aWind: g => ["Сильный ветер", "Порывы до " + g + " м/с."],
+    aFreezing: ["Ледяной дождь", "Гололёд на дорогах и тротуарах."],
+    aHeavy: v => ["Сильные осадки", "До " + v + " мм за 15 минут."],
+    aIce: ["Возможен гололёд", "Температура опускается ниже нуля при осадках."],
+    aCool: (d, t2) => ["Резкое похолодание", "За 2 часа на " + d + "°: до " + t2 + "."],
+    aWarm: (d, t2) => ["Резкое потепление", "За 2 часа на " + d + "°: до " + t2 + "."],
+    aOk: ["Без опасных явлений", "На ближайшие 2 часа штормов и резких перепадов не ожидается."],
+    trendFlat: "температура почти не изменится", trendDown: d => "похолодает на " + d + "°", trendUp: d => "потеплеет на " + d + "°",
+    summary: (t, tr, a, b) => "К " + t + " " + tr + " (" + a + " → " + b + ").",
+    per2h: "° за 2 ч", total: v => "всего " + v + " мм", max: v => "макс. " + v + " м/с",
+    now: "сейчас", Now: "Сейчас", snowW: "снег", precipW: "осадки",
+    thTime: "Время", thTemp: "Темп.", thPrecip: "Осадки", thGust: "Порывы", snowTag: " (снег)",
+    dayNames: ["Завтра", "Послезавтра"], noDaily: "Прогноз по дням недоступен.",
+    dSnow: v => "снег " + v + " см", dPrecip: v => "осадки " + v + " мм",
+    dWind: (d, g) => "ветер " + d.w + ", порывы до " + g + " м/с",
+    adv: {
+      frost: f => "🥶 Сильный мороз (ощущается до " + f + "). Тёплая зимняя куртка, шапка, варежки, шарф на лицо. Долго на улице не стойте.",
+      freezing: "🧥 Морозно. Зимняя куртка, шапка, перчатки, тёплая обувь.",
+      cold: "🧥 Холодно. Тёплая куртка, шапка и перчатки.",
+      cool: "🧥 Прохладно. Куртка, лучше непромокаемая.",
+      fresh: "🧥 Свежо. Лёгкая куртка или кофта.",
+      hot: "☀️ Жарко. Пейте больше воды, нужен головной убор.",
+      warm: "👕 Тепло, лёгкая одежда.",
+      thunder: "⛈️ Гроза. Не стойте под деревьями и на открытых местах.",
+      snowHeavy: v => "❄️ Снегопад (до " + v + " см). Заложите больше времени на дорогу.",
+      snowLight: "🌨️ Небольшой снег.",
+      rainHeavy: v => "🌧️ Сильный дождь (" + v + " мм). Нужны зонт и непромокаемая обувь.",
+      umbrella: p => "☂️ Возьмите зонт" + (p != null ? " (вероятность дождя " + p + "%)" : "") + ".",
+      freezingRain: "🧊 Ледяной дождь. На дорогах и тротуарах будет очень скользко.",
+      ice: "🧊 Температура переходит через 0°, утром и вечером возможен гололёд. Нужна обувь с нескользящей подошвой.",
+      storm: g => "🌪️ Штормовой ветер (порывы до " + g + " м/с). Уберите вещи с балкона, у моря опасно.",
+      wind: g => "💨 Сильный ветер, порывы до " + g + " м/с.",
+      colder: d => "📉 Заметно холоднее, чем накануне: на " + d + "°.",
+      warmer: d => "📈 Заметно теплее, чем накануне: на " + d + "°.",
+      walk: "🚶 Хорошая погода для прогулки.",
+    },
+    maps: { osm: "Обычная", light: "Светлая", dark: "Тёмная", sat: "Спутник", topo: "Рельеф" },
+    mapFail: "Карта не загрузилась.", radarNA: "Радар сейчас недоступен.", gridNA: "Прогноз на карте временно недоступен.",
+    radarNote: "Синие пятна радара показывают осадки за последние 2 часа. Дальше идёт прогноз модели на 2 часа вперёд: цветные клетки около 40 км.",
+    noData: "нет данных", nowSfx: " · сейчас", inMin: m => " · через " + m + " мин", arrowTitle: "Движение облаков",
+    narva: "Нарва", myPlace: "Моё место",
+    noGeo: "Браузер не поддерживает определение местоположения.", locating: "Определяю местоположение…",
+    geoDenied: "Доступ к геолокации запрещён. Разрешите его в настройках браузера для этого сайта.",
+    geoTimeout: "Не удалось определить место за отведённое время. Попробуйте ещё раз на улице или включите GPS.",
+    geoFail: "Не удалось определить местоположение.", searching: "Ищу…",
+    notFound: "Ничего не найдено. Попробуйте написать по-другому (например, Tallinn или Таллин).",
+    searchFail: m => "Поиск не удался (" + m + ").",
+  },
+  et: {
+    title: "Ilm", loading: "Laadimine…", refresh: "↻ Uuenda", refreshAria: "Uuenda",
+    gps: "📍 Minu asukoht", searchPh: "Muu linn…", searchAria: "Linna otsing", find: "Otsi",
+    hNow: "Praegu", hWhere: "Kust sademed tulevad", compassAria: "Sademed valitud koha ümber",
+    lgDry: "kuiv", lgLight: "nõrgad", lgMod: "mõõdukad", lgHeavy: "tugevad", lgSnow: "lumi",
+    whereNote: "Ringil olevad punktid näitavad, kas valitud kohast 40 km kaugusel praegu sajab. Keskel olev nool näitab, kuhu tuul umbes 1,5 km kõrgusel pilvi kannab.",
+    h2h: "Järgmised 2 tundi", chTemp: "Temperatuur, °C", chPrecip: "Sademed 15 minuti kohta, mm", chGust: "Tuulepuhangud, m/s",
+    table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Radar ja sademete prognoos",
+    mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
+    tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
+    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
+    updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
+    loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
+    feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
+    pressure: hpa => "Õhurõhk <b>" + Math.round(hpa) + " hPa</b>",
+    level: ["kuiv", "nõrgad sademed", "mõõdukad sademed", "tugevad sademed", "lumi"], per15: " mm/15 min",
+    nowFalling: k => "Praegu sajab " + (k === "snow" ? "lund" : "vihma") + ".",
+    endsBy: t => " Lakkab umbes kella " + t + "-ks.", noStop: " Järgmise 2 tunni jooksul ei lakka.",
+    startsAt: (k, t, from) => (k === "snow" ? "Lumesadu" : "Vihm") + " algab umbes kell " + t + (from ? ", tuleb " + from : "") + ".",
+    upwindMiss: d => "Sajab " + d.side + ", kuid järgmise 2 tunni jooksul siia tõenäoliselt ei jõua.",
+    nearbyMiss: d => "Lähedal sajab (" + d.side + "), kuid tuul kannab sademed mööda.",
+    noPrecip: "Järgmise 2 tunni jooksul sademeid ei oodata.",
+    cloudsMove: (d, kmh) => "Pilved liiguvad " + d.from + " " + d.to + ", umbes " + kmh + " km/h",
+    eta: s => ". Ringi servast linnani umbes " + s, h: "h", min: "min",
+    ringNA: " Ümbruskonna andmed pole ajutiselt saadaval.",
+    aThunder: ["Äike", "Lähitundidel on võimalik äike. Hoia eemale lagedatest kohtadest ja puudest."],
+    aStorm: g => ["Tormituul", "Puhangud kuni " + g + " m/s. Võivad murduda puud ja katkeda elektriliinid."],
+    aWind: g => ["Tugev tuul", "Puhangud kuni " + g + " m/s."],
+    aFreezing: ["Jäätuv vihm", "Teed ja kõnniteed on libedad."],
+    aHeavy: v => ["Tugevad sademed", "Kuni " + v + " mm 15 minutiga."],
+    aIce: ["Võimalik libedus", "Temperatuur langeb sademete ajal alla nulli."],
+    aCool: (d, t2) => ["Järsk jahenemine", "2 tunniga " + d + "° võrra, kuni " + t2 + "."],
+    aWarm: (d, t2) => ["Järsk soojenemine", "2 tunniga " + d + "° võrra, kuni " + t2 + "."],
+    aOk: ["Ohtlikke ilmanähtusi pole", "Järgmise 2 tunni jooksul tormi ega järske muutusi ei oodata."],
+    trendFlat: "temperatuur peaaegu ei muutu", trendDown: d => "läheb " + d + "° jahedamaks", trendUp: d => "läheb " + d + "° soojemaks",
+    summary: (t, tr, a, b) => "Kella " + t + "-ks " + tr + " (" + a + " → " + b + ").",
+    per2h: "° 2 tunniga", total: v => "kokku " + v + " mm", max: v => "max " + v + " m/s",
+    now: "praegu", Now: "Praegu", snowW: "lumi", precipW: "sademed",
+    thTime: "Aeg", thTemp: "Temp.", thPrecip: "Sademed", thGust: "Puhangud", snowTag: " (lumi)",
+    dayNames: ["Homme", "Ülehomme"], noDaily: "Päevade prognoos pole saadaval.",
+    dSnow: v => "lund " + v + " cm", dPrecip: v => "sademeid " + v + " mm",
+    dWind: (d, g) => d.w + ", puhangud kuni " + g + " m/s",
+    adv: {
+      frost: f => "🥶 Käre pakane (tundub kuni " + f + "). Soe talvejope, müts, labakindad, sall näo ette. Ära ole kaua õues.",
+      freezing: "🧥 Pakane. Talvejope, müts, kindad, soojad jalanõud.",
+      cold: "🧥 Külm. Soe jope, müts ja kindad.",
+      cool: "🧥 Jahe. Jope, soovitavalt veekindel.",
+      fresh: "🧥 Värske. Kerge jope või kampsun.",
+      hot: "☀️ Palav. Joo rohkem vett, kanna peakatet.",
+      warm: "👕 Soe, sobivad kerged riided.",
+      thunder: "⛈️ Äike. Ära seisa puude all ega lagedal.",
+      snowHeavy: v => "❄️ Lumesadu (kuni " + v + " cm). Arvesta teel olles lisaajaga.",
+      snowLight: "🌨️ Vähene lumesadu.",
+      rainHeavy: v => "🌧️ Tugev vihm (" + v + " mm). Vaja on vihmavarju ja veekindlaid jalanõusid.",
+      umbrella: p => "☂️ Võta vihmavari kaasa" + (p != null ? " (vihma tõenäosus " + p + "%)" : "") + ".",
+      freezingRain: "🧊 Jäätuv vihm. Teed ja kõnniteed on väga libedad.",
+      ice: "🧊 Temperatuur kõigub ümber 0°, hommikul ja õhtul võib olla libe. Kanna libisemiskindla tallaga jalanõusid.",
+      storm: g => "🌪️ Tormituul (puhangud kuni " + g + " m/s). Korista asjad rõdult, mere ääres on ohtlik.",
+      wind: g => "💨 Tugev tuul, puhangud kuni " + g + " m/s.",
+      colder: d => "📉 Märgatavalt külmem kui eelmisel päeval: " + d + "° võrra.",
+      warmer: d => "📈 Märgatavalt soojem kui eelmisel päeval: " + d + "° võrra.",
+      walk: "🚶 Hea ilm jalutamiseks.",
+    },
+    maps: { osm: "Tavaline", light: "Hele", dark: "Tume", sat: "Satelliit", topo: "Reljeef" },
+    mapFail: "Kaart ei laadinud.", radarNA: "Radar pole praegu saadaval.", gridNA: "Kaardi prognoos pole ajutiselt saadaval.",
+    radarNote: "Radari sinised laigud näitavad viimase 2 tunni sademeid. Edasi tuleb mudeli prognoos 2 tundi ette: värvilised ruudud on umbes 40 km.",
+    noData: "andmed puuduvad", nowSfx: " · praegu", inMin: m => " · " + m + " min pärast", arrowTitle: "Pilvede liikumine",
+    narva: "Narva", myPlace: "Minu asukoht",
+    noGeo: "Brauser ei toeta asukoha määramist.", locating: "Määran asukohta…",
+    geoDenied: "Asukoha kasutamine on keelatud. Luba see selle saidi jaoks brauseri seadetes.",
+    geoTimeout: "Asukohta ei õnnestunud õigeks ajaks määrata. Proovi uuesti õues või lülita GPS sisse.",
+    geoFail: "Asukohta ei õnnestunud määrata.", searching: "Otsin…",
+    notFound: "Midagi ei leitud. Proovi kirjutada teisiti (nt Tallinn).",
+    searchFail: m => "Otsing ebaõnnestus (" + m + ").",
+  },
+};
+const t = (k, ...a) => { const v = STR[LANG][k]; return typeof v === "function" ? v(...a) : v; };
+const adv = (k, ...a) => { const v = STR[LANG].adv[k]; return typeof v === "function" ? v(...a) : v; };
+
+// 8 направлений по-эстонски: s — сокращение, w — название ветра, from — «откуда», side — «где», to — «куда»
+const DIRS_ET = [
+  { s: "P",  w: "põhjatuul", from: "põhja poolt", side: "põhja pool", to: "lõunasse" },
+  { s: "KI", w: "kirdetuul", from: "kirde poolt", side: "kirde pool", to: "edelasse" },
+  { s: "I",  w: "idatuul",   from: "ida poolt",   side: "ida pool",   to: "läände" },
+  { s: "KA", w: "kagutuul",  from: "kagu poolt",  side: "kagu pool",  to: "loodesse" },
+  { s: "L",  w: "lõunatuul", from: "lõuna poolt", side: "lõuna pool", to: "põhja" },
+  { s: "ED", w: "edelatuul", from: "edela poolt", side: "edela pool", to: "kirdesse" },
+  { s: "LÄ", w: "läänetuul", from: "lääne poolt", side: "lääne pool", to: "itta" },
+  { s: "LO", w: "loodetuul", from: "loode poolt", side: "loode pool", to: "kagusse" },
+];
+const WMO_ET = {
+  0: "Selge", 1: "Peamiselt selge", 2: "Vahelduv pilvisus", 3: "Pilves", 45: "Udu", 48: "Härmatisega udu",
+  51: "Nõrk uduvihm", 53: "Uduvihm", 55: "Tugev uduvihm", 56: "Jäätuv uduvihm", 57: "Tugev jäätuv uduvihm",
+  61: "Nõrk vihm", 63: "Vihm", 65: "Tugev vihm", 66: "Jäätuv vihm", 67: "Tugev jäätuv vihm",
+  71: "Nõrk lumesadu", 73: "Lumesadu", 75: "Tugev lumesadu", 77: "Lumeterad",
+  80: "Nõrk hoovihm", 81: "Hoovihm", 82: "Tugev hoovihm", 85: "Lumehoog", 86: "Tugev lumehoog",
+  95: "Äike", 96: "Äike rahega", 99: "Tugev äike rahega",
+};
+// Направление в текущем языке
+const dirL = d => LANG === "et" ? { ...d, ...DIRS_ET[DIRS.findIndex(x => x.deg === d.deg)] } : { ...d, side: d.from };
+const wmo = code => { const r = WMO[code] || ["—", ""]; return [LANG === "et" ? (WMO_ET[code] || "—") : r[0], r[1]]; };
+
+function applyStatic() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll("[data-i]").forEach(el => (el.textContent = t(el.dataset.i)));
+  document.querySelectorAll("[data-i-ph]").forEach(el => (el.placeholder = t(el.dataset.iPh)));
+  document.querySelectorAll("[data-i-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.iAria)));
+  $("footer").innerHTML = t("footer");
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
+}
+function setLang(l) {
+  if (l === LANG) return;
+  LANG = l; store.set("wx.lang", l);
+  setTZ(TZ);
+  applyStatic();
+  renderPlaceName();
+  radar.relabel();
+  if (lastData) render(lastData);
+  if (!$("placeMsg").hidden) placeMsg("");
+}
+setTZ(TZ);
 
 function ringPoints(lat, lon, km) {
   const dLat = km / 111.2;
@@ -380,13 +590,12 @@ function intensity(mm15, snow) {
 const isSnow = (precip, snow) => snow > 0 && snow / 0.7 >= precip * 0.5;
 const LEVEL_COLOR = ["var(--grid)", "#7fc4f5", "#257de0", "#0e3d7e", "var(--snow)"];
 const LEVEL_HEX = ["transparent", "#7fc4f5", "#257de0", "#0e3d7e", "#6a4ce2"];
-const LEVEL_NAME = ["сухо", "слабые осадки", "умеренные осадки", "сильные осадки", "снег"];
 
 // ───────── Основная загрузка ─────────
-let lastData = null, loadSeq = 0;
+let lastData = null, loadSeq = 0, lastUpdated = 0;
 async function load() {
   const seq = ++loadSeq;
-  $("updated").textContent = "Обновление…";
+  $("updated").textContent = t("updating");
   try {
     const [c, ringRaw] = await Promise.all([getJSON(centerUrl()), getJSON(ringUrl()).catch(() => null)]);
     if (seq !== loadSeq) return;  // место сменили, пока шёл запрос
@@ -394,10 +603,11 @@ async function load() {
     const ring = Array.isArray(ringRaw) ? ringRaw : ringRaw ? [ringRaw] : null;
     lastData = analyse(c, ring);
     render(lastData);
-    $("updated").textContent = "Обновлено в " + fmtTime(Date.now() / 1000) + " · прогноз Open-Meteo";
+    lastUpdated = Date.now() / 1000;
+    $("updated").textContent = t("updatedAt", fmtTime(lastUpdated));
   } catch (e) {
     console.error(e);
-    $("updated").innerHTML = '<span class="err">Не удалось загрузить прогноз (' + esc(e.message) + "). Проверьте интернет и нажмите «Обновить».</span>";
+    $("updated").innerHTML = '<span class="err">' + esc(t("loadErr", e.message)) + "</span>";
   }
 }
 
@@ -442,20 +652,21 @@ function render(d) {
   renderTable(d.slots);
   renderDays(d);
   radar.setSteer(d.steer, d.ring);
+  if (lastUpdated) $("updated").textContent = t("updatedAt", fmtTime(lastUpdated));
 }
 
 function renderNow(d) {
   const c = d.cur;
-  const [desc, icon] = WMO[c.weather_code] || ["—", ""];
+  const [desc, icon] = wmo(c.weather_code);
   $("nowTemp").textContent = fmtT(c.temperature_2m);
   $("nowDesc").textContent = icon + " " + desc;
-  const wd = dirOf(c.wind_direction_10m);
+  const wd = dirL(dirOf(c.wind_direction_10m));
   $("nowFacts").innerHTML = [
-    "Ощущается <b>" + fmtT(c.apparent_temperature) + "</b>",
-    'Ветер <b>' + wd.w + ' <span class="wind-arrow" style="transform:rotate(' + (c.wind_direction_10m + 180) + 'deg)" aria-hidden="true">↑</span> ' + fmtNum(Math.round(c.wind_speed_10m)) + " м/с</b>, порывы <b>" + fmtNum(Math.round(c.wind_gusts_10m)) + " м/с</b>",
-    "Влажность <b>" + Math.round(c.relative_humidity_2m) + "%</b>",
-    "Облачность <b>" + Math.round(c.cloud_cover) + "%</b>",
-    "Давление <b>" + Math.round(c.pressure_msl * 0.750062) + " мм рт. ст.</b>",
+    t("feels") + " <b>" + fmtT(c.apparent_temperature) + "</b>",
+    (LANG === "et" ? "<b>" + wd.w.charAt(0).toUpperCase() + wd.w.slice(1) : t("wind") + " <b>" + wd.w) + ' <span class="wind-arrow" style="transform:rotate(' + (c.wind_direction_10m + 180) + 'deg)" aria-hidden="true">↑</span> ' + fmtNum(Math.round(c.wind_speed_10m)) + " " + t("ms") + "</b>, " + t("gusts") + " <b>" + fmtNum(Math.round(c.wind_gusts_10m)) + " " + t("ms") + "</b>",
+    t("humidity") + " <b>" + Math.round(c.relative_humidity_2m) + "%</b>",
+    t("clouds") + " <b>" + Math.round(c.cloud_cover) + "%</b>",
+    t("pressure", c.pressure_msl),
   ].map(s => "<span>" + s + "</span>").join("");
 }
 
@@ -476,10 +687,10 @@ function renderWhere(d) {
       const r = p.deg * Math.PI / 180;
       const x = R * Math.sin(r), y = -R * Math.cos(r);
       html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="' + LEVEL_COLOR[p.level] +
-        '" stroke="var(--surface)" stroke-width="2"><title>' + p.s + ": " + LEVEL_NAME[p.level] +
-        (p.now >= 0.05 ? " (" + fmtNum(p.now) + " мм/15 мин)" : "") + "</title></circle>";
+        '" stroke="var(--surface)" stroke-width="2"><title>' + dirL(p).s + ": " + t("level")[p.level] +
+        (p.now >= 0.05 ? " (" + fmtNum(p.now) + t("per15") + ")" : "") + "</title></circle>";
       const lx = (R + 22) * Math.sin(r), ly = -(R + 22) * Math.cos(r) + 4;
-      html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">' + p.s + "</text>";
+      html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">' + dirL(p).s + "</text>";
     });
   }
   svg.innerHTML = html;
@@ -502,33 +713,32 @@ function renderWhere(d) {
       source = { ...source, upwind: upwind.length > 0 };
     }
   }
-  const kind = (x) => (x && isSnow(x.precip, x.snow) ? "снег" : "дождь");
+  const kind = (x) => (x && isSnow(x.precip, x.snow) ? "snow" : "rain");
+  const src = source ? dirL(source) : null;
   let main, sub = "";
   if (wetNow) {
     let last = 0;
     s.forEach((x, i) => { if (x.precip >= 0.05) last = i; });
-    main = "Сейчас идёт " + kind(s[0]) + ".";
-    if (last < s.length - 1) main += " Закончится примерно к " + fmtTime(s[last + 1].t) + ".";
-    else main += " В ближайшие 2 часа не прекратится.";
+    main = t("nowFalling", kind(s[0]));
+    main += last < s.length - 1 ? t("endsBy", fmtTime(s[last + 1].t)) : t("noStop");
   } else if (firstWet > 0) {
-    main = (kind(s[firstWet]) === "снег" ? "Снег" : "Дождь") + " начнётся около " + fmtTime(s[firstWet].t) +
-      (source && source.upwind ? ", придёт " + source.from : "") + ".";
+    main = t("startsAt", kind(s[firstWet]), fmtTime(s[firstWet].t), source && source.upwind ? src.from : null);
   } else if (source && source.upwind) {
-    main = "Осадки " + source.from + ", но сюда в ближайшие 2 часа, скорее всего, не дойдут.";
+    main = t("upwindMiss", src);
   } else if (source) {
-    main = "Рядом есть осадки (" + source.from + "), но ветер несёт их мимо.";
+    main = t("nearbyMiss", src);
   } else {
-    main = "В ближайшие 2 часа осадков не ожидается.";
+    main = t("noPrecip");
   }
   if (steerFrom != null) {
-    sub = "Облака движутся " + dirOf(steerFrom).from + " " + dirOf(steerFrom).to + ", около " + Math.round(speedKmh) + " км/ч";
+    sub = t("cloudsMove", dirL(dirOf(steerFrom)), Math.round(speedKmh));
     if (source && source.upwind && !wetNow && speedKmh > 5) {
       const eta = Math.round(RING_KM / speedKmh * 60);
-      sub += ". От края круга до города примерно " + (eta >= 60 ? fmtNum(Math.round(eta / 6) / 10) + " ч" : eta + " мин");
+      sub += t("eta", eta >= 60 ? fmtNum(Math.round(eta / 6) / 10) + " " + t("h") : eta + " " + t("min"));
     }
     sub += ".";
   }
-  if (!ring) sub += " Данные по соседним районам временно недоступны.";
+  if (!ring) sub += t("ringNA");
   $("whereMain").textContent = main;
   $("whereSub").textContent = sub;
   return { wetNow, firstWet, source, kind };
@@ -544,29 +754,29 @@ function renderAlerts(d, info) {
   const thunder = d.codes2h.some(c => c >= 95);
   const freezing = d.codes2h.some(c => c === 56 || c === 57 || c === 66 || c === 67);
 
-  if (thunder) out.push(["serious", "⛈️", "Гроза", "В ближайшие часы возможна гроза. Держитесь подальше от открытых мест и деревьев."]);
-  if (gustMax >= 20) out.push(["serious", "🌪️", "Штормовой ветер", "Порывы до " + Math.round(gustMax) + " м/с. Возможны поваленные деревья и обрывы проводов."]);
-  else if (gustMax >= 15) out.push(["warn", "💨", "Сильный ветер", "Порывы до " + Math.round(gustMax) + " м/с."]);
-  if (freezing) out.push(["serious", "🧊", "Ледяной дождь", "Гололёд на дорогах и тротуарах."]);
-  if (pMax >= 2) out.push(["warn", "🌧️", "Сильные осадки", "До " + fmtNum(pMax) + " мм за 15 минут."]);
+  const A = (cls, ic, pair) => out.push([cls, ic, pair[0], pair[1]]);
+  const absD = fmtNum(Math.abs(Math.round(delta * 10) / 10));
+  if (thunder) A("serious", "⛈️", t("aThunder"));
+  if (gustMax >= 20) A("serious", "🌪️", t("aStorm", Math.round(gustMax)));
+  else if (gustMax >= 15) A("warn", "💨", t("aWind", Math.round(gustMax)));
+  if (freezing) A("serious", "🧊", t("aFreezing"));
+  if (pMax >= 2) A("warn", "🌧️", t("aHeavy", fmtNum(pMax)));
   const crossDown = Math.max(...temps, t0) > 0.5 && t2 <= 0 && pMax > 0;
-  if (crossDown) out.push(["warn", "🧊", "Возможен гололёд", "Температура опускается ниже нуля при осадках."]);
-  if (delta <= -3) out.push(["info", "📉", "Резкое похолодание", "За 2 часа на " + fmtNum(Math.abs(Math.round(delta * 10) / 10)) + "°: до " + fmtT(t2) + "."]);
-  else if (delta >= 3) out.push(["info", "📈", "Резкое потепление", "За 2 часа на " + fmtNum(Math.round(delta * 10) / 10) + "°: до " + fmtT(t2) + "."]);
-  if (!out.length) out.push(["ok", "✅", "Без опасных явлений", "На ближайшие 2 часа штормов и резких перепадов не ожидается."]);
+  if (crossDown) A("warn", "🧊", t("aIce"));
+  if (delta <= -3) A("info", "📉", t("aCool", absD, fmtT(t2)));
+  else if (delta >= 3) A("info", "📈", t("aWarm", absD, fmtT(t2)));
+  if (!out.length) A("ok", "✅", t("aOk"));
 
   $("alerts").innerHTML = out.map(([cls, ic, title, text]) =>
     '<div class="alert ' + cls + '"><span class="ic" aria-hidden="true">' + ic + "</span><div><b>" + esc(title) + "</b>" + esc(text) + "</div></div>").join("");
 
   // Сводка для блока «2 часа»
-  const trend = Math.abs(delta) < 0.5 ? "температура почти не изменится" :
-    delta < 0 ? "похолодает на " + fmtNum(Math.abs(Math.round(delta * 10) / 10)) + "°" :
-    "потеплеет на " + fmtNum(Math.round(delta * 10) / 10) + "°";
-  $("summary2h").textContent = "К " + fmtTime(s[s.length - 1].t) + " " + trend + " (" + fmtT(t0) + " → " + fmtT(t2) + ").";
-  $("tempDelta").textContent = (delta < -0.4 ? "↓ " : delta > 0.4 ? "↑ " : "→ ") + fmtSigned(delta) + "° за 2 ч";
+  const trend = Math.abs(delta) < 0.5 ? t("trendFlat") : delta < 0 ? t("trendDown", absD) : t("trendUp", absD);
+  $("summary2h").textContent = t("summary", fmtTime(s[s.length - 1].t), trend, fmtT(t0), fmtT(t2));
+  $("tempDelta").textContent = (delta < -0.4 ? "↓ " : delta > 0.4 ? "↑ " : "→ ") + fmtSigned(delta) + t("per2h");
   const total = s.slice(1).reduce((a, x) => a + x.precip, 0);
-  $("precipTotal").textContent = "всего " + fmtNum(Math.round(total * 10) / 10) + " мм";
-  $("gustMax").textContent = "макс. " + Math.round(gustMax) + " м/с";
+  $("precipTotal").textContent = t("total", fmtNum(Math.round(total * 10) / 10));
+  $("gustMax").textContent = t("max", Math.round(gustMax));
 }
 
 // ───────── 3 дня: прогноз и советы ─────────
@@ -579,45 +789,45 @@ function adviceFor(d, i, prevMax) {
   const a = [];
   // одежда по температуре (с учётом «ощущается»)
   const t = Math.min(tmax, feel + 3);
-  if (feel <= -20) a.push("🥶 Сильный мороз (ощущается до " + fmtT(feel) + "). Тёплая зимняя куртка, шапка, варежки, шарф на лицо. Долго на улице не стойте.");
-  else if (tmax <= -5) a.push("🧥 Морозно. Зимняя куртка, шапка, перчатки, тёплая обувь.");
-  else if (tmax <= 3) a.push("🧥 Холодно. Тёплая куртка, шапка и перчатки.");
-  else if (t <= 10) a.push("🧥 Прохладно. Куртка, лучше непромокаемая.");
-  else if (t <= 17) a.push("🧥 Свежо. Лёгкая куртка или кофта.");
-  else if (tmax >= 27) a.push("☀️ Жарко. Пейте больше воды, нужен головной убор.");
-  else a.push("👕 Тепло, лёгкая одежда.");
+  if (feel <= -20) a.push(adv("frost", fmtT(feel)));
+  else if (tmax <= -5) a.push(adv("freezing"));
+  else if (tmax <= 3) a.push(adv("cold"));
+  else if (t <= 10) a.push(adv("cool"));
+  else if (t <= 17) a.push(adv("fresh"));
+  else if (tmax >= 27) a.push(adv("hot"));
+  else a.push(adv("warm"));
   // осадки
-  if (code >= 95) a.push("⛈️ Гроза. Не стойте под деревьями и на открытых местах.");
-  if (sn >= 5) a.push("❄️ Снегопад (до " + Math.round(sn) + " см). Заложите больше времени на дорогу.");
-  else if (sn >= 1) a.push("🌨️ Небольшой снег.");
-  if (sn < 1 && pr >= 10) a.push("🌧️ Сильный дождь (" + Math.round(pr) + " мм). Нужны зонт и непромокаемая обувь.");
-  else if (sn < 1 && (pr >= 1 || (prob != null && prob >= 60))) a.push("☂️ Возьмите зонт" + (prob != null ? " (вероятность дождя " + prob + "%)" : "") + ".");
-  if (code === 56 || code === 57 || code === 66 || code === 67) a.push("🧊 Ледяной дождь. На дорогах и тротуарах будет очень скользко.");
-  else if (tmin < 0 && tmax > 0 && (pr > 0.5 || sn > 0)) a.push("🧊 Температура переходит через 0°, утром и вечером возможен гололёд. Нужна обувь с нескользящей подошвой.");
+  if (code >= 95) a.push(adv("thunder"));
+  if (sn >= 5) a.push(adv("snowHeavy", Math.round(sn)));
+  else if (sn >= 1) a.push(adv("snowLight"));
+  if (sn < 1 && pr >= 10) a.push(adv("rainHeavy", Math.round(pr)));
+  else if (sn < 1 && (pr >= 1 || (prob != null && prob >= 60))) a.push(adv("umbrella", prob));
+  if (code === 56 || code === 57 || code === 66 || code === 67) a.push(adv("freezingRain"));
+  else if (tmin < 0 && tmax > 0 && (pr > 0.5 || sn > 0)) a.push(adv("ice"));
   // ветер
-  if (gust >= 20) a.push("🌪️ Штормовой ветер (порывы до " + Math.round(gust) + " м/с). Уберите вещи с балкона, у моря опасно.");
-  else if (gust >= 15) a.push("💨 Сильный ветер, порывы до " + Math.round(gust) + " м/с.");
+  if (gust >= 20) a.push(adv("storm", Math.round(gust)));
+  else if (gust >= 15) a.push(adv("wind", Math.round(gust)));
   // перепад
   if (prevMax != null && Math.abs(tmax - prevMax) >= 5)
-    a.push((tmax < prevMax ? "📉 Заметно холоднее" : "📈 Заметно теплее") + ", чем накануне: на " + Math.round(Math.abs(tmax - prevMax)) + "°.");
-  if (a.length === 1 && code <= 2 && gust < 12) a.push("🚶 Хорошая погода для прогулки.");
+    a.push(adv(tmax < prevMax ? "colder" : "warmer", Math.round(Math.abs(tmax - prevMax))));
+  if (a.length === 1 && code <= 2 && gust < 12) a.push(adv("walk"));
   return a;
 }
 function renderDays(d) {
   const dd = d.daily;
-  if (!dd || !dd.time || dd.time.length < 2) { $("days").innerHTML = '<p class="msg">Прогноз по дням недоступен.</p>'; return; }
-  const names = ["Завтра", "Послезавтра"];
+  if (!dd || !dd.time || dd.time.length < 2) { $("days").innerHTML = '<p class="msg">' + esc(t("noDaily")) + "</p>"; return; }
+  const names = t("dayNames");
   let html = "";
   for (let i = 1; i < Math.min(4, dd.time.length); i++) {
     const dt = new Date((dd.time[i] + 12 * 3600) * 1000); // полдень, чтобы не съехать на другой день
     const title = names[i - 1] || dayFmt.format(dt).replace(/^./, c => c.toUpperCase());
-    const [desc, icon] = WMO[dd.weather_code[i]] || ["—", ""];
+    const [desc, icon] = wmo(dd.weather_code[i]);
     const pr = dd.precipitation_sum[i] || 0, sn = dd.snowfall_sum[i] || 0;
     const prob = dd.precipitation_probability_max ? dd.precipitation_probability_max[i] : null;
     const facts = [
       desc,
-      (sn >= 0.5 ? "снег " + fmtNum(Math.round(sn * 10) / 10) + " см" : "осадки " + fmtNum(Math.round(pr * 10) / 10) + " мм") + (prob != null ? " (" + prob + "%)" : ""),
-      "ветер " + dirOf(dd.wind_direction_10m_dominant[i]).w + ", порывы до " + Math.round(dd.wind_gusts_10m_max[i]) + " м/с",
+      (sn >= 0.5 ? t("dSnow", fmtNum(Math.round(sn * 10) / 10)) : t("dPrecip", fmtNum(Math.round(pr * 10) / 10))) + (prob != null ? " (" + prob + "%)" : ""),
+      t("dWind", dirL(dirOf(dd.wind_direction_10m_dominant[i])), Math.round(dd.wind_gusts_10m_max[i])),
     ];
     html += '<article class="day"><div class="day-h"><b>' + esc(title) + '</b><span class="msg">' + esc(dateFmt.format(dt)) + "</span></div>" +
       '<div class="day-ic" aria-hidden="true">' + icon + "</div>" +
@@ -670,7 +880,7 @@ function drawChart(el, slots, o) {
     g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)" stroke-width="1" stroke-dasharray="4 3"/>';
   }
   slots.forEach((s, i) => {
-    if (i % 2 === 0) g += '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + (i === 0 ? "сейчас" : fmtTime(s.t)) + "</text>";
+    if (i % 2 === 0) g += '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + (i === 0 ? t("now") : fmtTime(s.t)) + "</text>";
   });
   if (o.kind === "line") {
     const d = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
@@ -719,11 +929,11 @@ function showHover(i, src, ev) {
     if (p) { p.setAttribute("cx", xx); p.setAttribute("cy", c.y(c.vals[i])); }
   });
   const tip = $("tip");
-  const precipKind = isSnow(s.precip, s.snow) ? "снег" : "осадки";
-  tip.innerHTML = "<b>" + (i === 0 ? "Сейчас" : fmtTime(s.t)) + "</b><br>" +
+  const precipKind = isSnow(s.precip, s.snow) ? t("snowW") : t("precipW");
+  tip.innerHTML = "<b>" + (i === 0 ? t("Now") : fmtTime(s.t)) + "</b><br>" +
     '<span style="color:var(--temp)">●</span> ' + fmtT(s.temp) + "<br>" +
-    '<span style="color:var(--rain)">■</span> ' + precipKind + " " + fmtNum(Math.round(s.precip * 10) / 10) + " мм<br>" +
-    "порывы " + Math.round(s.gust) + " м/с";
+    '<span style="color:var(--rain)">■</span> ' + precipKind + " " + fmtNum(Math.round(s.precip * 10) / 10) + " " + t("mm") + "<br>" +
+    t("gusts") + " " + Math.round(s.gust) + " " + t("ms");
   const card = $("tip").parentElement.getBoundingClientRect();
   const r = src.el.getBoundingClientRect();
   let left = r.left - card.left + src.x(i) + 12;
@@ -738,9 +948,9 @@ function hideHover() {
   $("tip").style.opacity = 0;
 }
 function renderTable(slots) {
-  $("table2h").innerHTML = "<table><thead><tr><th>Время</th><th>Темп.</th><th>Осадки</th><th>Порывы</th></tr></thead><tbody>" +
-    slots.map((s, i) => "<tr><td>" + (i === 0 ? "сейчас" : fmtTime(s.t)) + "</td><td>" + fmtT(s.temp) + "</td><td>" +
-      fmtNum(Math.round(s.precip * 10) / 10) + " мм" + (isSnow(s.precip, s.snow) ? " (снег)" : "") + "</td><td>" + Math.round(s.gust) + " м/с</td></tr>").join("") +
+  $("table2h").innerHTML = "<table><thead><tr><th>" + t("thTime") + "</th><th>" + t("thTemp") + "</th><th>" + t("thPrecip") + "</th><th>" + t("thGust") + "</th></tr></thead><tbody>" +
+    slots.map((s, i) => "<tr><td>" + (i === 0 ? t("now") : fmtTime(s.t)) + "</td><td>" + fmtT(s.temp) + "</td><td>" +
+      fmtNum(Math.round(s.precip * 10) / 10) + " " + t("mm") + (isSnow(s.precip, s.snow) ? t("snowTag") : "") + "</td><td>" + Math.round(s.gust) + " " + t("ms") + "</td></tr>").join("") +
     "</tbody></table>";
 }
 
@@ -753,7 +963,7 @@ const BASEMAPS = {
   dark: { name: "Тёмная", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", opt: { subdomains: "abcd", maxZoom: 18,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>' } },
   sat: { name: "Спутник", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", opt: { maxZoom: 18,
-    attribution: "Снимки © Esri, Maxar, Earthstar Geographics" } },
+    attribution: "Imagery © Esri, Maxar, Earthstar Geographics" } },
   topo: { name: "Рельеф", url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", opt: { subdomains: "abc", maxZoom: 17,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://opentopomap.org">OpenTopoMap</a>' } },
 };
@@ -766,15 +976,14 @@ const radar = (() => {
   let radarFrames = [], radarLayers = [], host = "";
   let grid = null, gridCells = [], gridLayer = null, gridAt = 0;
   let timeline = [], pos = 0, nowPos = 0, timer = null;
-  let steerLayer = null, cityMarker = null, ringCircle = null;
+  let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
 
   function init() {
-    if (!window.L) { $("radarMsg").innerHTML = '<span class="err">Карта не загрузилась.</span>'; return; }
+    if (!window.L) { $("radarMsg").innerHTML = '<span class="err">' + esc(t("mapFail")) + "</span>"; return; }
     map = L.map("map", { zoomControl: true, attributionControl: true }).setView([PLACE.lat, PLACE.lon], 7);
     baseKey = store.get("wx.map") || "osm";
     if (!BASEMAPS[baseKey]) baseKey = "osm";
-    $("maps").innerHTML = Object.entries(BASEMAPS).map(([k, b]) =>
-      '<button type="button" data-k="' + k + '" aria-pressed="' + (k === baseKey) + '">' + b.name + "</button>").join("");
+    mapButtons();
     $("maps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBase(b.dataset.k); });
     setBase(baseKey);
     gridLayer = L.layerGroup().addTo(map);
@@ -784,6 +993,19 @@ const radar = (() => {
     $("play").addEventListener("click", toggle);
     $("frame").addEventListener("input", e => { stop(); show(+e.target.value); });
     reload();
+  }
+  function mapButtons() {
+    $("maps").innerHTML = Object.keys(BASEMAPS).map(k =>
+      '<button type="button" data-k="' + k + '" aria-pressed="' + (k === baseKey) + '">' + esc(STR[LANG].maps[k]) + "</button>").join("");
+  }
+  // перевести подписи карты после смены языка
+  function relabel() {
+    if (!map) return;
+    mapButtons();
+    cityLabel(lastLabelDir);
+    radarMsg();
+    if (timeline.length) show(pos); else $("frameTime").textContent = t("noData");
+    $("play").setAttribute("aria-label", timer ? t("pause") : t("play"));
   }
   function setBase(k) {
     baseKey = k; store.set("wx.map", k);
@@ -863,15 +1085,18 @@ const radar = (() => {
         if (times[k] > lastRadar) timeline.push({ kind: "fc", time: times[k], k });
     }
     $("frame").max = Math.max(0, timeline.length - 1);
-    const msgs = [];
-    if (!radarFrames.length) msgs.push('<span class="err">Радар сейчас недоступен.</span>');
-    if (!grid) msgs.push('<span class="err">Прогноз на карте временно недоступен.</span>');
-    msgs.push("Синие пятна радара показывают осадки за последние 2 часа. Дальше идёт прогноз модели на 2 часа вперёд: цветные клетки около 40 км.");
-    $("radarMsg").innerHTML = msgs.join(" ");
+    radarMsg();
     if (timeline.length) show(nowPos);
-    else $("frameTime").textContent = "нет данных";
+    else $("frameTime").textContent = t("noData");
   }
 
+  function radarMsg() {
+    const msgs = [];
+    if (!radarFrames.length) msgs.push('<span class="err">' + esc(t("radarNA")) + "</span>");
+    if (!grid) msgs.push('<span class="err">' + esc(t("gridNA")) + "</span>");
+    msgs.push(esc(t("radarNote")));
+    $("radarMsg").innerHTML = msgs.join(" ");
+  }
   function paintGrid(k) {
     grid.data.forEach((m, n) => {
       const pr = (m.precipitation[k] || 0), sn = (m.snowfall && m.snowfall[k]) || 0;
@@ -888,23 +1113,24 @@ const radar = (() => {
     else gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
     $("frame").value = pos;
     const mins = Math.round((f.time - Date.now() / 1000) / 60);
-    $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? " · сейчас" : f.kind === "fc" && mins > 0 ? " · через " + mins + " мин" : "");
+    $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : f.kind === "fc" && mins > 0 ? t("inMin", mins) : "");
     $("frameTag").hidden = f.kind !== "fc";
   }
   function toggle() { timer ? stop() : play(); }
   function play() {
     if (!timeline.length) return;
-    $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Пауза");
+    $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", t("pause"));
     timer = setInterval(() => show(pos + 1), 700);
   }
   function stop() {
     clearInterval(timer); timer = null;
-    $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Воспроизвести");
+    $("play").textContent = "▶"; $("play").setAttribute("aria-label", t("play"));
   }
   function cityLabel(dir) {
+    lastLabelDir = dir;
     cityMarker.unbindTooltip();
     const off = { right: [8, 0], left: [-8, 0], top: [0, -8], bottom: [0, 8] }[dir];
-    cityMarker.bindTooltip(PLACE.name, { permanent: true, direction: dir, offset: off });
+    cityMarker.bindTooltip(placeLabel(), { permanent: true, direction: dir, offset: off });
   }
   function setSteer(steer, ring) {
     if (!map) return;
@@ -912,7 +1138,7 @@ const radar = (() => {
     steerLayer = L.layerGroup().addTo(map);
     if (ring) ring.forEach(p => {
       if (p.level) L.circleMarker([p.lat, p.lon], { radius: 6, weight: 2, color: "#fff", fillColor: LEVEL_HEX[p.level], fillOpacity: 1 })
-        .bindTooltip(p.s + ": " + LEVEL_NAME[p.level]).addTo(steerLayer);
+        .bindTooltip(dirL(p).s + ": " + t("level")[p.level]).addTo(steerLayer);
     });
     if (steer && steer.dir != null) {
       const to = (steer.dir + 180) % 360;
@@ -921,12 +1147,12 @@ const radar = (() => {
       L.marker([PLACE.lat, PLACE.lon], {
         interactive: false,
         icon: L.divIcon({ className: "", iconSize: [60, 60], iconAnchor: [30, 30],
-          html: '<div class="move-arrow" title="Движение облаков" style="transform:rotate(' + to + 'deg)"><svg width="60" height="60" viewBox="-30 -30 60 60">' +
+          html: '<div class="move-arrow" title="' + esc(t("arrowTitle")) + '" style="transform:rotate(' + to + 'deg)"><svg width="60" height="60" viewBox="-30 -30 60 60">' +
             '<line x1="0" y1="-6" x2="0" y2="-20" stroke="#191919" stroke-width="3" stroke-linecap="round"/><path d="M0,-29 L-7,-18 L7,-18 Z" fill="#191919"/></svg></div>' }),
       }).addTo(steerLayer);
     }
   }
-  return { init, reload, recenter, setSteer };
+  return { init, reload, recenter, setSteer, relabel };
 })();
 
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
@@ -940,47 +1166,53 @@ function applyPlace(p) {
   load();
   radar.recenter();
 }
+// Название места на текущем языке (Нарва / Narva, «Моё место» / «Minu asukoht»)
+const isNarva = () => PLACE.lat === NARVA.lat && PLACE.lon === NARVA.lon;
+function placeLabel() {
+  if (isNarva()) return t("narva");
+  if (PLACE.gps) return PLACE.city ? PLACE.city + " (GPS)" : (PLACE.name && !/^(GPS|Моё место)$/.test(PLACE.name) ? PLACE.name : t("myPlace"));
+  return PLACE.name;
+}
 function renderPlaceName() {
-  $("placeName").textContent = PLACE.name;
-  document.title = "Погода " + PLACE.name;
-  $("btnNarva").hidden = PLACE.lat === NARVA.lat && PLACE.lon === NARVA.lon;
+  $("placeName").textContent = placeLabel();
+  $("btnNarva").textContent = t("narva");
+  document.title = t("title") + " " + placeLabel();
+  $("btnNarva").hidden = isNarva();
   $("btnGps").setAttribute("aria-pressed", !!PLACE.gps);
 }
 function placeMsg(html) { $("placeMsg").innerHTML = html; $("placeMsg").hidden = !html; }
 
 async function reverseName(lat, lon) {
   try {
-    const p = new URLSearchParams({ format: "jsonv2", lat, lon, zoom: "12", "accept-language": "ru" });
+    const p = new URLSearchParams({ format: "jsonv2", lat, lon, zoom: "12", "accept-language": LANG });
     const j = await getJSON("https://nominatim.openstreetmap.org/reverse?" + p);
     const a = j.address || {};
     return a.city || a.town || a.village || a.hamlet || a.suburb || a.municipality || a.county || null;
   } catch (e) { return null; }
 }
 function useGps() {
-  if (!navigator.geolocation) { placeMsg('<span class="err">Браузер не поддерживает определение местоположения.</span>'); return; }
-  placeMsg("Определяю местоположение…");
+  if (!navigator.geolocation) { placeMsg('<span class="err">' + esc(t("noGeo")) + "</span>"); return; }
+  placeMsg(esc(t("locating")));
   navigator.geolocation.getCurrentPosition(async pos => {
     const lat = +pos.coords.latitude.toFixed(4), lon = +pos.coords.longitude.toFixed(4);
     placeMsg("");
-    applyPlace({ name: "Моё место", lat, lon, gps: true });
+    applyPlace({ name: "GPS", lat, lon, gps: true });
     const nm = await reverseName(lat, lon);
-    if (nm && PLACE.gps && PLACE.lat === lat) { PLACE.name = nm + " (GPS)"; savePlace(PLACE); renderPlaceName(); radar.recenter(); }
+    if (nm && PLACE.gps && PLACE.lat === lat) { PLACE.city = nm; PLACE.name = nm; savePlace(PLACE); renderPlaceName(); radar.relabel(); }
   }, err => {
-    const why = err.code === 1 ? "Доступ к геолокации запрещён. Разрешите его в настройках браузера для этого сайта."
-      : err.code === 3 ? "Не удалось определить место за отведённое время. Попробуйте ещё раз на улице или включите GPS."
-      : "Не удалось определить местоположение.";
-    placeMsg('<span class="err">' + why + "</span>");
+    const why = t(err.code === 1 ? "geoDenied" : err.code === 3 ? "geoTimeout" : "geoFail");
+    placeMsg('<span class="err">' + esc(why) + "</span>");
   }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5 * 60 * 1000 });
 }
 async function searchPlace(q) {
   q = q.trim();
   if (q.length < 2) return;
-  placeMsg("Ищу…");
+  placeMsg(esc(t("searching")));
   try {
-    const p = new URLSearchParams({ name: q, count: "6", language: "ru", format: "json" });
+    const p = new URLSearchParams({ name: q, count: "6", language: LANG, format: "json" });
     const j = await getJSON("https://geocoding-api.open-meteo.com/v1/search?" + p);
     const res = j.results || [];
-    if (!res.length) { placeMsg("Ничего не найдено. Попробуйте написать по-другому (например, Tallinn или Таллин)."); return; }
+    if (!res.length) { placeMsg(esc(t("notFound"))); return; }
     placeMsg('<div class="results">' + res.map((r, i) =>
       '<button type="button" data-i="' + i + '">' + esc(r.name) + '<span class="msg"> · ' + esc([r.admin1, r.country].filter(Boolean).join(", ")) + "</span></button>").join("") + "</div>");
     $("placeMsg").querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
@@ -989,11 +1221,13 @@ async function searchPlace(q) {
       $("q").value = "";
       applyPlace({ name: r.name, lat: +r.latitude.toFixed(4), lon: +r.longitude.toFixed(4) });
     }));
-  } catch (e) { placeMsg('<span class="err">Поиск не удался (' + esc(e.message) + ").</span>"); }
+  } catch (e) { placeMsg('<span class="err">' + esc(t("searchFail", e.message)) + "</span>"); }
 }
 
 // ───────── Запуск ─────────
+applyStatic();
 renderPlaceName();
+$("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 radar.init();
 load();
 $("btnGps").addEventListener("click", useGps);
