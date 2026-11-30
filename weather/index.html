@@ -1,0 +1,727 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Погода Нарва</title>
+<meta name="description" content="Радар осадков, откуда идёт дождь, ветер и изменение температуры в Нарве на ближайшие 2 часа.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --surface-2: #eef0f3;
+  --border: #dde1e6;
+  --text: #191919;
+  --text-2: #5f6368;
+  --grid: #e6e8eb;
+  --temp: #e4602a;       /* линия температуры */
+  --rain: #257de0;       /* осадки */
+  --snow: #6a4ce2;
+  --warn-bg: #fff4d6; --warn-ink: #7a5300; --warn-mark: #f2a600;
+  --serious-bg: #ffe6da; --serious-ink: #8a2f06; --serious-mark: #e4602a;
+  --info-bg: #e3effd; --info-ink: #174a8a; --info-mark: #257de0;
+  --ok-bg: #e2f5e6; --ok-ink: #0b5a1a; --ok-mark: #0aac23;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111214; --surface: #1b1c1f; --surface-2: #26282c; --border: #33363b;
+    --text: #efefef; --text-2: #a3a6ab; --grid: #2c2f33;
+    --temp: #f07a45; --rain: #4b9bf0; --snow: #9887ef;
+    --warn-bg: #3a2f10; --warn-ink: #ffd57a; --warn-mark: #f2a600;
+    --serious-bg: #41210f; --serious-ink: #ffb18c; --serious-mark: #f07a45;
+    --info-bg: #142a45; --info-ink: #a9cdf7; --info-mark: #4b9bf0;
+    --ok-bg: #12301a; --ok-ink: #9be3a8; --ok-mark: #0aac23;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111214; --surface: #1b1c1f; --surface-2: #26282c; --border: #33363b;
+  --text: #efefef; --text-2: #a3a6ab; --grid: #2c2f33;
+  --temp: #f07a45; --rain: #4b9bf0; --snow: #9887ef;
+  --warn-bg: #3a2f10; --warn-ink: #ffd57a; --warn-mark: #f2a600;
+  --serious-bg: #41210f; --serious-ink: #ffb18c; --serious-mark: #f07a45;
+  --info-bg: #142a45; --info-ink: #a9cdf7; --info-mark: #4b9bf0;
+  --ok-bg: #12301a; --ok-ink: #9be3a8; --ok-mark: #0aac23;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--text);
+  font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+.wrap { max-width: 980px; margin: 0 auto; padding: 16px; }
+header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+h1 { font-size: 22px; margin: 0; letter-spacing: -0.01em; }
+.sub { color: var(--text-2); font-size: 13px; }
+button {
+  font: inherit; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; cursor: pointer;
+  min-height: 40px;
+}
+button:hover { background: var(--surface-2); }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--rain); outline-offset: 2px; }
+.card { position: relative; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 16px; margin-bottom: 12px; }
+.card h2 { font-size: 15px; margin: 0 0 10px; color: var(--text-2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Сейчас */
+.now { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.now-temp { font-size: 56px; font-weight: 700; line-height: 1; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.now-desc { font-size: 18px; font-weight: 600; }
+.facts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-2); margin-top: 6px; font-size: 14px; }
+.facts b { color: var(--text); font-weight: 600; }
+.wind-arrow { display: inline-block; transition: transform .3s; }
+
+/* Предупреждения */
+.alerts { display: grid; gap: 8px; margin-bottom: 12px; }
+.alert { display: flex; gap: 10px; align-items: flex-start; border-radius: 12px; padding: 10px 12px; border-left: 4px solid; }
+.alert .ic { font-size: 18px; line-height: 1.2; }
+.alert b { display: block; }
+.alert.warn { background: var(--warn-bg); color: var(--warn-ink); border-color: var(--warn-mark); }
+.alert.serious { background: var(--serious-bg); color: var(--serious-ink); border-color: var(--serious-mark); }
+.alert.info { background: var(--info-bg); color: var(--info-ink); border-color: var(--info-mark); }
+.alert.ok { background: var(--ok-bg); color: var(--ok-ink); border-color: var(--ok-mark); }
+
+/* Откуда идут осадки */
+.where { display: grid; grid-template-columns: 200px 1fr; gap: 16px; align-items: center; }
+.where p { margin: 0 0 6px; }
+.where .big { font-size: 18px; font-weight: 600; }
+.compass text { font-size: 12px; fill: var(--text-2); }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; color: var(--text-2); margin-top: 8px; }
+.sw { display: inline-block; width: 12px; height: 12px; border-radius: 50%; vertical-align: -2px; margin-right: 5px; }
+
+/* Графики */
+.chart-title { display: flex; justify-content: space-between; align-items: baseline; margin: 6px 0 2px; font-size: 14px; }
+.chart-title span:last-child { color: var(--text-2); font-variant-numeric: tabular-nums; }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; overflow: visible; }
+.chart svg text { font-size: 12px; fill: var(--text-2); font-variant-numeric: tabular-nums; }
+.tip {
+  position: absolute; pointer-events: none; background: var(--surface); color: var(--text);
+  border: 1px solid var(--border); border-radius: 8px; padding: 6px 9px; font-size: 13px;
+  box-shadow: 0 4px 16px rgba(0,0,0,.12); white-space: nowrap; opacity: 0; transition: opacity .1s;
+  font-variant-numeric: tabular-nums; z-index: 5;
+}
+details { margin-top: 10px; }
+summary { cursor: pointer; color: var(--text-2); font-size: 14px; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 4px 6px; border-bottom: 1px solid var(--grid); }
+th:first-child, td:first-child { text-align: left; }
+th { color: var(--text-2); font-weight: 600; }
+
+/* Карта */
+#map { height: 420px; border-radius: 12px; overflow: hidden; background: var(--surface-2); }
+.radar-ctl { display: flex; align-items: center; gap: 10px; margin-top: 10px; flex-wrap: wrap; }
+.radar-ctl input[type=range] { flex: 1; min-width: 140px; accent-color: var(--rain); }
+.radar-time { font-variant-numeric: tabular-nums; min-width: 120px; font-weight: 600; }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 99px; background: var(--info-bg); color: var(--info-ink); }
+.radar-scale { display: flex; align-items: center; gap: 8px; font-size: 12px; color: var(--text-2); margin-top: 8px; }
+.radar-scale .bar { height: 8px; flex: 0 1 220px; border-radius: 4px;
+  background: linear-gradient(90deg, #88ddee, #0099cc, #0077aa, #005588, #ffee00, #ffaa00, #ff4400, #c10000); }
+.leaflet-container { font: inherit; }
+.move-arrow svg { display: block; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
+.msg { color: var(--text-2); font-size: 14px; }
+.err { color: var(--serious-ink); }
+footer { color: var(--text-2); font-size: 12px; padding: 8px 0 24px; }
+footer a { color: inherit; }
+
+@media (max-width: 600px) {
+  .wrap { padding: 12px 16px; }
+  .now-temp { font-size: 46px; }
+  .where { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+  .where > div:last-child { justify-self: stretch; text-align: left; }
+  #map { height: 340px; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <h1>Погода · Нарва</h1>
+      <div class="sub" id="updated">Загрузка…</div>
+    </div>
+    <button id="refresh" type="button" aria-label="Обновить">↻ Обновить</button>
+  </header>
+
+  <div class="alerts" id="alerts" aria-live="polite"></div>
+
+  <section class="card" aria-labelledby="h-now">
+    <h2 id="h-now">Сейчас</h2>
+    <div class="now">
+      <div class="now-temp" id="nowTemp">—</div>
+      <div>
+        <div class="now-desc" id="nowDesc">—</div>
+        <div class="facts" id="nowFacts"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-where">
+    <h2 id="h-where">Откуда идут осадки</h2>
+    <div class="where">
+      <svg class="compass" id="compass" viewBox="-100 -100 200 200" width="200" height="200" role="img" aria-label="Осадки вокруг Нарвы"></svg>
+      <div>
+        <p class="big" id="whereMain">—</p>
+        <p id="whereSub" class="msg"></p>
+        <div class="legend">
+          <span><i class="sw" style="background:var(--grid)"></i>сухо</span>
+          <span><i class="sw" style="background:#7fc4f5"></i>слабые</span>
+          <span><i class="sw" style="background:#257de0"></i>умеренные</span>
+          <span><i class="sw" style="background:#0e3d7e"></i>сильные</span>
+          <span><i class="sw" style="background:var(--snow)"></i>снег</span>
+        </div>
+        <p class="msg" style="margin-top:8px">Точки на круге показывают осадки в 40 км от Нарвы сейчас. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="h-2h">
+    <h2 id="h-2h">Ближайшие 2 часа</h2>
+    <p id="summary2h" style="margin:0 0 8px"></p>
+    <div class="chart-title"><span>Температура, °C</span><span id="tempDelta"></span></div>
+    <div class="chart" id="tempChart"></div>
+    <div class="chart-title"><span>Осадки за 15 минут, мм</span><span id="precipTotal"></span></div>
+    <div class="chart" id="precipChart"></div>
+    <div class="chart-title"><span>Порывы ветра, м/с</span><span id="gustMax"></span></div>
+    <div class="chart" id="gustChart"></div>
+    <div class="tip" id="tip" role="presentation"></div>
+    <details>
+      <summary>Таблица по 15 минутам</summary>
+      <div id="table2h"></div>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="h-radar">
+    <h2 id="h-radar">Радар осадков</h2>
+    <div id="map" role="region" aria-label="Карта радара"></div>
+    <div class="radar-ctl">
+      <button id="play" type="button" aria-label="Воспроизвести">▶</button>
+      <input type="range" id="frame" min="0" max="0" value="0" aria-label="Кадр радара">
+      <span class="radar-time" id="frameTime">—</span>
+      <span class="tag" id="frameTag" hidden>прогноз</span>
+    </div>
+    <div class="radar-scale"><span>слабые</span><span class="bar"></span><span>ливень</span></div>
+    <p class="msg" id="radarMsg" style="margin:8px 0 0">Анимация за последние 2 часа: видно, в какую сторону сдвигаются пятна осадков.</p>
+  </section>
+
+  <footer>
+    Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз),
+    <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар),
+    карта © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, © <a href="https://carto.com/attributions" target="_blank" rel="noopener">CARTO</a>.
+    Официальные предупреждения: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">ilmateenistus.ee</a>.
+    Обновляется автоматически каждые 10 минут.
+  </footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+"use strict";
+const PLACE = { name: "Нарва", lat: 59.3772, lon: 28.1903 };
+const TZ = "Europe/Tallinn";
+const RING_KM = 40;
+const REFRESH_MS = 10 * 60 * 1000;
+
+// 8 направлений. from = «с какой стороны», to = «в какую сторону»
+const DIRS = [
+  { deg: 0,   s: "С", w: "северный",  from: "с севера",         to: "на юг" },
+  { deg: 45,  s: "СВ", w: "северо-восточный", from: "с северо-востока", to: "на юго-запад" },
+  { deg: 90,  s: "В", w: "восточный",  from: "с востока",        to: "на запад" },
+  { deg: 135, s: "ЮВ", w: "юго-восточный", from: "с юго-востока",    to: "на северо-запад" },
+  { deg: 180, s: "Ю", w: "южный",  from: "с юга",            to: "на север" },
+  { deg: 225, s: "ЮЗ", w: "юго-западный", from: "с юго-запада",     to: "на северо-восток" },
+  { deg: 270, s: "З", w: "западный",  from: "с запада",         to: "на восток" },
+  { deg: 315, s: "СЗ", w: "северо-западный", from: "с северо-запада",  to: "на юго-восток" },
+];
+const dirOf = deg => DIRS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+const angDiff = (a, b) => { const d = Math.abs(a - b) % 360; return d > 180 ? 360 - d : d; };
+
+const WMO = {
+  0: ["Ясно", "☀️"], 1: ["Преимущественно ясно", "🌤️"], 2: ["Переменная облачность", "⛅"], 3: ["Пасмурно", "☁️"],
+  45: ["Туман", "🌫️"], 48: ["Туман с изморозью", "🌫️"],
+  51: ["Слабая морось", "🌦️"], 53: ["Морось", "🌦️"], 55: ["Сильная морось", "🌧️"],
+  56: ["Ледяная морось", "🧊"], 57: ["Сильная ледяная морось", "🧊"],
+  61: ["Небольшой дождь", "🌦️"], 63: ["Дождь", "🌧️"], 65: ["Сильный дождь", "🌧️"],
+  66: ["Ледяной дождь", "🧊"], 67: ["Сильный ледяной дождь", "🧊"],
+  71: ["Небольшой снег", "🌨️"], 73: ["Снег", "🌨️"], 75: ["Сильный снег", "❄️"], 77: ["Снежная крупа", "🌨️"],
+  80: ["Небольшой ливень", "🌦️"], 81: ["Ливень", "🌧️"], 82: ["Сильный ливень", "⛈️"],
+  85: ["Снегопад", "🌨️"], 86: ["Сильный снегопад", "❄️"],
+  95: ["Гроза", "⛈️"], 96: ["Гроза с градом", "⛈️"], 99: ["Сильная гроза с градом", "⛈️"],
+};
+
+const $ = id => document.getElementById(id);
+const nf1 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 0 });
+const fmtNum = v => nf1.format(v).replace("-", "−");
+const fmtT = v => (v > 0 ? "+" : "") + fmtNum(Math.round(v * 10) / 10) + "°";
+const fmtSigned = v => (v > 0 ? "+" : v < 0 ? "" : "±") + fmtNum(Math.round(v * 10) / 10);
+const timeFmt = new Intl.DateTimeFormat("ru-RU", { hour: "2-digit", minute: "2-digit", timeZone: TZ });
+const fmtTime = unix => timeFmt.format(new Date(unix * 1000));
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function ringPoints(lat, lon, km) {
+  const dLat = km / 111.2;
+  const dLon = km / (111.2 * Math.cos(lat * Math.PI / 180));
+  return DIRS.map(d => {
+    const r = d.deg * Math.PI / 180;
+    return { ...d, lat: +(lat + dLat * Math.cos(r)).toFixed(4), lon: +(lon + dLon * Math.sin(r)).toFixed(4) };
+  });
+}
+const RING = ringPoints(PLACE.lat, PLACE.lon, RING_KM);
+
+const API = "https://api.open-meteo.com/v1/forecast";
+function centerUrl() {
+  const p = new URLSearchParams({
+    latitude: PLACE.lat, longitude: PLACE.lon,
+    current: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
+    minutely_15: "temperature_2m,precipitation,snowfall,wind_gusts_10m",
+    past_minutely_15: "2", forecast_minutely_15: "10",
+    hourly: "weather_code,wind_speed_850hPa,wind_direction_850hPa",
+    past_hours: "1", forecast_hours: "3",
+    wind_speed_unit: "ms", timeformat: "unixtime", timezone: TZ,
+  });
+  return API + "?" + p;
+}
+function ringUrl() {
+  const p = new URLSearchParams({
+    latitude: RING.map(r => r.lat).join(","), longitude: RING.map(r => r.lon).join(","),
+    current: "precipitation,snowfall,weather_code",
+    minutely_15: "precipitation,snowfall",
+    past_minutely_15: "1", forecast_minutely_15: "9",
+    wind_speed_unit: "ms", timeformat: "unixtime", timezone: TZ,
+  });
+  return API + "?" + p;
+}
+async function getJSON(url) {
+  const r = await fetch(url, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const j = await r.json();
+  if (j && j.error) throw new Error(j.reason || "API error");
+  return j;
+}
+
+// Индекс текущего 15-минутного слота
+function slotIndex(times, now) {
+  let idx = 0;
+  for (let i = 0; i < times.length; i++) if (times[i] <= now) idx = i;
+  return idx;
+}
+
+function intensity(mm15, snow) {
+  // мм за 15 минут → уровень
+  if (!(mm15 >= 0.05)) return 0;
+  if (snow) return 4;
+  if (mm15 < 0.5) return 1;
+  if (mm15 < 1.5) return 2;
+  return 3;
+}
+// snowfall приходит в см; 1 мм воды ≈ 0,7 см снега
+const isSnow = (precip, snow) => snow > 0 && snow / 0.7 >= precip * 0.5;
+const LEVEL_COLOR = ["var(--grid)", "#7fc4f5", "#257de0", "#0e3d7e", "var(--snow)"];
+const LEVEL_NAME = ["сухо", "слабые осадки", "умеренные осадки", "сильные осадки", "снег"];
+
+// ───────── Основная загрузка ─────────
+let lastData = null;
+async function load() {
+  $("updated").textContent = "Обновление…";
+  try {
+    const [c, ringRaw] = await Promise.all([getJSON(centerUrl()), getJSON(ringUrl()).catch(() => null)]);
+    const ring = Array.isArray(ringRaw) ? ringRaw : ringRaw ? [ringRaw] : null;
+    lastData = analyse(c, ring);
+    render(lastData);
+    $("updated").textContent = "Обновлено в " + fmtTime(Date.now() / 1000) + " · прогноз Open-Meteo";
+  } catch (e) {
+    console.error(e);
+    $("updated").innerHTML = '<span class="err">Не удалось загрузить прогноз (' + esc(e.message) + "). Проверьте интернет и нажмите «Обновить».</span>";
+  }
+}
+
+function analyse(c, ring) {
+  const now = Date.now() / 1000;
+  const m = c.minutely_15;
+  const i0 = slotIndex(m.time, now);
+  const slots = [];
+  for (let i = i0; i < Math.min(m.time.length, i0 + 9); i++) {
+    slots.push({
+      t: m.time[i], temp: m.temperature_2m[i], precip: m.precipitation[i] || 0,
+      snow: (m.snowfall && m.snowfall[i]) || 0, gust: m.wind_gusts_10m[i],
+    });
+  }
+  // Ветер на 850 гПа (~1,5 км) — куда движутся облака
+  const h = c.hourly;
+  const hi = slotIndex(h.time, now);
+  const steer = { dir: h.wind_direction_850hPa[hi], speed: h.wind_speed_850hPa[hi] };
+  const codes2h = h.weather_code.slice(hi, hi + 3);
+
+  // Кольцо вокруг города
+  let ringRes = null;
+  if (ring && ring.length === RING.length) {
+    ringRes = RING.map((pt, k) => {
+      const rm = ring[k].minutely_15;
+      const j = slotIndex(rm.time, now);
+      const nowP = Math.max(rm.precipitation[j] || 0, ring[k].current ? (ring[k].current.precipitation || 0) / 4 : 0);
+      const nowS = (rm.snowfall && rm.snowfall[j]) || 0;
+      let next = 0;
+      for (let q = j; q < Math.min(rm.time.length, j + 9); q++) next = Math.max(next, rm.precipitation[q] || 0);
+      return { ...pt, now: nowP, snow: isSnow(nowP, nowS), next, level: intensity(nowP, isSnow(nowP, nowS)) };
+    });
+  }
+  return { cur: c.current, slots, steer, codes2h, ring: ringRes };
+}
+
+function render(d) {
+  renderNow(d);
+  const info = renderWhere(d);
+  renderAlerts(d, info);
+  renderCharts(d.slots);
+  renderTable(d.slots);
+  radar.setSteer(d.steer, d.ring);
+}
+
+function renderNow(d) {
+  const c = d.cur;
+  const [desc, icon] = WMO[c.weather_code] || ["—", ""];
+  $("nowTemp").textContent = fmtT(c.temperature_2m);
+  $("nowDesc").textContent = icon + " " + desc;
+  const wd = dirOf(c.wind_direction_10m);
+  $("nowFacts").innerHTML = [
+    "Ощущается <b>" + fmtT(c.apparent_temperature) + "</b>",
+    'Ветер <b>' + wd.w + ' <span class="wind-arrow" style="transform:rotate(' + (c.wind_direction_10m + 180) + 'deg)" aria-hidden="true">↑</span> ' + fmtNum(Math.round(c.wind_speed_10m)) + " м/с</b>, порывы <b>" + fmtNum(Math.round(c.wind_gusts_10m)) + " м/с</b>",
+    "Влажность <b>" + Math.round(c.relative_humidity_2m) + "%</b>",
+    "Облачность <b>" + Math.round(c.cloud_cover) + "%</b>",
+    "Давление <b>" + Math.round(c.pressure_msl * 0.750062) + " мм рт. ст.</b>",
+  ].map(s => "<span>" + s + "</span>").join("");
+}
+
+function renderWhere(d) {
+  const svg = $("compass");
+  const ring = d.ring;
+  const R = 70;
+  let html = '<circle r="' + R + '" fill="none" stroke="var(--border)" stroke-dasharray="3 4"/>';
+  html += '<circle r="5" fill="var(--text)"/>';
+  // стрелка движения облаков (из центра по направлению ветра)
+  if (d.steer && d.steer.dir != null) {
+    const to = (d.steer.dir + 180) % 360;
+    html += '<g transform="rotate(' + to + ')"><line x1="0" y1="18" x2="0" y2="-38" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M0,-48 L-8,-34 L8,-34 Z" fill="var(--text-2)"/></g>';
+  }
+  if (ring) {
+    ring.forEach(p => {
+      const r = p.deg * Math.PI / 180;
+      const x = R * Math.sin(r), y = -R * Math.cos(r);
+      html += '<circle cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="11" fill="' + LEVEL_COLOR[p.level] +
+        '" stroke="var(--surface)" stroke-width="2"><title>' + p.s + ": " + LEVEL_NAME[p.level] +
+        (p.now >= 0.05 ? " (" + fmtNum(p.now) + " мм/15 мин)" : "") + "</title></circle>";
+      const lx = (R + 22) * Math.sin(r), ly = -(R + 22) * Math.cos(r) + 4;
+      html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="middle">' + p.s + "</text>";
+    });
+  }
+  svg.innerHTML = html;
+
+  // Текст: откуда идут осадки
+  const s = d.slots;
+  const wetNow = s[0] && s[0].precip >= 0.05;
+  const firstWet = s.findIndex((x, i) => i > 0 && x.precip >= 0.1);
+  const steerFrom = d.steer ? d.steer.dir : null;
+  const speedKmh = d.steer ? d.steer.speed * 3.6 : null;
+  let source = null;
+  if (ring) {
+    const wet = ring.filter(p => p.level > 0);
+    if (wet.length) {
+      // приоритет — осадки с наветренной стороны (оттуда их несёт к нам)
+      const upwind = steerFrom == null ? [] : wet.filter(p => angDiff(p.deg, steerFrom) <= 67.5);
+      source = upwind.length
+        ? upwind.reduce((a, b) => (angDiff(b.deg, steerFrom) < angDiff(a.deg, steerFrom) ? b : a))
+        : wet.reduce((a, b) => (b.now > a.now ? b : a));
+      source = { ...source, upwind: upwind.length > 0 };
+    }
+  }
+  const kind = (x) => (x && isSnow(x.precip, x.snow) ? "снег" : "дождь");
+  let main, sub = "";
+  if (wetNow) {
+    let last = 0;
+    s.forEach((x, i) => { if (x.precip >= 0.05) last = i; });
+    main = "Сейчас идёт " + kind(s[0]) + ".";
+    if (last < s.length - 1) main += " Закончится примерно к " + fmtTime(s[last + 1].t) + ".";
+    else main += " В ближайшие 2 часа не прекратится.";
+  } else if (firstWet > 0) {
+    main = (kind(s[firstWet]) === "снег" ? "Снег" : "Дождь") + " начнётся около " + fmtTime(s[firstWet].t) +
+      (source && source.upwind ? ", придёт " + source.from : "") + ".";
+  } else if (source && source.upwind) {
+    main = "Осадки " + source.from + ", но до Нарвы в ближайшие 2 часа, скорее всего, не дойдут.";
+  } else if (source) {
+    main = "Рядом есть осадки (" + source.from + "), но ветер несёт их мимо.";
+  } else {
+    main = "В ближайшие 2 часа осадков не ожидается.";
+  }
+  if (steerFrom != null) {
+    sub = "Облака движутся " + dirOf(steerFrom).from + " " + dirOf(steerFrom).to + ", около " + Math.round(speedKmh) + " км/ч";
+    if (source && source.upwind && !wetNow && speedKmh > 5) {
+      const eta = Math.round(RING_KM / speedKmh * 60);
+      sub += ". От края круга до города примерно " + (eta >= 60 ? fmtNum(Math.round(eta / 6) / 10) + " ч" : eta + " мин");
+    }
+    sub += ".";
+  }
+  if (!ring) sub += " Данные по соседним районам временно недоступны.";
+  $("whereMain").textContent = main;
+  $("whereSub").textContent = sub;
+  return { wetNow, firstWet, source, kind };
+}
+
+function renderAlerts(d, info) {
+  const s = d.slots, out = [];
+  const temps = s.map(x => x.temp);
+  const t0 = d.cur.temperature_2m, t2 = temps[temps.length - 1];
+  const delta = t2 - t0;
+  const gustMax = Math.max(d.cur.wind_gusts_10m, ...s.map(x => x.gust));
+  const pMax = Math.max(...s.map(x => x.precip));
+  const thunder = d.codes2h.some(c => c >= 95);
+  const freezing = d.codes2h.some(c => c === 56 || c === 57 || c === 66 || c === 67);
+
+  if (thunder) out.push(["serious", "⛈️", "Гроза", "В ближайшие часы возможна гроза. Держитесь подальше от открытых мест и деревьев."]);
+  if (gustMax >= 20) out.push(["serious", "🌪️", "Штормовой ветер", "Порывы до " + Math.round(gustMax) + " м/с. Возможны поваленные деревья и обрывы проводов."]);
+  else if (gustMax >= 15) out.push(["warn", "💨", "Сильный ветер", "Порывы до " + Math.round(gustMax) + " м/с."]);
+  if (freezing) out.push(["serious", "🧊", "Ледяной дождь", "Гололёд на дорогах и тротуарах."]);
+  if (pMax >= 2) out.push(["warn", "🌧️", "Сильные осадки", "До " + fmtNum(pMax) + " мм за 15 минут."]);
+  const crossDown = Math.max(...temps, t0) > 0.5 && t2 <= 0 && pMax > 0;
+  if (crossDown) out.push(["warn", "🧊", "Возможен гололёд", "Температура опускается ниже нуля при осадках."]);
+  if (delta <= -3) out.push(["info", "📉", "Резкое похолодание", "За 2 часа на " + fmtNum(Math.abs(Math.round(delta * 10) / 10)) + "°: до " + fmtT(t2) + "."]);
+  else if (delta >= 3) out.push(["info", "📈", "Резкое потепление", "За 2 часа на " + fmtNum(Math.round(delta * 10) / 10) + "°: до " + fmtT(t2) + "."]);
+  if (!out.length) out.push(["ok", "✅", "Без опасных явлений", "На ближайшие 2 часа штормов и резких перепадов не ожидается."]);
+
+  $("alerts").innerHTML = out.map(([cls, ic, title, text]) =>
+    '<div class="alert ' + cls + '"><span class="ic" aria-hidden="true">' + ic + "</span><div><b>" + esc(title) + "</b>" + esc(text) + "</div></div>").join("");
+
+  // Сводка для блока «2 часа»
+  const trend = Math.abs(delta) < 0.5 ? "температура почти не изменится" :
+    delta < 0 ? "похолодает на " + fmtNum(Math.abs(Math.round(delta * 10) / 10)) + "°" :
+    "потеплеет на " + fmtNum(Math.round(delta * 10) / 10) + "°";
+  $("summary2h").textContent = "К " + fmtTime(s[s.length - 1].t) + " " + trend + " (" + fmtT(t0) + " → " + fmtT(t2) + ").";
+  $("tempDelta").textContent = (delta < -0.4 ? "↓ " : delta > 0.4 ? "↑ " : "→ ") + fmtSigned(delta) + "° за 2 ч";
+  const total = s.slice(1).reduce((a, x) => a + x.precip, 0);
+  $("precipTotal").textContent = "всего " + fmtNum(Math.round(total * 10) / 10) + " мм";
+  $("gustMax").textContent = "макс. " + Math.round(gustMax) + " м/с";
+}
+
+// ───────── Графики (SVG, без библиотек) ─────────
+const charts = [];
+function niceTicks(min, max, n) {
+  const span = max - min || 1;
+  const step0 = span / n;
+  const mag = Math.pow(10, Math.floor(Math.log10(step0)));
+  const step = [1, 2, 2.5, 5, 10].map(f => f * mag).find(s => s >= step0);
+  const lo = Math.floor(min / step) * step, hi = Math.ceil(max / step) * step;
+  const t = [];
+  for (let v = lo; v <= hi + step / 2; v += step) t.push(Math.round(v * 100) / 100);
+  return t;
+}
+function renderCharts(slots) {
+  charts.length = 0;
+  drawChart($("tempChart"), slots, { key: "temp", kind: "line", color: "var(--temp)", height: 150, unit: "°" });
+  drawChart($("precipChart"), slots, { key: "precip", kind: "bar", color: "var(--rain)", height: 90, unit: " мм", minMax: 0.5 });
+  drawChart($("gustChart"), slots, { key: "gust", kind: "line", color: "var(--text-2)", height: 90, unit: " м/с", zero: true });
+}
+function drawChart(el, slots, o) {
+  const W = Math.max(280, el.clientWidth || 600), H = o.height;
+  const m = { l: 36, r: 12, t: 10, b: 22 };
+  const iw = W - m.l - m.r, ih = H - m.t - m.b;
+  const vals = slots.map(s => s[o.key]);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  if (o.kind === "bar" || o.zero) lo = 0;
+  if (o.minMax) hi = Math.max(hi, o.minMax);
+  if (o.kind === "line" && !o.zero) { lo -= 0.5; hi += 0.5; }
+  const ticks = niceTicks(lo, hi, 3);
+  lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const n = slots.length;
+  const bw = iw / n;
+  const x = i => o.kind === "bar" ? m.l + bw * i + bw / 2 : m.l + (iw * i) / (n - 1);
+  const y = v => m.t + ih - ((v - lo) / (hi - lo || 1)) * ih;
+  let g = "";
+  ticks.forEach(t => {
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(t) + '" y2="' + y(t) + '" stroke="var(--grid)" stroke-width="1"/>';
+    g += '<text x="' + (m.l - 6) + '" y="' + (y(t) + 4) + '" text-anchor="end">' + fmtNum(t) + "</text>";
+  });
+  if (o.key === "temp" && lo < 0 && hi > 0) {
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)" stroke-width="1" stroke-dasharray="4 3"/>';
+  }
+  slots.forEach((s, i) => {
+    if (i % 2 === 0) g += '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + (i === 0 ? "сейчас" : fmtTime(s.t)) + "</text>";
+  });
+  if (o.kind === "line") {
+    const d = vals.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("");
+    g += '<path d="' + d + '" fill="none" stroke="' + o.color + '" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>';
+    // подписи только у начала и конца
+    [0, n - 1].forEach(i => {
+      g += '<circle cx="' + x(i) + '" cy="' + y(vals[i]) + '" r="4" fill="' + o.color + '" stroke="var(--surface)" stroke-width="2"/>';
+    });
+  } else {
+    const w = Math.max(2, bw - 4);
+    vals.forEach((v, i) => {
+      if (v <= 0) return;
+      const yy = y(v), x0 = x(i) - w / 2, base = y(0), r = Math.min(4, w / 2, base - yy);
+      const fill = isSnow(v, slots[i].snow) ? "var(--snow)" : o.color;
+      g += '<path d="M' + x0 + "," + base + "V" + (yy + r) + "Q" + x0 + "," + yy + " " + (x0 + r) + "," + yy +
+        "H" + (x0 + w - r) + "Q" + (x0 + w) + "," + yy + " " + (x0 + w) + "," + (yy + r) + "V" + base + 'Z" fill="' + fill + '"/>';
+    });
+    g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)" stroke-width="1"/>';
+  }
+  g += '<g class="hover" style="display:none"><line class="hx" y1="' + m.t + '" y2="' + (m.t + ih) + '" stroke="var(--text-2)" stroke-width="1"/>' +
+    (o.kind === "line" ? '<circle class="hp" r="5" fill="' + o.color + '" stroke="var(--surface)" stroke-width="2"/>' : "") + "</g>";
+  g += '<rect x="' + m.l + '" y="0" width="' + iw + '" height="' + H + '" fill="transparent" class="hit"/>';
+  el.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' +
+    esc(el.previousElementSibling.firstElementChild.textContent) + '">' + g + "</svg>";
+  const chart = { el, x, y, vals, o, n, bw, m, iw, kind: o.kind };
+  charts.push(chart);
+  const hit = el.querySelector(".hit");
+  const move = ev => {
+    const r = el.getBoundingClientRect();
+    const px = ev.clientX - r.left;
+    const i = o.kind === "bar" ? Math.floor((px - m.l) / bw) : Math.round(((px - m.l) / iw) * (n - 1));
+    showHover(Math.max(0, Math.min(n - 1, i)), chart, ev);
+  };
+  hit.addEventListener("pointermove", move);
+  hit.addEventListener("pointerdown", move);
+  hit.addEventListener("pointerleave", hideHover);
+}
+function showHover(i, src, ev) {
+  const s = lastData.slots[i];
+  charts.forEach(c => {
+    const g = c.el.querySelector(".hover");
+    g.style.display = "";
+    const xx = c.x(i);
+    const l = g.querySelector(".hx"); l.setAttribute("x1", xx); l.setAttribute("x2", xx);
+    const p = g.querySelector(".hp");
+    if (p) { p.setAttribute("cx", xx); p.setAttribute("cy", c.y(c.vals[i])); }
+  });
+  const tip = $("tip");
+  const precipKind = isSnow(s.precip, s.snow) ? "снег" : "осадки";
+  tip.innerHTML = "<b>" + (i === 0 ? "Сейчас" : fmtTime(s.t)) + "</b><br>" +
+    '<span style="color:var(--temp)">●</span> ' + fmtT(s.temp) + "<br>" +
+    '<span style="color:var(--rain)">■</span> ' + precipKind + " " + fmtNum(Math.round(s.precip * 10) / 10) + " мм<br>" +
+    "порывы " + Math.round(s.gust) + " м/с";
+  const card = $("tip").parentElement.getBoundingClientRect();
+  const r = src.el.getBoundingClientRect();
+  let left = r.left - card.left + src.x(i) + 12;
+  const tw = tip.offsetWidth || 130;
+  if (left + tw > card.width - 8) left = r.left - card.left + src.x(i) - tw - 12;
+  tip.style.left = left + "px";
+  tip.style.top = (r.top - card.top + 4) + "px";
+  tip.style.opacity = 1;
+}
+function hideHover() {
+  charts.forEach(c => (c.el.querySelector(".hover").style.display = "none"));
+  $("tip").style.opacity = 0;
+}
+function renderTable(slots) {
+  $("table2h").innerHTML = "<table><thead><tr><th>Время</th><th>Темп.</th><th>Осадки</th><th>Порывы</th></tr></thead><tbody>" +
+    slots.map((s, i) => "<tr><td>" + (i === 0 ? "сейчас" : fmtTime(s.t)) + "</td><td>" + fmtT(s.temp) + "</td><td>" +
+      fmtNum(Math.round(s.precip * 10) / 10) + " мм" + (isSnow(s.precip, s.snow) ? " (снег)" : "") + "</td><td>" + Math.round(s.gust) + " м/с</td></tr>").join("") +
+    "</tbody></table>";
+}
+
+// ───────── Радар (RainViewer) ─────────
+const radar = (() => {
+  let map = null, frames = [], layers = [], host = "", pos = 0, timer = null, nowcastFrom = Infinity, base = null;
+  let steerLayer = null, cityMarker = null;
+  const dark = () => matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function init() {
+    if (!window.L) { $("radarMsg").innerHTML = '<span class="err">Карта не загрузилась.</span>'; return; }
+    map = L.map("map", { zoomControl: true, attributionControl: true }).setView([PLACE.lat, PLACE.lon], 7);
+    setBase();
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", setBase);
+    cityMarker = L.circleMarker([PLACE.lat, PLACE.lon], { radius: 6, color: "#fff", weight: 2, fillColor: "#191919", fillOpacity: 1 }).addTo(map);
+    cityLabel("right");
+    L.circle([PLACE.lat, PLACE.lon], { radius: RING_KM * 1000, color: "#666", weight: 1, dashArray: "4 6", fill: false, interactive: false }).addTo(map);
+    $("play").addEventListener("click", toggle);
+    $("frame").addEventListener("input", e => { stop(); show(+e.target.value); });
+    loadFrames();
+  }
+  function setBase() {
+    if (base) map.removeLayer(base);
+    base = L.tileLayer("https://{s}.basemaps.cartocdn.com/" + (dark() ? "dark_all" : "light_all") + "/{z}/{x}/{y}{r}.png", {
+      subdomains: "abcd", maxZoom: 12,
+      attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>',
+    }).addTo(map);
+    base.bringToBack();
+  }
+  async function loadFrames() {
+    try {
+      const j = await getJSON("https://api.rainviewer.com/public/weather-maps.json");
+      host = j.host;
+      const past = (j.radar && j.radar.past) || [];
+      const nc = (j.radar && j.radar.nowcast) || [];
+      layers.forEach(l => map.removeLayer(l));
+      frames = past.concat(nc);
+      nowcastFrom = nc.length ? past.length : Infinity;
+      layers = frames.map(f => L.tileLayer(host + f.path + "/256/{z}/{x}/{y}/2/1_1.png", {
+        opacity: 0, maxNativeZoom: 7, maxZoom: 12, zIndex: 10,
+        attribution: '<a href="https://www.rainviewer.com/">RainViewer</a>',
+      }).addTo(map));
+      $("frame").max = Math.max(0, frames.length - 1);
+      show(Math.max(0, past.length - 1));
+      if (!frames.length) $("radarMsg").textContent = "Радар сейчас не отдаёт данные.";
+    } catch (e) {
+      console.error(e);
+      $("radarMsg").innerHTML = '<span class="err">Радар временно недоступен (' + esc(e.message) + ").</span>";
+    }
+  }
+  function show(i) {
+    if (!layers.length) return;
+    layers[pos] && layers[pos].setOpacity(0);
+    pos = (i + layers.length) % layers.length;
+    layers[pos].setOpacity(0.75);
+    $("frame").value = pos;
+    $("frameTime").textContent = fmtTime(frames[pos].time) + (pos === Math.min(nowcastFrom, frames.length) - 1 ? " · сейчас" : "");
+    $("frameTag").hidden = pos < nowcastFrom;
+  }
+  function toggle() { timer ? stop() : play(); }
+  function play() {
+    if (!layers.length) return;
+    $("play").textContent = "❚❚"; $("play").setAttribute("aria-label", "Пауза");
+    timer = setInterval(() => show(pos + 1), 600);
+  }
+  function stop() {
+    clearInterval(timer); timer = null;
+    $("play").textContent = "▶"; $("play").setAttribute("aria-label", "Воспроизвести");
+  }
+  function cityLabel(dir) {
+    cityMarker.unbindTooltip();
+    const off = { right: [8, 0], left: [-8, 0], top: [0, -8], bottom: [0, 8] }[dir];
+    cityMarker.bindTooltip(PLACE.name, { permanent: true, direction: dir, offset: off });
+  }
+  function setSteer(steer, ring) {
+    if (!map) return;
+    if (steerLayer) map.removeLayer(steerLayer);
+    steerLayer = L.layerGroup().addTo(map);
+    if (ring) ring.forEach(p => {
+      if (p.level) L.circleMarker([p.lat, p.lon], { radius: 6, weight: 2, color: "#fff", fillColor: p.level === 4 ? "#6a4ce2" : ["", "#7fc4f5", "#257de0", "#0e3d7e"][p.level], fillOpacity: 1 })
+        .bindTooltip(p.s + ": " + LEVEL_NAME[p.level]).addTo(steerLayer);
+    });
+    if (steer && steer.dir != null) {
+      const to = (steer.dir + 180) % 360;
+      // подпись города — сбоку от стрелки, чтобы её не закрывать
+      cityLabel((to >= 45 && to < 135) || (to >= 225 && to < 315) ? "top" : "right");
+      L.marker([PLACE.lat, PLACE.lon], {
+        interactive: false,
+        icon: L.divIcon({ className: "", iconSize: [60, 60], iconAnchor: [30, 30],
+          html: '<div class="move-arrow" title="Движение облаков" style="transform:rotate(' + to + 'deg)"><svg width="60" height="60" viewBox="-30 -30 60 60">' +
+            '<line x1="0" y1="-6" x2="0" y2="-20" stroke="#191919" stroke-width="3" stroke-linecap="round"/><path d="M0,-29 L-7,-18 L7,-18 Z" fill="#191919"/></svg></div>' }),
+      }).addTo(steerLayer);
+    }
+  }
+  return { init, reload: loadFrames, setSteer };
+})();
+
+// ───────── Запуск ─────────
+radar.init();
+load();
+$("refresh").addEventListener("click", () => { load(); radar.reload(); });
+setInterval(() => { load(); radar.reload(); }, REFRESH_MS);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && lastData && Date.now() / 1000 - lastData.slots[0].t > 20 * 60) { load(); radar.reload(); } });
+let rz;
+addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => lastData && renderCharts(lastData.slots), 150); });
+</script>
+</body>
+</html>
