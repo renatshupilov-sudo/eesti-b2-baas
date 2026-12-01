@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Ilm</string>
+    <string name="app_name">Eesti ilm R</string>
     <string name="widget_name">Ilm ja kell</string>
     <string name="widget_desc">Kell, äratus, ilm ja tunniprognoos</string>
     <string name="config_title">Vidina seaded</string>

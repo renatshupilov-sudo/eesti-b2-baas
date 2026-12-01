@@ -9,10 +9,15 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-<meta name="theme-color" content="#1757ac">
+<meta name="theme-color" content="#1757ac" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<script>
+  // тема до отрисовки страницы, чтобы не мигало: auto | light | dark
+  try { var th = localStorage.getItem("wx.theme"); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th; } catch (e) {}
+</script>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Погода">
+<meta name="apple-mobile-web-app-title" content="Eesti ilm R">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
 :root {
@@ -254,6 +259,7 @@ footer a { color: inherit; }
       <div class="langs" id="langs" role="group" aria-label="Keel / Язык">
         <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="et" aria-pressed="false">ET</button>
       </div>
+      <button id="themeBtn" type="button" aria-label="Тема">🌓</button>
       <button id="refresh" type="button" data-i="refresh" data-i-aria="refreshAria" aria-label="Обновить">↻ Обновить</button>
     </div>
   </header>
@@ -387,7 +393,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v11 · 01.12.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v12 · 01.12.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -534,13 +540,14 @@ const STR = {
     notFound: "Ничего не найдено. Попробуйте написать по-другому (например, Tallinn или Таллин).",
     searchFail: m => "Поиск не удался (" + m + ").",
     install: "📲 Установить", later: "Позже",
-    installText: "Установите «Погоду» как приложение: иконка на экране, открывается без браузера и без интернета показывает последний прогноз.",
+    installText: "Установите «Eesti ilm R» как приложение: иконка на экране, открывается без браузера и без интернета показывает последний прогноз.",
     installIos: "Чтобы установить на iPhone: нажмите «Поделиться» (квадрат со стрелкой) и выберите «На экран „Домой“».",
     offline: tm => "Нет интернета · показан прогноз от " + tm,
     installMenu: "Если кнопки нет: в Chrome откройте меню ⋮ и выберите «Установить приложение» или «Добавить на главный экран».",
     howInstall: "📲 Как установить приложение",
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
+    theme_auto: "Тема: как в телефоне", theme_light: "Тема: светлая", theme_dark: "Тема: тёмная",
     srcEE: "📡 Радар Эстонии", srcRV: "🌍 Европа", mmh: "мм/ч",
     eeNote: "Радар Keskkonnaagentuur (Эстония): последние 2 часа, дальше — прогноз радара. Кадр каждые 10 минут.",
     eeNA: "Радар Эстонии сейчас недоступен — выберите «Европа».",
@@ -557,7 +564,7 @@ const STR = {
     apkBtn: "⬇️ Скачать APK (0,3 МБ)",
     apk1: "Нажмите «Скачать APK» и откройте скачанный файл.",
     apk2: "Если Android спросит — разрешите Chrome устанавливать приложения («Неизвестные приложения»).",
-    apk3: "Нажмите «Установить». Приложение «Погода» появится в списке приложений.",
+    apk3: "Нажмите «Установить». Приложение «Eesti ilm R» появится в списке приложений.",
     apk4: "Долгое нажатие на пустое место рабочего стола → «Виджеты» → «Погода и часы» → перетащите на экран и настройте.",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
@@ -638,13 +645,14 @@ const STR = {
     notFound: "Midagi ei leitud. Proovi kirjutada teisiti (nt Tallinn).",
     searchFail: m => "Otsing ebaõnnestus (" + m + ").",
     install: "📲 Paigalda", later: "Hiljem",
-    installText: "Paigalda „Ilm“ rakendusena: ikoon avakuval, avaneb ilma brauserita ja näitab ka ilma internetita viimast prognoosi.",
+    installText: "Paigalda „Eesti ilm R“ rakendusena: ikoon avakuval, avaneb ilma brauserita ja näitab ka ilma internetita viimast prognoosi.",
     installIos: "iPhone'is paigaldamiseks vajuta „Jaga“ (ruut noolega) ja vali „Lisa avakuvale“.",
     offline: tm => "Internet puudub · näidatakse prognoosi kella " + tm + " seisuga",
     installMenu: "Kui nuppu pole: ava Chrome'is menüü ⋮ ja vali „Installi rakendus“ või „Lisa avaekraanile“.",
     howInstall: "📲 Kuidas rakendust paigaldada",
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
+    theme_auto: "Teema: nagu telefonis", theme_light: "Teema: hele", theme_dark: "Teema: tume",
     srcEE: "📡 Eesti radar", srcRV: "🌍 Euroopa", mmh: "mm/h",
     eeNote: "Keskkonnaagentuuri radar: viimased 2 tundi, edasi radari prognoos. Kaader iga 10 minuti järel.",
     eeNA: "Eesti radar pole praegu saadaval — vali „Euroopa“.",
@@ -661,7 +669,7 @@ const STR = {
     apkBtn: "⬇️ Laadi alla APK (0,3 MB)",
     apk1: "Vajuta „Laadi alla APK“ ja ava allalaaditud fail.",
     apk2: "Kui Android küsib, luba Chrome'il rakendusi installida („Tundmatud rakendused“).",
-    apk3: "Vajuta „Installi“. Rakendus „Ilm“ ilmub rakenduste loendisse.",
+    apk3: "Vajuta „Installi“. Rakendus „Eesti ilm R“ ilmub rakenduste loendisse.",
     apk4: "Vajuta pikalt avakuva tühjale kohale → „Vidinad“ → „Ilm ja kell“ → lohista ekraanile ja seadista.",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
@@ -714,6 +722,7 @@ function setLang(l) {
   if (!$("installCard").hidden) showInstall();
   renderOfficialWarning();
   renderRadarPoint();
+  applyTheme();
 }
 setTZ(TZ);
 
@@ -2008,8 +2017,26 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
   addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(e => console.warn("SW", e)));
 }
 
+// ───────── Тема: авто (как в телефоне) → светлая → тёмная ─────────
+const THEMES = ["auto", "light", "dark"], THEME_ICON = { auto: "🌓", light: "☀️", dark: "🌙" };
+let themeMode = (() => { const v = store.get("wx.theme"); return THEMES.includes(v) ? v : "auto"; })();
+function applyTheme() {
+  if (themeMode === "auto") delete document.documentElement.dataset.theme;
+  else document.documentElement.dataset.theme = themeMode;
+  const b = $("themeBtn");
+  b.textContent = THEME_ICON[themeMode];
+  b.setAttribute("aria-label", t("theme_" + themeMode));
+  b.title = t("theme_" + themeMode);
+}
+$("themeBtn").addEventListener("click", () => {
+  themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+  store.set("wx.theme", themeMode);
+  applyTheme();
+});
+
 // ───────── Запуск ─────────
 applyStatic();
+applyTheme();
 renderPlaceName();
 showInstall();
 $("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });

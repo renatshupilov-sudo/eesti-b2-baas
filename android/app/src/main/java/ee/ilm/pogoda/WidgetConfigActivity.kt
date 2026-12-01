@@ -45,25 +45,33 @@ class WidgetConfigActivity : Activity() {
 
         val prefs = Prefs(this)
         val dp = resources.displayMetrics.density
+        // цвета по теме телефона
+        val night = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) ==
+            android.content.res.Configuration.UI_MODE_NIGHT_YES
+        val cBgPage = if (night) 0xFF111214.toInt() else 0xFFF4F5F7.toInt()
+        val cCard = if (night) 0xFF1B1C1F.toInt() else Color.WHITE
+        val cText = if (night) 0xFFEFEFEF.toInt() else 0xFF191919.toInt()
+        val cSub = if (night) 0xFFA3A6AB.toInt() else 0xFF5F6368.toInt()
+        val cBtn = if (night) 0xFF2F7FD8.toInt() else 0xFF1757AC.toInt()
         fun px(v: Int) = (v * dp).toInt()
         fun card(): LinearLayout = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(px(16), px(12), px(16), px(12))
-            background = GradientDrawable().apply { setColor(Color.WHITE); cornerRadius = 14 * dp }
+            background = GradientDrawable().apply { setColor(cCard); cornerRadius = 14 * dp }
             layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, WRAP_CONTENT).apply { bottomMargin = px(10) }
         }
         fun label(text: String, bold: Boolean = true) = TextView(this).apply {
-            this.text = text; textSize = 15f; setTextColor(0xFF191919.toInt())
+            this.text = text; textSize = 15f; setTextColor(cText)
             if (bold) setTypeface(typeface, android.graphics.Typeface.BOLD)
         }
 
         val col = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(px(16), px(28), px(16), px(24))
-            setBackgroundColor(0xFFF4F5F7.toInt())
+            setBackgroundColor(cBgPage)
         }
         col.addView(TextView(this).apply {
-            text = getString(R.string.config_title); textSize = 22f; setTextColor(0xFF191919.toInt())
+            text = getString(R.string.config_title); textSize = 22f; setTextColor(cText)
             setTypeface(typeface, android.graphics.Typeface.BOLD); setPadding(0, 0, 0, px(12))
         })
 
@@ -114,16 +122,18 @@ class WidgetConfigActivity : Activity() {
         col.addView(cPlace)
 
         col.addView(TextView(this).apply {
-            text = getString(R.string.cfg_hint); textSize = 13f; setTextColor(0xFF5F6368.toInt()); setPadding(px(4), px(2), px(4), px(12))
+            text = getString(R.string.cfg_hint); textSize = 13f; setTextColor(cSub); setPadding(px(4), px(2), px(4), px(12))
         })
         col.addView(Button(this).apply {
             text = getString(R.string.cfg_done); textSize = 16f; setTextColor(Color.WHITE)
-            background = GradientDrawable().apply { setColor(0xFF1757AC.toInt()); cornerRadius = 14 * dp }
+            background = GradientDrawable().apply { setColor(cBtn); cornerRadius = 14 * dp }
             layoutParams = LinearLayout.LayoutParams(MATCH_PARENT, px(52))
             setOnClickListener { save() }
         })
 
-        setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(0xFFF4F5F7.toInt()) })
+        setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(cBgPage) })
+        // текст переключателей и радиокнопок — тоже цветом темы
+        listOf<TextView>(dark, light, swAlarm, swHours, swSec, rbGps, rbNarva).forEach { it.setTextColor(cText) }
 
         val upd = { updatePreview() }
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {

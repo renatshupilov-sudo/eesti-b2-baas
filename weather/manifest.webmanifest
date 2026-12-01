@@ -1,6 +1,6 @@
 {
-  "name": "Погода · Ilm",
-  "short_name": "Погода",
+  "name": "Eesti ilm R",
+  "short_name": "Eesti ilm R",
   "description": "Радар осадков, откуда идёт дождь, прогноз на 2 часа и советы на 3 дня. Sademete radar, 2 tunni prognoos ja nõuanded 3 päevaks.",
   "lang": "ru",
   "start_url": "./",

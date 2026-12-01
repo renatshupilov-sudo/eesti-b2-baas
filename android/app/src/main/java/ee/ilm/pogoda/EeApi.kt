@@ -19,7 +19,7 @@ object EeApi {
     private fun get(url: String): String {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 15000
-        c.setRequestProperty("User-Agent", "Pogoda-widget/1.1 (Android)")
+        c.setRequestProperty("User-Agent", "Pogoda-widget/1.2 (Android)")
         try {
             if (c.responseCode != 200) throw RuntimeException("HTTP ${c.responseCode}")
             return c.inputStream.bufferedReader().use { it.readText() }
