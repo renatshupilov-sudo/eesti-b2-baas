@@ -116,13 +116,14 @@ class WeatherWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.w_temp, fmtTemp(fc.temp))
             v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
             v.setTextViewText(R.id.w_hilo, if (fc.tmax != null && fc.tmin != null) "↑ ${fmtTemp(fc.tmax)} ↓ ${fmtTemp(fc.tmin)}" else "")
-            // строка об осадках: свежий радар Keskkonnaagentuur точнее модели на ближайший час
+            // строка об осадках: свежая оценка радаров точнее модели на ближайшие 2 часа (интервал, как на сайте)
             val nowS = System.currentTimeMillis() / 1000
             val now = nowS
-            val rad = prefs.radar()
+            val rad = prefs.nowcast()
             val summary = when {
-                rad != null && rad.first -> ctx.getString(R.string.radar_now)
-                rad != null && rad.second > nowS - 5 * 60 -> ctx.getString(R.string.radar_start, hm.format(Date(rad.second * 1000)))
+                rad != null && rad.st == "wet" -> ctx.getString(R.string.radar_now)
+                rad != null && rad.st == "arr" && rad.arrTo > nowS ->
+                    ctx.getString(R.string.radar_range, hm.format(Date(maxOf(rad.arrFrom, nowS) * 1000)), hm.format(Date(rad.arrTo * 1000)))
                 else -> fc.summary { hm.format(Date(it * 1000)) }
             }
             // официальное предупреждение — в начале нижней строки, выделено цветом (так виджет не становится выше)

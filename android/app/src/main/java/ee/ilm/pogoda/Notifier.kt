@@ -14,8 +14,8 @@ import java.util.Date
 import java.util.Locale
 
 /**
- * Уведомления без сервера: фоновое обновление (раз в 30 минут) смотрит радар Keskkonnaagentuur
- * и официальные предупреждения и сообщает о новом событии один раз.
+ * Уведомления без сервера: фоновое обновление (раз в 30 минут) смотрит общую оценку радаров
+ * (Keskkonnaagentuur + FMI, как на сайте) и официальные предупреждения и сообщает о новом событии один раз.
  */
 object Notifier {
     private const val CH_RAIN = "rain"
@@ -54,17 +54,18 @@ object Notifier {
         val now = System.currentTimeMillis() / 1000
         val place = prefs.placeName() ?: ctx.getString(R.string.narva)
 
-        // осадки начнутся в ближайшие ~1,5 часа; не чаще одного раза в 3 часа (один «эпизод» дождя)
-        val rad = prefs.radar()
-        if (rad != null && !rad.first && rad.second > now && rad.second - now <= 95 * 60 && now - prefs.rainNotifiedAt > 3 * 3600) {
+        // осадки начнутся в ближайшие ~1,5 часа (начало интервала); не чаще одного раза в 3 часа (один «эпизод» дождя)
+        val rad = prefs.nowcast()
+        if (rad != null && rad.st == "arr" && rad.arrTo > now && rad.arrFrom - now <= 90 * 60 && now - prefs.rainNotifiedAt > 3 * 3600) {
             val hm = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { tz?.let { timeZone = java.util.TimeZone.getTimeZone(it) } }
-            val min = ((rad.second - now) / 60).coerceAtLeast(5)
-            post(ctx, CH_RAIN, ID_RAIN, ctx.getString(R.string.n_rain_title, place),
-                ctx.getString(R.string.n_rain_text, hm.format(Date(rad.second * 1000)), min.toInt()))
+            val a = ((rad.arrFrom - now) / 60).coerceAtLeast(0).toInt(); val b = ((rad.arrTo - now) / 60).toInt()
+            val text = ctx.getString(R.string.n_rain_text, hm.format(Date(maxOf(rad.arrFrom, now) * 1000)), hm.format(Date(rad.arrTo * 1000)), a, b) +
+                (if (rad.sure) "" else " " + ctx.getString(R.string.n_rain_unsure))
+            post(ctx, CH_RAIN, ID_RAIN, ctx.getString(R.string.n_rain_title, place), text)
             prefs.rainNotifiedAt = now
         }
         // уже идёт — считаем эпизод начавшимся, чтобы не сообщать о нём позже
-        if (rad != null && rad.first) prefs.rainNotifiedAt = maxOf(prefs.rainNotifiedAt, now - 2 * 3600)
+        if (rad != null && rad.st == "wet") prefs.rainNotifiedAt = maxOf(prefs.rainNotifiedAt, now - 2 * 3600)
 
         // официальное предупреждение: сообщаем, когда появилось новое (или сменилась категория)
         val w = prefs.warning()

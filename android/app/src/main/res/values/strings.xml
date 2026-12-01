@@ -36,7 +36,7 @@
         <item>с юга</item><item>с юго-запада</item><item>с запада</item><item>с северо-запада</item>
     </string-array>
     <string name="radar_now">📡 Сейчас идут осадки (радар)</string>
-    <string name="radar_start">📡 Осадки с %1$s (радар)</string>
+    <string name="radar_range">📡 Осадки около %1$s–%2$s (радар)</string>
     <string name="warn_line">⚠️ Предупреждение: %1$s</string>
     <string name="web_offline">Нет интернета. Откройте приложение снова, когда появится сеть.</string>
     <string name="cfg_fc_hours">По часам</string>
@@ -46,7 +46,8 @@
     <string name="ch_rain">Начало осадков</string>
     <string name="ch_warn">Официальные предупреждения</string>
     <string name="n_rain_title">📡 Скоро осадки · %1$s</string>
-    <string name="n_rain_text">По радару осадки начнутся около %1$s (через %2$d мин).</string>
+    <string name="n_rain_text">По радарам осадки начнутся около %1$s–%2$s (через %3$d–%4$d мин).</string>
+    <string name="n_rain_unsure">Прогноз неточный.</string>
     <string name="n_warn_title">⚠️ Предупреждение: %1$s</string>
     <string name="n_warn_text">Keskkonnaagentuur, %1$s. Подробнее — в приложении.</string>
 </resources>

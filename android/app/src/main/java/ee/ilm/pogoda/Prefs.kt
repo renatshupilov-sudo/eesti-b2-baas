@@ -53,13 +53,12 @@ class Prefs(ctx: Context) {
         if (System.currentTimeMillis() - p.getLong("warn_at", 0) > 3 * 3600 * 1000L) return null // устарело
         return c to (p.getString("warn_area", "") ?: "")
     }
-    fun saveRadar(nowWet: Boolean, start: Long?) {
-        p.edit().putBoolean("rad_wet", nowWet).putLong("rad_start", start ?: 0).putLong("rad_at", System.currentTimeMillis()).apply()
-    }
-    /** Радар: (идут ли осадки, начало прогноза в unix-сек или 0). null — нет свежих данных (старше 45 мин). */
-    fun radar(): Pair<Boolean, Long>? {
-        if (System.currentTimeMillis() - p.getLong("rad_at", 0) > 45 * 60 * 1000L) return null
-        return p.getBoolean("rad_wet", false) to p.getLong("rad_start", 0)
+    // ── радары (Keskkonnaagentuur + FMI): общая оценка Nowcast, та же, что на сайте
+    fun saveNowcast(json: String) { p.edit().putString("nc", json).apply() }
+    /** null — нет свежей оценки (старше 45 мин). */
+    fun nowcast(): Nowcast.Saved? {
+        val s = Nowcast.fromJson(p.getString("nc", null)) ?: return null
+        return if (System.currentTimeMillis() / 1000 - s.now > 45 * 60) null else s
     }
     // ── уведомления: «осадки начнутся», новое официальное предупреждение
     var notify: Boolean
@@ -75,5 +74,5 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("asked_notify", false)
         set(v) = p.edit().putBoolean("asked_notify", v).apply()
 
-    fun clearEe() { p.edit().remove("warn_cat").remove("warn_area").remove("rad_at").apply() }
+    fun clearEe() { p.edit().remove("warn_cat").remove("warn_area").apply() }
 }

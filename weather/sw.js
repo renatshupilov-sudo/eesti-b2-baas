@@ -6,6 +6,7 @@ const VERSION = "wx-v16";
 const SHELL = [
   "./",
   "./index.html",
+  "./radar-engine.js?v16",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
@@ -64,7 +65,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(req.url);
   if (req.mode === "navigate" || (url.origin === self.location.origin && url.pathname.startsWith(new URL("./", self.location).pathname))) {
     e.respondWith(networkFirst(req));
-  } else if (url.hostname === "cdnjs.cloudflare.com") {
+  } else if (url.hostname === "cdnjs.cloudflare.com" || url.hostname === "cdn.jsdelivr.net") {
     e.respondWith(cacheFirst(req));
   } else if (DATA_HOSTS.includes(url.hostname)) {
     e.respondWith(networkFirst(req, true));

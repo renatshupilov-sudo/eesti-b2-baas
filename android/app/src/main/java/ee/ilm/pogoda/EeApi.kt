@@ -3,23 +3,23 @@ package ee.ilm.pogoda
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLEncoder
-import java.time.Instant
 import java.util.Locale
 import org.json.JSONObject
 
 /**
- * Keskkonnaagentuur (Эстония): официальное предупреждение для места и радар с прогнозом радара.
- * Работает только в пределах Эстонии; за её пределами ничего не запрашивается.
+ * Keskkonnaagentuur (Эстония): официальное предупреждение для места (только в Эстонии)
+ * и радар — сетка вокруг места и прогноз радара в точке (для общего расчёта в Nowcast).
  */
 object EeApi {
     private const val GS = "https://ilmgs.envir.ee/geoserver/ilm"
+    const val UA = "Pogoda-widget/1.5 (Android)"
 
     fun inEstonia(lat: Double, lon: Double) = lat > 57.3 && lat < 60.1 && lon > 21.3 && lon < 28.6
 
     private fun get(url: String): String {
         val c = URL(url).openConnection() as HttpURLConnection
         c.connectTimeout = 15000; c.readTimeout = 15000
-        c.setRequestProperty("User-Agent", "Pogoda-widget/1.4 (Android)")
+        c.setRequestProperty("User-Agent", UA)
         try {
             if (c.responseCode != 200) throw RuntimeException("HTTP ${c.responseCode}")
             return c.inputStream.bufferedReader().use { it.readText() }
@@ -43,14 +43,14 @@ object EeApi {
         return null
     }
 
-    private fun times(layer: String): List<String> {
+    fun times(layer: String): List<String> {
         val xml = get("$GS/$layer/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1")
         val m = Regex("<Extent name=\"time\"[^>]*>([^<]*)</Extent>").find(xml) ?: return emptyList()
         return m.groupValues[1].split(",").map { it.trim() }.filter { it.isNotEmpty() }
     }
 
     /** Осадки в точке, мм/ч (null — нет данных). */
-    private fun value(layer: String, time: String, lat: Double, lon: Double): Double? {
+    fun value(layer: String, time: String, lat: Double, lon: Double): Double? {
         val d = 0.01
         val url = "$GS/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetFeatureInfo&LAYERS=ilm:$layer&QUERY_LAYERS=ilm:$layer" +
             "&SRS=EPSG:4326&BBOX=${num(lon - d)},${num(lat - d)},${num(lon + d)},${num(lat + d)}" +
@@ -61,22 +61,28 @@ object EeApi {
         return if (v.isNaN() || v < 0 || v >= 6000) null else v
     }
 
-    /** Радар: идут ли осадки сейчас и когда начнутся по прогнозу радара (unix-секунды или null). */
-    fun radar(lat: Double, lon: Double): Pair<Boolean, Long?> {
-        val radarT = times("cmp_cap")
-        if (radarT.isEmpty()) throw RuntimeException("no radar times")
-        val last = radarT.last()
-        val lastS = Instant.parse(last).epochSecond
-        val nowWet = (value("cmp_cap", last, lat, lon) ?: 0.0) >= 0.1
-        if (nowWet) return true to null
-        // прогноз радара каждые 10 минут после последнего кадра
-        val ncAll: List<String> = try { times("nowcasting") } catch (e: Exception) { emptyList() }
-        val fc = ncAll.filter { val s = Instant.parse(it).epochSecond; s > lastS && ((s - lastS) / 60) % 10 == 0L }
-        for (t in fc) {
-            val v = try { value("nowcasting", t, lat, lon) } catch (e: Exception) { null }
-            if (v != null && v >= 0.1) return false to Instant.parse(t).epochSecond
+    /** Сетка классов радара вокруг места (как eeGrid на сайте): картинка WMS той же сетки, цвет → класс. */
+    fun grid(layer: String, time: String, lat: Double, lon: Double): ByteArray {
+        val n = RadarEngine.N
+        val (pts, bb) = RadarEngine.gridPts(lat, lon)
+        val url = "$GS/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ilm:$layer&STYLES=&FORMAT=image/png&TRANSPARENT=true" +
+            "&SRS=EPSG:4326&WIDTH=$n&HEIGHT=$n&TIME=" + enc(time) + "&BBOX=" + bb.joinToString(",") { num(it) }
+        val c = URL(url).openConnection() as HttpURLConnection
+        c.connectTimeout = 15000; c.readTimeout = 15000
+        c.setRequestProperty("User-Agent", UA)
+        val png = try {
+            if (c.responseCode != 200) throw RuntimeException("HTTP ${c.responseCode}")
+            c.inputStream.use { it.readBytes() }
+        } finally { c.disconnect() }
+        val opt = android.graphics.BitmapFactory.Options().apply { inPremultiplied = false; inScaled = false }
+        val bmp = android.graphics.BitmapFactory.decodeByteArray(png, 0, png.size, opt) ?: throw RuntimeException("EE: bad image")
+        if (bmp.width != n || bmp.height != n) throw RuntimeException("EE: image ${bmp.width}x${bmp.height}")
+        val px = IntArray(n * n); bmp.getPixels(px, 0, n, 0, 0, n, n); bmp.recycle()
+        return ByteArray(n * n) { i ->
+            val v = px[i]
+            (if (!RadarEngine.eeIn(pts[i][0], pts[i][1])) -1
+             else RadarEngine.eeCls(v shr 16 and 255, v shr 8 and 255, v and 255, v ushr 24)).toByte()
         }
-        return false to null
     }
 
     private val WARN_RU = mapOf(

@@ -13,8 +13,8 @@ android {
         applicationId = "ee.ilm.pogoda"
         minSdk = 26
         targetSdk = 35
-        versionCode = 5
-        versionName = "1.4"
+        versionCode = 6
+        versionName = "1.5"
     }
 
     // Ключ подписи и пароль хранятся вне репозитория: android/keystore.properties
@@ -49,4 +49,5 @@ android {
 
 dependencies {
     implementation("androidx.work:work-runtime-ktx:2.9.1")
+    testImplementation("junit:junit:4.13.2")
 }

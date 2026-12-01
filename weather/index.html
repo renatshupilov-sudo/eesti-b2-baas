@@ -181,6 +181,7 @@ body.map-open { overflow: hidden; }
 .ee-scale .eebar i { flex: 1; }
 .ee-scale .eelbl { display: flex; }
 .ee-scale .eelbl > span { flex: 1; text-align: left; white-space: nowrap; }
+.radar-src { margin: 4px 0 0; font-size: 12px; color: var(--text-2); }
 .radar-line { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--info-bg); color: var(--info-ink); font-size: 14px; font-weight: 600; }
 .alert a { color: inherit; }
 .modes button { font-weight: 600; }
@@ -380,6 +381,7 @@ footer a { color: inherit; }
         <p class="big" id="whereMain">—</p>
         <p id="whereSub" class="msg"></p>
         <p id="whereRadar" class="radar-line" hidden></p>
+        <p id="whereSrc" class="radar-src" hidden></p>
         <div class="legend">
           <span><i class="sw" style="background:var(--grid)"></i><span data-i="lgDry">сухо</span></span>
           <span><i class="sw" style="background:#7fc4f5"></i><span data-i="lgLight">слабые</span></span>
@@ -476,6 +478,7 @@ footer a { color: inherit; }
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="radar-engine.js?v16"></script>
 <script>
 "use strict";
 const NARVA = { name: "Нарва", lat: 59.3772, lon: 28.1903 };
@@ -661,14 +664,29 @@ const STR = {
     rmAway: ". К вам осадки не движутся.", rmStill: "📡 По радару осадки почти не движутся.",
     srcFI: "🇫🇮 Радар Финляндии",
     srcAUTO: "📡 Эстония + Финляндия",
-    autoNote: "Два радара вместе: Keskkonnaagentuur (Эстония) и Ilmatieteen laitos (Финляндия). Где эстонский не видит (край зоны, например у Нарвы), видно финский. Серым — зона без радара: там осадки неизвестны, а не отсутствуют. Последние 2 часа и прогноз эстонского радара.",
-    fiNote: "Радар Финляндии (Ilmatieteen laitos, FMI): последние 2 часа, кадр каждые 10 минут. Хорошо видит Финский залив и север Эстонии, в том числе Нарву. Цвет: голубой — слабые осадки, жёлтый и красный — сильные.",
+    autoNote: "Два радара вместе: Keskkonnaagentuur (Эстония) и Ilmatieteen laitos (Финляндия). Где эстонский радар не измеряет, показан финский. Серым — зона без радаров: там осадки неизвестны, а не отсутствуют. Последний час обоих радаров, дальше — прогноз эстонского.",
+    fiNote: "Радар Финляндии (Ilmatieteen laitos, открытые данные на AWS, CC BY 4.0): последний час, кадр каждые 10 минут. Хорошо видит Финский залив и север Эстонии, в том числе Нарву. Цвета — как у шкалы ниже.",
     fiNA: "Радар Финляндии сейчас недоступен.",
-    fiNow: v => "🇫🇮 Радар Финляндии: здесь идут осадки (≈" + v + " мм/ч)",
-    fiDry: " Радар Финляндии тоже не видит осадков.",
-    fiNone: "🇫🇮 Радар Финляндии: здесь сейчас осадков нет.",
+    fiLoading: "Загрузка радара Финляндии…",
     stRadarDry: k => "Модель показывает " + STR.ru.kN[k].toLowerCase() + ", но радары его сейчас не видят — если и идёт, то слабый.",
-    rmNote: "Стрелка — движение осадков по радару Keskkonnaagentuur за последние 30 минут (если осадков на радаре мало — ветер на высоте ~1,5 км).",
+    stStartR: (k, l, t1, t2, a, b) => STR.ru.kL[0][l] + " " + STR.ru.kN[k].toLowerCase() + " начнётся примерно " + t1 + "–" + t2 + " (через " + a + "–" + b + " мин)",
+    stUnsure: " Прогноз неточный.",
+    stNotYet: " Радар этих осадков пока не видит.",
+    ncWet: (l, s) => "📡 Радар" + s + ": здесь сейчас идут осадки (" + l + ").",
+    ncArr: (d, km, a, b, t1, t2, s) => "📡 Радар" + s + ": осадки приближаются " + d.from + ", в " + km + " км — будут здесь через " + a + "–" + b + " мин (примерно " + t1 + "–" + t2 + ").",
+    ncArrNc: (a, b, t1, t2, s) => "📡 Радар" + s + ": осадки будут здесь через " + a + "–" + b + " мин (примерно " + t1 + "–" + t2 + ").",
+    ncAway: s => "📡 Радар" + s + ": рядом есть осадки, но к вам они не движутся.",
+    ncFar: (d, km, s) => "📡 Радар" + s + ": осадки идут к вам " + d.from + ", до них " + km + " км — раньше чем через 2 часа не дойдут.",
+    ncNear: s => "📡 Радар" + s + ": рядом есть осадки; куда они движутся, определить не удалось.",
+    ncDry: s => "📡 Радар" + s + ": здесь и в 30 км вокруг осадков нет.",
+    ncDryMv: s => "📡 Радар" + s + ": здесь осадков нет, и в ближайшие 2 часа они сюда не идут.",
+    ncNoCov: "📡 Над этим местом радары не измеряют — есть ли осадки, неизвестно. Ниже — прогноз модели.",
+    ncStale: m => "📡 Данные радаров устарели (" + m + " мин) — ориентируемся на модель.",
+    ncErr: "📡 Данные радаров не загрузились — ориентируемся на модель.",
+    ncSrc: { ee: " Эстонии", fi: " Финляндии", both: "ы Эстонии и Финляндии" },
+    srcLine: "Радары: ", srcEEn: "🇪🇪 Эстония", srcFIn: "🇫🇮 Финляндия",
+    stOk: t => "кадр " + t, stNoCov: "не измеряет здесь", stStale: m => "данные " + m + " мин назад", stErr: "ошибка загрузки",
+    rmNote: "Стрелка — движение осадков по кадрам радаров за последние 30–60 минут (если осадков на радаре мало — ветер на высоте ~1,5 км).",
     warnTitle: (cat, area) => "Предупреждение: " + cat + " (" + area + ")",
     warnUntil: v => "До " + v + ".", warnEtOnly: "(текст Keskkonnaagentuur на эстонском)",
     tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
@@ -803,14 +821,29 @@ const STR = {
     rmAway: ". Sinu poole sadu ei liigu.", rmStill: "📡 Radari järgi sajualad peaaegu ei liigu.",
     srcFI: "🇫🇮 Soome radar",
     srcAUTO: "📡 Eesti + Soome",
-    autoNote: "Kaks radarit koos: Keskkonnaagentuur (Eesti) ja Ilmatieteen laitos (Soome). Kus Eesti radar ei näe (leviala serv, nt Narva juures), paistab Soome radar. Hall – radarita ala: seal pole sademed teada, mitte puudu. Viimased 2 tundi ja Eesti radari prognoos.",
-    fiNote: "Soome radar (Ilmatieteen laitos, FMI): viimased 2 tundi, kaader iga 10 minuti järel. Näeb hästi Soome lahte ja Põhja-Eestit, ka Narvat. Värv: helesinine – nõrk sadu, kollane ja punane – tugev.",
+    autoNote: "Kaks radarit koos: Keskkonnaagentuur (Eesti) ja Ilmatieteen laitos (Soome). Kus Eesti radar ei mõõda, on näha Soome oma. Hall – radariteta ala: seal pole sademed teada, mitte puudu. Mõlema radari viimane tund, edasi Eesti radari prognoos.",
+    fiNote: "Soome radar (Ilmatieteen laitos, avaandmed AWS-is, CC BY 4.0): viimane tund, kaader iga 10 minuti järel. Näeb hästi Soome lahte ja Põhja-Eestit, ka Narvat. Värvid nagu all oleval skaalal.",
     fiNA: "Soome radar pole praegu saadaval.",
-    fiNow: v => "🇫🇮 Soome radar: siin sajab praegu (≈" + v + " mm/h)",
-    fiDry: " Ka Soome radar sademeid ei näe.",
-    fiNone: "🇫🇮 Soome radar: siin praegu ei saja.",
+    fiLoading: "Soome radari laadimine…",
     stRadarDry: k => "Mudeli järgi sajab " + STR.et.kP[k] + ", kuid radarid seda praegu ei näe – kui sajab, siis nõrgalt.",
-    rmNote: "Nool näitab sademete liikumist Keskkonnaagentuuri radaril viimase 30 minuti jooksul (kui radaril on sademeid vähe, siis tuult ~1,5 km kõrgusel).",
+    stStartR: (k, l, t1, t2, a, b) => STR.et.kL[0][l] + " " + STR.et.kN[k].toLowerCase() + " algab umbes kell " + t1 + "–" + t2 + " (" + a + "–" + b + " min pärast)",
+    stUnsure: " Prognoos on ebakindel.",
+    stNotYet: " Radar seda sadu veel ei näe.",
+    ncWet: (l, s) => "📡 " + s + ": siin sajab praegu (" + l + ").",
+    ncArr: (d, km, a, b, t1, t2, s) => "📡 " + s + ": sadu läheneb " + d.from + ", " + km + " km kaugusel – jõuab siia " + a + "–" + b + " min pärast (umbes " + t1 + "–" + t2 + ").",
+    ncArrNc: (a, b, t1, t2, s) => "📡 " + s + ": sadu jõuab siia " + a + "–" + b + " min pärast (umbes " + t1 + "–" + t2 + ").",
+    ncAway: s => "📡 " + s + ": lähedal sajab, kuid sinu poole sadu ei liigu.",
+    ncFar: (d, km, s) => "📡 " + s + ": sadu liigub sinu poole " + d.from + ", " + km + " km kaugusel – varem kui 2 tunni pärast siia ei jõua.",
+    ncNear: s => "📡 " + s + ": lähedal sajab; liikumissuunda ei õnnestunud määrata.",
+    ncDry: s => "📡 " + s + ": siin ja 30 km ümber ei saja.",
+    ncDryMv: s => "📡 " + s + ": siin ei saja ja järgmise 2 tunni jooksul sadu siia ei liigu.",
+    ncNoCov: "📡 Selle koha kohal radarid ei mõõda – kas sajab, pole teada. Allpool mudeli prognoos.",
+    ncStale: m => "📡 Radari andmed on vananenud (" + m + " min) – tugineme mudelile.",
+    ncErr: "📡 Radari andmeid ei õnnestunud laadida – tugineme mudelile.",
+    ncSrc: { ee: "Eesti radar", fi: "Soome radar", both: "Eesti ja Soome radar" },
+    srcLine: "Radarid: ", srcEEn: "🇪🇪 Eesti", srcFIn: "🇫🇮 Soome",
+    stOk: t => "kaader " + t, stNoCov: "siin ei mõõda", stStale: m => "andmed " + m + " min vanad", stErr: "laadimise tõrge",
+    rmNote: "Nool näitab sademete liikumist radarikaadrite järgi viimase 30–60 minuti jooksul (kui radaril on sademeid vähe, siis tuult ~1,5 km kõrgusel).",
     warnTitle: (cat, area) => "Hoiatus: " + cat + " (" + area + ")",
     warnUntil: v => "Kuni " + v + ".", warnEtOnly: "",
     tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
@@ -1065,11 +1098,12 @@ function precipKind(mm, snowCm, code, temp) {
 }
 // сила по мм/ч (для снега пороги ниже — он «тяжелее» на дороге)
 const precipLevel = (mmh, kind) => { const k = kind === "snow" || kind === "sleet" ? 0.6 : 1; return mmh < 0.5 * k ? 0 : mmh < 2.5 * k ? 1 : 2; };
+const WET15 = 0.05; // мм за 15 минут: «осадки есть» — один порог для всего сайта
 function precipTimeline(d) {
   // 15-минутные шаги на 2 часа, затем по часам до 12 часов вперёд
   const out = [], s = d.slots, h = d.hourly, now = Date.now() / 1000;
   const hi = slotIndex(h.time, now), code0 = h.weather_code[hi];
-  s.forEach(x => out.push({ t: x.t, mmh: x.precip * 4, wet: x.precip >= 0.05, kind: precipKind(x.precip, x.snow, code0, x.temp), step: 900 }));
+  s.forEach(x => out.push({ t: x.t, mmh: x.precip * 4, wet: x.precip >= WET15, kind: precipKind(x.precip, x.snow, code0, x.temp), step: 900 }));
   const last = s.length ? s[s.length - 1].t : now;
   for (let i = hi + 1; i < h.time.length && h.time[i] <= now + 12 * 3600; i++) {
     if (h.time[i] <= last) continue;
@@ -1085,47 +1119,54 @@ function renderStory() {
   const d = lastData, box = $("story");
   if (!d || !d.hourly) { box.hidden = true; return; }
   const tl = precipTimeline(d), now = Date.now() / 1000;
-  const rp = radarPoint, radarWet = !!rp && ((rp.nowV != null && rp.nowV >= 0.1) || (rp.fiV != null && rp.fiV >= 0.1));
-  const radarV = rp ? Math.max(rp.nowV || 0, rp.fiV || 0) : 0;
-  // радары работают здесь и оба сухие (Эстонии — если есть, Финляндии — если есть)
-  const radarDry = !!rp && !radarWet && (rp.nowV != null || rp.fiV != null) && !(rp.start && rp.start.t - now < 20 * 60);
+  // радар (общая оценка NC) — главный на ближайшие 2 часа; модель — дальше и там, где радар не измеряет
+  const st = ncState(), A = NC && NC.a;
+  const radarOk = st === "wet" || st === "arr" || st === "away" || st === "near" || st === "far" || st === "dry";
+  const radarWet = st === "wet", arr = st === "arr" ? A.arr : null;
   let ic, main, sub = "", dry = false;
   const endAfter = k => { for (let j = k + 1; j < tl.length; j++) if (!tl[j].wet) return j; return -1; };
   const peak = (a, b) => tl.slice(a, b < 0 ? tl.length : b).reduce((m, x) => Math.max(m, x.mmh), 0);
-  if (tl[0] && tl[0].wet && radarDry) {
-    // модель видит осадки, радары — нет: честно говорим об этом (слабый снег издалека радар может не заметить)
+  const icon = k => (k === "snow" ? "🌨️" : k === "freezing" ? "🧊" : "🌦️");
+  if (tl[0] && tl[0].wet && radarOk && !radarWet && !(arr && arr.min <= 20)) {
+    // модель видит осадки, радары (в своей зоне) — нет: честно говорим об этом
     ic = "☁️";
     main = t("stRadarDry", tl[0].kind);
   } else if ((tl[0] && tl[0].wet) || radarWet) {
     const kind = tl[0] && tl[0].wet ? tl[0].kind : precipKind(0, 0, -1, d.cur.temperature_2m);
-    const e = endAfter(0), lvl = precipLevel(Math.max(peak(0, e > 0 ? Math.min(e, 4) : 4), radarWet ? radarV : 0), kind);
+    const e = endAfter(0), lvl = precipLevel(Math.max(peak(0, e > 0 ? Math.min(e, 4) : 4), radarWet ? RE.MID[A.nowCls] : 0), kind);
     ic = kind === "snow" ? "🌨️" : kind === "freezing" ? "🧊" : "🌧️";
     main = t("stNow", kind, STR[LANG].kL[1][lvl]) + (e > 0 ? t("stEnd", fmtTime(tl[e].t)) : t("stLong", Math.round((tl[tl.length - 1].t - now) / 3600)));
-    if (radarWet && !(tl[0] && tl[0].wet)) main += t("stRadar");
+    if (radarWet && !(tl[0] && tl[0].wet)) main = t("stNow", kind, STR[LANG].kL[1][lvl]) + "." + t("stRadar");
+  } else if (arr) {
+    // начало — по радару, интервалом (точнее, чем позволяет радар, не обещаем)
+    const t1 = now + arr.min * 60, t2 = now + arr.max * 60;
+    let k = tl.findIndex(x => x.t >= t1); if (k < 0) k = tl.length - 1;
+    const modelWet = tl.slice(k, k + 4).some(x => x.wet);
+    const kind = modelWet ? (tl.slice(k).find(x => x.wet) || tl[k]).kind : precipKind(0, 0, -1, d.cur.temperature_2m);
+    const e = modelWet ? endAfter(k) : -1, lvl = precipLevel(Math.max(modelWet ? peak(k, e) : 0, RE.MID[arr.cls]), kind);
+    ic = icon(kind);
+    main = t("stStartR", kind, lvl, fmtTime(t1), fmtTime(t2), arr.min, arr.max);
+    // длительность — только если модель тоже видит эти осадки
+    if (modelWet && e > 0) main += t("stDur", durTxt(tl[e].t - (t1 + t2) / 2)); else if (modelWet) main += t("stDurLong", Math.max(1, Math.round((tl[tl.length - 1].t - t1) / 3600))); else main += ".";
+    main += t("stRadar") + (arr.sure ? "" : t("stUnsure"));
   } else {
-    let k = tl.findIndex((x, i) => i > 0 && x.wet), viaRadar = false, modelWet = true;
-    let start = k > 0 ? tl[k].t : null;
-    if (rp && rp.start && (start == null || rp.start.t < start)) {
-      // радар точнее модели на ближайшие полтора часа
-      start = rp.start.t; viaRadar = true;
-      k = tl.findIndex(x => x.t >= start); if (k < 0) k = tl.length - 1;
-      if (!tl[k].wet) { modelWet = false; tl[k] = { ...tl[k], wet: true, mmh: Math.max(tl[k].mmh, rp.startV || 0.1) }; }
-    }
+    const k = tl.findIndex((x, i) => i > 0 && x.wet), start = k > 0 ? tl[k].t : null;
     if (start != null) {
       const e = endAfter(k), x = tl[k], lvl = precipLevel(peak(k, e), x.kind);
-      ic = x.kind === "snow" ? "🌨️" : x.kind === "freezing" ? "🧊" : "🌦️";
+      ic = icon(x.kind);
       main = t("stStart", x.kind, lvl, fmtTime(start), inTxt(start - now));
-      // длительность — только если модель тоже видит эти осадки (иначе она неизвестна)
-      if (!modelWet) main += ".";
-      else main += e > 0 ? t("stDur", durTxt(tl[e].t - start)) : t("stDurLong", Math.max(1, Math.round((tl[tl.length - 1].t - start) / 3600)));
-      if (viaRadar) main += t("stRadar");
-      else if (x.hourly && x.prob != null && x.prob < 70) main += t("stProb", Math.round(x.prob));
+      main += e > 0 ? t("stDur", durTxt(tl[e].t - start)) : t("stDurLong", Math.max(1, Math.round((tl[tl.length - 1].t - start) / 3600)));
+      if (x.hourly && x.prob != null && x.prob < 70) main += t("stProb", Math.round(x.prob));
+      // модель обещает осадки скоро, а радар их на подходе не видит
+      if (radarOk && start - now < 100 * 60) main += t("stNotYet");
     } else {
       dry = true; ic = "🌤️";
       main = t("stNone", Math.max(2, Math.round((tl[tl.length - 1].t - now) / 3600)));
     }
   }
-  if (radarMove) sub = moveText(radarMove, !!((tl[0] && tl[0].wet) || radarWet));
+  sub = moveText(!!((tl[0] && tl[0].wet) || radarWet));
+  // радар видит осадки на подходе, а главная фраза — о другом: добавляем строку радара (те же цифры, что в карточке ниже)
+  if (arr && !main.includes(String(arr.min) + "–" + String(arr.max))) sub = radarLine();
   box.hidden = false;
   box.classList.toggle("dry", dry);
   $("storyIc").textContent = ic;
@@ -1145,7 +1186,8 @@ function renderStrip(d) {
 
 // Куда движутся осадки: по радару (если он видит достаточно осадков), иначе по ветру на ~1,5 км
 function effSteer(d) {
-  if (radarMove && radarMove.kmh != null) return { dir: radarMove.from, speed: radarMove.kmh / 3.6, radar: true, still: radarMove.kmh < 5 };
+  const mv = NC && NC.mv;
+  if (mv && mv.kmh != null) return { dir: mv.from, speed: mv.kmh / 3.6, radar: true, still: mv.kmh < 5 };
   return d.steer;
 }
 function renderWhere(d) {
@@ -1176,8 +1218,8 @@ function renderWhere(d) {
 
   // Текст: откуда идут осадки
   const s = d.slots;
-  const wetNow = s[0] && s[0].precip >= 0.05;
-  const firstWet = s.findIndex((x, i) => i > 0 && x.precip >= 0.1);
+  const wetNow = s[0] && s[0].precip >= WET15;
+  const firstWet = s.findIndex((x, i) => i > 0 && x.precip >= WET15); // тот же порог, что в precipTimeline
   const steerFrom = st && !st.still ? st.dir : null;
   const speedKmh = st ? st.speed * 3.6 : null;
   let source = null;
@@ -1192,12 +1234,14 @@ function renderWhere(d) {
       source = { ...source, upwind: upwind.length > 0 };
     }
   }
-  const kind = (x) => (x && isSnow(x.precip, x.snow) ? "snow" : "rain");
+  // тот же выбор «снег / дождь», что и в строке «Сейчас» (при нуле градусов — снег, даже если модель его не отметила)
+  const code0 = d.hourly ? d.hourly.weather_code[slotIndex(d.hourly.time, Date.now() / 1000)] : -1;
+  const kind = (x) => (x && precipKind(x.precip, x.snow, code0, x.temp) === "snow" ? "snow" : "rain");
   const src = source ? dirL(source) : null;
   let main, sub = "";
   if (wetNow) {
     let last = 0;
-    s.forEach((x, i) => { if (x.precip >= 0.05) last = i; });
+    s.forEach((x, i) => { if (x.precip >= WET15) last = i; });
     main = t("nowFalling", kind(s[0]));
     main += last < s.length - 1 ? t("endsBy", fmtTime(s[last + 1].t)) : t("noStop");
   } else if (firstWet > 0) {
@@ -1210,7 +1254,7 @@ function renderWhere(d) {
     main = t("noPrecip");
   }
   if (st && st.radar) {
-    sub = moveText(radarMove, wetNow);
+    sub = moveText(wetNow);
   } else if (steerFrom != null) {
     sub = t("cloudsMove", dirL(dirOf(steerFrom)), Math.round(speedKmh));
     if (source && source.upwind && !wetNow && speedKmh > 5) {
@@ -1225,6 +1269,7 @@ function renderWhere(d) {
   $("whereMain").dataset.model = main;
   $("whereMain").dataset.dry = !wetNow && !(firstWet > 0) ? "1" : "0";
   $("whereMain").dataset.wet = wetNow ? "1" : "0";
+  $("whereMain").dataset.start = !wetNow && firstWet > 0 ? s[firstWet].t : "";
   $("whereSub").textContent = sub;
   return { wetNow, firstWet, source, kind };
 }
@@ -1784,8 +1829,126 @@ function renderOfficialWarning() {
   }).join("");
 }
 
-// Радар Keskkonnaagentuur в точке места: сейчас и прогноз радара (nowcasting) — «осадки начнутся в …»
-let radarPoint = null;
+// ───────── Радары: Keskkonnaagentuur (Эстония) + Ilmatieteen laitos (Финляндия) ─────────
+// Одна оценка для всего сайта (карточки, строка «Сейчас», стрелка на карте): radar-engine.js → NC.
+// FMI: файлы GeoTIFF из открытого хранилища на AWS S3 (WMS FMI для приложений запрещён условиями FMI).
+const RE = window.RadarEngine;
+let NC = null;
+const EE_IN = (lat, lon) => lat > 55.9 && lat < 61.5 && lon > 17.95 && lon < 29.75 + (lat - 56) * 0.175; // растр EE (вне него — пусто, а не «сухо»)
+const FI_S3 = "https://fmi-opendata-radar-geotiff.s3.eu-west-1.amazonaws.com";
+const FI_SFX = "_finland_cappi_600_dbzh_finrad_qc.tif";
+const GEOTIFF_JS = "https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js";
+const STALE_MIN = 20;
+// ETRS-TM35FIN (EPSG:3067), в ней файлы FMI
+function tm35(lat, lon) {
+  const a = 6378137, f = 1 / 298.257222101, k0 = 0.9996, e2 = f * (2 - f), ep2 = e2 / (1 - e2), e4 = e2 * e2, e6 = e4 * e2;
+  const p = lat * Math.PI / 180, l = (lon - 27) * Math.PI / 180, sp = Math.sin(p), cp = Math.cos(p), tp = Math.tan(p);
+  const n = a / Math.sqrt(1 - e2 * sp * sp), T = tp * tp, C = ep2 * cp * cp, A = l * cp;
+  const M = a * ((1 - e2 / 4 - 3 * e4 / 64 - 5 * e6 / 256) * p - (3 * e2 / 8 + 3 * e4 / 32 + 45 * e6 / 1024) * Math.sin(2 * p) +
+    (15 * e4 / 256 + 45 * e6 / 1024) * Math.sin(4 * p) - (35 * e6 / 3072) * Math.sin(6 * p));
+  return [500000 + k0 * n * (A + (1 - T + C) * A ** 3 / 6 + (5 - 18 * T + T * T + 72 * C - 58 * ep2) * A ** 5 / 120),
+    k0 * (M + n * tp * (A * A / 2 + (5 - T + 9 * C + 4 * C * C) * A ** 4 / 24 + (61 - 58 * T + T * T + 600 * C - 330 * ep2) * A ** 6 / 720))];
+}
+const FI_EXT = [-208000, 6390000, 1072000, 7926000]; // охват файла FMI (проверяется по самому файлу)
+const fiIn = (lat, lon) => { const [x, y] = tm35(lat, lon); return x > FI_EXT[0] && x < FI_EXT[2] && y > FI_EXT[1] && y < FI_EXT[3]; };
+let geotiffP = null;
+function geotiffLib() {
+  if (window.GeoTIFF) return Promise.resolve(window.GeoTIFF);
+  return geotiffP || (geotiffP = new Promise((ok, no) => {
+    const sc = document.createElement("script"); sc.src = GEOTIFF_JS; sc.async = true;
+    sc.onload = () => (window.GeoTIFF ? ok(window.GeoTIFF) : no(new Error("geotiff")));
+    sc.onerror = () => { geotiffP = null; no(new Error("geotiff.js")); };
+    document.head.appendChild(sc);
+  }));
+}
+// Список кадров FMI за сегодня (и вчера — сразу после полуночи UTC)
+let fiList = null, fiListAt = 0;
+async function fiKeys() {
+  if (fiList && Date.now() - fiListAt < 2 * 60 * 1000) return fiList;
+  const now = Date.now(), days = [now];
+  if (new Date(now).getUTCHours() < 2) days.unshift(now - 86400e3);
+  const out = [];
+  for (const d of days) {
+    const pre = new Date(d).toISOString().slice(0, 10).replace(/-/g, "/") + "/finrad/";
+    const r = await fetch(FI_S3 + "/?list-type=2&max-keys=1000&prefix=" + pre, { cache: "no-store" });
+    if (!r.ok) throw new Error("S3 " + r.status);
+    for (const m of (await r.text()).matchAll(/<Key>([^<]+)<\/Key>/g)) {
+      if (!m[1].endsWith(FI_SFX)) continue;
+      const s = m[1].split("/").pop();
+      out.push({ key: m[1], t: Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 1000 });
+    }
+  }
+  out.sort((a, b) => a.t - b.t);
+  fiList = out; fiListAt = Date.now();
+  return out;
+}
+// Файл FMI читается кусками (HTTP Range): нужны только плитки 256×256 вокруг места
+const fiImgs = new Map();
+function fiImage(key) {
+  if (!fiImgs.has(key)) {
+    if (fiImgs.size > 24) fiImgs.delete(fiImgs.keys().next().value);
+    const p = geotiffLib().then(G => G.fromUrl(FI_S3 + "/" + key, { allowFullFile: false, cacheSize: 400 })).then(tf => tf.getImage()).then(im => {
+      const [x0, y1] = im.getOrigin(), [rx, ry] = im.getResolution();
+      im.geo = { x0, y1, rx, ry: -ry, w: im.getWidth(), h: im.getHeight() };
+      return im;
+    });
+    p.catch(() => fiImgs.delete(key));
+    fiImgs.set(key, p);
+  }
+  return fiImgs.get(key);
+}
+// Значения FMI в точках (lat/lon), пиксели 0…255 (255 — вне зоны). step — шаг чтения файла в пикселях (1 = 250 м)
+async function fiSample(key, pts, step) {
+  const im = await fiImage(key), g = im.geo;
+  const xy = pts.map(([la, lo]) => { const [x, y] = tm35(la, lo); return [(x - g.x0) / g.rx, (g.y1 - y) / g.ry]; });
+  let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+  xy.forEach(([x, y]) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); });
+  x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(g.w, Math.ceil(x1) + 1); y1 = Math.min(g.h, Math.ceil(y1) + 1);
+  const out = new Uint8Array(pts.length).fill(255);
+  if (x1 <= x0 || y1 <= y0) return out;
+  const W = Math.max(1, Math.round((x1 - x0) / step)), H = Math.max(1, Math.round((y1 - y0) / step));
+  const r = await im.readRasters({ window: [x0, y0, x1, y1], width: W, height: H, samples: [0], interleave: true, resampleMethod: "nearest" });
+  xy.forEach(([x, y], i) => {
+    const px = Math.floor((x - x0) * W / (x1 - x0)), py = Math.floor((y - y0) * H / (y1 - y0));
+    if (px >= 0 && py >= 0 && px < W && py < H) out[i] = r[py * W + px];
+  });
+  return out;
+}
+// Сетка вокруг места (как в radar-engine.js): центры клеток 2 × 2 км
+function gridPts(lat, lon) {
+  const N = RE.N, half = N * RE.KM / 2, dLat = half / 111.2, dLon = half / (111.2 * Math.cos(lat * Math.PI / 180)), pts = [];
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) pts.push([lat + dLat - (y + 0.5) * 2 * dLat / N, lon - dLon + (x + 0.5) * 2 * dLon / N]);
+  return { pts, bbox: [lon - dLon, lat - dLat, lon + dLon, lat + dLat] };
+}
+async function fiGrid(key, lat, lon) {
+  const { pts } = gridPts(lat, lon), v = await fiSample(key, pts, 4); // читаем с шагом 1 км
+  const g = new Int8Array(v.length);
+  for (let i = 0; i < v.length; i++) g[i] = RE.fiPixelCls(v[i]);
+  return g;
+}
+// Сетка Keskkonnaagentuur: картинка радара той же сетки, цвет → класс; серое и вне растра — «не измеряет»
+const EE_RGB = ["#0099cc", "#005588", "#7dcf46", "#1ba824", "#f5f53f", "#f0bd31", "#ff7d25", "#f20000", "#ff45ff"].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+function eeCls(r, g, b, al) {
+  if (al === 0) return 0;
+  if (al < 200) return -1;
+  let best = 0, bd = 1e9;
+  for (let k = 0; k < EE_RGB.length; k++) { const c = EE_RGB[k], d = (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2; if (d < bd) { bd = d; best = k; } }
+  return best + 1;
+}
+async function eeGrid(layer, iso, lat, lon) {
+  const N = RE.N, { pts, bbox } = gridPts(lat, lon);
+  const p = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ilm:" + layer, STYLES: "",
+    FORMAT: "image/png", TRANSPARENT: "true", SRS: "EPSG:4326", WIDTH: N, HEIGHT: N, TIME: iso, BBOX: bbox.map(v => v.toFixed(4)).join(",") });
+  const r = await fetch(EE_GS + "/wms?" + p, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const bmp = await createImageBitmap(await r.blob());
+  const c = document.createElement("canvas"); c.width = c.height = N;
+  const g2 = c.getContext("2d", { willReadFrequently: true }); g2.drawImage(bmp, 0, 0);
+  const px = g2.getImageData(0, 0, N, N).data, m = new Int8Array(N * N);
+  for (let i = 0; i < m.length; i++) m[i] = EE_IN(pts[i][0], pts[i][1]) ? eeCls(px[i * 4], px[i * 4 + 1], px[i * 4 + 2], px[i * 4 + 3]) : -1;
+  return m;
+}
+// Прогноз радара Keskkonnaagentuur в точке (их собственный, до ~1,5 ч) — второй способ, для сверки
 async function eeValueAt(layer, time) {
   const d = 0.01, p = new URLSearchParams({
     SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetFeatureInfo", LAYERS: "ilm:" + layer, QUERY_LAYERS: "ilm:" + layer,
@@ -1794,165 +1957,146 @@ async function eeValueAt(layer, time) {
   });
   const j = await getJSON(EE_GS + "/wms?" + p);
   const v = j.features && j.features[0] && j.features[0].properties.GRAY_INDEX;
-  return v == null || v < 0 || v >= 6000 ? null : v; // мм/ч; отрицательные и очень большие — «нет данных»
+  return v == null || v < 0 || v >= 6000 ? null : v; // мм/ч
 }
-// Радар Финляндии (FMI) в точке: последний кадр. null — место вне зоны радара или нет данных
-const FMI_WMS = "https://openwms.fmi.fi/geoserver/Radar/wms", FMI_LAYER = "Radar:suomi_dbz_eureffin";
-async function fmiValueAt(lat, lon) {
-  const d = 0.01, p = new URLSearchParams({
-    SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetFeatureInfo", LAYERS: FMI_LAYER, QUERY_LAYERS: FMI_LAYER,
-    SRS: "EPSG:4326", BBOX: [lon - d, lat - d, lon + d, lat + d].map(v => v.toFixed(4)).join(","),
-    WIDTH: "3", HEIGHT: "3", X: "1", Y: "1", INFO_FORMAT: "application/json",
-  });
-  const j = await getJSON(FMI_WMS + "?" + p);
-  const v = j.features && j.features[0] && j.features[0].properties.GRAY_INDEX;
-  if (v == null || v >= 255) return null;            // 255 — вне зоны радара
-  const dbz = 0.5 * v - 32;                          // так кодирует FMI
-  return dbz < 7 ? 0 : Math.pow(Math.pow(10, dbz / 10) / 200, 1 / 1.6); // Z = 200·R^1,6 → мм/ч
+async function eeNowcastPoint(fc) {
+  const now = Date.now() / 1000, vals = await Promise.all(fc.map(f => eeValueAt("nowcasting", f.iso).catch(() => null)));
+  for (let k = 0; k < vals.length; k++) if (vals[k] != null && vals[k] >= 0.1) return { startMin: (fc[k].t - now) / 60, cls: RE.cls(vals[k]) };
+  return null;
 }
-// Финский радар — только где он может что-то видеть (юг Финляндии, залив, север Эстонии)
-const nearFinland = (lat, lon) => lat > 58.3 && lat < 64.5 && lon > 19 && lon < 32;
-async function radarPointForecast(frames) {
-  const fiP = nearFinland(PLACE.lat, PLACE.lon) ? fmiValueAt(PLACE.lat, PLACE.lon).catch(() => null) : Promise.resolve(null);
-  if (!inEstonia(PLACE.lat, PLACE.lon) || !frames.length) {
-    const fiV = await fiP;
-    radarPoint = fiV != null ? { nowV: null, start: null, startV: null, horizon: 0, fiV } : null;
-    renderRadarPoint(); return;
+const nearT = (list, t) => { let b = null; for (const f of list) if (Math.abs(f.t - t) <= 150 && (!b || Math.abs(f.t - t) < Math.abs(b.t - t))) b = f; return b; };
+
+// Главная функция: состояние каждого радара + одна общая оценка
+async function nowcast(eeList, eeErr) {
+  const place = PLACE, now = Date.now() / 1000;
+  const { pts } = gridPts(place.lat, place.lon), probe = [pts[0], pts[RE.N - 1], pts[pts.length - RE.N], pts[pts.length - 1], [place.lat, place.lon]];
+  const src = { ee: { st: "off" }, fi: { st: "off" } };
+  const ee = { past: [], fc: [] }, fi = { past: [] };
+  if (probe.some(q => EE_IN(q[0], q[1]))) {
+    if (eeErr || !eeList.length) src.ee.st = "err";
+    else { ee.past = eeList.filter(f => !f.fc); ee.fc = eeList.filter(f => f.fc); src.ee.st = "ok"; }
   }
-  try {
-    const past = frames.filter(f => !f.fc), fc = frames.filter(f => f.fc);
-    const last = past[past.length - 1];
-    const vals = await Promise.all([last, ...fc].map(f => eeValueAt(f.fc ? "nowcasting" : "cmp_cap", f.iso).catch(() => null)));
-    const nowV = vals[0];
-    let start = null, startV = null;
-    for (let k = 1; k < vals.length; k++) if (vals[k] != null && vals[k] >= 0.1) { start = fc[k - 1]; startV = vals[k]; break; }
-    radarPoint = { fiV: await fiP, nowV, start, startV, horizon: fc.length ? Math.round((fc[fc.length - 1].t - Date.now() / 1000) / 60) : 0 };
-  } catch (e) { console.warn("radar point", e); radarPoint = null; }
-  renderRadarPoint();
+  if (probe.some(q => fiIn(q[0], q[1]))) {
+    try { fi.past = (await fiKeys()).filter(f => f.t > now - 3 * 3600); src.fi.st = fi.past.length ? "ok" : "err"; }
+    catch (e) { console.warn("FMI list", e); src.fi.st = "err"; }
+  }
+  // свежесть: последний кадр не старше 20 минут
+  for (const [k, list] of [["ee", ee.past], ["fi", fi.past]]) {
+    if (src[k].st !== "ok") continue;
+    src[k].t = list[list.length - 1].t;
+    if (now - src[k].t > STALE_MIN * 60) src[k].st = "stale";
+  }
+  const ok = ["ee", "fi"].filter(k => src[k].st === "ok");
+  let res = { src, at: null, age: null, a: null, mv: null, used: [] };
+  if (ok.length) {
+    // общий момент: самый поздний кадр, который есть у всех рабочих радаров
+    let t0 = Math.min(...ok.map(k => src[k].t));
+    const listOf = k => (k === "ee" ? ee.past : fi.past);
+    let used = ok.filter(k => nearT(listOf(k), t0));
+    if (used.length < ok.length) { t0 = Math.max(...ok.map(k => src[k].t)); used = ok.filter(k => nearT(listOf(k), t0)); }
+    const load = (k, t) => { const f = nearT(listOf(k), t); return !f ? Promise.resolve(null) : (k === "ee" ? eeGrid("cmp_cap", f.iso, place.lat, place.lon) : fiGrid(f.key, place.lat, place.lon)); };
+    const times = [t0, t0 - 1800, t0 - 3600];
+    const got = await Promise.all(used.map(k => Promise.all(times.map(t => load(k, t).catch(e => { console.warn("radar " + k, e); return e instanceof Error ? "err" : null; })))));
+    if (place !== PLACE) return;
+    const grids = {};
+    used.forEach((k, i) => {
+      if (got[i][0] === "err" || !got[i][0]) { src[k].st = "err"; return; }
+      grids[k] = got[i].map(g => (g === "err" ? null : g));
+      const c = RE.N / 2;
+      if (grids[k][0][c * RE.N + c] < 0) src[k].cov = false; else src[k].cov = true;
+    });
+    used = used.filter(k => grids[k]);
+    if (used.length) {
+      // для движения — только радары, у которых есть все нужные кадры (иначе состав сетки «прыгает»)
+      const withK = j => used.filter(k => grids[k][j]);
+      const g0 = RE.merge(used.map(k => grids[k][0]));
+      const sets = {};
+      for (const k of withK(1)) sets[k] = grids[k];
+      const mv = RE.motionMulti(sets, 0.5, 0.5);
+      let nc = null, horizon = 0;
+      if (used.includes("ee") && ee.fc.length && src.ee.cov) {
+        horizon = Math.round((ee.fc[ee.fc.length - 1].t - now) / 60);
+        nc = await eeNowcastPoint(ee.fc).catch(() => null);
+      }
+      if (place !== PLACE) return;
+      res = { src, at: t0, age: (now - t0) / 60, mv, used, a: RE.analyse(g0, mv, (now - t0) / 60, nc, horizon) };
+    }
+  }
+  NC = res;
+  if (lastData) { renderWhere(lastData); renderRadarPoint(); radar.setSteer(effSteer(lastData), lastData.ring); }
+  else renderRadarPoint();
+}
+// Состояние для текста: wet | arr | away | near | dry | nocov | stale | err | off
+function ncState() {
+  const r = NC;
+  if (!r) return "off";
+  const sts = ["ee", "fi"].map(k => r.src[k].st).filter(s => s !== "off");
+  if (!sts.length) return "off";
+  if (!r.a) return sts.includes("stale") ? "stale" : "err";
+  if (!r.a.cov) return "nocov";
+  if (r.a.wetNow) return "wet";
+  if (r.a.arr) return "arr";
+  if (r.a.far != null) return "far";
+  if (r.a.away && r.a.near) return "away";
+  if (r.a.near && !r.a.away) return "near";
+  return "dry";
+}
+const ncSrcName = () => { const u = NC && NC.used || []; return STR[LANG].ncSrc[u.length > 1 ? "both" : u[0] || "ee"]; };
+const ncLvl = () => STR[LANG].kL[1][precipLevel(RE.MID[NC.a.wetNow ? NC.a.nowCls : NC.a.arr ? NC.a.arr.cls : 1], "rain")];
+const ncTimes = arr => { const now = Date.now() / 1000; return [fmtTime(now + arr.min * 60), fmtTime(now + arr.max * 60)]; };
+function radarLine() {
+  const st = ncState(), s = ncSrcName();
+  if (st === "off") return "";
+  if (st === "err") return t("ncErr");
+  if (st === "stale") { const ts = ["ee", "fi"].map(k => NC.src[k].t).filter(Boolean); return t("ncStale", Math.round((Date.now() / 1000 - Math.max(...ts)) / 60)); }
+  if (st === "nocov") return t("ncNoCov");
+  if (st === "wet") return t("ncWet", ncLvl(), s);
+  if (st === "arr") {
+    const a = NC.a.arr, [t1, t2] = ncTimes(a);
+    return (a.dist != null && NC.mv ? t("ncArr", dirL(dirOf(NC.mv.from)), Math.round(a.dist), a.min, a.max, t1, t2, s) : t("ncArrNc", a.min, a.max, t1, t2, s)) + (a.sure ? "" : t("stUnsure"));
+  }
+  if (st === "away") return t("ncAway", s);
+  if (st === "far") return NC.a.far != null && NC.mv ? t("ncFar", dirL(dirOf(NC.mv.from)), Math.round(NC.a.far), s) : t("ncDry", s);
+  if (st === "near") return t("ncNear", s);
+  return NC.mv ? t("ncDryMv", s) : t("ncDry", s);
+}
+// Строка «Радары: Эстония — кадр 18:35 · Финляндия — ошибка» — откуда данные и в каком они состоянии
+function srcLine() {
+  if (!NC) return "";
+  const now = Date.now() / 1000, parts = [];
+  for (const k of ["ee", "fi"]) {
+    const x = NC.src[k];
+    if (x.st === "off") continue;
+    const nm = t(k === "ee" ? "srcEEn" : "srcFIn");
+    parts.push(nm + " — " + (x.st === "err" ? t("stErr") : x.st === "stale" ? t("stStale", Math.round((now - x.t) / 60)) : x.cov === false ? t("stNoCov") : t("stOk", fmtTime(x.t))));
+  }
+  return parts.length ? t("srcLine") + parts.join(" · ") : "";
 }
 function renderRadarPoint() {
   const el = $("whereRadar"), main = $("whereMain");
   if (main.dataset.model) main.textContent = main.dataset.model;
-  if (!radarPoint) { el.hidden = true; renderStory(); return; }
-  const r = radarPoint;
-  let txt, wet = true;
-  if (r.nowV != null && r.nowV >= 0.1) txt = t("eeNow", fmtNum(Math.round(r.nowV * 10) / 10));
-  else if (r.fiV != null && r.fiV >= 0.1) txt = t("fiNow", fmtNum(Math.round(r.fiV * 10) / 10));
-  else if (r.start) txt = t("eeStart", fmtTime(r.start.t), Math.max(5, Math.round((r.start.t - Date.now() / 1000) / 60)));
-  else if (r.nowV == null && !r.horizon) { txt = t("fiNone"); wet = false; }
-  else { txt = t("eeNone", Math.max(10, r.horizon)) + "." + (r.fiV != null ? t("fiDry") : ""); wet = false; }
-  if (!wet && main.dataset.wet === "1") {
-    // модель: «идёт сейчас», а радары (в своей зоне) не видят — главное по радарам, модель — ниже
+  const txt = radarLine(), st = ncState();
+  $("whereSrc").textContent = srcLine(); $("whereSrc").hidden = !$("whereSrc").textContent;
+  if (!txt) { el.hidden = true; renderStory(); return; }
+  // «сейчас не идёт» по радару — то же правило, что в строке «Сейчас» (приход позже 20 минут — тоже «не идёт»)
+  const soon = st === "arr" && NC.a.arr.min <= 20;
+  const rWet = st === "wet" || st === "arr", rDry = st === "dry" || st === "away" || st === "near" || st === "far" || (st === "arr" && !soon);
+  // модель обещает начало позже, чем радар — главное тоже по радару
+  const later = st === "arr" && main.dataset.start && +main.dataset.start > Date.now() / 1000 + NC.a.arr.max * 60;
+  if ((rDry && main.dataset.wet === "1") || (rWet && (main.dataset.dry === "1" || later))) {
+    // радар и модель расходятся: главная фраза — по радару (на ближайшие 2 часа он точнее), модель — ниже
     main.textContent = txt;
     el.textContent = t("eeModelSays", main.dataset.model);
-  } else if (wet && main.dataset.dry === "1") {
-    // радар видит осадки, а модель — нет: главная фраза — по радару (он точнее на ближайший час)
-    main.textContent = txt;
-    el.textContent = t("eeModelSays", main.dataset.model);
-  } else {
-    el.textContent = txt;
-  }
+  } else el.textContent = txt;
   el.hidden = false;
   renderStory();
 }
-
-// ── Движение осадков по радару: сравниваем два кадра с разницей ~30 минут (квадрат 240 × 240 км вокруг места)
-let radarMove = null;
-const MV_N = 120, MV_KM = 2, MV_S = 25; // 120×120 точек по 2 км; поиск сдвига до ±50 км
-async function eeMask(iso, lat, lon) {
-  const half = MV_N * MV_KM / 2, dLat = half / 111.2, dLon = half / (111.2 * Math.cos(lat * Math.PI / 180));
-  const p = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ilm:cmp_cap", STYLES: "",
-    FORMAT: "image/png", TRANSPARENT: "true", SRS: "EPSG:4326", WIDTH: MV_N, HEIGHT: MV_N, TIME: iso,
-    BBOX: [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map(v => v.toFixed(4)).join(",") });
-  const r = await fetch(EE_GS + "/wms?" + p, { cache: "no-store" });
-  if (!r.ok) throw new Error("HTTP " + r.status);
-  const bmp = await createImageBitmap(await r.blob());
-  const c = document.createElement("canvas"); c.width = c.height = MV_N;
-  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
-  const px = g.getImageData(0, 0, MV_N, MV_N).data, m = new Int8Array(MV_N * MV_N);
-  // сила осадков 1…9 по цвету шкалы радара; 0 — сухо; −1 — вне зоны радара (полупрозрачный серый)
-  for (let i = 0; i < m.length; i++) {
-    const al = px[i * 4 + 3];
-    if (al === 0) { m[i] = 0; continue; }
-    if (al < 200) { m[i] = -1; continue; }
-    let best = 0, bd = 1e9;
-    for (let k = 0; k < EE_RGB.length; k++) {
-      const c = EE_RGB[k], dd = (c[0] - px[i * 4]) ** 2 + (c[1] - px[i * 4 + 1]) ** 2 + (c[2] - px[i * 4 + 2]) ** 2;
-      if (dd < bd) { bd = dd; best = k; }
-    }
-    m[i] = best + 1;
-  }
-  return m;
-}
-const EE_RGB = ["#0099cc", "#005588", "#7dcf46", "#1ba824", "#f5f53f", "#f0bd31", "#ff7d25", "#f20000", "#ff45ff"].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
-// лучший сдвиг b относительно a (в точках): максимум корреляции силы осадков (только там, где радар видит оба кадра)
-function bestShift(a, b) {
-  const N = MV_N;
-  let na = 0, nb = 0;
-  for (let i = 0; i < a.length; i++) { if (a[i] > 0) na++; if (b[i] > 0) nb++; }
-  if (na < 25 || nb < 25) return null;
-  let best = null;
-  for (let dy = -MV_S; dy <= MV_S; dy++) for (let dx = -MV_S; dx <= MV_S; dx++) {
-    let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
-    const x0 = Math.max(0, -dx), x1 = Math.min(N, N - dx), y0 = Math.max(0, -dy), y1 = Math.min(N, N - dy);
-    for (let y = y0; y < y1; y++) {
-      const ra = y * N, rb = (y + dy) * N + dx;
-      for (let x = x0; x < x1; x++) {
-        const va = a[ra + x], vb = b[rb + x];
-        if (va < 0 || vb < 0) continue;
-        n++; sa += va; sb += vb; saa += va * va; sbb += vb * vb; sab += va * vb;
-      }
-    }
-    const den = Math.sqrt((n * saa - sa * sa) * (n * sbb - sb * sb));
-    if (!(den > 0)) continue;
-    const sc = (n * sab - sa * sb) / den;
-    if (!best || sc > best.sc) best = { dx, dy, sc };
-  }
-  return best && best.sc >= 0.3 ? best : null;
-}
-// текст — на языке интерфейса в момент показа
-function moveText(mv, wetNow) {
+// Движение осадков одной строкой (без времени прихода — оно в строке радара)
+function moveText(wetNow) {
+  const mv = NC && NC.mv;
   if (!mv) return "";
   if (mv.kmh < 5) return t("rmStill");
-  const d8 = dirL(dirOf(mv.from));
-  if (wetNow) return t("rmMove", d8, Math.round(mv.kmh)) + ".";
-  if (mv.dist != null && mv.dist > 2) {
-    const eta = mv.dist / mv.kmh * 60;
-    return t("rmCome", d8, Math.round(mv.dist), eta >= 90 ? fmtNum(Math.round(eta / 6) / 10) + " " + t("h") : Math.max(5, Math.round(eta / 5) * 5) + " " + t("min"));
-  }
-  return t("rmMove", d8, Math.round(mv.kmh)) + (mv.dist == null ? t("rmAway") : ".");
-}
-async function radarMotion(frames) {
-  const place = PLACE;
-  if (!inEstonia(place.lat, place.lon)) { radarMove = null; return; }
-  const past = (frames || []).filter(f => !f.fc);
-  if (past.length < 3) return;
-  const b = past[past.length - 1], a = past[Math.max(0, past.length - 4)];
-  const dtH = (b.t - a.t) / 3600;
-  try {
-    const [ma, mb] = await Promise.all([eeMask(a.iso, place.lat, place.lon), eeMask(b.iso, place.lat, place.lon)]);
-    if (place !== PLACE) return;
-    const sh = bestShift(ma, mb);
-    if (!sh) { radarMove = null; }
-    else {
-      const vx = sh.dx * MV_KM / dtH, vy = -sh.dy * MV_KM / dtH; // км/ч на восток и на север
-      const kmh = Math.hypot(vx, vy);
-      const from = ((Math.atan2(vx, vy) * 180 / Math.PI) + 180 + 360) % 360;
-      const mv = { kmh, from, at: b.t, dist: null };
-      if (kmh >= 5) {
-        // ищем осадки «выше по течению»: полоса шириной ±6 км от места против движения
-        const N = MV_N, c = N / 2, ux = -sh.dx / Math.hypot(sh.dx, sh.dy), uy = -sh.dy / Math.hypot(sh.dx, sh.dy);
-        let dist = null;
-        for (let k = 1; k < c && dist == null; k++) for (let w = -3; w <= 3; w++) {
-          const x = Math.round(c + ux * k - uy * w), y = Math.round(c + uy * k + ux * w);
-          if (x >= 0 && y >= 0 && x < N && y < N && mb[y * N + x] > 0) { dist = k * MV_KM; break; }
-        }
-        mv.dist = dist;
-      }
-      radarMove = mv;
-    }
-  } catch (e) { console.warn("radar motion", e); radarMove = null; }
-  if (lastData) { renderWhere(lastData); renderRadarPoint(); radar.setSteer(effSteer(lastData), lastData.ring); }
+  return t("rmMove", dirL(dirOf(mv.from)), Math.round(mv.kmh)) + (!wetNow && NC.a && NC.a.away ? t("rmAway") : ".");
 }
 
 // ───────── Дорожные станции (balticroads.net / Transpordiamet) ─────────
@@ -2053,13 +2197,13 @@ const radar = (() => {
   let mode = "precip";
   let roadLayer = null;
   // источник радара: Эстония (Keskkonnaagentuur, с прогнозом радара) или Европа (RainViewer + модель)
-  let src = store.get("wx.rsrc2") || (inEstonia(PLACE.lat, PLACE.lon) || nearFinland(PLACE.lat, PLACE.lon) ? "auto" : "rv");
+  let src = store.get("wx.rsrc2") || (EE_IN(PLACE.lat, PLACE.lon) || fiIn(PLACE.lat, PLACE.lon) ? "auto" : "rv");
   const isEE = () => src === "ee" || src === "auto";
-  let eeFrames = [], eeLayer = null, eeAt = 0;
+  let eeFrames = [], eeAll = [], eeLayer = null, eeAt = 0, eeErr = false;
   const EE_B = [[56.8, 20.5], [60.6, 30.5]];
-  // Радар Финляндии (FMI): юг Финляндии, Финский залив и север Эстонии
-  let fiFrames = [], fiLayer = null, fiAt = 0;
-  const FI_B = [[57.5, 19], [64.5, 32]];
+  // Радар Финляндии (FMI) и «Эстония + Финляндия»: кадры рисуем сами (файлы FMI с S3 + картинка EE той же области)
+  let mixFrames = [], fiLayer = null, mixKey = "";
+  const MIX_B = [[56.8, 20], [61.9, 31.5]], MIX_W = 760;
   let tgrid = null, tOverlay = null, tLabels = [], tLayer = null, tAt = 0, tCur = 0, tPopup = null;
 
   function init() {
@@ -2143,10 +2287,10 @@ const radar = (() => {
   function reload() {
     if (mode === "roads") return loadRoads(true).then(drawRoads);
     if (mode === "temp") return loadTemp().then(buildTempTimeline);
-    return Promise.all([loadRadar(), loadGrid(), loadEE(), src === "fi" || src === "auto" ? loadFI() : null]).then(() => {
+    return Promise.all([loadRadar(), loadGrid(), loadEE()]).then(async () => {
+      if (src === "fi" || src === "auto") await buildMix();
       buildTimeline();
-      radarPointForecast(eeFrames);
-      radarMotion(eeFrames);
+      nowcast([...eeAll, ...eeFrames.filter(f => f.fc)], eeErr);
     });
   }
 
@@ -2155,47 +2299,95 @@ const radar = (() => {
     $("rsrc").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === src));
     $("rsrc").hidden = mode !== "precip";
     $("scalePrecip").hidden = mode !== "precip" || isEE();
-    if (fiLayer && (mode !== "precip" || src === "ee" || src === "rv")) fiFrames.forEach(f => f.ov.setOpacity(0));
+    if (fiLayer && (mode !== "precip" || src === "ee" || src === "rv")) hideMix();
     $("scaleEE").hidden = mode !== "precip" || !isEE();
   }
   function setSrc(s) {
     if (s === src) return;
     src = s; store.set("wx.rsrc2", s); stop();
     srcButtons();
-    if ((s === "fi" || s === "auto") && !fiFrames.length) loadFI().then(buildTimeline); else buildTimeline();
+    if (s === "fi" || s === "auto") { $("radarMsg").textContent = t("fiLoading"); buildMix().then(buildTimeline); } else buildTimeline();
   }
-  function fiUrl(iso) {
-    const [x0, y0] = merc(FI_B[0][0], FI_B[0][1]), [x1, y1] = merc(FI_B[1][0], FI_B[1][1]);
-    const W = 1000, H = Math.round(W * (y1 - y0) / (x1 - x0));
-    return FMI_WMS + "?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=" + FMI_LAYER + "&STYLES=&FORMAT=image/png&TRANSPARENT=true" +
-      "&SRS=EPSG:3857&BBOX=" + [x0, y0, x1, y1].map(v => v.toFixed(0)).join(",") + "&WIDTH=" + W + "&HEIGHT=" + H + "&TIME=" + iso;
-  }
-  async function loadFI() {
-    if (fiFrames.length && Date.now() - fiAt < 5 * 60 * 1000) return;
-    try {
-      const r = await fetch(FMI_WMS.replace("/wms", "/" + FMI_LAYER.split(":")[1] + "/wms") + "?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1", { cache: "no-store" });
-      if (!r.ok) throw new Error("HTTP " + r.status);
-      const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
-      const ext = [...xml.getElementsByTagName("Extent")].find(e => e.getAttribute("name") === "time");
-      // «начало/конец/PT5M» — берём конец и 2 часа назад с шагом 10 минут
-      const end = ext && Date.parse(ext.textContent.trim().split(",").pop().split("/")[1] || ext.textContent.trim().split(",").pop());
-      if (!end) throw new Error("no time");
-      // кадры — в те же минуты, что у эстонского радара (для AUTO), если он есть
-      const eeLast = eeFrames.filter(f => !f.fc).pop();
-      let last = end / 1000;
-      if (eeLast) while (last > eeLast.t - 3600 && Math.round(last / 60) % 10 !== Math.round(eeLast.t / 60) % 10) last -= 300;
-      fiLayer.clearLayers();
-      fiFrames = [];
-      for (let k = 12; k >= 0; k--) {
-        const ts = last - k * 600, iso = new Date(ts * 1000).toISOString().replace(".000", "");
-        fiFrames.push({ iso, t: ts, ov: L.imageOverlay(fiUrl(iso), FI_B, { opacity: 0, interactive: false,
-          attribution: '<a href="https://en.ilmatieteenlaitos.fi/open-data">Ilmatieteen laitos</a> (CC BY 4.0)' }).addTo(fiLayer) });
-      }
-      fiAt = Date.now();
-    } catch (e) {
-      console.warn("FMI radar", e);
-      fiFrames = [];
+  const hideMix = () => mixFrames.forEach(f => f.ov && f.ov.setOpacity(0));
+  // Кадры за последний час, каждые 10 минут; FI — файл за то же время (±2,5 мин)
+  async function buildMix() {
+    let keys = [];
+    try { keys = await fiKeys(); } catch (e) { console.warn("FMI list", e); }
+    const past = eeAll, now = Date.now() / 1000;
+    let times;
+    if (src === "auto" && past.length) {
+      // последний момент, когда есть кадры обоих радаров (если FMI нет — последний кадр EE)
+      const both = past.filter(f => nearT(keys, f.t)), last = (both.length && past[past.length - 1].t - both[both.length - 1].t <= 900 ? both : past).slice(-1)[0].t;
+      times = past.filter(f => f.t >= last - 3600 && f.t <= last && Math.round((last - f.t) / 60) % 10 === 0).map(f => f.t);
     }
+    else { const last = keys.length ? keys[keys.length - 1].t : 0; times = keys.filter(k => k.t >= last - 3600 && Math.round((last - k.t) / 60) % 10 === 0).map(k => k.t); }
+    times = times.filter(x => now - x < 3 * 3600);
+    const key = src + "|" + times.join(",");
+    if (key === mixKey && mixFrames.length) return;
+    hideMix(); fiLayer.clearLayers();
+    mixKey = key;
+    mixFrames = times.map(tt => ({ t: tt, fi: nearT(keys, tt), ee: src === "auto" ? nearT(past, tt) : null, ov: null, p: null }));
+    mixFrames = mixFrames.filter(f => f.fi || f.ee);
+    if (mixFrames.length) { await mixRender(mixFrames[mixFrames.length - 1]).catch(() => null); preloadMix(); }
+  }
+  async function preloadMix() {
+    for (let k = mixFrames.length - 2; k >= 0; k--) { const f = mixFrames[k]; if (f) await mixRender(f).catch(() => null); }
+  }
+  // Геометрия холста: широта/долгота каждого пикселя (Меркатор, как у карты) и место в файле FMI
+  let mixGeo = null;
+  function mixGeometry(H) {
+    if (mixGeo) return mixGeo;
+    const [x0, y0] = merc(MIX_B[0][0], MIX_B[0][1]), [x1, y1] = merc(MIX_B[1][0], MIX_B[1][1]), W = MIX_W;
+    const lat = new Float32Array(W * H), lon = new Float32Array(W * H), ein = new Uint8Array(W * H);
+    for (let y = 0; y < H; y++) {
+      const my = y1 - (y + 0.5) * (y1 - y0) / H, la = (2 * Math.atan(Math.exp(my * Math.PI / 20037508.34)) - Math.PI / 2) * 180 / Math.PI;
+      for (let x = 0; x < W; x++) { const i = y * W + x; lat[i] = la; lon[i] = (x0 + (x + 0.5) * (x1 - x0) / W) * 180 / 20037508.34; ein[i] = EE_IN(la, lon[i]) ? 1 : 0; }
+    }
+    return (mixGeo = { W, H, lat, lon, ein, pts: null });
+  }
+  function mixRender(f) {
+    if (f.p) return f.p;
+    f.p = (async () => {
+      const [x0, y0] = merc(MIX_B[0][0], MIX_B[0][1]), [x1, y1] = merc(MIX_B[1][0], MIX_B[1][1]);
+      const W = MIX_W, H = Math.round(W * (y1 - y0) / (x1 - x0)), G = mixGeometry(H);
+      let fiV = null, eePx = null;
+      if (f.fi) {
+        if (!G.pts) { G.pts = []; for (let i = 0; i < W * H; i++) G.pts.push([G.lat[i], G.lon[i]]); }
+        fiV = await fiSample(f.fi.key, G.pts, 4).catch(e => { console.warn("FMI frame", e); return null; });
+      }
+      if (f.ee) {
+        const url = EE_GS + "/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ilm:cmp_cap&STYLES=&FORMAT=image/png&TRANSPARENT=true&SRS=EPSG:3857&BBOX=" +
+          [x0, y0, x1, y1].map(v => v.toFixed(0)).join(",") + "&WIDTH=" + W + "&HEIGHT=" + H + "&TIME=" + f.ee.iso;
+        try {
+          const r = await fetch(url, { cache: "no-store" });
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const c0 = document.createElement("canvas"); c0.width = W; c0.height = H;
+          const g0 = c0.getContext("2d", { willReadFrequently: true }); g0.drawImage(await createImageBitmap(await r.blob()), 0, 0);
+          eePx = g0.getImageData(0, 0, W, H).data;
+        } catch (e) { console.warn("EE frame", e); }
+      }
+      if (!fiV && !eePx) throw new Error("no data");
+      const c = document.createElement("canvas"); c.width = W; c.height = H;
+      const g = c.getContext("2d"), img = g.createImageData(W, H), o = img.data;
+      for (let i = 0; i < W * H; i++) {
+        // как в движке: больший класс из радаров, которые здесь измеряют; никто не измеряет — серое
+        let v = -1;
+        if (eePx && G.ein[i]) v = eeCls(eePx[i * 4], eePx[i * 4 + 1], eePx[i * 4 + 2], eePx[i * 4 + 3]);
+        if (fiV) v = Math.max(v, RE.fiPixelCls(fiV[i]));
+        const q = i * 4;
+        if (v > 0) { const cc = EE_RGB[v - 1]; o[q] = cc[0]; o[q + 1] = cc[1]; o[q + 2] = cc[2]; o[q + 3] = 255; }
+        else if (v < 0) { o[q] = o[q + 1] = o[q + 2] = 192; o[q + 3] = 77; }
+      }
+      g.putImageData(img, 0, 0);
+      const blob = await new Promise(ok => c.toBlob(ok, "image/png"));
+      f.parts = (eePx ? 1 : 0) + (fiV ? 2 : 0);
+      const attr = (eePx ? '<a href="https://www.ilmateenistus.ee/">Keskkonnaagentuur</a>, ' : "") + '<a href="https://en.ilmatieteenlaitos.fi/open-data">Ilmatieteen laitos</a> (CC BY 4.0)';
+      f.ov = L.imageOverlay(URL.createObjectURL(blob), MIX_B, { opacity: 0, interactive: false, attribution: attr }).addTo(fiLayer);
+      if (timeline[pos] && timeline[pos].kind === "mix" && mixFrames[timeline[pos].i] === f) show(pos);
+      return f;
+    })();
+    f.p.catch(() => { f.p = null; });
+    return f.p;
   }
   const merc = (lat, lon) => [lon * 20037508.34 / 180, Math.log(Math.tan((90 + lat) * Math.PI / 360)) * 20037508.34 / Math.PI];
   function eeUrl(layer, iso) {
@@ -2220,13 +2412,15 @@ const radar = (() => {
       // каждые 10 минут: прошлые 2 часа радара и прогноз радара после последнего кадра
       const past = radarT.filter(x => { const s = toSec(x); return s >= lastR - 120 * 60 && Math.round(s / 60) % 10 === Math.round(lastR / 60) % 10; });
       const fc = ncT.filter(x => { const s = toSec(x); return s > lastR && Math.round((s - lastR) / 60) % 10 === 0; });
+      // все кадры за 3 часа (каждые 5 минут) — для расчёта и для совмещения с радаром Финляндии
+      eeAll = radarT.filter(x => toSec(x) >= lastR - 180 * 60).map(iso => ({ iso, t: toSec(iso), fc: false }));
       eeLayer.clearLayers();
       eeFrames = [...past.map(iso => ({ iso, t: toSec(iso), fc: false })), ...fc.map(iso => ({ iso, t: toSec(iso), fc: true }))];
       eeFrames.forEach(f => { f.ov = L.imageOverlay(eeUrl(f.fc ? "nowcasting" : "cmp_cap", f.iso), EE_B,
         { opacity: 0, interactive: false, attribution: '<a href="https://www.ilmateenistus.ee/">Keskkonnaagentuur</a>' }).addTo(eeLayer); });
-      eeAt = Date.now();
+      eeAt = Date.now(); eeErr = false;
     } catch (e) {
-      console.warn("EE radar", e);
+      console.warn("EE radar", e); eeErr = true;
       if (!eeFrames.length) eeFrames = [];
     }
   }
@@ -2273,7 +2467,7 @@ const radar = (() => {
     srcButtons();
     if (m === "roads") {
       eeFrames.forEach(f => f.ov.setOpacity(0));
-      fiFrames.forEach(f => f.ov.setOpacity(0));
+      hideMix();
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
       map.removeLayer(tLayer);
@@ -2286,7 +2480,7 @@ const radar = (() => {
     map.removeLayer(roadLayer);
     if (m === "temp") {
       eeFrames.forEach(f => f.ov.setOpacity(0));
-      fiFrames.forEach(f => f.ov.setOpacity(0));
+      hideMix();
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
       tLayer.addTo(map);
@@ -2449,7 +2643,8 @@ const radar = (() => {
   function buildTimeline() {
     if (mode !== "precip") return;
     stop();
-    if (isEE() && eeFrames.length) {
+    if ((src === "ee" || (src === "auto" && !mixFrames.length)) && eeFrames.length) {
+      hideMix();
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
       timeline = eeFrames.map((f, i) => ({ kind: f.fc ? "eefc" : "ee", time: f.t, i }));
@@ -2460,11 +2655,13 @@ const radar = (() => {
       return;
     }
     eeFrames.forEach(f => f.ov.setOpacity(0));
-    if ((src === "fi" || src === "auto") && fiFrames.length) {
+    if ((src === "fi" || src === "auto") && mixFrames.length) {
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
-      timeline = fiFrames.map((f, i) => ({ kind: "fi", time: f.t, i }));
+      // прошлый час — свои кадры обоих радаров, дальше (AUTO) — прогноз радара Эстонии
+      timeline = mixFrames.map((f, i) => ({ kind: "mix", time: f.t, i }));
       nowPos = timeline.length - 1;
+      if (src === "auto") eeFrames.forEach((f, i) => { if (f.fc) timeline.push({ kind: "eefc", time: f.t, i }); });
       $("frame").max = Math.max(0, timeline.length - 1);
       radarMsg();
       show(nowPos);
@@ -2497,9 +2694,9 @@ const radar = (() => {
       return;
     }
     const msgs = [];
-    if (src === "auto" && eeFrames.length) { $("radarMsg").innerHTML = esc(t(fiFrames.length ? "autoNote" : "eeNote")); return; }
+    if (src === "auto" && (mixFrames.length || eeFrames.length)) { $("radarMsg").innerHTML = esc(t(mixFrames.some(f => f.fi) ? "autoNote" : "eeNote")); return; }
     if (src === "fi" || src === "auto") {
-      if (!fiFrames.length) msgs.push('<span class="err">' + esc(t("fiNA")) + "</span>");
+      if (!mixFrames.length) msgs.push('<span class="err">' + esc(t("fiNA")) + "</span>");
       else { $("radarMsg").innerHTML = esc(t("fiNote")); return; }
     }
     if (src === "ee") {
@@ -2530,8 +2727,11 @@ const radar = (() => {
       $("frameTag").hidden = pos === 0;
       return;
     }
-    if (f.kind === "fi") {
-      fiFrames.forEach((e, n) => e.ov.setOpacity(n === f.i ? 0.8 : 0));
+    if (f.kind === "mix") {
+      eeFrames.forEach(e => e.ov.setOpacity(0));
+      const cur = mixFrames[f.i];
+      if (!cur.ov) mixRender(cur).catch(() => null);
+      mixFrames.forEach((e, n) => e.ov && e.ov.setOpacity(n === f.i ? 0.8 : 0));
       $("frame").value = pos;
       $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : "");
       $("frameTag").hidden = true;
@@ -2539,16 +2739,14 @@ const radar = (() => {
     }
     if (f.kind === "ee" || f.kind === "eefc") {
       eeFrames.forEach((e, n) => e.ov.setOpacity(n === f.i ? 0.8 : 0));
-      // AUTO: под эстонским кадром — финский за то же время (у прогноза финского нет)
-      const fj = src === "auto" ? fiFrames.findIndex(x => Math.abs(x.t - f.time) < 150) : -1;
-      fiFrames.forEach((e, n) => { e.ov.setOpacity(n === fj ? 0.8 : 0); if (n === fj) e.ov.bringToBack(); });
+      hideMix();
       $("frame").value = pos;
       const m2 = Math.round((f.time - Date.now() / 1000) / 60);
       $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : f.kind === "eefc" && m2 > 0 ? t("inMin", m2) : "");
       $("frameTag").hidden = f.kind !== "eefc";
       return;
     }
-    fiFrames.forEach(e => e.ov.setOpacity(0));
+    hideMix();
     radarLayers.forEach((l, n) => l.setOpacity(f.kind === "radar" && n === f.i ? 0.75 : 0));
     if (f.kind === "fc") paintGrid(f.k);
     else gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
@@ -2599,7 +2797,7 @@ const radar = (() => {
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
 function savePlace(p) { store.set("wx.place", JSON.stringify(p)); }
 function applyPlace(p) {
-  openDay = null; dayHourly = null; radarMove = null;
+  openDay = null; dayHourly = null; NC = null;
   PLACE = p;
   RING = ringPoints(PLACE.lat, PLACE.lon, RING_KM);
   savePlace(p);
@@ -2673,7 +2871,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.4";
+const APK_LATEST = "1.5";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {
