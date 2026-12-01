@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Eesti ilm R</string>
-    <string name="widget_name">Погода и часы</string>
+    <string name="widget_name">Eesti ilm R</string>
     <string name="widget_desc">Часы, будильник, погода и прогноз по часам</string>
     <string name="config_title">Настройка виджета</string>
     <string name="cfg_alpha">Прозрачность фона</string>

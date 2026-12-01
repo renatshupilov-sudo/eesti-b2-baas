@@ -226,7 +226,7 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 /* запуск как приложение: учесть «чёлку» и полосы системы */
 @media (display-mode: standalone) { .wrap { padding-top: max(16px, env(safe-area-inset-top)); padding-bottom: env(safe-area-inset-bottom); } }
 /* 14 дней */
-.d14 { display: grid; grid-template-columns: 92px 30px 40px 1fr 40px 86px 58px; align-items: center; gap: 6px 8px;
+.d14 { display: grid; grid-template-columns: 92px 30px 40px 1fr 40px 86px 58px 16px; align-items: center; gap: 6px 8px;
   padding: 7px 6px; border-bottom: 1px solid var(--grid); font-variant-numeric: tabular-nums; font-size: 14px; }
 .d14:last-child { border-bottom: none; }
 .d14 .dn b { display: block; font-size: 14px; }
@@ -246,13 +246,44 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .nowtag { display: inline-block; font-size: 11px; font-weight: 700; padding: 1px 6px; border-radius: 99px;
   background: var(--info-mark); color: #fff; margin-left: 4px; vertical-align: 1px; }
 @media (max-width: 520px) {
-  .d14 { grid-template-columns: 74px 26px 34px 1fr 34px 58px; gap: 4px 6px; font-size: 13px; }
+  .d14 { grid-template-columns: 74px 26px 34px 1fr 34px 58px 12px; gap: 4px 6px; font-size: 13px; }
   .d14 .gu { display: none; }
 }
 .apk-btn { display: inline-block; background: var(--info-mark); color: #fff; text-decoration: none; font-weight: 700;
   padding: 12px 18px; border-radius: 12px; }
 .apk-steps { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--text-2); }
 .apk-steps li { margin: 4px 0; }
+/* быстрая навигация и «наверх» */
+.card { scroll-margin-top: 64px; }
+.qnav { position: fixed; top: 0; left: 0; right: 0; z-index: 1500; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px; background: color-mix(in srgb, var(--bg) 92%, transparent);
+  backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+.qnav::-webkit-scrollbar { display: none; }
+.qnav button { flex: none; min-height: 34px; padding: 6px 12px; border-radius: 99px; font-size: 13px; font-weight: 600; }
+.qnav button.on { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
+.fab { position: fixed; right: 16px; bottom: max(18px, env(safe-area-inset-bottom)); z-index: 1500; width: 52px; height: 52px;
+  border-radius: 50%; font-size: 24px; background: var(--info-mark); color: #fff; border: none; box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.fab:hover { background: var(--info-mark); filter: brightness(1.1); }
+/* развёрнутый день в списке на 14 дней */
+.d14 { cursor: pointer; }
+.d14:focus-visible { outline: 2px solid var(--info-mark); outline-offset: -2px; }
+.d14 .chev { color: var(--text-2); font-size: 12px; }
+.d14.open { background: var(--info-bg); border-radius: 10px 10px 0 0; border-bottom-color: transparent; }
+.dayp { background: var(--info-bg); border-radius: 0 0 12px 12px; padding: 6px 10px 12px; margin-bottom: 6px; }
+.dayp .t { font-size: 13px; font-weight: 700; color: var(--info-ink); margin: 2px 0 4px; }
+.dayp svg { display: block; width: 100%; touch-action: pan-y; }
+.dayp svg text { font-size: 11px; fill: var(--text-2); font-variant-numeric: tabular-nums; }
+.dayp .hrow { display: grid; grid-template-columns: repeat(8, 1fr); text-align: center; font-size: 12px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.dayp .hrow i { display: block; font-style: normal; font-size: 16px; line-height: 1.3; }
+.dayp .hrow .p { color: var(--rain); font-weight: 600; font-size: 11px; }
+.dayp .sel { margin-top: 8px; font-size: 13px; color: var(--info-ink); font-weight: 600; min-height: 18px; }
+.dayp .sum { margin-top: 4px; font-size: 12px; color: var(--text-2); }
+/* приложение / APK в подвале */
+.apk-line { margin: 0 0 12px; font-size: 13px; }
+.apk-line summary { cursor: pointer; color: var(--info-mark); font-weight: 600; padding: 6px 0; }
+.app-info { margin: 0 0 10px; font-size: 13px; }
+.app-info .ok { display: inline-block; background: var(--ok-bg); color: var(--ok-ink); border-radius: 8px; padding: 4px 8px; font-weight: 600; }
+.app-info a { color: var(--info-mark); font-weight: 600; margin-left: 8px; }
 footer { color: var(--text-2); font-size: 12px; padding: 8px 0 24px; }
 footer a { color: inherit; }
 
@@ -266,6 +297,14 @@ footer a { color: inherit; }
 </style>
 </head>
 <body>
+<nav class="qnav" id="qnav" hidden aria-label="Navigatsioon">
+  <button type="button" data-t="h-now" data-i="qnNow">⬆ Сейчас</button>
+  <button type="button" data-t="h-2h" data-i="qn2h">2 ч</button>
+  <button type="button" data-t="h-hourly" data-i="qnHours">По часам</button>
+  <button type="button" data-t="h-14" data-i="qn14">14 дней</button>
+  <button type="button" data-t="h-radar" data-i="qnMap">Карта</button>
+</nav>
+<button type="button" class="fab" id="toTop" hidden data-i-aria="toTop" aria-label="Наверх">↑</button>
 <div class="wrap">
   <header>
     <div>
@@ -404,17 +443,17 @@ footer a { color: inherit; }
     <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
-  <section class="card" id="apkCard" aria-labelledby="h-apk">
-    <h2 id="h-apk" data-i="hApk">Виджет с часами для Android</h2>
-    <p style="margin:0 0 10px" data-i="apkText"></p>
+  <footer id="footer"></footer>
+  <p class="app-info" id="appInfo" hidden></p>
+  <details class="apk-line" id="apkCard">
+    <summary data-i="apkLine">⬇️ Android-приложение и виджет (APK)</summary>
+    <p style="margin:8px 0" data-i="apkText"></p>
     <a class="apk-btn" href="app/pogoda.apk" download="pogoda.apk" data-i="apkBtn">⬇️ Скачать APK</a>
     <ol class="apk-steps">
       <li data-i="apk1"></li><li data-i="apk2"></li><li data-i="apk3"></li><li data-i="apk4"></li>
     </ol>
-  </section>
-
-  <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v13 · 01.12.2026</p>
+  </details>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v14 · 01.12.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -464,8 +503,8 @@ const WMO = {
 
 const $ = id => document.getElementById(id);
 const nf1 = new Intl.NumberFormat("ru-RU", { maximumFractionDigits: 1, minimumFractionDigits: 0 }); // в обоих языках десятичная запятая
-const fmtNum = v => nf1.format(v).replace("-", "−");
-const fmtT = v => (v > 0 ? "+" : "") + fmtNum(Math.round(v * 10) / 10) + "°";
+const fmtNum = v => nf1.format(Math.round(v * 10) / 10 || 0).replace("-", "−"); // «|| 0» убирает «−0»
+const fmtT = v => (Math.round(v * 10) / 10 > 0 ? "+" : "") + fmtNum(v) + "°";
 const fmtSigned = v => (v > 0 ? "+" : v < 0 ? "" : "±") + fmtNum(Math.round(v * 10) / 10);
 let timeFmt, dayFmt, dateFmt;
 function setTZ(tz) {
@@ -569,6 +608,10 @@ const STR = {
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
     theme_auto: "Тема: как в телефоне", theme_light: "Тема: светлая", theme_dark: "Тема: тёмная",
+    qnNow: "⬆ Сейчас", qn2h: "2 ч", qnHours: "По часам", qn14: "14 дней", qnMap: "Карта", toTop: "Наверх",
+    byHour: "по часам", dayTap: "Нажмите на график — покажет данные на этот час.",
+    apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
+    appInfo: v => "✅ Eesti ilm R " + v + " · виджет «Eesti ilm R»", appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
     fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
@@ -595,7 +638,7 @@ const STR = {
     apk1: "Нажмите «Скачать APK» и откройте скачанный файл.",
     apk2: "Если Android спросит — разрешите Chrome устанавливать приложения («Неизвестные приложения»).",
     apk3: "Нажмите «Установить». Приложение «Eesti ilm R» появится в списке приложений.",
-    apk4: "Долгое нажатие на пустое место рабочего стола → «Виджеты» → «Погода и часы» → перетащите на экран и настройте.",
+    apk4: "Долгое нажатие на пустое место рабочего стола → «Виджеты» → «Eesti ilm R» → перетащите на экран и настройте.",
     hHourly: "Почасовой прогноз", hourlyNote: "Серым затенены прошедшие часы, синяя линия — сейчас.",
     chHourPrecip: "Осадки за час, мм", h14: "Прогноз на 14 дней", today: "Сегодня",
     d14note: "Чем дальше день, тем менее точен прогноз: после 7 дней это скорее общая тенденция.",
@@ -683,6 +726,10 @@ const STR = {
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
     theme_auto: "Teema: nagu telefonis", theme_light: "Teema: hele", theme_dark: "Teema: tume",
+    qnNow: "⬆ Praegu", qn2h: "2 h", qnHours: "Tunnid", qn14: "14 päeva", qnMap: "Kaart", toTop: "Üles",
+    byHour: "tunniti", dayTap: "Puuduta graafikut — näitab selle tunni andmeid.",
+    apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
+    appInfo: v => "✅ Eesti ilm R " + v + " · vidin „Eesti ilm R“", appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
     fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
@@ -709,7 +756,7 @@ const STR = {
     apk1: "Vajuta „Laadi alla APK“ ja ava allalaaditud fail.",
     apk2: "Kui Android küsib, luba Chrome'il rakendusi installida („Tundmatud rakendused“).",
     apk3: "Vajuta „Installi“. Rakendus „Eesti ilm R“ ilmub rakenduste loendisse.",
-    apk4: "Vajuta pikalt avakuva tühjale kohale → „Vidinad“ → „Ilm ja kell“ → lohista ekraanile ja seadista.",
+    apk4: "Vajuta pikalt avakuva tühjale kohale → „Vidinad“ → „Eesti ilm R“ → lohista ekraanile ja seadista.",
     hHourly: "Tunniprognoos", hourlyNote: "Halliga on varjutatud möödunud tunnid, sinine joon näitab praegust hetke.",
     chHourPrecip: "Sademed tunnis, mm", h14: "14 päeva prognoos", today: "Täna",
     d14note: "Mida kaugem päev, seda ebatäpsem prognoos: pärast 7 päeva näitab see pigem üldist suunda.",
@@ -762,6 +809,7 @@ function setLang(l) {
   renderOfficialWarning();
   renderRadarPoint();
   renderRoadInfo();
+  renderAppInfo();
   applyTheme();
 }
 setTZ(TZ);
@@ -1277,17 +1325,111 @@ function render14(d) {
     const prTxt = sn >= 0.5 ? fmtNum(Math.round(sn * 10) / 10) + " " + t("cm") : pr >= 0.1 ? fmtNum(Math.round(pr * 10) / 10) + " " + t("mm") : "—";
     let marker = "";
     if (i === 0 && d.cur) marker = '<b style="left:' + Math.max(0, Math.min(100, pct(d.cur.temperature_2m))) + '%" title="' + esc(t("now")) + '"></b>';
-    html += '<div class="d14' + (i === 0 ? " today" : "") + (weekend ? " weekend" : "") + '">' +
+    html += '<div class="d14' + (i === 0 ? " today" : "") + (weekend ? " weekend" : "") + (openDay === i ? " open" : "") +
+      '" role="button" tabindex="0" aria-expanded="' + (openDay === i) + '" data-day="' + i + '">' +
       '<div class="dn"><b>' + esc(name) + "</b>" + (i === 0 && d.cur ? '<span class="nowtxt">' + esc(t("now")) + " " + fmtT(d.cur.temperature_2m) + "</span>" : "<span>" + esc(dShort.format(dt)) + "</span>") + "</div>" +
       '<div class="ic" title="' + esc(desc) + '">' + icon + "</div>" +
       '<div class="lo">' + fmtT(tmin) + "</div>" +
       '<div class="rng"><i style="left:' + pct(tmin) + "%;right:" + (100 - pct(tmax)) + '%"></i>' + marker + "</div>" +
       '<div class="hi">' + fmtT(tmax) + "</div>" +
       '<div class="pr">' + (sn >= 0.5 ? "❄ " : pr >= 0.1 ? "💧 " : "") + prTxt + (prob != null && prob >= 20 ? "<small>" + prob + "%</small>" : "") + "</div>" +
-      '<div class="gu">💨 ' + Math.round(dd.wind_gusts_10m_max[i]) + "</div></div>";
+      '<div class="gu">💨 ' + Math.round(dd.wind_gusts_10m_max[i]) + "</div>" +
+      '<div class="chev" aria-hidden="true">' + (openDay === i ? "▴" : "▾") + "</div></div>" +
+      (openDay === i ? '<div class="dayp" id="dayPanel"></div>' : "");
   }
   $("days14").innerHTML = html;
+  if (openDay != null) renderDayPanel();
 }
+
+// ── Панель выбранного дня: температура и осадки по часам (почасовой прогноз на 15 дней грузится при первом открытии)
+let openDay = null, dayHourly = null, dayHourlyAt = 0, dayHourlyKey = "";
+async function loadDayHourly() {
+  const key = PLACE.lat + "," + PLACE.lon;
+  if (dayHourly && dayHourlyKey === key && Date.now() - dayHourlyAt < 30 * 60 * 1000) return dayHourly;
+  const p = new URLSearchParams({
+    latitude: PLACE.lat, longitude: PLACE.lon, forecast_days: "15",
+    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m",
+    wind_speed_unit: "ms", timeformat: "unixtime", timezone: "auto",
+  });
+  const j = await getJSON(API + "?" + p);
+  dayHourly = j.hourly; dayHourlyAt = Date.now(); dayHourlyKey = key;
+  return dayHourly;
+}
+function toggleDay(i) {
+  openDay = openDay === i ? null : i;
+  if (lastData) render14(lastData);
+  if (openDay != null) {
+    const row = document.querySelector('.d14[data-day="' + i + '"]');
+    if (row && row.getBoundingClientRect().top < 60) row.scrollIntoView({ block: "start", behavior: "smooth" });
+  }
+}
+async function renderDayPanel() {
+  const box = $("dayPanel");
+  if (!box || !lastData) return;
+  const d0 = lastData.daily.time[openDay];
+  box.innerHTML = '<p class="msg" style="margin:6px 0">' + esc(t("loading")) + "</p>";
+  let h;
+  try { h = await loadDayHourly(); } catch (e) { box.innerHTML = '<p class="msg err">' + esc(t("noDaily")) + "</p>"; return; }
+  if ($("dayPanel") !== box) return; // пока грузили, открыли другой день
+  const idx = [];
+  for (let k = 0; k < h.time.length; k++) if (h.time[k] >= d0 && h.time[k] < d0 + 86400) idx.push(k);
+  if (!idx.length) { box.innerHTML = '<p class="msg">' + esc(t("noDaily")) + "</p>"; return; }
+  const dt = new Date((d0 + 12 * 3600) * 1000);
+  const title = dayFmt.format(dt).replace(/^./, c => c.toUpperCase()) + ", " + dateFmt.format(dt) + " — " + t("byHour");
+  const temps = idx.map(k => h.temperature_2m[k]), prs = idx.map(k => h.precipitation[k] || 0);
+  const W = Math.max(260, box.clientWidth - 20), H = 150, m = { l: 26, r: 6, t: 10, b: 18 }, band = 34;
+  const ih = H - m.t - m.b - band - 6, n = idx.length, bw = (W - m.l - m.r) / n;
+  const x = i => m.l + bw * i + bw / 2;
+  let lo = Math.min(...temps) - 0.5, hi = Math.max(...temps) + 0.5;
+  const ticks = niceTicks(lo, hi, 3); lo = ticks[0]; hi = ticks[ticks.length - 1];
+  const y = v => m.t + ih - ((v - lo) / (hi - lo || 1)) * ih;
+  const pMax = Math.max(1, ...prs), pBase = H - m.b, py = v => pBase - (v / pMax) * band;
+  let g = "";
+  ticks.forEach(tk => { g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(tk) + '" y2="' + y(tk) + '" stroke="var(--grid)"/><text x="' + (m.l - 4) + '" y="' + (y(tk) + 4) + '" text-anchor="end">' + fmtNum(tk) + "</text>"; });
+  if (lo < 0 && hi > 0) g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + y(0) + '" y2="' + y(0) + '" stroke="var(--text-2)" stroke-dasharray="4 3"/>';
+  // «сейчас», если это сегодня
+  const now = Date.now() / 1000;
+  if (now >= d0 && now < d0 + 86400) { const nx = m.l + (now - d0) / 3600 * bw; g += '<line x1="' + nx + '" x2="' + nx + '" y1="' + m.t + '" y2="' + pBase + '" stroke="var(--info-mark)" stroke-width="2"/>'; }
+  g += '<path d="' + temps.map((v, i) => (i ? "L" : "M") + x(i).toFixed(1) + "," + y(v).toFixed(1)).join("") + '" fill="none" stroke="var(--temp)" stroke-width="2" stroke-linejoin="round"/>';
+  prs.forEach((v, i) => { if (v < 0.05) return; const w = Math.max(2, bw - 2), yy = py(v);
+    g += '<rect x="' + (x(i) - w / 2) + '" y="' + yy + '" width="' + w + '" height="' + (pBase - yy) + '" rx="2" fill="' + (SNOW_CODES.has(h.weather_code[idx[i]]) ? "var(--snow)" : "var(--rain)") + '"/>'; });
+  g += '<line x1="' + m.l + '" x2="' + (W - m.r) + '" y1="' + pBase + '" y2="' + pBase + '" stroke="var(--text-2)"/>';
+  idx.forEach((k, i) => { const hr = +fmtTime(h.time[k]).slice(0, 2); if (hr % 3 === 0) g += '<text x="' + x(i) + '" y="' + (H - 4) + '" text-anchor="middle">' + fmtTime(h.time[k]).slice(0, 2) + "</text>"; });
+  g += '<line class="dsel" x1="0" x2="0" y1="' + m.t + '" y2="' + pBase + '" stroke="var(--text-2)" visibility="hidden"/>';
+  // часы через 3 ч
+  let cells = "";
+  idx.forEach((k, i) => {
+    const hr = +fmtTime(h.time[k]).slice(0, 2);
+    if (hr % 3) return;
+    const p3 = [0, 1, 2].reduce((a, q) => a + (h.precipitation[k + q] || 0), 0);
+    cells += "<div>" + fmtTime(h.time[k]).slice(0, 2) + "<i>" + wmo(h.weather_code[k])[1] + "</i>" + fmtT(h.temperature_2m[k]) +
+      (p3 >= 0.1 ? '<br><span class="p">' + fmtNum(Math.round(p3 * 10) / 10) + "</span>" : "") + "</div>";
+  });
+  const total = prs.reduce((a, v) => a + v, 0), gust = Math.max(...idx.map(k => h.wind_gusts_10m[k] || 0));
+  box.innerHTML = '<div class="t">' + esc(title) + "</div>" +
+    '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(title) + '">' + g + "</svg>" +
+    '<div class="sel" aria-live="polite">' + esc(t("dayTap")) + "</div>" +
+    '<div class="hrow">' + cells + "</div>" +
+    '<div class="sum">💧 ' + esc(t("total", fmtNum(Math.round(total * 10) / 10))) + " · 💨 " + esc(t("max", Math.round(gust))) + "</div>";
+  const svg = box.querySelector("svg"), sel = box.querySelector(".sel"), ln = box.querySelector(".dsel");
+  const pick = ev => {
+    const r = svg.getBoundingClientRect();
+    const i = Math.max(0, Math.min(n - 1, Math.floor(((ev.clientX - r.left) * (W / r.width) - m.l) / bw)));
+    const k = idx[i], [desc, icon] = wmo(h.weather_code[k]);
+    const prob = h.precipitation_probability ? h.precipitation_probability[k] : null;
+    ln.setAttribute("x1", x(i)); ln.setAttribute("x2", x(i)); ln.setAttribute("visibility", "visible");
+    sel.textContent = fmtTime(h.time[k]) + " · " + icon + " " + desc + " · " + fmtT(h.temperature_2m[k]) + " · 💧 " +
+      fmtNum(Math.round((h.precipitation[k] || 0) * 10) / 10) + " " + t("mm") + (prob != null ? " (" + prob + "%)" : "") +
+      " · 💨 " + Math.round(h.wind_gusts_10m[k] || 0) + " " + t("ms");
+  };
+  svg.addEventListener("pointerdown", pick);
+  svg.addEventListener("pointermove", pick);
+}
+$("days14").addEventListener("click", e => { const r = e.target.closest(".d14"); if (r) toggleDay(+r.dataset.day); });
+$("days14").addEventListener("keydown", e => {
+  const r = e.target.closest(".d14");
+  if (r && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); toggleDay(+r.dataset.day); }
+});
 
 // ───────── Графики (SVG, без библиотек) ─────────
 const charts = [];
@@ -2079,6 +2221,7 @@ const radar = (() => {
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
 function savePlace(p) { store.set("wx.place", JSON.stringify(p)); }
 function applyPlace(p) {
+  openDay = null; dayHourly = null;
   PLACE = p;
   RING = ringPoints(PLACE.lat, PLACE.lon, RING_KM);
   savePlace(p);
@@ -2150,16 +2293,33 @@ async function searchPlace(q) {
 let installPrompt = null;
 const standalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+// Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
+const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
+const APK_LATEST = "1.3";
+const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
+function renderAppInfo() {
+  const info = $("appInfo");
+  if (APP_VER) {
+    // в приложении: ни карточки установки, ни APK-блока — только версия и, если есть, обновление
+    $("apkCard").hidden = true; $("installCard").hidden = true; $("btnHowInstall").hidden = true;
+    info.innerHTML = '<span class="ok">' + esc(t("appInfo", APP_VER)) + "</span>" +
+      (verLess(APP_VER, APK_LATEST) ? '<a href="app/pogoda.apk" download="pogoda.apk">' + esc(t("appUpdate", APK_LATEST)) + "</a>" : "");
+    info.hidden = false;
+  } else {
+    info.hidden = true;
+    $("apkCard").hidden = isIos;
+  }
+}
 // Chrome показывает своё окно установки не сразу (нужно немного пользоваться сайтом),
 // поэтому карточка видна всегда, а кнопка «Установить» появляется, когда Chrome готов.
 function showInstall(force) {
-  if (standalone()) { $("installCard").hidden = true; $("btnHowInstall").hidden = true; return; }
+  if (APP_VER || standalone()) { $("installCard").hidden = true; $("btnHowInstall").hidden = true; return; }
   if (!force && store.get("wx.installHidden2") === "1") return;
   $("installText").textContent = t("installText") + " " + (installPrompt ? "" : isIos ? t("installIos") : t("installMenu"));
   $("btnInstall").hidden = !installPrompt;
   $("installCard").hidden = false;
 }
-if (isIos) $("apkCard").hidden = true;
 addEventListener("beforeinstallprompt", e => { e.preventDefault(); installPrompt = e; showInstall(); });
 addEventListener("appinstalled", () => { installPrompt = null; $("installCard").hidden = true; });
 $("btnInstall").addEventListener("click", async () => {
@@ -2192,8 +2352,28 @@ $("themeBtn").addEventListener("click", () => {
   applyTheme();
 });
 
+// ───────── Быстрая навигация и «наверх» ─────────
+(() => {
+  const nav = $("qnav"), top = $("toTop");
+  const btns = [...nav.querySelectorAll("button")];
+  const secOf = b => $(b.dataset.t).closest("section");
+  btns.forEach(b => b.addEventListener("click", () => secOf(b).scrollIntoView({ behavior: "smooth", block: "start" })));
+  top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  const onScroll = () => {
+    const show = scrollY > 420;
+    nav.hidden = !show; top.hidden = !show;
+    // подсветить раздел, который сейчас вверху экрана
+    let cur = btns[0];
+    btns.forEach(b => { if (secOf(b).getBoundingClientRect().top < 120) cur = b; });
+    btns.forEach(b => b.classList.toggle("on", b === cur));
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+})();
+
 // ───────── Запуск ─────────
 applyStatic();
+renderAppInfo();
 applyTheme();
 renderPlaceName();
 showInstall();
