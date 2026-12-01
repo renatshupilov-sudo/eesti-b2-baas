@@ -35,5 +35,8 @@
         <item>с севера</item><item>с северо-востока</item><item>с востока</item><item>с юго-востока</item>
         <item>с юга</item><item>с юго-запада</item><item>с запада</item><item>с северо-запада</item>
     </string-array>
+    <string name="radar_now">📡 Сейчас идут осадки (радар)</string>
+    <string name="radar_start">📡 Осадки с %1$s (радар)</string>
+    <string name="warn_line">⚠️ Предупреждение: %1$s</string>
     <string name="web_offline">Нет интернета. Откройте приложение снова, когда появится сеть.</string>
 </resources>

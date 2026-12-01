@@ -88,6 +88,7 @@ class WeatherWidget : AppWidgetProvider() {
             v.setOnClickPendingIntent(R.id.weather_area, appPi)
             v.setOnClickPendingIntent(R.id.hours, appPi)
             v.setOnClickPendingIntent(R.id.bottom, appPi)
+            v.setOnClickPendingIntent(R.id.warn, appPi)
 
             // погода
             v.setViewVisibility(R.id.hours, if (look.hours) View.VISIBLE else View.GONE)
@@ -100,6 +101,7 @@ class WeatherWidget : AppWidgetProvider() {
                 v.setTextViewText(R.id.w_hilo, "")
                 v.setTextViewText(R.id.summary, ctx.getString(if (json == null) R.string.loading else R.string.no_data))
                 v.setTextViewText(R.id.wind, "")
+                v.setViewVisibility(R.id.warn, View.GONE)
                 H_T.indices.forEach { v.setTextViewText(H_T[it], ""); v.setTextViewText(H_I[it], ""); v.setTextViewText(H_V[it], "") }
                 return v
             }
@@ -110,7 +112,27 @@ class WeatherWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.w_temp, fmtTemp(fc.temp))
             v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
             v.setTextViewText(R.id.w_hilo, if (fc.tmax != null && fc.tmin != null) "↑ ${fmtTemp(fc.tmax)} ↓ ${fmtTemp(fc.tmin)}" else "")
-            v.setTextViewText(R.id.summary, fc.summary { hm.format(Date(it * 1000)) })
+            // строка об осадках: свежий радар Keskkonnaagentuur точнее модели на ближайший час
+            val nowS = System.currentTimeMillis() / 1000
+            val rad = prefs.radar()
+            val summary = when {
+                rad != null && rad.first -> ctx.getString(R.string.radar_now)
+                rad != null && rad.second > nowS - 5 * 60 -> ctx.getString(R.string.radar_start, hm.format(Date(rad.second * 1000)))
+                else -> fc.summary { hm.format(Date(it * 1000)) }
+            }
+            // официальное предупреждение — в начале нижней строки, выделено цветом (так виджет не становится выше)
+            val w = prefs.warning()
+            v.setViewVisibility(R.id.warn, View.GONE)
+            if (w != null) {
+                val head = "⚠️ " + EeApi.warnCategory(w.first).replaceFirstChar { it.uppercase() }
+                val sp = android.text.SpannableString("$head · $summary")
+                val col = if (look.light) 0xFFB45309.toInt() else 0xFFFFD57A.toInt()
+                sp.setSpan(android.text.style.ForegroundColorSpan(col), 0, head.length, 0)
+                sp.setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, head.length, 0)
+                v.setTextViewText(R.id.summary, sp)
+            } else {
+                v.setTextViewText(R.id.summary, summary)
+            }
             v.setTextViewText(R.id.wind, "💨 " + ctx.getString(R.string.wind_ms, Math.round(fc.wind).toInt()))
 
             // 6 часов: «сейчас» и следующие

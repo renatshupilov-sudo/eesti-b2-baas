@@ -18,7 +18,13 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
     override fun doWork(): Result {
         val prefs = Prefs(applicationContext)
         return try {
-            prefs.forecastJson = WeatherApi.fetch(prefs.lat(), prefs.lon())
+            val lat = prefs.lat(); val lon = prefs.lon()
+            prefs.forecastJson = WeatherApi.fetch(lat, lon)
+            // Эстония: официальное предупреждение и радар Keskkonnaagentuur (ошибки здесь не мешают прогнозу)
+            if (EeApi.inEstonia(lat, lon)) {
+                try { prefs.saveWarning(EeApi.warning(lat, lon)) } catch (e: Exception) { }
+                try { val r = EeApi.radar(lat, lon); prefs.saveRadar(r.first, r.second) } catch (e: Exception) { }
+            } else prefs.clearEe()
             WeatherWidget.renderAll(applicationContext)
             Result.success()
         } catch (e: Exception) {

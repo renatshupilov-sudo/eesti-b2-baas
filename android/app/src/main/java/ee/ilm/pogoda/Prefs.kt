@@ -42,4 +42,23 @@ class Prefs(ctx: Context) {
         set(v) = p.edit().putString("fc", v).putLong("fc_at", System.currentTimeMillis()).apply()
 
     val forecastAt: Long get() = p.getLong("fc_at", 0)
+
+    // ── Keskkonnaagentuur: предупреждение и радар (только в Эстонии)
+    fun saveWarning(w: Pair<String, String>?) {
+        p.edit().putString("warn_cat", w?.first).putString("warn_area", w?.second).putLong("warn_at", System.currentTimeMillis()).apply()
+    }
+    fun warning(): Pair<String, String>? {
+        val c = p.getString("warn_cat", null) ?: return null
+        if (System.currentTimeMillis() - p.getLong("warn_at", 0) > 3 * 3600 * 1000L) return null // устарело
+        return c to (p.getString("warn_area", "") ?: "")
+    }
+    fun saveRadar(nowWet: Boolean, start: Long?) {
+        p.edit().putBoolean("rad_wet", nowWet).putLong("rad_start", start ?: 0).putLong("rad_at", System.currentTimeMillis()).apply()
+    }
+    /** Радар: (идут ли осадки, начало прогноза в unix-сек или 0). null — нет свежих данных (старше 45 мин). */
+    fun radar(): Pair<Boolean, Long>? {
+        if (System.currentTimeMillis() - p.getLong("rad_at", 0) > 45 * 60 * 1000L) return null
+        return p.getBoolean("rad_wet", false) to p.getLong("rad_start", 0)
+    }
+    fun clearEe() { p.edit().remove("warn_cat").remove("warn_area").remove("rad_at").apply() }
 }

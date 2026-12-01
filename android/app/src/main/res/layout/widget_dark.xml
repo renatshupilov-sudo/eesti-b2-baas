@@ -128,6 +128,10 @@
             </LinearLayout>
         </LinearLayout>
 
+        <TextView android:id="@+id/warn" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="#FFFFD57A" android:textSize="12sp" android:textStyle="bold"
+            android:maxLines="1" android:ellipsize="end" android:visibility="gone" />
+
         <LinearLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:orientation="horizontal" android:layout_marginTop="6dp" android:gravity="center_vertical">
             <TextView android:id="@+id/summary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"

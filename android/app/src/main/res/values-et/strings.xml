@@ -35,5 +35,8 @@
         <item>põhja poolt</item><item>kirde poolt</item><item>ida poolt</item><item>kagu poolt</item>
         <item>lõuna poolt</item><item>edela poolt</item><item>lääne poolt</item><item>loode poolt</item>
     </string-array>
+    <string name="radar_now">📡 Praegu sajab (radar)</string>
+    <string name="radar_start">📡 Sadu alates %1$s (radar)</string>
+    <string name="warn_line">⚠️ Hoiatus: %1$s</string>
     <string name="web_offline">Internet puudub. Ava rakendus uuesti, kui võrk on olemas.</string>
 </resources>
