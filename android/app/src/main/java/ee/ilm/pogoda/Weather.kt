@@ -41,7 +41,7 @@ object WeatherApi {
             "past_minutely_15=1", "forecast_minutely_15=9",
             "hourly=temperature_2m,weather_code,wind_direction_850hPa",
             "forecast_hours=8",
-            "daily=temperature_2m_max,temperature_2m_min", "forecast_days=1",
+            "daily=weather_code,temperature_2m_max,temperature_2m_min", "forecast_days=6",
             "wind_speed_unit=ms", "timeformat=unixtime", "timezone=auto",
         ).joinToString("&")
         val conn = URL("https://api.open-meteo.com/v1/forecast?$q").openConnection() as HttpURLConnection
@@ -67,6 +67,8 @@ class Forecast(json: String, private val ctx: Context) {
     val tmax: Double?
     val tmin: Double?
     val tz: String = o.optString("timezone", "Europe/Tallinn")
+    /** По дням: время начала дня (unix), значок, максимум, минимум. Первый — сегодня. */
+    val days = mutableListOf<Day>()
     /** Почасовой прогноз: время (unix), значок, температура. Первая ячейка — текущий час. */
     val hours = mutableListOf<Triple<Long, Int, Double>>()
     private val m15Time = mutableListOf<Long>()
@@ -82,6 +84,11 @@ class Forecast(json: String, private val ctx: Context) {
         val d = o.optJSONObject("daily")
         tmax = d?.getJSONArray("temperature_2m_max")?.optDouble(0)
         tmin = d?.getJSONArray("temperature_2m_min")?.optDouble(0)
+        if (d != null) {
+            val dt = d.getJSONArray("time"); val dc = d.optJSONArray("weather_code")
+            val dx = d.getJSONArray("temperature_2m_max"); val dn = d.getJSONArray("temperature_2m_min")
+            for (i in 0 until dt.length()) days.add(Day(dt.getLong(i), dc?.optInt(i, 3) ?: 3, dx.optDouble(i), dn.optDouble(i)))
+        }
         val h = o.getJSONObject("hourly")
         val ht = h.getJSONArray("time"); val hv = h.getJSONArray("temperature_2m"); val hc = h.getJSONArray("weather_code")
         val hd = h.optJSONArray("wind_direction_850hPa")
@@ -125,3 +132,6 @@ class Forecast(json: String, private val ctx: Context) {
         return r.getString(R.string.no_precip)
     }
 }
+
+/** Один день прогноза для виджета. */
+data class Day(val time: Long, val code: Int, val max: Double, val min: Double)

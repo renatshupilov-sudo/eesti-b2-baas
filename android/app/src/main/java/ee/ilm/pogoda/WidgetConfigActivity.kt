@@ -34,6 +34,8 @@ class WidgetConfigActivity : Activity() {
     private lateinit var swHours: Switch
     private lateinit var swSec: Switch
     private lateinit var rbGps: RadioButton
+    private lateinit var rbDays: RadioButton
+    private lateinit var swNotify: Switch
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)
@@ -107,7 +109,14 @@ class WidgetConfigActivity : Activity() {
         swAlarm = Switch(this).apply { text = getString(R.string.cfg_alarm); isChecked = prefs.showAlarm(widgetId); textSize = 15f; minHeight = px(44) }
         swHours = Switch(this).apply { text = getString(R.string.cfg_hours); isChecked = prefs.showHours(widgetId); textSize = 15f; minHeight = px(44) }
         swSec = Switch(this).apply { text = getString(R.string.cfg_seconds); isChecked = prefs.seconds(widgetId); textSize = 15f; minHeight = px(44) }
-        cSw.addView(swAlarm); cSw.addView(swHours); cSw.addView(swSec)
+        // ряд прогноза: по часам или по дням
+        val rgFc = RadioGroup(this).apply { orientation = RadioGroup.HORIZONTAL; setPadding(px(4), 0, 0, px(4)) }
+        val rbHours = RadioButton(this).apply { text = getString(R.string.cfg_fc_hours); id = View.generateViewId() }
+        rbDays = RadioButton(this).apply { text = getString(R.string.cfg_fc_days); id = View.generateViewId() }
+        rgFc.addView(rbHours); rgFc.addView(rbDays)
+        rgFc.check(if (prefs.byDays(widgetId)) rbDays.id else rbHours.id)
+        swNotify = Switch(this).apply { text = getString(R.string.cfg_notify); isChecked = prefs.notify && Notifier.allowed(this@WidgetConfigActivity); textSize = 15f; minHeight = px(44) }
+        cSw.addView(swAlarm); cSw.addView(swHours); cSw.addView(rgFc); cSw.addView(swSec); cSw.addView(swNotify)
         col.addView(cSw)
 
         // место
@@ -133,7 +142,7 @@ class WidgetConfigActivity : Activity() {
 
         setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(cBgPage) })
         // текст переключателей и радиокнопок — тоже цветом темы
-        listOf<TextView>(dark, light, swAlarm, swHours, swSec, rbGps, rbNarva).forEach { it.setTextColor(cText) }
+        listOf<TextView>(dark, light, swAlarm, swHours, swSec, rbGps, rbNarva, rbHours, rbDays, swNotify).forEach { it.setTextColor(cText) }
 
         val upd = { updatePreview() }
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -142,6 +151,11 @@ class WidgetConfigActivity : Activity() {
             override fun onStopTrackingTouch(s: SeekBar?) {}
         })
         rgBg.setOnCheckedChangeListener { _, _ -> upd() }
+        rgFc.setOnCheckedChangeListener { _, _ -> upd() }
+        swNotify.setOnCheckedChangeListener { _, on ->
+            if (on && !Notifier.allowed(this) && android.os.Build.VERSION.SDK_INT >= 33)
+                requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 3)
+        }
         listOf(swAlarm, swHours, swSec).forEach { it.setOnCheckedChangeListener { _, _ -> upd() } }
         rgPlace.setOnCheckedChangeListener { _, checked ->
             if (checked == rbGps.id && !Loc.hasPermission(this))
@@ -152,11 +166,12 @@ class WidgetConfigActivity : Activity() {
     }
 
     override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
+        if (code == 3) { if (res.none { it == PackageManager.PERMISSION_GRANTED }) swNotify.isChecked = false; return }
         if (res.none { it == PackageManager.PERMISSION_GRANTED }) Toast.makeText(this, R.string.cfg_gps_denied, Toast.LENGTH_LONG).show()
         else Loc.refresh(this)
     }
 
-    private fun look() = WidgetLook(seek.progress, light.isChecked, swAlarm.isChecked, swHours.isChecked, swSec.isChecked)
+    private fun look() = WidgetLook(seek.progress, light.isChecked, swAlarm.isChecked, swHours.isChecked, swSec.isChecked, rbDays.isChecked)
 
     private fun updatePreview() {
         alphaLabel.text = getString(R.string.cfg_alpha) + ": " + seek.progress + "%"
@@ -168,7 +183,8 @@ class WidgetConfigActivity : Activity() {
     private fun save() {
         val l = look()
         val prefs = Prefs(this)
-        prefs.saveWidget(widgetId, l.alpha, l.light, l.alarm, l.hours, l.seconds)
+        prefs.saveWidget(widgetId, l.alpha, l.light, l.alarm, l.hours, l.seconds, l.days)
+        prefs.notify = swNotify.isChecked
         val gpsWanted = rbGps.isChecked && Loc.hasPermission(this)
         val placeChanged = prefs.useGps != gpsWanted
         prefs.useGps = gpsWanted

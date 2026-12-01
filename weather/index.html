@@ -87,6 +87,20 @@ button:focus-visible, input:focus-visible { outline: 2px solid var(--rain); outl
 .facts { display: flex; flex-wrap: wrap; gap: 6px 16px; color: var(--text-2); margin-top: 6px; font-size: 14px; }
 .facts b { color: var(--text); font-weight: 600; }
 .wind-arrow { display: inline-block; transition: transform .3s; }
+/* Главная фраза об осадках и 6 часов */
+.story { display: flex; gap: 10px; align-items: flex-start; margin-top: 14px; padding: 10px 12px; border-radius: 12px; background: var(--info-bg); color: var(--info-ink); }
+.story.dry { background: var(--surface-2); color: var(--text); }
+.story-ic { font-size: 24px; line-height: 1.1; }
+.story b { font-size: 16px; font-weight: 700; display: block; }
+.story-sub { font-size: 13px; margin-top: 3px; opacity: .9; }
+.strip { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; margin-top: 12px; text-align: center; cursor: pointer; }
+.strip > div { padding: 6px 0; border-radius: 10px; background: var(--surface-2); font-variant-numeric: tabular-nums; }
+.strip .hh { font-size: 12px; color: var(--text-2); }
+.strip .ii { font-size: 20px; line-height: 1.3; }
+.strip .tt { font-size: 14px; font-weight: 700; }
+.strip .pp { font-size: 11px; color: var(--info-mark); min-height: 14px; }
+.strip > div.cur { outline: 2px solid var(--info-mark); outline-offset: -2px; }
+.compass .mv line { stroke: var(--info-mark); } .compass .mv path { fill: var(--info-mark); }
 
 /* Предупреждения */
 .alerts { display: grid; gap: 8px; margin-bottom: 12px; }
@@ -354,6 +368,8 @@ footer a { color: inherit; }
         <div class="road-now" id="roadNow" hidden></div>
       </div>
     </div>
+    <div class="story" id="story" hidden aria-live="polite"><span class="story-ic" id="storyIc" aria-hidden="true"></span><div><b id="storyMain"></b><div class="story-sub" id="storySub" hidden></div></div></div>
+    <div class="strip" id="strip6" role="list"></div>
   </section>
 
   <section class="card" aria-labelledby="h-where">
@@ -371,7 +387,7 @@ footer a { color: inherit; }
           <span><i class="sw" style="background:#0e3d7e"></i><span data-i="lgHeavy">сильные</span></span>
           <span><i class="sw" style="background:var(--snow)"></i><span data-i="lgSnow">снег</span></span>
         </div>
-        <p class="msg" style="margin-top:8px" data-i="whereNote">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
+        <p class="msg" style="margin-top:8px" id="whereNote" data-i="whereNote">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
       </div>
     </div>
   </section>
@@ -453,7 +469,7 @@ footer a { color: inherit; }
       <li data-i="apk1"></li><li data-i="apk2"></li><li data-i="apk3"></li><li data-i="apk4"></li>
     </ol>
   </details>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v14 · 01.12.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v15 · 01.12.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -628,6 +644,20 @@ const STR = {
     eeStart: (tm, m) => "📡 Радар: осадки начнутся около " + tm + " (через " + m + " мин)",
     eeNone: m => "📡 Радар: в ближайшие " + m + " мин осадков здесь не видно",
     eeModelSays: m => "Модель Open-Meteo: " + m.charAt(0).toLowerCase() + m.slice(1),
+    sunTxt: (r, s, d) => "🌅 <b>" + r + "</b> · 🌇 <b>" + s + "</b> · день <b>" + d + "</b>",
+    vis: v => "Видимость <b>" + v + "</b>", mU: "м", kmU: "км", snowDepth: v => "Снежный покров <b>" + v + " см</b>",
+    kN: { rain: "Дождь", snow: "Снег", sleet: "Мокрый снег", freezing: "Ледяной дождь" },
+    kL: [["Слабый", "Умеренный", "Сильный"], ["слабый", "умеренный", "сильный"]],
+    stNow: (k, l) => "Сейчас идёт " + l + " " + STR.ru.kN[k].toLowerCase(),
+    stEnd: tm => ". Закончится около " + tm + ".", stLong: h => ". Продлится ещё не меньше " + h + " ч.",
+    stStart: (k, l, tm, inTxt) => STR.ru.kL[0][l] + " " + STR.ru.kN[k].toLowerCase() + " начнётся около " + tm + " (" + inTxt + ")",
+    stIn: (n, u) => "через " + n + " " + u, stDur: d => ", продлится около " + d + ".", stDurLong: h => ", продлится больше " + h + " ч.",
+    stNone: h => "В ближайшие " + h + " часов осадков не ожидается.", stProb: p => " Вероятность " + p + "%.",
+    stRadar: " По радару.",
+    rmMove: (d, kmh) => "📡 По радару осадки движутся " + d.from + " " + d.to + ", около " + kmh + " км/ч",
+    rmCome: (d, km, eta) => "📡 Осадки приближаются " + d.from + ": " + km + " км, будут здесь примерно через " + eta + ".",
+    rmAway: ". К вам осадки не движутся.", rmStill: "📡 По радару осадки почти не движутся.",
+    rmNote: "Стрелка — движение осадков по радару Keskkonnaagentuur за последние 30 минут (если осадков на радаре мало — ветер на высоте ~1,5 км).",
     warnTitle: (cat, area) => "Предупреждение: " + cat + " (" + area + ")",
     warnUntil: v => "До " + v + ".", warnEtOnly: "(текст Keskkonnaagentuur на эстонском)",
     tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
@@ -746,6 +776,21 @@ const STR = {
     eeStart: (tm, m) => "📡 Radar: sadu algab umbes kell " + tm + " (" + m + " min pärast)",
     eeNone: m => "📡 Radar: järgmise " + m + " min jooksul siin sadu ei paista",
     eeModelSays: m => "Open-Meteo mudel: " + m.charAt(0).toLowerCase() + m.slice(1),
+    sunTxt: (r, s, d) => "🌅 <b>" + r + "</b> · 🌇 <b>" + s + "</b> · päev <b>" + d + "</b>",
+    vis: v => "Nähtavus <b>" + v + "</b>", mU: "m", kmU: "km", snowDepth: v => "Lumikate <b>" + v + " cm</b>",
+    kN: { rain: "Vihm", snow: "Lumesadu", sleet: "Lörts", freezing: "Jäävihm" },
+    kP: { rain: "vihma", snow: "lund", sleet: "lörtsi", freezing: "jäävihma" },
+    kL: [["Nõrk", "Mõõdukas", "Tugev"], ["nõrka", "mõõdukat", "tugevat"]],
+    stNow: (k, l) => "Praegu sajab " + l + " " + STR.et.kP[k],
+    stEnd: tm => ". Lakkab umbes kell " + tm + ".", stLong: h => ". Kestab veel vähemalt " + h + " h.",
+    stStart: (k, l, tm, inTxt) => STR.et.kL[0][l] + " " + STR.et.kN[k].toLowerCase() + " algab umbes kell " + tm + " (" + inTxt + ")",
+    stIn: (n, u) => n + " " + u + " pärast", stDur: d => ", kestab umbes " + d + ".", stDurLong: h => ", kestab üle " + h + " h.",
+    stNone: h => "Järgmise " + h + " tunni jooksul sademeid ei oodata.", stProb: p => " Tõenäosus " + p + "%.",
+    stRadar: " Radari järgi.",
+    rmMove: (d, kmh) => "📡 Radari järgi liigub sadu " + d.from + " " + d.to + ", umbes " + kmh + " km/h",
+    rmCome: (d, km, eta) => "📡 Sadu läheneb " + d.from + ": " + km + " km kaugusel, jõuab siia umbes " + eta + " pärast.",
+    rmAway: ". Sinu poole sadu ei liigu.", rmStill: "📡 Radari järgi sajualad peaaegu ei liigu.",
+    rmNote: "Nool näitab sademete liikumist Keskkonnaagentuuri radaril viimase 30 minuti jooksul (kui radaril on sademeid vähe, siis tuult ~1,5 km kõrgusel).",
     warnTitle: (cat, area) => "Hoiatus: " + cat + " (" + area + ")",
     warnUntil: v => "Kuni " + v + ".", warnEtOnly: "",
     tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
@@ -831,9 +876,9 @@ function centerUrl() {
     current: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
     minutely_15: "temperature_2m,precipitation,snowfall,wind_gusts_10m",
     past_minutely_15: "2", forecast_minutely_15: "10",
-    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa",
+    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,visibility,snow_depth,relative_humidity_2m",
     past_hours: "6", forecast_hours: "25",
-    daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant",
+    daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,daylight_duration",
     forecast_days: "15",
     wind_speed_unit: "ms", timeformat: "unixtime", timezone: "auto",
   });
@@ -951,7 +996,7 @@ function render(d) {
   renderOfficialWarning();
   renderHourly(d);
   render14(d);
-  radar.setSteer(d.steer, d.ring);
+  radar.setSteer(effSteer(d), d.ring);
   if (lastUpdated) showUpdated();
 }
 
@@ -967,19 +1012,126 @@ function renderNow(d) {
     t("humidity") + " <b>" + Math.round(c.relative_humidity_2m) + "%</b>",
     t("clouds") + " <b>" + Math.round(c.cloud_cover) + "%</b>",
     t("pressure", c.pressure_msl),
+    ...extraFacts(d),
   ].map(s => "<span>" + s + "</span>").join("");
 }
+// Видимость, снежный покров, восход и закат
+function extraFacts(d) {
+  const out = [], h = d.hourly, now = Date.now() / 1000;
+  const hi = h ? slotIndex(h.time, now) : -1;
+  const vis = h && h.visibility ? h.visibility[hi] : null;
+  if (vis != null) out.push((vis < 1000 ? "🌫️ " : "") + t("vis", vis < 1000 ? Math.round(vis / 100) * 100 + " " + t("mU") : fmtNum(Math.round(vis / 1000)) + " " + t("kmU")));
+  const sd = h && h.snow_depth ? h.snow_depth[hi] : null;
+  if (sd != null && sd >= 0.005) out.push("❄️ " + t("snowDepth", Math.round(sd * 100)));
+  const dl = d.daily;
+  if (dl && dl.sunrise) {
+    const i = Math.max(0, dl.time.findIndex((x, k) => x <= now && (dl.time[k + 1] == null || dl.time[k + 1] > now)));
+    const len = dl.daylight_duration ? dl.daylight_duration[i] : dl.sunset[i] - dl.sunrise[i];
+    const hh = Math.floor(len / 3600), mm = Math.round((len % 3600) / 60);
+    if (dl.sunrise[i] && dl.sunset[i]) out.push(t("sunTxt", fmtTime(dl.sunrise[i]), fmtTime(dl.sunset[i]), hh + " " + t("h") + " " + mm + " " + t("min")));
+  }
+  return out;
+}
 
+// ───────── Главная фраза об осадках: начало, конец, вид, сила ─────────
+const FREEZE_CODES = new Set([56, 57, 66, 67]);
+function precipKind(mm, snowCm, code, temp) {
+  if (FREEZE_CODES.has(code)) return "freezing";
+  if (SNOW_CODES.has(code) && !(snowCm > 0)) return "snow";
+  // модель осадков не даёт (их видит только радар) — вид по температуре
+  if (!(mm > 0) && temp != null) return temp <= 0 ? "snow" : temp < 1.5 ? "sleet" : "rain";
+  const frac = mm > 0 ? (snowCm || 0) / 0.7 / mm : 0;
+  return frac >= 0.8 ? "snow" : frac >= 0.25 ? "sleet" : "rain";
+}
+// сила по мм/ч (для снега пороги ниже — он «тяжелее» на дороге)
+const precipLevel = (mmh, kind) => { const k = kind === "snow" || kind === "sleet" ? 0.6 : 1; return mmh < 0.5 * k ? 0 : mmh < 2.5 * k ? 1 : 2; };
+function precipTimeline(d) {
+  // 15-минутные шаги на 2 часа, затем по часам до 12 часов вперёд
+  const out = [], s = d.slots, h = d.hourly, now = Date.now() / 1000;
+  const hi = slotIndex(h.time, now), code0 = h.weather_code[hi];
+  s.forEach(x => out.push({ t: x.t, mmh: x.precip * 4, wet: x.precip >= 0.05, kind: precipKind(x.precip, x.snow, code0, x.temp), step: 900 }));
+  const last = s.length ? s[s.length - 1].t : now;
+  for (let i = hi + 1; i < h.time.length && h.time[i] <= now + 12 * 3600; i++) {
+    if (h.time[i] <= last) continue;
+    const mm = h.precipitation[i] || 0, pr = h.precipitation_probability ? h.precipitation_probability[i] : null;
+    out.push({ t: h.time[i], mmh: mm, wet: mm >= 0.2 || (mm >= 0.1 && pr >= 40), prob: pr,
+      kind: precipKind(mm, h.snowfall ? h.snowfall[i] : 0, h.weather_code[i], h.temperature_2m[i]), step: 3600, hourly: true });
+  }
+  return out;
+}
+const inTxt = sec => { const m = Math.max(5, Math.round(sec / 60)); return m < 90 ? t("stIn", Math.round(m / 5) * 5, t("min")) : t("stIn", fmtNum(Math.round(m / 6) / 10), t("h")); };
+const durTxt = sec => sec < 5400 ? Math.max(15, Math.round(sec / 900) * 15) + " " + t("min") : fmtNum(Math.round(sec / 1800) / 2) + " " + t("h");
+function renderStory() {
+  const d = lastData, box = $("story");
+  if (!d || !d.hourly) { box.hidden = true; return; }
+  const tl = precipTimeline(d), now = Date.now() / 1000;
+  const rp = radarPoint, radarWet = rp && rp.nowV != null && rp.nowV >= 0.1;
+  let ic, main, sub = "", dry = false;
+  const endAfter = k => { for (let j = k + 1; j < tl.length; j++) if (!tl[j].wet) return j; return -1; };
+  const peak = (a, b) => tl.slice(a, b < 0 ? tl.length : b).reduce((m, x) => Math.max(m, x.mmh), 0);
+  if ((tl[0] && tl[0].wet) || radarWet) {
+    const kind = tl[0] && tl[0].wet ? tl[0].kind : precipKind(0, 0, -1, d.cur.temperature_2m);
+    const e = endAfter(0), lvl = precipLevel(Math.max(peak(0, e > 0 ? Math.min(e, 4) : 4), radarWet ? rp.nowV : 0), kind);
+    ic = kind === "snow" ? "🌨️" : kind === "freezing" ? "🧊" : "🌧️";
+    main = t("stNow", kind, STR[LANG].kL[1][lvl]) + (e > 0 ? t("stEnd", fmtTime(tl[e].t)) : t("stLong", Math.round((tl[tl.length - 1].t - now) / 3600)));
+    if (radarWet && !(tl[0] && tl[0].wet)) main += t("stRadar");
+  } else {
+    let k = tl.findIndex((x, i) => i > 0 && x.wet), viaRadar = false, modelWet = true;
+    let start = k > 0 ? tl[k].t : null;
+    if (rp && rp.start && (start == null || rp.start.t < start)) {
+      // радар точнее модели на ближайшие полтора часа
+      start = rp.start.t; viaRadar = true;
+      k = tl.findIndex(x => x.t >= start); if (k < 0) k = tl.length - 1;
+      if (!tl[k].wet) { modelWet = false; tl[k] = { ...tl[k], wet: true, mmh: Math.max(tl[k].mmh, rp.startV || 0.1) }; }
+    }
+    if (start != null) {
+      const e = endAfter(k), x = tl[k], lvl = precipLevel(peak(k, e), x.kind);
+      ic = x.kind === "snow" ? "🌨️" : x.kind === "freezing" ? "🧊" : "🌦️";
+      main = t("stStart", x.kind, lvl, fmtTime(start), inTxt(start - now));
+      // длительность — только если модель тоже видит эти осадки (иначе она неизвестна)
+      if (!modelWet) main += ".";
+      else main += e > 0 ? t("stDur", durTxt(tl[e].t - start)) : t("stDurLong", Math.max(1, Math.round((tl[tl.length - 1].t - start) / 3600)));
+      if (viaRadar) main += t("stRadar");
+      else if (x.hourly && x.prob != null && x.prob < 70) main += t("stProb", Math.round(x.prob));
+    } else {
+      dry = true; ic = "🌤️";
+      main = t("stNone", Math.max(2, Math.round((tl[tl.length - 1].t - now) / 3600)));
+    }
+  }
+  if (radarMove) sub = moveText(radarMove, !!((tl[0] && tl[0].wet) || radarWet));
+  box.hidden = false;
+  box.classList.toggle("dry", dry);
+  $("storyIc").textContent = ic;
+  $("storyMain").textContent = main;
+  $("storySub").textContent = sub; $("storySub").hidden = !sub;
+  renderStrip(d);
+}
+// 6 часов вперёд одной строкой
+function renderStrip(d) {
+  const h = d.hourly, now = Date.now() / 1000, hi = slotIndex(h.time, now), el = $("strip6");
+  const cells = [{ lab: t("now"), code: d.cur.weather_code, temp: d.cur.temperature_2m, prob: null, cur: true }];
+  for (let i = hi + 1; i < h.time.length && cells.length < 7; i++)
+    cells.push({ lab: fmtTime(h.time[i]).slice(0, 2), code: h.weather_code[i], temp: h.temperature_2m[i], prob: h.precipitation_probability ? h.precipitation_probability[i] : null });
+  el.innerHTML = cells.map(c => '<div role="listitem"' + (c.cur ? ' class="cur"' : "") + '><div class="hh">' + esc(c.lab) + '</div><div class="ii">' + wmo(c.code)[1] +
+    '</div><div class="tt">' + fmtT(Math.round(c.temp)) + '</div><div class="pp">' + (c.prob >= 20 ? "💧" + Math.round(c.prob) + "%" : "") + "</div></div>").join("");
+}
+
+// Куда движутся осадки: по радару (если он видит достаточно осадков), иначе по ветру на ~1,5 км
+function effSteer(d) {
+  if (radarMove && radarMove.kmh != null) return { dir: radarMove.from, speed: radarMove.kmh / 3.6, radar: true, still: radarMove.kmh < 5 };
+  return d.steer;
+}
 function renderWhere(d) {
   const svg = $("compass");
+  const st = effSteer(d);
   const ring = d.ring;
   const R = 70;
   let html = '<circle r="' + R + '" fill="none" stroke="var(--border)" stroke-dasharray="3 4"/>';
   html += '<circle r="5" fill="var(--text)"/>';
   // стрелка движения облаков (из центра по направлению ветра)
-  if (d.steer && d.steer.dir != null) {
-    const to = (d.steer.dir + 180) % 360;
-    html += '<g transform="rotate(' + to + ')"><line x1="0" y1="18" x2="0" y2="-38" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round"/>' +
+  if (st && st.dir != null && !st.still) {
+    const to = (st.dir + 180) % 360;
+    html += '<g' + (st.radar ? ' class="mv"' : "") + ' transform="rotate(' + to + ')"><line x1="0" y1="18" x2="0" y2="-38" stroke="var(--text-2)" stroke-width="3" stroke-linecap="round"/>' +
       '<path d="M0,-48 L-8,-34 L8,-34 Z" fill="var(--text-2)"/></g>';
   }
   if (ring) {
@@ -999,8 +1151,8 @@ function renderWhere(d) {
   const s = d.slots;
   const wetNow = s[0] && s[0].precip >= 0.05;
   const firstWet = s.findIndex((x, i) => i > 0 && x.precip >= 0.1);
-  const steerFrom = d.steer ? d.steer.dir : null;
-  const speedKmh = d.steer ? d.steer.speed * 3.6 : null;
+  const steerFrom = st && !st.still ? st.dir : null;
+  const speedKmh = st ? st.speed * 3.6 : null;
   let source = null;
   if (ring) {
     const wet = ring.filter(p => p.level > 0);
@@ -1030,7 +1182,9 @@ function renderWhere(d) {
   } else {
     main = t("noPrecip");
   }
-  if (steerFrom != null) {
+  if (st && st.radar) {
+    sub = moveText(radarMove, wetNow);
+  } else if (steerFrom != null) {
     sub = t("cloudsMove", dirL(dirOf(steerFrom)), Math.round(speedKmh));
     if (source && source.upwind && !wetNow && speedKmh > 5) {
       const eta = Math.round(RING_KM / speedKmh * 60);
@@ -1039,6 +1193,7 @@ function renderWhere(d) {
     sub += ".";
   }
   if (!ring) sub += t("ringNA");
+  $("whereNote").textContent = t(st && st.radar ? "rmNote" : "whereNote");
   $("whereMain").textContent = main;
   $("whereMain").dataset.model = main;
   $("whereMain").dataset.dry = !wetNow && !(firstWet > 0) ? "1" : "0";
@@ -1620,16 +1775,16 @@ async function radarPointForecast(frames) {
     const last = past[past.length - 1];
     const vals = await Promise.all([last, ...fc].map(f => eeValueAt(f.fc ? "nowcasting" : "cmp_cap", f.iso).catch(() => null)));
     const nowV = vals[0];
-    let start = null;
-    for (let k = 1; k < vals.length; k++) if (vals[k] != null && vals[k] >= 0.1) { start = fc[k - 1]; break; }
-    radarPoint = { nowV, start, horizon: fc.length ? Math.round((fc[fc.length - 1].t - Date.now() / 1000) / 60) : 0 };
+    let start = null, startV = null;
+    for (let k = 1; k < vals.length; k++) if (vals[k] != null && vals[k] >= 0.1) { start = fc[k - 1]; startV = vals[k]; break; }
+    radarPoint = { nowV, start, startV, horizon: fc.length ? Math.round((fc[fc.length - 1].t - Date.now() / 1000) / 60) : 0 };
   } catch (e) { console.warn("radar point", e); radarPoint = null; }
   renderRadarPoint();
 }
 function renderRadarPoint() {
   const el = $("whereRadar"), main = $("whereMain");
   if (main.dataset.model) main.textContent = main.dataset.model;
-  if (!radarPoint) { el.hidden = true; return; }
+  if (!radarPoint) { el.hidden = true; renderStory(); return; }
   const r = radarPoint;
   let txt, wet = true;
   if (r.nowV != null && r.nowV >= 0.1) txt = t("eeNow", fmtNum(Math.round(r.nowV * 10) / 10));
@@ -1643,6 +1798,106 @@ function renderRadarPoint() {
     el.textContent = txt;
   }
   el.hidden = false;
+  renderStory();
+}
+
+// ── Движение осадков по радару: сравниваем два кадра с разницей ~30 минут (квадрат 240 × 240 км вокруг места)
+let radarMove = null;
+const MV_N = 120, MV_KM = 2, MV_S = 25; // 120×120 точек по 2 км; поиск сдвига до ±50 км
+async function eeMask(iso, lat, lon) {
+  const half = MV_N * MV_KM / 2, dLat = half / 111.2, dLon = half / (111.2 * Math.cos(lat * Math.PI / 180));
+  const p = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ilm:cmp_cap", STYLES: "",
+    FORMAT: "image/png", TRANSPARENT: "true", SRS: "EPSG:4326", WIDTH: MV_N, HEIGHT: MV_N, TIME: iso,
+    BBOX: [lon - dLon, lat - dLat, lon + dLon, lat + dLat].map(v => v.toFixed(4)).join(",") });
+  const r = await fetch(EE_GS + "/wms?" + p, { cache: "no-store" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  const bmp = await createImageBitmap(await r.blob());
+  const c = document.createElement("canvas"); c.width = c.height = MV_N;
+  const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(bmp, 0, 0);
+  const px = g.getImageData(0, 0, MV_N, MV_N).data, m = new Int8Array(MV_N * MV_N);
+  // сила осадков 1…9 по цвету шкалы радара; 0 — сухо; −1 — вне зоны радара (полупрозрачный серый)
+  for (let i = 0; i < m.length; i++) {
+    const al = px[i * 4 + 3];
+    if (al === 0) { m[i] = 0; continue; }
+    if (al < 200) { m[i] = -1; continue; }
+    let best = 0, bd = 1e9;
+    for (let k = 0; k < EE_RGB.length; k++) {
+      const c = EE_RGB[k], dd = (c[0] - px[i * 4]) ** 2 + (c[1] - px[i * 4 + 1]) ** 2 + (c[2] - px[i * 4 + 2]) ** 2;
+      if (dd < bd) { bd = dd; best = k; }
+    }
+    m[i] = best + 1;
+  }
+  return m;
+}
+const EE_RGB = ["#0099cc", "#005588", "#7dcf46", "#1ba824", "#f5f53f", "#f0bd31", "#ff7d25", "#f20000", "#ff45ff"].map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+// лучший сдвиг b относительно a (в точках): максимум корреляции силы осадков (только там, где радар видит оба кадра)
+function bestShift(a, b) {
+  const N = MV_N;
+  let na = 0, nb = 0;
+  for (let i = 0; i < a.length; i++) { if (a[i] > 0) na++; if (b[i] > 0) nb++; }
+  if (na < 25 || nb < 25) return null;
+  let best = null;
+  for (let dy = -MV_S; dy <= MV_S; dy++) for (let dx = -MV_S; dx <= MV_S; dx++) {
+    let n = 0, sa = 0, sb = 0, saa = 0, sbb = 0, sab = 0;
+    const x0 = Math.max(0, -dx), x1 = Math.min(N, N - dx), y0 = Math.max(0, -dy), y1 = Math.min(N, N - dy);
+    for (let y = y0; y < y1; y++) {
+      const ra = y * N, rb = (y + dy) * N + dx;
+      for (let x = x0; x < x1; x++) {
+        const va = a[ra + x], vb = b[rb + x];
+        if (va < 0 || vb < 0) continue;
+        n++; sa += va; sb += vb; saa += va * va; sbb += vb * vb; sab += va * vb;
+      }
+    }
+    const den = Math.sqrt((n * saa - sa * sa) * (n * sbb - sb * sb));
+    if (!(den > 0)) continue;
+    const sc = (n * sab - sa * sb) / den;
+    if (!best || sc > best.sc) best = { dx, dy, sc };
+  }
+  return best && best.sc >= 0.3 ? best : null;
+}
+// текст — на языке интерфейса в момент показа
+function moveText(mv, wetNow) {
+  if (!mv) return "";
+  if (mv.kmh < 5) return t("rmStill");
+  const d8 = dirL(dirOf(mv.from));
+  if (wetNow) return t("rmMove", d8, Math.round(mv.kmh)) + ".";
+  if (mv.dist != null && mv.dist > 2) {
+    const eta = mv.dist / mv.kmh * 60;
+    return t("rmCome", d8, Math.round(mv.dist), eta >= 90 ? fmtNum(Math.round(eta / 6) / 10) + " " + t("h") : Math.max(5, Math.round(eta / 5) * 5) + " " + t("min"));
+  }
+  return t("rmMove", d8, Math.round(mv.kmh)) + (mv.dist == null ? t("rmAway") : ".");
+}
+async function radarMotion(frames) {
+  const place = PLACE;
+  if (!inEstonia(place.lat, place.lon)) { radarMove = null; return; }
+  const past = (frames || []).filter(f => !f.fc);
+  if (past.length < 3) return;
+  const b = past[past.length - 1], a = past[Math.max(0, past.length - 4)];
+  const dtH = (b.t - a.t) / 3600;
+  try {
+    const [ma, mb] = await Promise.all([eeMask(a.iso, place.lat, place.lon), eeMask(b.iso, place.lat, place.lon)]);
+    if (place !== PLACE) return;
+    const sh = bestShift(ma, mb);
+    if (!sh) { radarMove = null; }
+    else {
+      const vx = sh.dx * MV_KM / dtH, vy = -sh.dy * MV_KM / dtH; // км/ч на восток и на север
+      const kmh = Math.hypot(vx, vy);
+      const from = ((Math.atan2(vx, vy) * 180 / Math.PI) + 180 + 360) % 360;
+      const mv = { kmh, from, at: b.t, dist: null };
+      if (kmh >= 5) {
+        // ищем осадки «выше по течению»: полоса шириной ±6 км от места против движения
+        const N = MV_N, c = N / 2, ux = -sh.dx / Math.hypot(sh.dx, sh.dy), uy = -sh.dy / Math.hypot(sh.dx, sh.dy);
+        let dist = null;
+        for (let k = 1; k < c && dist == null; k++) for (let w = -3; w <= 3; w++) {
+          const x = Math.round(c + ux * k - uy * w), y = Math.round(c + uy * k + ux * w);
+          if (x >= 0 && y >= 0 && x < N && y < N && mb[y * N + x] > 0) { dist = k * MV_KM; break; }
+        }
+        mv.dist = dist;
+      }
+      radarMove = mv;
+    }
+  } catch (e) { console.warn("radar motion", e); radarMove = null; }
+  if (lastData) { renderWhere(lastData); renderRadarPoint(); radar.setSteer(effSteer(lastData), lastData.ring); }
 }
 
 // ───────── Дорожные станции (balticroads.net / Transpordiamet) ─────────
@@ -1831,6 +2086,7 @@ const radar = (() => {
     return Promise.all([loadRadar(), loadGrid(), loadEE()]).then(() => {
       buildTimeline();
       radarPointForecast(eeFrames);
+      radarMotion(eeFrames);
     });
   }
 
@@ -2221,7 +2477,7 @@ const radar = (() => {
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
 function savePlace(p) { store.set("wx.place", JSON.stringify(p)); }
 function applyPlace(p) {
-  openDay = null; dayHourly = null;
+  openDay = null; dayHourly = null; radarMove = null;
   PLACE = p;
   RING = ringPoints(PLACE.lat, PLACE.lon, RING_KM);
   savePlace(p);
@@ -2295,7 +2551,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.3";
+const APK_LATEST = "1.4";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {
@@ -2359,6 +2615,8 @@ $("themeBtn").addEventListener("click", () => {
   const secOf = b => $(b.dataset.t).closest("section");
   btns.forEach(b => b.addEventListener("click", () => secOf(b).scrollIntoView({ behavior: "smooth", block: "start" })));
   top.addEventListener("click", () => scrollTo({ top: 0, behavior: "smooth" }));
+  // 6 часов в «Сейчас» → почасовой прогноз
+  $("strip6").addEventListener("click", () => $("h-hourly").closest("section").scrollIntoView({ behavior: "smooth", block: "start" }));
   const onScroll = () => {
     const show = scrollY > 420;
     nav.hidden = !show; top.hidden = !show;

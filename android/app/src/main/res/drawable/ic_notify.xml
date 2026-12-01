@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Значок уведомления: облако с каплей (одноцветный) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp" android:viewportWidth="24" android:viewportHeight="24">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M6.5,15A4.5,4.5 0,0 1,6.1 6.02A6,6 0,0 1,17.6 7.1A4,4 0,0 1,18 15Z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M9,17.2L7.6,20.2A1.2,1.2 0,1 0,9.8 21.2L11.2,18.2Z M14,17.2L12.6,20.2A1.2,1.2 0,1 0,14.8 21.2L16.2,18.2Z" />
+</vector>

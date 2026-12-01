@@ -37,13 +37,17 @@ class WeatherWidget : AppWidgetProvider() {
         ids.forEach { p.deleteWidget(it) }
     }
 
-    override fun onDisabled(ctx: Context) = WeatherWorker.cancel(ctx)
+    // без виджетов фоновое обновление нужно только для уведомлений
+    override fun onDisabled(ctx: Context) { if (!Prefs(ctx).notify) WeatherWorker.cancel(ctx) }
 
     companion object {
         private val TEXT_IDS = intArrayOf(R.id.alarm, R.id.w_icon, R.id.w_temp, R.id.w_place, R.id.w_hilo, R.id.summary, R.id.wind)
         private val H_T = intArrayOf(R.id.h0_t, R.id.h1_t, R.id.h2_t, R.id.h3_t, R.id.h4_t, R.id.h5_t)
         private val H_I = intArrayOf(R.id.h0_i, R.id.h1_i, R.id.h2_i, R.id.h3_i, R.id.h4_i, R.id.h5_i)
         private val H_V = intArrayOf(R.id.h0_v, R.id.h1_v, R.id.h2_v, R.id.h3_v, R.id.h4_v, R.id.h5_v)
+
+        /** «−3» без знака градуса — чтобы «макс/мин» помещались в узкую ячейку. */
+        private fun shortT(v: Double): String = fmtTemp(v).removeSuffix("°")
 
         fun renderAll(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx)
@@ -57,7 +61,7 @@ class WeatherWidget : AppWidgetProvider() {
         /** Собирает вид виджета. Используется и для превью в настройках. */
         fun build(ctx: Context, id: Int, override: WidgetLook? = null): RemoteViews {
             val prefs = Prefs(ctx)
-            val look = override ?: WidgetLook(prefs.alpha(id), prefs.light(id), prefs.showAlarm(id), prefs.showHours(id), prefs.seconds(id))
+            val look = override ?: WidgetLook(prefs.alpha(id), prefs.light(id), prefs.showAlarm(id), prefs.showHours(id), prefs.seconds(id), prefs.byDays(id))
             val v = RemoteViews(ctx.packageName, if (look.light) R.layout.widget_light else R.layout.widget_dark)
 
             // фон: цвет и прозрачность (0% — сплошной, 100% — только текст)
@@ -114,6 +118,7 @@ class WeatherWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.w_hilo, if (fc.tmax != null && fc.tmin != null) "↑ ${fmtTemp(fc.tmax)} ↓ ${fmtTemp(fc.tmin)}" else "")
             // строка об осадках: свежий радар Keskkonnaagentuur точнее модели на ближайший час
             val nowS = System.currentTimeMillis() / 1000
+            val now = nowS
             val rad = prefs.radar()
             val summary = when {
                 rad != null && rad.first -> ctx.getString(R.string.radar_now)
@@ -135,8 +140,20 @@ class WeatherWidget : AppWidgetProvider() {
             }
             v.setTextViewText(R.id.wind, "💨 " + ctx.getString(R.string.wind_ms, Math.round(fc.wind).toInt()))
 
+            if (look.days) {
+                // 6 дней: сегодня и следующие — «пн», значок, максимум/минимум
+                val dn = SimpleDateFormat("EE", Locale.getDefault()).apply { timeZone = tz }
+                val today = fc.days.indexOfLast { it.time <= now + 60 }.coerceAtLeast(0)
+                for (k in 0 until 6) {
+                    val d = fc.days.getOrNull(today + k)
+                    if (d == null) { v.setTextViewText(H_T[k], ""); v.setTextViewText(H_I[k], ""); v.setTextViewText(H_V[k], ""); continue }
+                    v.setTextViewText(H_T[k], if (k == 0) ctx.getString(R.string.today) else dn.format(Date(d.time * 1000 + 12 * 3600 * 1000L)).trimEnd('.'))
+                    v.setTextViewText(H_I[k], wmoIcon(d.code))
+                    v.setTextViewText(H_V[k], shortT(d.max) + "/" + shortT(d.min))
+                }
+                return v
+            }
             // 6 часов: «сейчас» и следующие
-            val now = System.currentTimeMillis() / 1000
             var start = 0
             for (i in fc.hours.indices) if (fc.hours[i].first <= now) start = i
             for (k in 0 until 6) {
@@ -152,4 +169,4 @@ class WeatherWidget : AppWidgetProvider() {
 }
 
 /** Внешний вид виджета: прозрачность в процентах, светлый фон, что показывать. */
-data class WidgetLook(val alpha: Int, val light: Boolean, val alarm: Boolean, val hours: Boolean, val seconds: Boolean)
+data class WidgetLook(val alpha: Int, val light: Boolean, val alarm: Boolean, val hours: Boolean, val seconds: Boolean, val days: Boolean = false)

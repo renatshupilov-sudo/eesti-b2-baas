@@ -53,11 +53,20 @@ class MainActivity : Activity() {
         if (state != null) web.restoreState(state) else web.loadUrl(SITE_URL)
 
         // освежить координаты и прогноз для виджета, пока приложение открыто
-        if (Prefs(this).useGps) Loc.refresh(this)
+        val prefs = Prefs(this)
+        if (prefs.useGps) Loc.refresh(this)
         WeatherWorker.runNow(this)
+        // фоновая проверка радара нужна и без виджета — ради уведомлений
+        if (prefs.notify) WeatherWorker.schedule(this)
+        // Android 13+: один раз спросить разрешение на уведомления (начало осадков, предупреждения)
+        if (android.os.Build.VERSION.SDK_INT >= 33 && !prefs.askedNotify && !Notifier.allowed(this)) {
+            prefs.askedNotify = true
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 4)
+        }
     }
 
     override fun onRequestPermissionsResult(code: Int, perms: Array<out String>, res: IntArray) {
+        if (code == 4) return
         val ok = res.any { it == android.content.pm.PackageManager.PERMISSION_GRANTED }
         pendingGeo?.let { (origin, cb) -> cb.invoke(origin, ok, false) }
         pendingGeo = null

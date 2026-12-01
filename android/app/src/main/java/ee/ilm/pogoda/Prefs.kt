@@ -13,14 +13,15 @@ class Prefs(ctx: Context) {
     fun showAlarm(id: Int) = p.getBoolean("alarm_$id", true)
     fun showHours(id: Int) = p.getBoolean("hours_$id", true)
     fun seconds(id: Int) = p.getBoolean("sec_$id", false)
+    fun byDays(id: Int) = p.getBoolean("days_$id", false)          // ряд прогноза: по дням вместо часов
 
-    fun saveWidget(id: Int, alpha: Int, light: Boolean, alarm: Boolean, hours: Boolean, sec: Boolean) {
+    fun saveWidget(id: Int, alpha: Int, light: Boolean, alarm: Boolean, hours: Boolean, sec: Boolean, days: Boolean) {
         p.edit().putInt("alpha_$id", alpha).putBoolean("light_$id", light).putBoolean("alarm_$id", alarm)
-            .putBoolean("hours_$id", hours).putBoolean("sec_$id", sec).apply()
+            .putBoolean("hours_$id", hours).putBoolean("sec_$id", sec).putBoolean("days_$id", days).apply()
     }
 
     fun deleteWidget(id: Int) {
-        p.edit().remove("alpha_$id").remove("light_$id").remove("alarm_$id").remove("hours_$id").remove("sec_$id").apply()
+        p.edit().remove("alpha_$id").remove("light_$id").remove("alarm_$id").remove("hours_$id").remove("sec_$id").remove("days_$id").apply()
     }
 
     // ── место: GPS (последние известные координаты) или Нарва
@@ -60,5 +61,19 @@ class Prefs(ctx: Context) {
         if (System.currentTimeMillis() - p.getLong("rad_at", 0) > 45 * 60 * 1000L) return null
         return p.getBoolean("rad_wet", false) to p.getLong("rad_start", 0)
     }
+    // ── уведомления: «осадки начнутся», новое официальное предупреждение
+    var notify: Boolean
+        get() = p.getBoolean("notify", true)
+        set(v) = p.edit().putBoolean("notify", v).apply()
+    var rainNotifiedAt: Long
+        get() = p.getLong("n_rain", 0)
+        set(v) = p.edit().putLong("n_rain", v).apply()
+    var warnNotified: String?
+        get() = p.getString("n_warn", null)
+        set(v) = p.edit().putString("n_warn", v).apply()
+    var askedNotify: Boolean
+        get() = p.getBoolean("asked_notify", false)
+        set(v) = p.edit().putBoolean("asked_notify", v).apply()
+
     fun clearEe() { p.edit().remove("warn_cat").remove("warn_area").remove("rad_at").apply() }
 }

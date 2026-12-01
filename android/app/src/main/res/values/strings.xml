@@ -2,14 +2,14 @@
 <resources>
     <string name="app_name">Eesti ilm R</string>
     <string name="widget_name">Eesti ilm R</string>
-    <string name="widget_desc">Часы, будильник, погода и прогноз по часам</string>
+    <string name="widget_desc">Часы, будильник, погода, прогноз по часам или дням</string>
     <string name="config_title">Настройка виджета</string>
     <string name="cfg_alpha">Прозрачность фона</string>
     <string name="cfg_bg">Цвет фона</string>
     <string name="cfg_dark">Тёмный</string>
     <string name="cfg_light">Светлый</string>
     <string name="cfg_alarm">Ближайший будильник</string>
-    <string name="cfg_hours">Прогноз по часам</string>
+    <string name="cfg_hours">Ряд прогноза</string>
     <string name="cfg_seconds">Секунды</string>
     <string name="cfg_place">Место</string>
     <string name="cfg_gps">Моё место (GPS)</string>
@@ -39,4 +39,14 @@
     <string name="radar_start">📡 Осадки с %1$s (радар)</string>
     <string name="warn_line">⚠️ Предупреждение: %1$s</string>
     <string name="web_offline">Нет интернета. Откройте приложение снова, когда появится сеть.</string>
+    <string name="cfg_fc_hours">По часам</string>
+    <string name="cfg_fc_days">По дням</string>
+    <string name="cfg_notify">Уведомления: начало осадков и предупреждения</string>
+    <string name="today">сегодня</string>
+    <string name="ch_rain">Начало осадков</string>
+    <string name="ch_warn">Официальные предупреждения</string>
+    <string name="n_rain_title">📡 Скоро осадки · %1$s</string>
+    <string name="n_rain_text">По радару осадки начнутся около %1$s (через %2$d мин).</string>
+    <string name="n_warn_title">⚠️ Предупреждение: %1$s</string>
+    <string name="n_warn_text">Keskkonnaagentuur, %1$s. Подробнее — в приложении.</string>
 </resources>

@@ -26,6 +26,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
                 try { val r = EeApi.radar(lat, lon); prefs.saveRadar(r.first, r.second) } catch (e: Exception) { }
             } else prefs.clearEe()
             WeatherWidget.renderAll(applicationContext)
+            try { Notifier.check(applicationContext, org.json.JSONObject(prefs.forecastJson ?: "{}").optString("timezone", null)) } catch (e: Exception) { }
             Result.success()
         } catch (e: Exception) {
             WeatherWidget.renderAll(applicationContext)
