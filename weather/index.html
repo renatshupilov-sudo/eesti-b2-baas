@@ -139,6 +139,14 @@ th { color: var(--text-2); font-weight: 600; }
 .radar-scale .bar { height: 8px; flex: 0 1 220px; border-radius: 4px;
   background: linear-gradient(90deg, #88ddee, #0099cc, #0077aa, #005588, #ffee00, #ffaa00, #ff4400, #c10000); }
 .leaflet-container { font: inherit; }
+.srcs button { font-size: 13px; }
+.ee-scale { margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
+.ee-scale .eebar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
+.ee-scale .eebar i { flex: 1; }
+.ee-scale .eelbl { display: flex; }
+.ee-scale .eelbl > span { flex: 1; text-align: left; white-space: nowrap; }
+.radar-line { margin: 8px 0 0; padding: 8px 10px; border-radius: 10px; background: var(--info-bg); color: var(--info-ink); font-size: 14px; font-weight: 600; }
+.alert a { color: inherit; }
 .modes button { font-weight: 600; }
 .modes button[aria-pressed="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
 .temp-scale { margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
@@ -269,6 +277,7 @@ footer a { color: inherit; }
   </div>
   <div id="placeMsg" hidden aria-live="polite"></div>
 
+  <div class="alerts" id="official" aria-live="polite"></div>
   <div class="alerts" id="alerts" aria-live="polite"></div>
 
   <section class="card" aria-labelledby="h-now">
@@ -289,6 +298,7 @@ footer a { color: inherit; }
       <div>
         <p class="big" id="whereMain">—</p>
         <p id="whereSub" class="msg"></p>
+        <p id="whereRadar" class="radar-line" hidden></p>
         <div class="legend">
           <span><i class="sw" style="background:var(--grid)"></i><span data-i="lgDry">сухо</span></span>
           <span><i class="sw" style="background:#7fc4f5"></i><span data-i="lgLight">слабые</span></span>
@@ -346,6 +356,10 @@ footer a { color: inherit; }
       <button type="button" data-m="precip" aria-pressed="true" data-i="modePrecip">🌧 Осадки</button>
       <button type="button" data-m="temp" aria-pressed="false" data-i="modeTemp">🌡 Температура</button>
     </div>
+    <div class="maps srcs" id="rsrc" role="group" aria-label="Радар">
+      <button type="button" data-s="ee" aria-pressed="false" data-i="srcEE">📡 Радар Эстонии</button>
+      <button type="button" data-s="rv" aria-pressed="false" data-i="srcRV">🌍 Европа</button>
+    </div>
     <div class="maps" id="maps" role="group" aria-label="Вид карты" data-i-aria="mapsAria"></div>
     <div id="map" role="region" aria-label="Карта радара" data-i-aria="mapAria"></div>
     <div class="radar-ctl">
@@ -356,6 +370,10 @@ footer a { color: inherit; }
     </div>
     <div class="radar-scale" id="scalePrecip"><span data-i="scaleLo">слабые</span><span class="bar"></span><span data-i="scaleHi">ливень</span></div>
     <div class="temp-scale" id="scaleTemp" hidden></div>
+    <div class="ee-scale" id="scaleEE" hidden>
+      <div class="eebar"><i style="background:#0099cc"></i><i style="background:#005588"></i><i style="background:#7dcf46"></i><i style="background:#1ba824"></i><i style="background:#f5f53f"></i><i style="background:#f0bd31"></i><i style="background:#ff7d25"></i><i style="background:#f20000"></i><i style="background:#ff45ff"></i></div>
+      <div class="eelbl"><span>0,1</span><span>0,3</span><span>0,5</span><span>1</span><span>2</span><span>4</span><span>8</span><span>16</span><span>50 <span data-i="mmh">мм/ч</span></span></div>
+    </div>
     <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
@@ -369,7 +387,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v10 · 30.11.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v11 · 01.12.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -451,7 +469,7 @@ const STR = {
     table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
-    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
+    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), Keskkonnaagentuur (радар Эстонии, предупреждения), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
     updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
     loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
     feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
@@ -523,6 +541,15 @@ const STR = {
     howInstall: "📲 Как установить приложение",
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
+    srcEE: "📡 Радар Эстонии", srcRV: "🌍 Европа", mmh: "мм/ч",
+    eeNote: "Радар Keskkonnaagentuur (Эстония): последние 2 часа, дальше — прогноз радара. Кадр каждые 10 минут.",
+    eeNA: "Радар Эстонии сейчас недоступен — выберите «Европа».",
+    eeNow: v => "📡 Радар: сейчас здесь идут осадки (≈" + v + " мм/ч)",
+    eeStart: (tm, m) => "📡 Радар: осадки начнутся около " + tm + " (через " + m + " мин)",
+    eeNone: m => "📡 Радар: в ближайшие " + m + " мин осадков здесь не видно",
+    eeModelSays: m => "Модель Open-Meteo: " + m.charAt(0).toLowerCase() + m.slice(1),
+    warnTitle: (cat, area) => "Предупреждение: " + cat + " (" + area + ")",
+    warnUntil: v => "До " + v + ".", warnEtOnly: "(текст Keskkonnaagentuur на эстонском)",
     tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
     tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hApk: "Виджет с часами для Android",
@@ -546,7 +573,7 @@ const STR = {
     table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
-    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
+    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), Keskkonnaagentuur (Eesti radar, hoiatused), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
     updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
     loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
     feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
@@ -618,6 +645,15 @@ const STR = {
     howInstall: "📲 Kuidas rakendust paigaldada",
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
+    srcEE: "📡 Eesti radar", srcRV: "🌍 Euroopa", mmh: "mm/h",
+    eeNote: "Keskkonnaagentuuri radar: viimased 2 tundi, edasi radari prognoos. Kaader iga 10 minuti järel.",
+    eeNA: "Eesti radar pole praegu saadaval — vali „Euroopa“.",
+    eeNow: v => "📡 Radar: siin sajab praegu (≈" + v + " mm/h)",
+    eeStart: (tm, m) => "📡 Radar: sadu algab umbes kell " + tm + " (" + m + " min pärast)",
+    eeNone: m => "📡 Radar: järgmise " + m + " min jooksul siin sadu ei paista",
+    eeModelSays: m => "Open-Meteo mudel: " + m.charAt(0).toLowerCase() + m.slice(1),
+    warnTitle: (cat, area) => "Hoiatus: " + cat + " (" + area + ")",
+    warnUntil: v => "Kuni " + v + ".", warnEtOnly: "",
     tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
     tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hApk: "Kellaga vidin Androidile",
@@ -676,6 +712,8 @@ function setLang(l) {
   if (lastData) render(lastData);
   if (!$("placeMsg").hidden) placeMsg("");
   if (!$("installCard").hidden) showInstall();
+  renderOfficialWarning();
+  renderRadarPoint();
 }
 setTZ(TZ);
 
@@ -756,6 +794,7 @@ async function load() {
     const ring = Array.isArray(ringRaw) ? ringRaw : ringRaw ? [ringRaw] : null;
     lastData = analyse(c, ring);
     render(lastData);
+    loadOfficialWarning();
     lastUpdated = offlineSaved ? offlineSaved / 1000 : Date.now() / 1000;
     showUpdated();
   } catch (e) {
@@ -810,6 +849,8 @@ function render(d) {
   panel2h(null);
   renderTable(d.slots);
   renderDays(d);
+  renderRadarPoint();
+  renderOfficialWarning();
   renderHourly(d);
   render14(d);
   radar.setSteer(d.steer, d.ring);
@@ -901,6 +942,8 @@ function renderWhere(d) {
   }
   if (!ring) sub += t("ringNA");
   $("whereMain").textContent = main;
+  $("whereMain").dataset.model = main;
+  $("whereMain").dataset.dry = !wetNow && !(firstWet > 0) ? "1" : "0";
   $("whereSub").textContent = sub;
   return { wetNow, firstWet, source, kind };
 }
@@ -1316,6 +1359,100 @@ function renderTable(slots) {
     "</tbody></table>";
 }
 
+// ───────── Keskkonnaagentuur (Эстония): официальные предупреждения и радар ─────────
+const EE_GS = "https://ilmgs.envir.ee/geoserver/ilm";
+const inEstonia = (lat, lon) => lat > 57.3 && lat < 60.1 && lon > 21.3 && lon < 28.6;
+// Названия категорий предупреждений на русском (текст самого предупреждения — на эстонском)
+const WARN_RU = {
+  "jäide": "гололедица", "libedus": "скользко", "jäävihm": "ледяной дождь", "torm": "шторм", "tugev tuul": "сильный ветер",
+  "tuul": "ветер", "äike": "гроза", "tugev sadu": "сильные осадки", "sadu": "осадки", "tugev vihm": "сильный дождь",
+  "tugev lumesadu": "сильный снегопад", "lumesadu": "снегопад", "tuisk": "метель", "lumetuisk": "метель",
+  "pakane": "сильный мороз", "külm": "мороз", "kuumus": "жара", "kuumalaine": "жара", "udu": "туман",
+  "tuleoht": "пожароопасность", "metsatuleoht": "пожароопасность", "üleujutus": "наводнение",
+  "kõrge veetase": "высокий уровень воды", "madal veetase": "низкий уровень воды", "lörts": "мокрый снег",
+};
+let officialWarn = null; // последний ответ, чтобы перерисовать при смене языка
+async function loadOfficialWarning() {
+  if (!inEstonia(PLACE.lat, PLACE.lon)) { officialWarn = null; renderOfficialWarning(); return; }
+  const p = new URLSearchParams({
+    service: "WFS", version: "1.1.0", request: "GetFeature", typeName: "ilm:hoiatused", outputFormat: "application/json",
+    propertyName: "name,cat_name,description,max_level,valid_from,valid_to,active",
+    CQL_FILTER: "INTERSECTS(shape, SRID=4326;POINT(" + PLACE.lon.toFixed(4) + " " + PLACE.lat.toFixed(4) + "))",
+  });
+  try {
+    const j = await getJSON(EE_GS + "/ows?" + p);
+    officialWarn = (j.features || []).map(f => f.properties).filter(w => +w.active === 1 && w.cat_name);
+  } catch (e) { console.warn("hoiatused", e); officialWarn = null; }
+  renderOfficialWarning();
+}
+function renderOfficialWarning() {
+  const box = $("official");
+  const has = !!(officialWarn && officialWarn.length);
+  // есть официальное предупреждение — зелёную карточку «без опасных явлений» не показываем
+  document.querySelectorAll("#alerts .alert.ok").forEach(e => (e.hidden = has));
+  if (!has) { box.innerHTML = ""; return; }
+  box.innerHTML = officialWarn.map(w => {
+    // описание: «et: …, et: …» — берём текст на языке интерфейса, если есть, иначе эстонский
+    const parts = String(w.description || "").split(/,\s*(?=[a-z]{2}:\s)/).map(x => x.trim());
+    const pick = l => parts.filter(x => x.startsWith(l + ":")).map(x => x.slice(3).trim());
+    let text = pick(LANG); const own = text.length > 0;
+    if (!own) text = pick("et");
+    if (!text.length) text = parts;
+    const cats = String(w.cat_name).split(/,\s*/);
+    const cat = LANG === "ru" ? cats.map(c => WARN_RU[c.toLowerCase()] || c).join(", ") : w.cat_name;
+    const lvl = +w.max_level || 1;
+    const cls = lvl >= 2 ? "serious" : "warn";
+    const until = w.valid_to && w.valid_to !== "None" ? " " + t("warnUntil", w.valid_to) : "";
+    return '<div class="alert ' + cls + '"><span class="ic" aria-hidden="true">⚠️</span><div><b>' +
+      esc(t("warnTitle", cat, w.name)) + "</b>" + esc(text.join(" ")) + (LANG !== "et" && !own ? " " + esc(t("warnEtOnly")) : "") + esc(until) +
+      ' <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">ilmateenistus.ee</a></div></div>';
+  }).join("");
+}
+
+// Радар Keskkonnaagentuur в точке места: сейчас и прогноз радара (nowcasting) — «осадки начнутся в …»
+let radarPoint = null;
+async function eeValueAt(layer, time) {
+  const d = 0.01, p = new URLSearchParams({
+    SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetFeatureInfo", LAYERS: "ilm:" + layer, QUERY_LAYERS: "ilm:" + layer,
+    SRS: "EPSG:4326", BBOX: [PLACE.lon - d, PLACE.lat - d, PLACE.lon + d, PLACE.lat + d].map(v => v.toFixed(4)).join(","),
+    WIDTH: "3", HEIGHT: "3", X: "1", Y: "1", INFO_FORMAT: "application/json", TIME: time,
+  });
+  const j = await getJSON(EE_GS + "/wms?" + p);
+  const v = j.features && j.features[0] && j.features[0].properties.GRAY_INDEX;
+  return v == null || v < 0 || v >= 6000 ? null : v; // мм/ч; отрицательные и очень большие — «нет данных»
+}
+async function radarPointForecast(frames) {
+  if (!inEstonia(PLACE.lat, PLACE.lon) || !frames.length) { radarPoint = null; renderRadarPoint(); return; }
+  try {
+    const past = frames.filter(f => !f.fc), fc = frames.filter(f => f.fc);
+    const last = past[past.length - 1];
+    const vals = await Promise.all([last, ...fc].map(f => eeValueAt(f.fc ? "nowcasting" : "cmp_cap", f.iso).catch(() => null)));
+    const nowV = vals[0];
+    let start = null;
+    for (let k = 1; k < vals.length; k++) if (vals[k] != null && vals[k] >= 0.1) { start = fc[k - 1]; break; }
+    radarPoint = { nowV, start, horizon: fc.length ? Math.round((fc[fc.length - 1].t - Date.now() / 1000) / 60) : 0 };
+  } catch (e) { console.warn("radar point", e); radarPoint = null; }
+  renderRadarPoint();
+}
+function renderRadarPoint() {
+  const el = $("whereRadar"), main = $("whereMain");
+  if (main.dataset.model) main.textContent = main.dataset.model;
+  if (!radarPoint) { el.hidden = true; return; }
+  const r = radarPoint;
+  let txt, wet = true;
+  if (r.nowV != null && r.nowV >= 0.1) txt = t("eeNow", fmtNum(Math.round(r.nowV * 10) / 10));
+  else if (r.start) txt = t("eeStart", fmtTime(r.start.t), Math.max(5, Math.round((r.start.t - Date.now() / 1000) / 60)));
+  else { txt = t("eeNone", Math.max(10, r.horizon)); wet = false; }
+  if (wet && main.dataset.dry === "1") {
+    // радар видит осадки, а модель — нет: главная фраза — по радару (он точнее на ближайший час)
+    main.textContent = txt;
+    el.textContent = t("eeModelSays", main.dataset.model);
+  } else {
+    el.textContent = txt;
+  }
+  el.hidden = false;
+}
+
 // ───────── Карта: радар (прошлое) + прогноз модели (2 часа вперёд) ─────────
 const BASEMAPS = {
   osm: { name: "Обычная", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", opt: { maxZoom: 18,
@@ -1358,6 +1495,10 @@ const radar = (() => {
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
   let mode = "precip";
+  // источник радара: Эстония (Keskkonnaagentuur, с прогнозом радара) или Европа (RainViewer + модель)
+  let src = store.get("wx.rsrc") || (inEstonia(PLACE.lat, PLACE.lon) ? "ee" : "rv");
+  let eeFrames = [], eeLayer = null, eeAt = 0;
+  const EE_B = [[56.8, 20.5], [60.6, 30.5]];
   let tgrid = null, tOverlay = null, tLabels = [], tLayer = null, tAt = 0, tCur = 0, tPopup = null;
 
   function init() {
@@ -1369,7 +1510,10 @@ const radar = (() => {
     $("maps").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setBase(b.dataset.k); });
     setBase(baseKey);
     gridLayer = L.layerGroup().addTo(map);
+    eeLayer = L.layerGroup().addTo(map);
     tLayer = L.layerGroup();
+    $("rsrc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSrc(b.dataset.s); });
+    srcButtons();
     map.on("zoomend", () => map.getContainer().classList.toggle("zoom-far", map.getZoom() < 6));
     $("modes").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setMode(b.dataset.m); });
     // нажатие на карту в режиме температуры — температура в этой точке
@@ -1396,6 +1540,7 @@ const radar = (() => {
   function relabel() {
     if (!map) return;
     mapButtons();
+    srcButtons();
     tempScale();
     cityLabel(lastLabelDir);
     radarMsg();
@@ -1423,7 +1568,57 @@ const radar = (() => {
   }
   function reload() {
     if (mode === "temp") return loadTemp().then(buildTempTimeline);
-    return Promise.all([loadRadar(), loadGrid()]).then(buildTimeline);
+    return Promise.all([loadRadar(), loadGrid(), loadEE()]).then(() => {
+      buildTimeline();
+      radarPointForecast(eeFrames);
+    });
+  }
+
+  // ── Радар Keskkonnaagentuur: последние 2 часа + прогноз радара, кадр каждые 10 минут
+  function srcButtons() {
+    $("rsrc").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.s === src));
+    $("rsrc").hidden = mode !== "precip";
+    $("scalePrecip").hidden = mode !== "precip" || src === "ee";
+    $("scaleEE").hidden = mode !== "precip" || src !== "ee";
+  }
+  function setSrc(s) {
+    if (s === src) return;
+    src = s; store.set("wx.rsrc", s); stop();
+    srcButtons();
+    buildTimeline();
+  }
+  const merc = (lat, lon) => [lon * 20037508.34 / 180, Math.log(Math.tan((90 + lat) * Math.PI / 360)) * 20037508.34 / Math.PI];
+  function eeUrl(layer, iso) {
+    const [x0, y0] = merc(EE_B[0][0], EE_B[0][1]), [x1, y1] = merc(EE_B[1][0], EE_B[1][1]);
+    const W = 1100, H = Math.round(W * (y1 - y0) / (x1 - x0));
+    return EE_GS + "/wms?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ilm:" + layer + "&STYLES=&FORMAT=image/png&TRANSPARENT=true" +
+      "&SRS=EPSG:3857&BBOX=" + [x0, y0, x1, y1].map(v => v.toFixed(0)).join(",") + "&WIDTH=" + W + "&HEIGHT=" + H + "&TIME=" + iso;
+  }
+  async function eeTimes(layer) {
+    const r = await fetch(EE_GS + "/" + layer + "/wms?SERVICE=WMS&REQUEST=GetCapabilities&VERSION=1.1.1", { cache: "no-store" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const xml = new DOMParser().parseFromString(await r.text(), "text/xml");
+    const ext = [...xml.getElementsByTagName("Extent")].find(e => e.getAttribute("name") === "time");
+    return ext ? ext.textContent.trim().split(",").map(s => s.trim()).filter(Boolean) : [];
+  }
+  async function loadEE() {
+    if (eeFrames.length && Date.now() - eeAt < 5 * 60 * 1000) return;
+    try {
+      const [radarT, ncT] = await Promise.all([eeTimes("cmp_cap"), eeTimes("nowcasting").catch(() => [])]);
+      const toSec = iso => Date.parse(iso) / 1000;
+      const lastR = radarT.length ? toSec(radarT[radarT.length - 1]) : 0;
+      // каждые 10 минут: прошлые 2 часа радара и прогноз радара после последнего кадра
+      const past = radarT.filter(x => { const s = toSec(x); return s >= lastR - 120 * 60 && Math.round(s / 60) % 10 === Math.round(lastR / 60) % 10; });
+      const fc = ncT.filter(x => { const s = toSec(x); return s > lastR && Math.round((s - lastR) / 60) % 10 === 0; });
+      eeLayer.clearLayers();
+      eeFrames = [...past.map(iso => ({ iso, t: toSec(iso), fc: false })), ...fc.map(iso => ({ iso, t: toSec(iso), fc: true }))];
+      eeFrames.forEach(f => { f.ov = L.imageOverlay(eeUrl(f.fc ? "nowcasting" : "cmp_cap", f.iso), EE_B,
+        { opacity: 0, interactive: false, attribution: '<a href="https://www.ilmateenistus.ee/">Keskkonnaagentuur</a>' }).addTo(eeLayer); });
+      eeAt = Date.now();
+    } catch (e) {
+      console.warn("EE radar", e);
+      if (!eeFrames.length) eeFrames = [];
+    }
   }
 
   // ── Режим «Температура»: сетка 11×11 точек, почасовой прогноз на сутки
@@ -1433,7 +1628,9 @@ const radar = (() => {
     $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
     $("scalePrecip").hidden = m === "temp";
     $("scaleTemp").hidden = m !== "temp";
+    srcButtons();
     if (m === "temp") {
+      eeFrames.forEach(f => f.ov.setOpacity(0));
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
       tLayer.addTo(map);
@@ -1596,6 +1793,17 @@ const radar = (() => {
   function buildTimeline() {
     if (mode !== "precip") return;
     stop();
+    if (src === "ee" && eeFrames.length) {
+      radarLayers.forEach(l => l.setOpacity(0));
+      gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
+      timeline = eeFrames.map((f, i) => ({ kind: f.fc ? "eefc" : "ee", time: f.t, i }));
+      nowPos = Math.max(0, eeFrames.filter(f => !f.fc).length - 1);
+      $("frame").max = Math.max(0, timeline.length - 1);
+      radarMsg();
+      show(nowPos);
+      return;
+    }
+    eeFrames.forEach(f => f.ov.setOpacity(0));
     timeline = radarFrames.map((f, i) => ({ kind: "radar", time: f.time, i }));
     nowPos = Math.max(0, timeline.length - 1);
     if (grid) {
@@ -1619,6 +1827,10 @@ const radar = (() => {
       return;
     }
     const msgs = [];
+    if (src === "ee") {
+      if (!eeFrames.length) msgs.push('<span class="err">' + esc(t("eeNA")) + "</span>");
+      else { msgs.push(esc(t("eeNote"))); $("radarMsg").innerHTML = msgs.join(" "); return; }
+    }
     if (!radarFrames.length) msgs.push('<span class="err">' + esc(t("radarNA")) + "</span>");
     if (!grid) msgs.push('<span class="err">' + esc(t("gridNA")) + "</span>");
     msgs.push(esc(t("radarNote")));
@@ -1641,6 +1853,14 @@ const radar = (() => {
       const hrs = Math.round((f.time - Date.now() / 1000) / 3600);
       $("frameTime").textContent = fmtTime(f.time) + (pos === 0 ? t("nowSfx") : hrs > 0 ? t("inHours", hrs) : "");
       $("frameTag").hidden = pos === 0;
+      return;
+    }
+    if (f.kind === "ee" || f.kind === "eefc") {
+      eeFrames.forEach((e, n) => e.ov.setOpacity(n === f.i ? 0.8 : 0));
+      $("frame").value = pos;
+      const m2 = Math.round((f.time - Date.now() / 1000) / 60);
+      $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : f.kind === "eefc" && m2 > 0 ? t("inMin", m2) : "");
+      $("frameTag").hidden = f.kind !== "eefc";
       return;
     }
     radarLayers.forEach((l, n) => l.setOpacity(f.kind === "radar" && n === f.i ? 0.75 : 0));
