@@ -7,6 +7,7 @@ import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.Color
 import android.graphics.drawable.GradientDrawable
+import android.content.Context
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
@@ -36,6 +37,8 @@ class WidgetConfigActivity : Activity() {
     private lateinit var rbGps: RadioButton
     private lateinit var rbDays: RadioButton
     private lateinit var swNotify: Switch
+
+    override fun attachBaseContext(base: Context) = super.attachBaseContext(Lang.wrap(base))
 
     override fun onCreate(state: Bundle?) {
         super.onCreate(state)

@@ -12,7 +12,7 @@ import org.json.JSONObject
  */
 object EeApi {
     private const val GS = "https://ilmgs.envir.ee/geoserver/ilm"
-    const val UA = "Pogoda-widget/1.5 (Android)"
+    const val UA = "Pogoda-widget/1.6 (Android)"
 
     fun inEstonia(lat: Double, lon: Double) = lat > 57.3 && lat < 60.1 && lon > 21.3 && lon < 28.6
 
@@ -95,8 +95,8 @@ object EeApi {
     )
 
     /** Категория предупреждения на языке телефона (русский или эстонский). */
-    fun warnCategory(cat: String): String =
-        if (Locale.getDefault().language == "ru")
+    fun warnCategory(cat: String, lang: String): String =
+        if (lang == "ru")
             cat.split(Regex(",\\s*")).joinToString(", ") { WARN_RU[it.lowercase()] ?: it }
         else cat
 }

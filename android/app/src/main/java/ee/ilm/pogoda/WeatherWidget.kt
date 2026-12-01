@@ -55,7 +55,7 @@ class WeatherWidget : AppWidgetProvider() {
         }
 
         fun render(ctx: Context, mgr: AppWidgetManager, id: Int) {
-            mgr.updateAppWidget(id, build(ctx, id))
+            mgr.updateAppWidget(id, build(Lang.wrap(ctx), id))
         }
 
         /** Собирает вид виджета. Используется и для превью в настройках. */
@@ -76,7 +76,7 @@ class WeatherWidget : AppWidgetProvider() {
             val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val next = am.nextAlarmClock
             if (look.alarm && next != null) {
-                val f = SimpleDateFormat("HH:mm · EE", Locale.getDefault())
+                val f = SimpleDateFormat("HH:mm · EE", Lang.locale(ctx))
                 v.setTextViewText(R.id.alarm, "⏰ " + f.format(Date(next.triggerTime)))
                 v.setViewVisibility(R.id.alarm, View.VISIBLE)
             } else {
@@ -110,8 +110,8 @@ class WeatherWidget : AppWidgetProvider() {
                 return v
             }
             val tz = TimeZone.getTimeZone(fc.tz)
-            val hm = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { timeZone = tz }
-            val hh = SimpleDateFormat("HH", Locale.getDefault()).apply { timeZone = tz }
+            val hm = SimpleDateFormat("HH:mm", Lang.locale(ctx)).apply { timeZone = tz }
+            val hh = SimpleDateFormat("HH", Lang.locale(ctx)).apply { timeZone = tz }
             v.setTextViewText(R.id.w_icon, wmoIcon(fc.code))
             v.setTextViewText(R.id.w_temp, fmtTemp(fc.temp))
             v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
@@ -131,7 +131,7 @@ class WeatherWidget : AppWidgetProvider() {
             val w = prefs.warning()
             v.setViewVisibility(R.id.warn, View.GONE)
             if (w != null) {
-                val head = "⚠️ " + EeApi.warnCategory(w.first).replaceFirstChar { it.uppercase() }
+                val head = "⚠️ " + EeApi.warnCategory(w.first, Lang.code(ctx)).replaceFirstChar { it.uppercase() }
                 val sp = android.text.SpannableString("$head · $summary")
                 val col = if (look.light) 0xFFB45309.toInt() else 0xFFFFD57A.toInt()
                 sp.setSpan(android.text.style.ForegroundColorSpan(col), 0, head.length, 0)
@@ -144,7 +144,7 @@ class WeatherWidget : AppWidgetProvider() {
 
             if (look.days) {
                 // 6 дней: сегодня и следующие — «пн», значок, максимум/минимум
-                val dn = SimpleDateFormat("EE", Locale.getDefault()).apply { timeZone = tz }
+                val dn = SimpleDateFormat("EE", Lang.locale(ctx)).apply { timeZone = tz }
                 val today = fc.days.indexOfLast { it.time <= now + 60 }.coerceAtLeast(0)
                 for (k in 0 until 6) {
                     val d = fc.days.getOrNull(today + k)

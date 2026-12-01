@@ -48,7 +48,8 @@ object Notifier {
     }
 
     /** После обновления: начало осадков по радару и новое предупреждение. */
-    fun check(ctx: Context, tz: String?) {
+    fun check(ctx0: Context, tz: String?) {
+        val ctx = Lang.wrap(ctx0)
         val prefs = Prefs(ctx)
         if (!prefs.notify || !allowed(ctx)) return
         val now = System.currentTimeMillis() / 1000
@@ -57,7 +58,7 @@ object Notifier {
         // осадки начнутся в ближайшие ~1,5 часа (начало интервала); не чаще одного раза в 3 часа (один «эпизод» дождя)
         val rad = prefs.nowcast()
         if (rad != null && rad.st == "arr" && rad.arrTo > now && rad.arrFrom - now <= 90 * 60 && now - prefs.rainNotifiedAt > 3 * 3600) {
-            val hm = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { tz?.let { timeZone = java.util.TimeZone.getTimeZone(it) } }
+            val hm = SimpleDateFormat("HH:mm", Lang.locale(ctx)).apply { tz?.let { timeZone = java.util.TimeZone.getTimeZone(it) } }
             val a = ((rad.arrFrom - now) / 60).coerceAtLeast(0).toInt(); val b = ((rad.arrTo - now) / 60).toInt()
             val t1 = hm.format(Date(maxOf(rad.arrFrom, now) * 1000))
             val text = (if (rad.open) ctx.getString(R.string.n_rain_text_open, t1, a)
@@ -73,7 +74,7 @@ object Notifier {
         val w = prefs.warning()
         val key = w?.let { it.first + "|" + it.second }
         if (w != null && key != prefs.warnNotified) {
-            val cat = EeApi.warnCategory(w.first).replaceFirstChar { it.uppercase() }
+            val cat = EeApi.warnCategory(w.first, Lang.code(ctx)).replaceFirstChar { it.uppercase() }
             post(ctx, CH_WARN, ID_WARN, ctx.getString(R.string.n_warn_title, cat), ctx.getString(R.string.n_warn_text, w.second))
         }
         prefs.warnNotified = key

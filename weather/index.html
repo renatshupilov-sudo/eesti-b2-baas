@@ -904,9 +904,12 @@ function applyStatic() {
     $("footer").insertAdjacentHTML("beforeend", '<p><a href="?diag#diag">' + (LANG === "et" ? "Prognooside diagnostika" : "Диагностика прогнозов") + "</a></p>");
   document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
 }
+// приложение «Eesti ilm R» (1.6+): виджет и уведомления на том же языке, что сайт
+function appLang() { try { if (window.EestiIlmR && EestiIlmR.setLang) EestiIlmR.setLang(LANG); } catch (e) {} }
 function setLang(l) {
   if (l === LANG) return;
   LANG = l; store.set("wx.lang", l);
+  appLang();
   setTZ(TZ);
   applyStatic();
   renderPlaceName();
@@ -2949,7 +2952,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.5";
+const APK_LATEST = "1.6";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {
@@ -3030,6 +3033,7 @@ $("themeBtn").addEventListener("click", () => {
 // ───────── Запуск ─────────
 applyStatic();
 renderAppInfo();
+appLang();
 try { diagView(); } catch (e) { console.warn("diag view", e); }
 applyTheme();
 renderPlaceName();

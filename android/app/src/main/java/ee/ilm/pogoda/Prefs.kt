@@ -54,6 +54,10 @@ class Prefs(ctx: Context) {
         return c to (p.getString("warn_area", "") ?: "")
     }
     // ── радары (Keskkonnaagentuur + FMI): общая оценка Nowcast, та же, что на сайте
+    /** "et" | "ru" — выбор на сайте в приложении; null — язык телефона. */
+    var lang: String?
+        get() = p.getString("lang", null)
+        set(v) { p.edit().putString("lang", v).apply() }
     fun saveNowcast(json: String) { p.edit().putString("nc", json).apply() }
     /** Журнал прогнозов радара (JSON, до 50 записей) — показывается на сайте по ссылке «Диагностика». */
     var diag: String?

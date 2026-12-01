@@ -39,7 +39,7 @@ object Loc {
         Thread {
             val name = try {
                 @Suppress("DEPRECATION")
-                Geocoder(ctx, Locale.getDefault()).getFromLocation(loc.latitude, loc.longitude, 1)
+                Geocoder(ctx, Lang.locale(ctx)).getFromLocation(loc.latitude, loc.longitude, 1)
                     ?.firstOrNull()?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
             } catch (e: Exception) { null }
             if (name != null) {
