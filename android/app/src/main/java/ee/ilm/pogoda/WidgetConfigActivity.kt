@@ -80,6 +80,17 @@ class WidgetConfigActivity : Activity() {
             setTypeface(typeface, android.graphics.Typeface.BOLD); setPadding(0, 0, 0, px(12))
         })
 
+        // язык виджета и уведомлений (подпись на обоих языках — чтобы найти, даже если сейчас «не тот»)
+        val cLang = card()
+        cLang.addView(label("Keel · Язык"))
+        val rgLang = RadioGroup(this).apply { orientation = RadioGroup.HORIZONTAL }
+        val rbEt = RadioButton(this).apply { text = "Eesti"; id = View.generateViewId() }
+        val rbRu = RadioButton(this).apply { text = "Русский"; id = View.generateViewId() }
+        rgLang.addView(rbEt); rgLang.addView(rbRu)
+        rgLang.check(if (Lang.code(this) == "et") rbEt.id else rbRu.id)
+        cLang.addView(rgLang)
+        col.addView(cLang)
+
         // превью на «обоях»
         preview = FrameLayout(this).apply {
             background = GradientDrawable(GradientDrawable.Orientation.TOP_BOTTOM,
@@ -145,7 +156,7 @@ class WidgetConfigActivity : Activity() {
 
         setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(cBgPage) })
         // текст переключателей и радиокнопок — тоже цветом темы
-        listOf<TextView>(dark, light, swAlarm, swHours, swSec, rbGps, rbNarva, rbHours, rbDays, swNotify).forEach { it.setTextColor(cText) }
+        listOf<TextView>(rbEt, rbRu, dark, light, swAlarm, swHours, swSec, rbGps, rbNarva, rbHours, rbDays, swNotify).forEach { it.setTextColor(cText) }
 
         val upd = { updatePreview() }
         seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
@@ -154,6 +165,14 @@ class WidgetConfigActivity : Activity() {
             override fun onStopTrackingTouch(s: SeekBar?) {}
         })
         rgBg.setOnCheckedChangeListener { _, _ -> upd() }
+        rgLang.setOnCheckedChangeListener { _, checked ->
+            val l = if (checked == rbEt.id) "et" else "ru"
+            if (l != Lang.code(this)) {
+                prefs.lang = l
+                WeatherWidget.renderAll(applicationContext)
+                recreate() // этот экран — сразу на выбранном языке
+            }
+        }
         rgFc.setOnCheckedChangeListener { _, _ -> upd() }
         swNotify.setOnCheckedChangeListener { _, on ->
             if (on && !Notifier.allowed(this) && android.os.Build.VERSION.SDK_INT >= 33)

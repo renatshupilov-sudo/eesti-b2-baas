@@ -12,7 +12,7 @@ import org.json.JSONObject
  */
 object EeApi {
     private const val GS = "https://ilmgs.envir.ee/geoserver/ilm"
-    const val UA = "Pogoda-widget/1.6 (Android)"
+    const val UA = "Pogoda-widget/1.7 (Android)"
 
     fun inEstonia(lat: Double, lon: Double) = lat > 57.3 && lat < 60.1 && lon > 21.3 && lon < 28.6
 

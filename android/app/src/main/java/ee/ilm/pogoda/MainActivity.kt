@@ -32,6 +32,8 @@ class MainActivity : Activity() {
         // журнал прогнозов фоновых обновлений (для страницы ?diag, только чтение) и язык виджета
         web.addJavascriptInterface(object {
             @android.webkit.JavascriptInterface fun diag(): String = Prefs(this@MainActivity).diag ?: "[]"
+            /** Язык, выбранный в настройках виджета ("" — не выбран): сайт берёт его, если сам язык ещё не выбирали. */
+            @android.webkit.JavascriptInterface fun lang(): String = Prefs(this@MainActivity).lang ?: ""
             /** Кнопка ET/RU на сайте: тот же язык у виджета и уведомлений. */
             @android.webkit.JavascriptInterface fun setLang(l: String) {
                 if (l != "et" && l != "ru") return

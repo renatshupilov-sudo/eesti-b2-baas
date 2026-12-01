@@ -13,8 +13,8 @@ android {
         applicationId = "ee.ilm.pogoda"
         minSdk = 26
         targetSdk = 35
-        versionCode = 7
-        versionName = "1.6"
+        versionCode = 8
+        versionName = "1.7"
     }
 
     // Ключ подписи и пароль хранятся вне репозитория: android/keystore.properties
