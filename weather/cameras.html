@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teekaamerad</title>
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<meta name="theme-color" content="#1757ac" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
+<script>
+  try { var th = localStorage.getItem("wx.theme"); if (th === "light" || th === "dark") document.documentElement.dataset.theme = th; } catch (e) {}
+</script>
+<style>
+:root {
+  --bg: #f4f5f7; --surface: #ffffff; --surface-2: #eef0f3; --border: #dde1e6; --text: #191919; --text-2: #5f6368;
+  --accent: #1757ac; --warn: #b45309; --serious: #c62828; --info: #3b5fd9; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --bg: #111214; --surface: #1b1c1f; --surface-2: #26282c; --border: #33363b; --text: #efefef; --text-2: #a3a6ab;
+    --accent: #4b9bf0; --warn: #ffb35c; --serious: #ff7a7a; --info: #9cb3ff; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --bg: #111214; --surface: #1b1c1f; --surface-2: #26282c; --border: #33363b; --text: #efefef; --text-2: #a3a6ab;
+  --accent: #4b9bf0; --warn: #ffb35c; --serious: #ff7a7a; --info: #9cb3ff; color-scheme: dark; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+.wrap { max-width: 1200px; margin: 0 auto; padding: 16px; }
+h1 { font-size: 21px; margin: 0 0 4px; }
+.sub { color: var(--text-2); font-size: 13px; margin-bottom: 12px; }
+.bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 14px; }
+button, .btn { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 7px 12px; cursor: pointer; text-decoration: none; display: inline-block; }
+button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+.cam { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; }
+.cam a.img { display: block; aspect-ratio: 4 / 3; background: var(--surface-2); }
+.cam img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.cam .body { padding: 10px 12px 12px; }
+.cam .top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.cam .top b { font-size: 16px; }
+.cam .dist { color: var(--text-2); font-size: 13px; white-space: nowrap; }
+.vals { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 6px; font-size: 14px; font-variant-numeric: tabular-nums; }
+.vals b { font-weight: 700; }
+.st { color: var(--text-2); font-size: 13px; margin-top: 4px; }
+.flag { margin-top: 6px; font-size: 13px; font-weight: 700; }
+.flag.cold_rain { color: var(--serious); } .flag.cold_old_precip { color: var(--warn); } .flag.cold_wet_surface { color: var(--info); }
+.more { margin-top: 8px; font-size: 13px; }
+.more a { color: var(--accent); }
+.msg { color: var(--text-2); }
+footer { color: var(--text-2); font-size: 12px; padding: 18px 0 8px; }
+footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="title">📷 Teekaamerad</h1>
+  <div class="sub" id="sub"></div>
+  <div class="bar" id="radius" role="group"></div>
+  <div class="grid" id="grid"><p class="msg" id="loading"></p></div>
+  <footer id="foot"></footer>
+</div>
+<script>
+"use strict";
+const ROADS_URL = "https://raw.githubusercontent.com/renatshupilov-sudo/eesti-b2-baas/roads-data/roads.json";
+const PIC = "https://balticroads.teeinfo.ee/pic/";
+const q = new URLSearchParams(location.search);
+const LAT = parseFloat(q.get("lat")) || 59.3772, LON = parseFloat(q.get("lon")) || 28.1903;
+const PLACE = q.get("place") || "Narva";
+const LANG = (() => { try { const l = q.get("lang") || localStorage.getItem("wx.lang"); return l === "ru" ? "ru" : "et"; } catch (e) { return "et"; } })();
+let R = Math.min(200, Math.max(10, parseInt(q.get("r")) || 50));
+document.documentElement.lang = LANG;
+
+const T = {
+  et: { title: "📷 Teekaamerad", sub: (r, p) => r + " km raadiuses · " + p, none: "Selles raadiuses kaameraid pole — vali suurem raadius.",
+        loading: "Laadimine…", err: "Teeilmajaamade andmed pole praegu saadaval.", road: "Tee", air: "Õhk", more: "Rohkem pilte",
+        updated: t => "Andmed: " + t, flag: { cold_rain: "⚠️ Külm vihm — jäide!", cold_old_precip: "⚠️ Külmal teel vanad sademed", cold_wet_surface: "⚠️ Märg külm tee", stale: "Andmed on vanad" },
+        foot: 'Allikas: <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet). Uueneb iga 15 minuti järel.' },
+  ru: { title: "📷 Дорожные камеры", sub: (r, p) => "В радиусе " + r + " км · " + p, none: "В этом радиусе камер нет — выберите радиус больше.",
+        loading: "Загрузка…", err: "Данные дорожных станций сейчас недоступны.", road: "Дорога", air: "Воздух", more: "Больше снимков",
+        updated: t => "Данные: " + t, flag: { cold_rain: "⚠️ Холодный дождь — гололёд!", cold_old_precip: "⚠️ На холодной дороге старые осадки", cold_wet_surface: "⚠️ Мокрая холодная дорога", stale: "Данные устарели" },
+        foot: 'Источник: <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet). Обновляется каждые 15 минут.' },
+}[LANG];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const fmtT = v => v == null ? "—" : (v > 0 ? "+" : "") + String(Math.round(v * 10) / 10).replace(".", ",").replace("-", "−") + "°";
+function km(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+let data = null;
+
+function render() {
+  document.title = T.title.replace("📷 ", "") + " · " + PLACE;
+  $("title").textContent = T.title;
+  $("sub").textContent = T.sub(R, PLACE) + (data ? " · " + T.updated(new Date(data.updated * 1000).toLocaleTimeString(LANG === "ru" ? "ru-RU" : "et-EE", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Tallinn" })) : "");
+  $("radius").innerHTML = [25, 50, 100].map(r => '<button type="button" data-r="' + r + '" aria-pressed="' + (r === R) + '">' + r + " km</button>").join("");
+  $("foot").innerHTML = T.foot;
+  if (!data) return;
+  const cams = data.stations.filter(s => s.pic).map(s => ({ ...s, d: km(LAT, LON, s.lat, s.lon) })).filter(s => s.d <= R).sort((a, b) => a.d - b.d);
+  if (!cams.length) { $("grid").innerHTML = '<p class="msg">' + esc(T.none) + "</p>"; return; }
+  $("grid").innerHTML = cams.map(s => {
+    const big = PIC + "b/" + s.pic, small = PIC + "s/" + s.pic;
+    const flag = s.warn && T.flag[s.warn] ? '<div class="flag ' + s.warn + '">' + esc(T.flag[s.warn]) + "</div>" : "";
+    return '<article class="cam"><a class="img" href="' + esc(big) + '" target="_blank" rel="noopener">' +
+      '<img loading="lazy" src="' + esc(big) + '" alt="' + esc(s.name) + '" onerror="if(!this.dataset.s){this.dataset.s=1;this.src=\'' + esc(small) + '\'}"></a>' +
+      '<div class="body"><div class="top"><b>' + esc(s.name) + '</b><span class="dist">' + Math.round(s.d) + " km · " + esc((s.pictime || "").slice(-5)) + "</span></div>" +
+      '<div class="vals"><span>' + esc(T.road) + " <b>" + fmtT(s.road) + "</b></span><span>" + esc(T.air) + " <b>" + fmtT(s.air) + "</b></span></div>" +
+      (s.status || s.ptype ? '<div class="st">' + esc([s.status, s.ptype].filter(Boolean).join(" · ")) + "</div>" : "") + flag +
+      '<div class="more"><a href="https://www.balticroads.net/?page=pics&station=' + s.id + '" target="_blank" rel="noopener">' + esc(T.more) + " →</a></div></div></article>";
+  }).join("");
+}
+
+async function load() {
+  $("loading") && ($("loading").textContent = T.loading);
+  try {
+    const r = await fetch(ROADS_URL, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    data = await r.json();
+  } catch (e) {
+    console.warn(e);
+    if (!data) { $("grid").innerHTML = '<p class="msg">' + esc(T.err) + "</p>"; }
+  }
+  render();
+}
+$("radius").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  R = +b.dataset.r; q.set("r", R); history.replaceState(null, "", "?" + q); render();
+});
+render();
+load();
+setInterval(load, 10 * 60 * 1000);
+</script>
+</body>
+</html>

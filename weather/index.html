@@ -144,6 +144,23 @@ th { color: var(--text-2); font-weight: 600; }
 .radar-scale .bar { height: 8px; flex: 0 1 220px; border-radius: 4px;
   background: linear-gradient(90deg, #88ddee, #0099cc, #0077aa, #005588, #ffee00, #ffaa00, #ff4400, #c10000); }
 .leaflet-container { font: inherit; }
+.btnlink { font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+  padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
+.btnlink:hover { background: var(--surface-2); }
+.road-now { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+.road-now b { color: var(--text); }
+.road-now a { color: var(--info-mark); }
+/* карта на весь экран */
+.map-full { position: fixed !important; inset: 0; z-index: 3000; height: 100% !important; width: 100% !important; border-radius: 0 !important; }
+body.map-open { overflow: hidden; }
+.fs-btn { width: 34px; height: 34px; font-size: 18px; line-height: 34px; text-align: center; cursor: pointer; background: #fff; color: #191919; }
+.road-pin { font-size: 11px; font-weight: 700; color: #191919; text-shadow: 0 0 2px #fff, 0 0 3px #fff; white-space: nowrap; pointer-events: none; }
+.zoom-far .road-pin { display: none; }
+.road-pop { min-width: 190px; font-size: 13px; line-height: 1.4; }
+.road-pop b.t { font-size: 15px; }
+.road-pop img { width: 100%; border-radius: 6px; margin-top: 6px; display: block; }
+.road-pop .fl { font-weight: 700; margin-top: 4px; }
+.road-pop a { display: inline-block; margin-top: 6px; }
 .srcs button { font-size: 13px; }
 .ee-scale { margin-top: 8px; font-size: 11px; color: var(--text-2); font-variant-numeric: tabular-nums; }
 .ee-scale .eebar { display: flex; height: 10px; border-radius: 5px; overflow: hidden; }
@@ -276,6 +293,7 @@ footer a { color: inherit; }
   <div class="place">
     <button id="btnGps" type="button" aria-pressed="false" data-i="gps">📍 Моё место</button>
     <button id="btnNarva" type="button" hidden>Нарва</button>
+    <a id="btnCams" class="btnlink" target="_blank" rel="noopener" data-i="cams">📷 Камеры</a>
     <form id="searchForm" role="search">
       <input type="search" id="q" placeholder="Другой город…" aria-label="Поиск города" data-i-ph="searchPh" data-i-aria="searchAria" autocomplete="off">
       <button type="submit" data-i="find">Найти</button>
@@ -284,6 +302,7 @@ footer a { color: inherit; }
   <div id="placeMsg" hidden aria-live="polite"></div>
 
   <div class="alerts" id="official" aria-live="polite"></div>
+  <div class="alerts" id="roadAlert" aria-live="polite"></div>
   <div class="alerts" id="alerts" aria-live="polite"></div>
 
   <section class="card" aria-labelledby="h-now">
@@ -293,6 +312,7 @@ footer a { color: inherit; }
       <div>
         <div class="now-desc" id="nowDesc">—</div>
         <div class="facts" id="nowFacts"></div>
+        <div class="road-now" id="roadNow" hidden></div>
       </div>
     </div>
   </section>
@@ -361,6 +381,7 @@ footer a { color: inherit; }
     <div class="maps modes" id="modes" role="group" aria-label="Слой">
       <button type="button" data-m="precip" aria-pressed="true" data-i="modePrecip">🌧 Осадки</button>
       <button type="button" data-m="temp" aria-pressed="false" data-i="modeTemp">🌡 Температура</button>
+      <button type="button" data-m="roads" aria-pressed="false" data-i="modeRoads">🛣 Дороги</button>
     </div>
     <div class="maps srcs" id="rsrc" role="group" aria-label="Радар">
       <button type="button" data-s="ee" aria-pressed="false" data-i="srcEE">📡 Радар Эстонии</button>
@@ -368,7 +389,7 @@ footer a { color: inherit; }
     </div>
     <div class="maps" id="maps" role="group" aria-label="Вид карты" data-i-aria="mapsAria"></div>
     <div id="map" role="region" aria-label="Карта радара" data-i-aria="mapAria"></div>
-    <div class="radar-ctl">
+    <div class="radar-ctl" id="radarCtl">
       <button id="play" type="button" aria-label="Воспроизвести">▶</button>
       <input type="range" id="frame" min="0" max="0" value="0" aria-label="Кадр радара" data-i-aria="frameAria">
       <span class="radar-time" id="frameTime">—</span>
@@ -393,7 +414,7 @@ footer a { color: inherit; }
   </section>
 
   <footer id="footer"></footer>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v12 · 01.12.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v13 · 01.12.2026</p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
@@ -475,7 +496,7 @@ const STR = {
     table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
-    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), Keskkonnaagentuur (радар Эстонии, предупреждения), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
+    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), Keskkonnaagentuur (радар Эстонии, предупреждения), <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (дорожные станции, Transpordiamet), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
     updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
     loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
     feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
@@ -548,6 +569,15 @@ const STR = {
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
     theme_auto: "Тема: как в телефоне", theme_light: "Тема: светлая", theme_dark: "Тема: тёмная",
+    modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим",
+    roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
+    roadVals: (r, a) => "дорога " + r + ", воздух " + a,
+    roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
+    roadFlag_cold_rain: "Холодный дождь — гололёд", roadFlag_cold_old_precip: "На холодной дороге старые осадки",
+    roadFlag_cold_wet_surface: "Мокрая холодная дорога", roadFlag_stale: "Данные устарели",
+    roadsNote: (n, tm) => "Дорожные станции Эстонии (" + n + "): цвет — температура дороги, обводка — предупреждение (красная — гололёд, оранжевая — старые осадки, синяя — мокрая холодная дорога). Нажмите на станцию: данные и камера. Обновлено " + tm + ".",
+    roadsNA: "Данные дорожных станций пока недоступны.",
     srcEE: "📡 Радар Эстонии", srcRV: "🌍 Европа", mmh: "мм/ч",
     eeNote: "Радар Keskkonnaagentuur (Эстония): последние 2 часа, дальше — прогноз радара. Кадр каждые 10 минут.",
     eeNA: "Радар Эстонии сейчас недоступен — выберите «Европа».",
@@ -580,7 +610,7 @@ const STR = {
     table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
-    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), Keskkonnaagentuur (Eesti radar, hoiatused), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
+    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), Keskkonnaagentuur (Eesti radar, hoiatused), <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (teeilmajaamad, Transpordiamet), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
     updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
     loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
     feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
@@ -653,6 +683,15 @@ const STR = {
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
     theme_auto: "Teema: nagu telefonis", theme_light: "Teema: hele", theme_dark: "Teema: tume",
+    modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan",
+    roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
+    roadVals: (r, a) => "tee " + r + ", õhk " + a,
+    roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
+    roadFlag_cold_rain: "Külm vihm — jäide", roadFlag_cold_old_precip: "Külmal teel vanad sademed",
+    roadFlag_cold_wet_surface: "Märg külm tee", roadFlag_stale: "Andmed on vanad",
+    roadsNote: (n, tm) => "Eesti teeilmajaamad (" + n + "): värv näitab tee temperatuuri, ääris hoiatust (punane — jäide, oranž — vanad sademed, sinine — märg külm tee). Puuduta jaama: andmed ja kaamera. Uuendatud " + tm + ".",
+    roadsNA: "Teeilmajaamade andmed pole veel saadaval.",
     srcEE: "📡 Eesti radar", srcRV: "🌍 Euroopa", mmh: "mm/h",
     eeNote: "Keskkonnaagentuuri radar: viimased 2 tundi, edasi radari prognoos. Kaader iga 10 minuti järel.",
     eeNA: "Eesti radar pole praegu saadaval — vali „Euroopa“.",
@@ -722,6 +761,7 @@ function setLang(l) {
   if (!$("installCard").hidden) showInstall();
   renderOfficialWarning();
   renderRadarPoint();
+  renderRoadInfo();
   applyTheme();
 }
 setTZ(TZ);
@@ -804,6 +844,7 @@ async function load() {
     lastData = analyse(c, ring);
     render(lastData);
     loadOfficialWarning();
+    loadRoads();
     lastUpdated = offlineSaved ? offlineSaved / 1000 : Date.now() / 1000;
     showUpdated();
   } catch (e) {
@@ -1462,6 +1503,60 @@ function renderRadarPoint() {
   el.hidden = false;
 }
 
+// ───────── Дорожные станции (balticroads.net / Transpordiamet) ─────────
+// Данные собирает GitHub Actions раз в 15 минут (tools/roads.py) → ветка roads-data
+const ROADS_URL = "https://raw.githubusercontent.com/renatshupilov-sudo/eesti-b2-baas/roads-data/roads.json";
+const ROAD_PIC = "https://balticroads.teeinfo.ee/pic/";
+const WARN_COLOR = { cold_rain: "#e11d1d", cold_old_precip: "#f08a24", cold_wet_surface: "#5b5bf0" };
+let roads = null, roadsAt = 0;
+function distKm(lat1, lon1, lat2, lon2) {
+  const r = Math.PI / 180, a = Math.sin((lat2 - lat1) * r / 2) ** 2 + Math.cos(lat1 * r) * Math.cos(lat2 * r) * Math.sin((lon2 - lon1) * r / 2) ** 2;
+  return 6371 * 2 * Math.asin(Math.sqrt(a));
+}
+async function loadRoads(force) {
+  if (!force && roads && Date.now() - roadsAt < 5 * 60 * 1000) return roads;
+  try {
+    const r = await fetch(ROADS_URL, { cache: "no-cache" });
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    roads = await r.json(); roadsAt = Date.now();
+  } catch (e) { console.warn("roads", e); }
+  renderRoadInfo();
+  return roads;
+}
+// слова в состоянии дороги → по-русски (коды вида «M+S» оставляем как есть)
+const ROAD_RU = { "kuiv": "сухо", "niiske": "влажно", "märg": "мокро", "lumi": "снег", "jää": "лёд", "härmatis": "иней", "lörts": "слякоть",
+  "pilves": "облачно", "selge": "ясно", "sajab": "идут осадки", "ei saja": "без осадков", "vihm": "дождь", "lumesadu": "снегопад", "udu": "туман" };
+const roadTxt = v => !v ? "" : LANG !== "ru" ? v : v.split(/,\s*/).map(w => ROAD_RU[w.toLowerCase()] || w).join(", ");
+function nearRoads(maxKm) {
+  if (!roads) return [];
+  return roads.stations.map(s => ({ ...s, d: distKm(PLACE.lat, PLACE.lon, s.lat, s.lon) })).filter(s => s.d <= maxKm).sort((a, b) => a.d - b.d);
+}
+function camsUrl() {
+  const p = new URLSearchParams({ lat: PLACE.lat.toFixed(4), lon: PLACE.lon.toFixed(4), r: "50", place: placeLabel(), lang: LANG });
+  return "cameras.html?" + p;
+}
+function renderRoadInfo() {
+  $("btnCams").href = camsUrl();
+  const near = nearRoads(30);
+  const st = near.find(s => s.road != null && s.warn !== "stale");
+  // строка «Дорога» в блоке «Сейчас»
+  if (st) {
+    $("roadNow").innerHTML = "🛣 " + esc(t("roadNear", st.name, Math.round(st.d))) + ": <b>" + fmtT(st.road) + "</b>" +
+      (st.status ? " · " + esc(roadTxt(st.status)) : "");
+    $("roadNow").hidden = false;
+  } else $("roadNow").hidden = true;
+  // предупреждение: ближайшая станция в 30 км с флагом скользкой дороги
+  const w = near.find(s => WARN_COLOR[s.warn]);
+  if (w) {
+    const cls = w.warn === "cold_rain" ? "serious" : "warn";
+    $("roadAlert").innerHTML = '<div class="alert ' + cls + '"><span class="ic" aria-hidden="true">🛣</span><div><b>' +
+      esc(t("roadWarnTitle", w.name, Math.round(w.d))) + "</b>" + esc(t("roadFlag_" + w.warn)) + ". " +
+      esc(t("roadVals", fmtT(w.road), fmtT(w.air))) + (w.status ? " · " + esc(roadTxt(w.status)) : "") +
+      ' · <a href="' + esc(camsUrl()) + '" target="_blank" rel="noopener">' + esc(t("cams")) + "</a></div></div>";
+  } else $("roadAlert").innerHTML = "";
+  radar.drawRoads();
+}
+
 // ───────── Карта: радар (прошлое) + прогноз модели (2 часа вперёд) ─────────
 const BASEMAPS = {
   osm: { name: "Обычная", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", opt: { maxZoom: 18,
@@ -1504,6 +1599,7 @@ const radar = (() => {
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
   let mode = "precip";
+  let roadLayer = null;
   // источник радара: Эстония (Keskkonnaagentuur, с прогнозом радара) или Европа (RainViewer + модель)
   let src = store.get("wx.rsrc") || (inEstonia(PLACE.lat, PLACE.lon) ? "ee" : "rv");
   let eeFrames = [], eeLayer = null, eeAt = 0;
@@ -1520,6 +1616,17 @@ const radar = (() => {
     setBase(baseKey);
     gridLayer = L.layerGroup().addTo(map);
     eeLayer = L.layerGroup().addTo(map);
+    roadLayer = L.layerGroup();
+    // кнопка «на весь экран»
+    const Fs = L.Control.extend({ options: { position: "topright" }, onAdd() {
+      const b = L.DomUtil.create("a", "leaflet-bar fs-btn");
+      b.href = "#"; b.setAttribute("role", "button"); b.textContent = "⛶"; b.title = t("fullscreen");
+      L.DomEvent.on(b, "click", e => { L.DomEvent.preventDefault(e); toggleFull(); });
+      L.DomEvent.disableClickPropagation(b);
+      this._b = b; return b;
+    } });
+    fsCtl = new Fs().addTo(map);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && full) toggleFull(); });
     tLayer = L.layerGroup();
     $("rsrc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSrc(b.dataset.s); });
     srcButtons();
@@ -1551,6 +1658,7 @@ const radar = (() => {
     mapButtons();
     srcButtons();
     tempScale();
+    if (fsCtl) fsCtl._b.title = t(full ? "fullscreenExit" : "fullscreen");
     cityLabel(lastLabelDir);
     radarMsg();
     if (timeline.length) show(pos); else $("frameTime").textContent = t("noData");
@@ -1576,6 +1684,7 @@ const radar = (() => {
     reload();
   }
   function reload() {
+    if (mode === "roads") return loadRoads(true).then(drawRoads);
     if (mode === "temp") return loadTemp().then(buildTempTimeline);
     return Promise.all([loadRadar(), loadGrid(), loadEE()]).then(() => {
       buildTimeline();
@@ -1631,13 +1740,57 @@ const radar = (() => {
   }
 
   // ── Режим «Температура»: сетка 11×11 точек, почасовой прогноз на сутки
+  let full = false, fsCtl = null;
+  function toggleFull() {
+    full = !full;
+    map.getContainer().classList.toggle("map-full", full);
+    document.body.classList.toggle("map-open", full);
+    fsCtl._b.textContent = full ? "✕" : "⛶";
+    fsCtl._b.title = t(full ? "fullscreenExit" : "fullscreen");
+    setTimeout(() => map.invalidateSize(), 50);
+  }
+  // ── Режим «Дороги»: все дорожные станции Эстонии, цвет — температура дороги
+  function drawRoads() {
+    if (!map || !roadLayer) return;
+    roadLayer.clearLayers();
+    if (!roads) return;
+    roads.stations.forEach(s => {
+      if (s.road == null && s.air == null) return;
+      const v = s.road != null ? s.road : s.air;
+      const ring = WARN_COLOR[s.warn] || "#ffffff";
+      const m = L.circleMarker([s.lat, s.lon], { radius: WARN_COLOR[s.warn] ? 9 : 7, weight: WARN_COLOR[s.warn] ? 4 : 2, color: ring,
+        fillColor: "rgb(" + tempRgb(v).join(",") + ")", fillOpacity: s.warn === "stale" ? 0.4 : 0.95 }).addTo(roadLayer);
+      const pic = s.pic ? '<img src="' + esc(ROAD_PIC + "s/" + s.pic) + '" alt="">' : "";
+      const fl = WARN_COLOR[s.warn] ? '<div class="fl" style="color:' + WARN_COLOR[s.warn] + '">⚠️ ' + esc(t("roadFlag_" + s.warn)) + "</div>" : "";
+      m.bindPopup('<div class="road-pop"><b class="t">' + esc(s.name) + "</b><br>" + esc(t("roadVals", fmtT(s.road), fmtT(s.air))) +
+        (s.status ? "<br>" + esc(roadTxt(s.status)) : "") + (s.ptype ? " · " + esc(roadTxt(s.ptype)) : "") +
+        "<br><span style=\"opacity:.7\">" + esc(s.time || "") + "</span>" + fl + pic +
+        (s.camera ? '<br><a href="https://www.balticroads.net/?page=pics&station=' + s.id + '" target="_blank" rel="noopener">📷 ' + esc(t("camOpen")) + "</a>" : "") + "</div>");
+      if (s.road != null) L.marker([s.lat, s.lon], { interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "", iconSize: [40, 14], iconAnchor: [20, -8], html: '<div class="road-pin">' + fmtT(s.road) + "</div>" }) }).addTo(roadLayer);
+    });
+    if (mode === "roads") radarMsg();
+  }
   function setMode(m) {
     if (m === mode) return;
     mode = m; stop();
     $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
-    $("scalePrecip").hidden = m === "temp";
-    $("scaleTemp").hidden = m !== "temp";
+    $("scalePrecip").hidden = m !== "precip";
+    $("scaleTemp").hidden = m === "precip";
+    $("radarCtl").hidden = m === "roads";
     srcButtons();
+    if (m === "roads") {
+      eeFrames.forEach(f => f.ov.setOpacity(0));
+      radarLayers.forEach(l => l.setOpacity(0));
+      gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
+      map.removeLayer(tLayer);
+      roadLayer.addTo(map);
+      map.setView([PLACE.lat, PLACE.lon], 7);
+      loadRoads().then(drawRoads);
+      radarMsg();
+      return;
+    }
+    map.removeLayer(roadLayer);
     if (m === "temp") {
       eeFrames.forEach(f => f.ov.setOpacity(0));
       radarLayers.forEach(l => l.setOpacity(0));
@@ -1831,6 +1984,10 @@ const radar = (() => {
   }
 
   function radarMsg() {
+    if (mode === "roads") {
+      $("radarMsg").innerHTML = roads ? esc(t("roadsNote", roads.stations.length, fmtTime(roads.updated))) : '<span class="err">' + esc(t("roadsNA")) + "</span>";
+      return;
+    }
     if (mode === "temp") {
       $("radarMsg").innerHTML = (tgrid ? "" : '<span class="err">' + esc(t("tempNA")) + "</span> ") + esc(t("tempNote"));
       return;
@@ -1916,7 +2073,7 @@ const radar = (() => {
       }).addTo(steerLayer);
     }
   }
-  return { init, reload, recenter, setSteer, relabel };
+  return { init, reload, recenter, setSteer, relabel, drawRoads };
 })();
 
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
@@ -1938,6 +2095,7 @@ function placeLabel() {
   return PLACE.name;
 }
 function renderPlaceName() {
+  $("btnCams").href = camsUrl();
   $("placeName").textContent = placeLabel();
   $("btnNarva").textContent = t("narva");
   document.title = t("title") + " " + placeLabel();
