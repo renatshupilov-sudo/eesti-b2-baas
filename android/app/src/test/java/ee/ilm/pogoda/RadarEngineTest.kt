@@ -105,6 +105,70 @@ class RadarEngineTest {
         assertTrue(data.contentEquals(FmiRadar.lzw(lzwEncode(data), data.size)))
     }
 
+    @Test fun horizonOpenRange() {
+        // как в radar-engine.test.js: начало ≤ 120 мин, конец позже → «не раньше», max = 120
+        val a = RadarEngine.analyse(blob(grid(), c - 35, c, 3, 4, 3), mv(30.0, 270.0), 5.0, null, 0).arr!!
+        assertTrue(a.open); assertEquals(RadarEngine.HORIZON, a.max); assertFalse(a.sure)
+        assertTrue("${a.min}", a.min in 90..RadarEngine.HORIZON)
+        val b = RadarEngine.analyse(blob(grid(), c - 15, c - 15, 6, 6, 3), mv(40.0, 315.0, 0.25), 5.0, null, 0).arr!!
+        assertFalse(b.open)
+    }
+
+    @Test fun fmiKeysAreUtc() {
+        val utc = { y: Int, mo: Int, d: Int, h: Int, mi: Int -> java.time.LocalDateTime.of(y, mo, d, h, mi).toEpochSecond(java.time.ZoneOffset.UTC) }
+        assertEquals(utc(2026, 12, 1, 0, 5), FmiRadar.keyTime("2026/12/01/202612010005_finland_cappi_600_dbzh_finrad_qc.tif"))
+        assertNull(FmiRadar.keyTime("2026/12/01/readme.txt"))
+        assertEquals(listOf("2026/11/30", "2026/12/01"), FmiRadar.days(utc(2026, 12, 1, 2, 59)))
+        assertEquals(listOf("2026/12/01"), FmiRadar.days(utc(2026, 12, 1, 3, 0)))
+        assertEquals(listOf("2026/12/31", "2027/01/01"), FmiRadar.days(utc(2027, 1, 1, 0, 10)))
+    }
+
+    @Test fun dstOnlyInDisplay() {
+        // интервал считается в unix-секундах; местное время — только при выводе (виджет/уведомление)
+        val hm = java.text.SimpleDateFormat("HH:mm", java.util.Locale.US).apply { timeZone = java.util.TimeZone.getTimeZone("Europe/Tallinn") }
+        fun f(s: Long) = hm.format(java.util.Date(s * 1000))
+        val spring = java.time.LocalDateTime.of(2027, 3, 28, 0, 50).toEpochSecond(java.time.ZoneOffset.UTC)
+        assertEquals("02:50", f(spring)); assertEquals("04:20", f(spring + 1800))
+        val autumn = java.time.LocalDateTime.of(2027, 10, 31, 0, 50).toEpochSecond(java.time.ZoneOffset.UTC)
+        assertEquals("03:50", f(autumn)); assertEquals("03:20", f(autumn + 1800))
+    }
+
+    @Test fun gridCacheReusesFrames() {
+        val dir = kotlin.io.path.createTempDirectory("rc").toFile()
+        var calls = 0
+        val make = { calls++; ByteArray(N * N) { 3 } }
+        val c1 = Nowcast.GridCache(dir)
+        c1.get("fi-1-59.377_28.190", make); c1.get("fi-1-59.377_28.190", make)
+        val g = Nowcast.GridCache(dir).get("fi-1-59.377_28.190", make)
+        assertEquals(1, calls); assertEquals(3, g[0].toInt())
+        dir.deleteRecursively()
+    }
+
+    @Test fun savedKeepsOpen() {
+        val s = Nowcast.fromJson("""{"st":"arr","now":100,"arrFrom":6100,"arrTo":7300,"sure":false,"open":true,"used":["fi"]}""")!!
+        assertTrue(s.open); assertEquals(listOf("fi"), s.used)
+        assertFalse(Nowcast.fromJson("""{"st":"dry","now":1}""")!!.open)
+    }
+
+    @Test fun diagLogMatchesWeb() {
+        // те же шаги, что «diagnostika» в radar-engine.test.js
+        fun out(st: String, now: Long, at: Long): Nowcast.Out {
+            val src = Nowcast.Src("ok", at, true)
+            val arr = RadarEngine.Arrival(50, 75.0, 130.0, 3, "motion", 75, 120, false, true)
+            val a = when (st) { "arr" -> RadarEngine.Result(cov = true, arr = arr); "wet" -> RadarEngine.Result(cov = true, wetNow = true); else -> RadarEngine.Result(cov = true) }
+            return Nowcast.Out(src, Nowcast.Src(), at, null, listOf("ee"), a, now)
+        }
+        var log = Nowcast.diagUpdate(null, "59.38,28.19", "Narva", out("arr", 10000, 9500))
+        var j = org.json.JSONArray(log); assertEquals(1, j.length()); assertEquals(10000L + 75 * 60, j.getJSONObject(0).getLong("f")); assertTrue(j.getJSONObject(0).getBoolean("op"))
+        log = Nowcast.diagUpdate(log, "59.38,28.19", "Narva", out("arr", 10600, 10100))
+        j = org.json.JSONArray(log); assertEquals(1, j.length()); assertEquals(10100L, j.getJSONObject(0).getLong("lc"))
+        log = Nowcast.diagUpdate(log, "59.38,28.19", "Narva", out("wet", 15000, 14500))
+        assertEquals(14500L, org.json.JSONArray(log).getJSONObject(0).getLong("o"))
+        var many: String? = null
+        for (i in 0 until 60) many = Nowcast.diagUpdate(many, "x", null, out("arr", i * 1000L, i * 1000L))
+        assertEquals(50, org.json.JSONArray(many).length())
+    }
+
     /** Настоящий файл FMI (если есть): сетка должна совпасть с geotiff.js пиксель в пиксель. */
     @Test fun fmiFileMatchesWeb() {
         val tif = System.getenv("FMI_TIF")?.let(::File); val ref = System.getenv("FMI_REF")?.let(::File)

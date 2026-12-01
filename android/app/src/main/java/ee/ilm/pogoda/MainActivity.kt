@@ -29,6 +29,10 @@ class MainActivity : Activity() {
             val ver = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { null } ?: "1"
             userAgentString = "$userAgentString EestiIlmR/$ver"
         }
+        // только чтение: журнал прогнозов фоновых обновлений (для страницы ?diag), без доступа к остальному
+        web.addJavascriptInterface(object {
+            @android.webkit.JavascriptInterface fun diag(): String = Prefs(this@MainActivity).diag ?: "[]"
+        }, "EestiIlmR")
         web.webViewClient = object : WebViewClient() {
             // ссылки на другие сайты (Open-Meteo, ilmateenistus.ee) — в браузере
             override fun shouldOverrideUrlLoading(view: WebView, req: WebResourceRequest): Boolean {

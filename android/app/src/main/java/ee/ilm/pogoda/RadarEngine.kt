@@ -19,6 +19,8 @@ import kotlin.math.sqrt
  * Клетка: −1 — радар не измеряет, 0 — сухо, 1…9 — класс силы осадков.
  */
 object RadarEngine {
+    /** Горизонт радарного прогноза, мин. */
+    const val HORIZON = 120
     const val N = 120
     const val KM = 2
     const val S = 25
@@ -112,7 +114,7 @@ object RadarEngine {
     }
 
     data class Nowcast(val startMin: Double, val cls: Int)
-    data class Arrival(val dist: Int?, val lo: Double, val hi: Double, val cls: Int, val via: String, var min: Int = 0, var max: Int = 0, var sure: Boolean = false)
+    data class Arrival(val dist: Int?, val lo: Double, val hi: Double, val cls: Int, val via: String, var min: Int = 0, var max: Int = 0, var sure: Boolean = false, var open: Boolean = false)
     data class Result(val cov: Boolean, val wetNow: Boolean = false, val nowCls: Int = 0, val arr: Arrival? = null,
                       val away: Boolean = false, val near: Boolean = false, val far: Int? = null)
 
@@ -156,7 +158,10 @@ object RadarEngine {
         if (arr != null) {
             val (a, b) = etaRange(arr.lo, arr.hi)
             arr.min = a; arr.max = b; arr.sure = b - a <= 20
-            if (a > 120) { far = arr.dist ?: 0; arr = null }
+            // радар отвечает только за ближайшие HORIZON минут (как radar-engine.js):
+            // начало позже — «далеко», конец позже — открытый интервал «не раньше a мин»
+            if (a > HORIZON) { far = arr.dist ?: 0; arr = null }
+            else if (b > HORIZON) { arr.max = HORIZON; arr.open = true; arr.sure = false }
         }
         return Result(cov = true, arr = arr, away = away, near = near, far = far)
     }

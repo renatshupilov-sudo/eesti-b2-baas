@@ -43,21 +43,32 @@ object FmiRadar {
 
     /** Кадры за сегодня (и за вчера — сразу после полуночи UTC), по времени. */
     fun frames(nowS: Long = System.currentTimeMillis() / 1000): List<Frame> {
-        val days = mutableListOf(nowS)
-        if ((nowS % 86400) < 2 * 3600) days.add(0, nowS - 86400)
+        // папки по дням UTC; в первые 3 часа суток нужны и вчерашние кадры (как RE.fmiDays на сайте)
         val out = mutableListOf<Frame>()
-        val fmt = DateTimeFormatter.ofPattern("yyyyMMddHHmm")
-        for (d in days) {
-            val pre = LocalDateTime.ofEpochSecond(d, 0, ZoneOffset.UTC).format(DateTimeFormatter.ofPattern("yyyy/MM/dd")) + "/finrad/"
+        for (day in days(nowS)) {
+            val pre = "$day/finrad/"
             val xml = String(bytes("$S3/?list-type=2&max-keys=1000&prefix=$pre"))
             for (m in Regex("<Key>([^<]+)</Key>").findAll(xml)) {
                 val k = m.groupValues[1]
                 if (!k.endsWith(SFX)) continue
-                val s = k.substringAfterLast('/').take(12)
-                out.add(Frame(k, LocalDateTime.parse(s, fmt).toEpochSecond(ZoneOffset.UTC)))
+                keyTime(k)?.let { out.add(Frame(k, it)) }
             }
         }
         return out.sortedBy { it.t }
+    }
+
+    /** Папки S3 «yyyy/MM/dd» (UTC), нужные для 3 часов истории — как RE.fmiDays. */
+    fun days(nowS: Long): List<String> {
+        val f = DateTimeFormatter.ofPattern("yyyy/MM/dd")
+        val d = { s: Long -> LocalDateTime.ofEpochSecond(s, 0, ZoneOffset.UTC).format(f) }
+        return if (Math.floorMod(nowS, 86400L) < 3 * 3600) listOf(d(nowS - 86400), d(nowS)) else listOf(d(nowS))
+    }
+
+    /** Время кадра из имени файла «…/202612011630_finland_…» (UTC) → unix-секунды. */
+    fun keyTime(key: String): Long? {
+        val s = key.substringAfterLast('/').take(12)
+        if (s.length < 12 || !s.all { it.isDigit() }) return null
+        return LocalDateTime.parse(s, DateTimeFormatter.ofPattern("yyyyMMddHHmm")).toEpochSecond(ZoneOffset.UTC)
     }
 
     /** Разобранный заголовок GeoTIFF (один IFD, 8 бит, плитки). */

@@ -123,7 +123,8 @@ class WeatherWidget : AppWidgetProvider() {
             val summary = when {
                 rad != null && rad.st == "wet" -> ctx.getString(R.string.radar_now)
                 rad != null && rad.st == "arr" && rad.arrTo > nowS ->
-                    ctx.getString(R.string.radar_range, hm.format(Date(maxOf(rad.arrFrom, nowS) * 1000)), hm.format(Date(rad.arrTo * 1000)))
+                    if (rad.open) ctx.getString(R.string.radar_range_open, hm.format(Date(maxOf(rad.arrFrom, nowS) * 1000)))
+                    else ctx.getString(R.string.radar_range, hm.format(Date(maxOf(rad.arrFrom, nowS) * 1000)), hm.format(Date(rad.arrTo * 1000)))
                 else -> fc.summary { hm.format(Date(it * 1000)) }
             }
             // официальное предупреждение — в начале нижней строки, выделено цветом (так виджет не становится выше)

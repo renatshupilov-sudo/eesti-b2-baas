@@ -270,6 +270,8 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .apk-steps li { margin: 4px 0; }
 /* быстрая навигация и «наверх» */
 .card { scroll-margin-top: 64px; }
+#diag table { border-collapse: collapse; font-size: 13px; width: 100%; }
+#diag th, #diag td { border-bottom: 1px solid var(--border); padding: 4px 6px; text-align: left; white-space: nowrap; }
 .qnav { position: fixed; top: 0; left: 0; right: 0; z-index: 1500; display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none;
   padding: max(8px, env(safe-area-inset-top)) 12px 8px; background: color-mix(in srgb, var(--bg) 92%, transparent);
   backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
@@ -556,7 +558,7 @@ const STR = {
     table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
-    footer: 'Данные: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (прогноз), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (радар), Keskkonnaagentuur (радар Эстонии, предупреждения), <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (дорожные станции, Transpordiamet), карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест: Nominatim. Официальные предупреждения и радар Keskkonnaagentuur: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>. Обновляется автоматически каждые 10 минут.',
+    footer: 'Данные и лицензии: прогноз — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); радар Эстонии и официальные предупреждения — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (данные используются с указанием источника, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">условия</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>); радар Финляндии — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">открытые данные</a> на AWS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; радар вне Эстонии и Финляндии — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; дорожные станции — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест — Nominatim. Радары России не используются. Обновляется автоматически каждые 10 минут.',
     updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
     loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
     feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
@@ -671,6 +673,9 @@ const STR = {
     stRadarDry: k => "Модель показывает " + STR.ru.kN[k].toLowerCase() + ", но радары его сейчас не видят — если и идёт, то слабый.",
     stStartR: (k, l, t1, t2, a, b) => STR.ru.kL[0][l] + " " + STR.ru.kN[k].toLowerCase() + " начнётся примерно " + t1 + "–" + t2 + " (через " + a + "–" + b + " мин)",
     stUnsure: " Прогноз неточный.",
+    stStartRO: (k, l, t1, a) => STR.ru.kL[0][l] + " " + STR.ru.kN[k].toLowerCase() + " начнётся не раньше " + t1 + " (через " + a + " мин или позже)",
+    ncArrO: (d, km, a, t1, s) => "📡 Радар" + s + ": осадки приближаются " + d.from + ", в " + km + " км — будут здесь не раньше чем через " + a + " мин (около " + t1 + " или позже).",
+    ncArrNcO: (a, t1, s) => "📡 Радар" + s + ": осадки будут здесь не раньше чем через " + a + " мин (около " + t1 + " или позже).",
     stNotYet: " Радар этих осадков пока не видит.",
     ncWet: (l, s) => "📡 Радар" + s + ": здесь сейчас идут осадки (" + l + ").",
     ncArr: (d, km, a, b, t1, t2, s) => "📡 Радар" + s + ": осадки приближаются " + d.from + ", в " + km + " км — будут здесь через " + a + "–" + b + " мин (примерно " + t1 + "–" + t2 + ").",
@@ -686,7 +691,7 @@ const STR = {
     ncSrc: { ee: " Эстонии", fi: " Финляндии", both: "ы Эстонии и Финляндии" },
     srcLine: "Радары: ", srcEEn: "🇪🇪 Эстония", srcFIn: "🇫🇮 Финляндия",
     stOk: t => "кадр " + t, stNoCov: "не измеряет здесь", stStale: m => "данные " + m + " мин назад", stErr: "ошибка загрузки",
-    rmNote: "Стрелка — движение осадков по кадрам радаров за последние 30–60 минут (если осадков на радаре мало — ветер на высоте ~1,5 км).",
+    rmNote: "Стрелка — движение осадков по радарам Эстонии и Финляндии: последний кадр сравнивается с кадрами 30 и 60 минут назад и ищется сдвиг, при котором области осадков совпадают лучше всего. Если два получаса дают разный результат или осадков мало, прогноз помечается как неточный. Время прихода — интервал: скорость ± погрешность и возраст кадра. Если по радарам движение определить не удалось, стрелка показывает ветер на высоте около 1,5 км (по модели).",
     warnTitle: (cat, area) => "Предупреждение: " + cat + " (" + area + ")",
     warnUntil: v => "До " + v + ".", warnEtOnly: "(текст Keskkonnaagentuur на эстонском)",
     tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
@@ -712,7 +717,7 @@ const STR = {
     table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
-    footer: 'Andmed: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (prognoos), <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a> (radar), Keskkonnaagentuur (Eesti radar, hoiatused), <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (teeilmajaamad, Transpordiamet), kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed: Nominatim. Keskkonnaagentuuri ametlikud hoiatused ja radar: <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>, <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>. Uueneb automaatselt iga 10 minuti järel.',
+    footer: 'Andmed ja litsentsid: prognoos — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Eesti radar ja ametlikud hoiatused — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (andmeid kasutatakse allikale viidates, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">tingimused</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>); Soome radar — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">avaandmed</a> AWS-is, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; radar väljaspool Eestit ja Soomet — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; teeilmajaamad — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed — Nominatim. Venemaa radareid ei kasutata. Uueneb automaatselt iga 10 minuti järel.',
     updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
     loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
     feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
@@ -828,6 +833,9 @@ const STR = {
     stRadarDry: k => "Mudeli järgi sajab " + STR.et.kP[k] + ", kuid radarid seda praegu ei näe – kui sajab, siis nõrgalt.",
     stStartR: (k, l, t1, t2, a, b) => STR.et.kL[0][l] + " " + STR.et.kN[k].toLowerCase() + " algab umbes kell " + t1 + "–" + t2 + " (" + a + "–" + b + " min pärast)",
     stUnsure: " Prognoos on ebakindel.",
+    stStartRO: (k, l, t1, a) => STR.et.kL[0][l] + " " + STR.et.kN[k].toLowerCase() + " algab kõige varem kell " + t1 + " (" + a + " min pärast või hiljem)",
+    ncArrO: (d, km, a, t1, s) => "📡 " + s + ": sadu läheneb " + d.from + ", " + km + " km kaugusel – jõuab siia kõige varem " + a + " min pärast (umbes kell " + t1 + " või hiljem).",
+    ncArrNcO: (a, t1, s) => "📡 " + s + ": sadu jõuab siia kõige varem " + a + " min pärast (umbes kell " + t1 + " või hiljem).",
     stNotYet: " Radar seda sadu veel ei näe.",
     ncWet: (l, s) => "📡 " + s + ": siin sajab praegu (" + l + ").",
     ncArr: (d, km, a, b, t1, t2, s) => "📡 " + s + ": sadu läheneb " + d.from + ", " + km + " km kaugusel – jõuab siia " + a + "–" + b + " min pärast (umbes " + t1 + "–" + t2 + ").",
@@ -843,7 +851,7 @@ const STR = {
     ncSrc: { ee: "Eesti radar", fi: "Soome radar", both: "Eesti ja Soome radar" },
     srcLine: "Radarid: ", srcEEn: "🇪🇪 Eesti", srcFIn: "🇫🇮 Soome",
     stOk: t => "kaader " + t, stNoCov: "siin ei mõõda", stStale: m => "andmed " + m + " min vanad", stErr: "laadimise tõrge",
-    rmNote: "Nool näitab sademete liikumist radarikaadrite järgi viimase 30–60 minuti jooksul (kui radaril on sademeid vähe, siis tuult ~1,5 km kõrgusel).",
+    rmNote: "Nool näitab sademete liikumist Eesti ja Soome radari järgi: viimast kaadrit võrreldakse 30 ja 60 minuti taguste kaadritega ning leitakse nihe, mille korral sademealad kõige paremini kattuvad. Kui kaks pooltundi annavad erineva tulemuse või sademeid on vähe, on prognoos märgitud ebakindlaks. Saabumisaeg on vahemik: kiirus ± viga ja kaadri vanus. Kui radarite järgi liikumist määrata ei õnnestu, näitab nool tuult umbes 1,5 km kõrgusel (mudeli järgi).",
     warnTitle: (cat, area) => "Hoiatus: " + cat + " (" + area + ")",
     warnUntil: v => "Kuni " + v + ".", warnEtOnly: "",
     tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
@@ -892,6 +900,8 @@ function applyStatic() {
   document.querySelectorAll("[data-i-ph]").forEach(el => (el.placeholder = t(el.dataset.iPh)));
   document.querySelectorAll("[data-i-aria]").forEach(el => el.setAttribute("aria-label", t(el.dataset.iAria)));
   $("footer").innerHTML = t("footer");
+  if ((store.get("wx.diag") || "[]").length > 2 || /EestiIlmR/.test(navigator.userAgent))
+    $("footer").insertAdjacentHTML("beforeend", '<p><a href="?diag#diag">' + (LANG === "et" ? "Prognooside diagnostika" : "Диагностика прогнозов") + "</a></p>");
   document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === LANG));
 }
 function setLang(l) {
@@ -1145,7 +1155,7 @@ function renderStory() {
     const kind = modelWet ? (tl.slice(k).find(x => x.wet) || tl[k]).kind : precipKind(0, 0, -1, d.cur.temperature_2m);
     const e = modelWet ? endAfter(k) : -1, lvl = precipLevel(Math.max(modelWet ? peak(k, e) : 0, RE.MID[arr.cls]), kind);
     ic = icon(kind);
-    main = t("stStartR", kind, lvl, fmtTime(t1), fmtTime(t2), arr.min, arr.max);
+    main = arr.open ? t("stStartRO", kind, lvl, fmtTime(t1), arr.min) : t("stStartR", kind, lvl, fmtTime(t1), fmtTime(t2), arr.min, arr.max);
     // длительность — только если модель тоже видит эти осадки
     if (modelWet && e > 0) main += t("stDur", durTxt(tl[e].t - (t1 + t2) / 2)); else if (modelWet) main += t("stDurLong", Math.max(1, Math.round((tl[tl.length - 1].t - t1) / 3600))); else main += ".";
     main += t("stRadar") + (arr.sure ? "" : t("stUnsure"));
@@ -1166,7 +1176,7 @@ function renderStory() {
   }
   sub = moveText(!!((tl[0] && tl[0].wet) || radarWet));
   // радар видит осадки на подходе, а главная фраза — о другом: добавляем строку радара (те же цифры, что в карточке ниже)
-  if (arr && !main.includes(String(arr.min) + "–" + String(arr.max))) sub = radarLine();
+  if (arr && !main.includes(arr.open ? fmtTime(now + arr.min * 60) : String(arr.min) + "–" + String(arr.max))) sub = radarLine();
   box.hidden = false;
   box.classList.toggle("dry", dry);
   $("storyIc").textContent = ic;
@@ -1838,6 +1848,7 @@ const EE_IN = (lat, lon) => lat > 55.9 && lat < 61.5 && lon > 17.95 && lon < 29.
 const FI_S3 = "https://fmi-opendata-radar-geotiff.s3.eu-west-1.amazonaws.com";
 const FI_SFX = "_finland_cappi_600_dbzh_finrad_qc.tif";
 const GEOTIFF_JS = "https://cdn.jsdelivr.net/npm/geotiff@2.1.3/dist-browser/geotiff.js";
+const GEOTIFF_SRI = "sha384-m5adk5PRgt3JjiYbYoG8oXxc3EgRFKc1aCBgKzyxqxnbYpdiAMlHkR0gVDp03Q/H";
 const STALE_MIN = 20;
 // ETRS-TM35FIN (EPSG:3067), в ней файлы FMI
 function tm35(lat, lon) {
@@ -1856,6 +1867,8 @@ function geotiffLib() {
   if (window.GeoTIFF) return Promise.resolve(window.GeoTIFF);
   return geotiffP || (geotiffP = new Promise((ok, no) => {
     const sc = document.createElement("script"); sc.src = GEOTIFF_JS; sc.async = true;
+    // версия зафиксирована; хеш = файл dist-browser/geotiff.js из npm-пакета geotiff@2.1.3
+    sc.integrity = GEOTIFF_SRI; sc.crossOrigin = "anonymous";
     sc.onload = () => (window.GeoTIFF ? ok(window.GeoTIFF) : no(new Error("geotiff")));
     sc.onerror = () => { geotiffP = null; no(new Error("geotiff.js")); };
     document.head.appendChild(sc);
@@ -1865,17 +1878,16 @@ function geotiffLib() {
 let fiList = null, fiListAt = 0;
 async function fiKeys() {
   if (fiList && Date.now() - fiListAt < 2 * 60 * 1000) return fiList;
-  const now = Date.now(), days = [now];
-  if (new Date(now).getUTCHours() < 2) days.unshift(now - 86400e3);
   const out = [];
-  for (const d of days) {
-    const pre = new Date(d).toISOString().slice(0, 10).replace(/-/g, "/") + "/finrad/";
+  if (!RE) throw new Error("radar-engine.js");
+  for (const day of RE.fmiDays(Date.now() / 1000)) {
+    const pre = day + "/finrad/";
     const r = await fetch(FI_S3 + "/?list-type=2&max-keys=1000&prefix=" + pre, { cache: "no-store" });
     if (!r.ok) throw new Error("S3 " + r.status);
     for (const m of (await r.text()).matchAll(/<Key>([^<]+)<\/Key>/g)) {
       if (!m[1].endsWith(FI_SFX)) continue;
-      const s = m[1].split("/").pop();
-      out.push({ key: m[1], t: Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 1000 });
+      const t = RE.fmiKeyTime(m[1]);
+      if (t) out.push({ key: m[1], t });
     }
   }
   out.sort((a, b) => a.t - b.t);
@@ -1920,7 +1932,20 @@ function gridPts(lat, lon) {
   for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) pts.push([lat + dLat - (y + 0.5) * 2 * dLat / N, lon - dLon + (x + 0.5) * 2 * dLon / N]);
   return { pts, bbox: [lon - dLon, lat - dLat, lon + dLon, lat + dLat] };
 }
-async function fiGrid(key, lat, lon) {
+// Вычисленные сетки прошлых кадров не меняются — держим их в памяти (кадр × место), чтобы не качать повторно
+const gridMemo = new Map();
+function memoGrid(id, make) {
+  if (gridMemo.has(id)) { const v = gridMemo.get(id); gridMemo.delete(id); gridMemo.set(id, v); return v; }
+  const p = make();
+  gridMemo.set(id, p);
+  p.catch(() => gridMemo.delete(id));                 // ошибку не запоминаем — в следующий раз попробуем снова
+  while (gridMemo.size > 30) gridMemo.delete(gridMemo.keys().next().value);
+  return p;
+}
+const placeId = (lat, lon) => lat.toFixed(3) + "," + lon.toFixed(3);
+function fiGrid(key, lat, lon) { return memoGrid("fi|" + key + "|" + placeId(lat, lon), () => fiGridLoad(key, lat, lon)); }
+function eeGrid(layer, iso, lat, lon) { return memoGrid("ee|" + layer + "|" + iso + "|" + placeId(lat, lon), () => eeGridLoad(layer, iso, lat, lon)); }
+async function fiGridLoad(key, lat, lon) {
   const { pts } = gridPts(lat, lon), v = await fiSample(key, pts, 4); // читаем с шагом 1 км
   const g = new Int8Array(v.length);
   for (let i = 0; i < v.length; i++) g[i] = RE.fiPixelCls(v[i]);
@@ -1935,7 +1960,7 @@ function eeCls(r, g, b, al) {
   for (let k = 0; k < EE_RGB.length; k++) { const c = EE_RGB[k], d = (c[0] - r) ** 2 + (c[1] - g) ** 2 + (c[2] - b) ** 2; if (d < bd) { bd = d; best = k; } }
   return best + 1;
 }
-async function eeGrid(layer, iso, lat, lon) {
+async function eeGridLoad(layer, iso, lat, lon) {
   const N = RE.N, { pts, bbox } = gridPts(lat, lon);
   const p = new URLSearchParams({ SERVICE: "WMS", VERSION: "1.1.1", REQUEST: "GetMap", LAYERS: "ilm:" + layer, STYLES: "",
     FORMAT: "image/png", TRANSPARENT: "true", SRS: "EPSG:4326", WIDTH: N, HEIGHT: N, TIME: iso, BBOX: bbox.map(v => v.toFixed(4)).join(",") });
@@ -1968,6 +1993,7 @@ const nearT = (list, t) => { let b = null; for (const f of list) if (Math.abs(f.
 
 // Главная функция: состояние каждого радара + одна общая оценка
 async function nowcast(eeList, eeErr) {
+  if (!RE) { NC = null; return; } // radar-engine.js не загрузился — радарную оценку не показываем, остальное работает
   const place = PLACE, now = Date.now() / 1000;
   const { pts } = gridPts(place.lat, place.lon), probe = [pts[0], pts[RE.N - 1], pts[pts.length - RE.N], pts[pts.length - 1], [place.lat, place.lon]];
   const src = { ee: { st: "off" }, fi: { st: "off" } };
@@ -2023,8 +2049,48 @@ async function nowcast(eeList, eeErr) {
     }
   }
   NC = res;
+  diagNote(place, res, now);
   if (lastData) { renderWhere(lastData); renderRadarPoint(); radar.setSteer(effSteer(lastData), lastData.ring); }
   else renderRadarPoint();
+}
+// ---- Диагностика прогнозов (localStorage «wx.diag»; просмотр — ?diag) ----
+function diagNote(place, res, now) {
+  try {
+    let log = [];
+    try { log = JSON.parse(store.get("wx.diag") || "[]"); } catch (e) {}
+    log = RE.diagUpdate(log, { k: place.lat.toFixed(2) + "," + place.lon.toFixed(2), n: place.name, src: "web", st: ncState(),
+      now, at: res.at, age: res.age, used: res.used, arr: res.a && res.a.arr });
+    store.set("wx.diag", JSON.stringify(log));
+  } catch (e) { console.warn("diag", e); }
+}
+function diagView() {
+  if (!/[?&]diag\b/.test(location.search)) return;
+  let rows = [];
+  try { rows = JSON.parse(store.get("wx.diag") || "[]"); } catch (e) {}
+  // журнал фоновых обновлений приложения (виджет/уведомления), если сайт открыт в «Eesti ilm R»
+  try { if (window.EestiIlmR && EestiIlmR.diag) rows = rows.concat(JSON.parse(EestiIlmR.diag()) || []); } catch (e) {}
+  rows.sort((a, b) => b.m - a.m);
+  const et = LANG === "et", d = new Intl.DateTimeFormat(et ? "et" : "ru", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: TZ });
+  const T = s => d.format(new Date(s * 1000)), H = s => fmtTime(s);
+  const head = et ? ["Koostatud", "Koht", "Radar (vanus)", "Prognoos", "Radar tuvastas", "Hinnang"] : ["Составлен", "Место", "Радар (возраст)", "Прогноз", "Радар обнаружил", "Итог"];
+  const res = e => {
+    if (e.o == null) return et ? "ootel" : "ожидание";
+    if (e.o < 0) return et ? "ei tulnud" : "не пришли";
+    const lo = e.lc || e.at;  // начало — между последним «сухим» кадром и первым «мокрым»
+    if (e.o >= e.f && (e.op || lo <= e.t)) return "✓";
+    const m = Math.round((e.o < e.f ? e.o - e.f : lo - e.t) / 60);
+    return (m > 0 ? "+" : "") + m + (et ? " min" : " мин");
+  };
+  const esc = v => String(v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  const tr = e => "<tr><td>" + T(e.m) + (e.src === "app" ? " 📱" : "") + "</td><td>" + esc(e.n || e.k) + "</td><td>" + (e.at ? H(e.at) + " (" + e.age + (et ? " min) " : " мин) ") + (e.u || []).join("+") : "—") +
+    "</td><td>" + (e.op ? "≥ " + H(e.f) : H(e.f) + "–" + H(e.t)) + (e.s ? "" : " ?") + "</td><td>" + (e.o > 0 ? (e.lc ? H(e.lc) + "…" : "") + H(e.o) : "—") + "</td><td>" + res(e) + "</td></tr>";
+  const box = document.createElement("section");
+  box.id = "diag"; box.className = "card";
+  box.innerHTML = "<h2>" + (et ? "Prognooside diagnostika" : "Диагностика прогнозов") + "</h2><p style=\"opacity:.75\">" +
+    (et ? "Iga radari saabumisprognoos (kuni 50). «Radar tuvastas»: sadu algas kahe radarikaadri vahel. Andmed on ainult selles seadmes."
+        : "Каждый радарный прогноз прихода (до 50). «Радар обнаружил»: осадки начались между двумя кадрами. Данные хранятся только на этом устройстве.") +
+    "</p><div style=\"overflow-x:auto\"><table><tr>" + head.map(h => "<th>" + h + "</th>").join("") + "</tr>" + (rows.length ? rows.map(tr).join("") : "<tr><td colspan=6>—</td></tr>") + "</table></div>";
+  $("footer").before(box);
 }
 // Состояние для текста: wet | arr | away | near | dry | nocov | stale | err | off
 function ncState() {
@@ -2053,6 +2119,8 @@ function radarLine() {
   if (st === "wet") return t("ncWet", ncLvl(), s);
   if (st === "arr") {
     const a = NC.a.arr, [t1, t2] = ncTimes(a);
+    // интервал, выходящий за 2 часа, не называем: «не раньше чем через …»
+    if (a.open) return (a.dist != null && NC.mv ? t("ncArrO", dirL(dirOf(NC.mv.from)), Math.round(a.dist), a.min, t1, s) : t("ncArrNcO", a.min, t1, s)) + t("stUnsure");
     return (a.dist != null && NC.mv ? t("ncArr", dirL(dirOf(NC.mv.from)), Math.round(a.dist), a.min, a.max, t1, t2, s) : t("ncArrNc", a.min, a.max, t1, t2, s)) + (a.sure ? "" : t("stUnsure"));
   }
   if (st === "away") return t("ncAway", s);
@@ -2324,10 +2392,14 @@ const radar = (() => {
     times = times.filter(x => now - x < 3 * 3600);
     const key = src + "|" + times.join(",");
     if (key === mixKey && mixFrames.length) return;
-    hideMix(); fiLayer.clearLayers();
+    hideMix();
     mixKey = key;
-    mixFrames = times.map(tt => ({ t: tt, fi: nearT(keys, tt), ee: src === "auto" ? nearT(past, tt) : null, ov: null, p: null }));
-    mixFrames = mixFrames.filter(f => f.fi || f.ee);
+    // уже собранные кадры (те же файлы FI и EE) берём как есть — заново не скачиваем
+    const id = f => (f.fi ? f.fi.key : "") + "|" + (f.ee ? f.ee.iso : "");
+    const old = new Map(mixFrames.map(f => [id(f), f]));
+    mixFrames = times.map(tt => ({ t: tt, fi: nearT(keys, tt), ee: src === "auto" ? nearT(past, tt) : null, ov: null, p: null }))
+      .filter(f => f.fi || f.ee).map(f => { const o = old.get(id(f)); if (o) { old.delete(id(f)); return o; } return f; });
+    old.forEach(f => { if (f.ov) { fiLayer.removeLayer(f.ov); URL.revokeObjectURL(f.ov._url); } });
     if (mixFrames.length) { await mixRender(mixFrames[mixFrames.length - 1]).catch(() => null); preloadMix(); }
   }
   async function preloadMix() {
@@ -2952,6 +3024,7 @@ $("themeBtn").addEventListener("click", () => {
 // ───────── Запуск ─────────
 applyStatic();
 renderAppInfo();
+try { diagView(); } catch (e) { console.warn("diag view", e); }
 applyTheme();
 renderPlaceName();
 showInstall();

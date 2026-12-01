@@ -111,5 +111,61 @@ test("несколько радаров: объединение не даёт с
 test("несколько радаров: без кадра −30 мин движения нет", () => {
   assert.strictEqual(RE.motionMulti({ ee: [field(0), null, null] }, 0.5, 0.5), null);
 });
+test("2 h piir: algus ≤ 120 min, lõpp hiljem → avatud vahemik «mitte varem kui», max = 120", () => {
+  // Jõhvi juhtum (110–175 min): radar vastutab vaid 2 h eest, lõppu üle 120 min ei näidata
+  const g = grid(); blob(g, c - 35, c, 3, 4, 3);
+  const a = RE.analyse(g, { kmh: 30, from: 270, vx: 30, vy: 0, unc: 0.2, n: 2 }, 5, null, 0);
+  assert(a.arr, "приход не найден");
+  assert.strictEqual(a.arr.open, true);
+  assert.strictEqual(a.arr.max, RE.HORIZON);
+  assert.strictEqual(a.arr.sure, false);
+  assert(a.arr.min <= RE.HORIZON && a.arr.min >= 90, String(a.arr.min));
+});
+test("2 h piir: täielikult 2 h sees → suletud vahemik", () => {
+  const g = grid(); blob(g, c - 15, c - 15, 6, 6, 3);
+  const mv = { kmh: 40, from: 315, vx: 40 * Math.sin(135 * Math.PI / 180), vy: 40 * Math.cos(135 * Math.PI / 180), unc: 0.25, n: 2 };
+  const a = RE.analyse(g, mv, 5, null, 0);
+  assert.strictEqual(a.arr.open, false);
+  assert(a.arr.max <= RE.HORIZON);
+});
+test("FMI failinimi: aeg on UTC", () => {
+  assert.strictEqual(RE.fmiKeyTime("2026/12/01/202612010005_finland_cappi_600_dbzh_finrad_qc.tif"), Date.UTC(2026, 11, 1, 0, 5) / 1000);
+  assert.strictEqual(RE.fmiKeyTime("2026/12/01/readme.txt"), null);
+});
+test("FMI päevakaustad: esimesel 3 UTC tunnil ka eilne (ka aasta vahetus)", () => {
+  assert.deepStrictEqual(RE.fmiDays(Date.UTC(2026, 11, 1, 2, 59) / 1000), ["2026/11/30", "2026/12/01"]);
+  assert.deepStrictEqual(RE.fmiDays(Date.UTC(2026, 11, 1, 3, 0) / 1000), ["2026/12/01"]);
+  assert.deepStrictEqual(RE.fmiDays(Date.UTC(2027, 0, 1, 0, 10) / 1000), ["2026/12/31", "2027/01/01"]);
+});
+test("suve-/talveaeg: arvutus epohhisekundites, kohalik kell ainult kuvamisel", () => {
+  // sama vorming nagu index.html timeFmt (timeZone: Europe/Tallinn)
+  const f = new Intl.DateTimeFormat("et", { hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Tallinn" });
+  const hm = s => f.format(new Date(s * 1000));
+  const spring = Date.UTC(2027, 2, 28, 0, 50) / 1000;   // 02:50 EET, kell 03:00 → 04:00
+  assert.strictEqual(hm(spring), "02:50");
+  assert.strictEqual(hm(spring + 30 * 60), "04:20");    // 30 min hiljem, mitte 03:20
+  const autumn = Date.UTC(2027, 9, 31, 0, 50) / 1000;   // 03:50 EEST, kell 04:00 → 03:00
+  assert.strictEqual(hm(autumn), "03:50");
+  assert.strictEqual(hm(autumn + 30 * 60), "03:20");
+});
+test("diagnostika: prognoos salvestub ja hiljem võrreldakse radariga", () => {
+  const arr = { min: 75, max: 125 > RE.HORIZON ? RE.HORIZON : 125, open: true, sure: false, via: "motion" };
+  const base = { k: "59.38,28.19", n: "Narva", src: "web", used: ["ee", "fi"], age: 8 };
+  let log = RE.diagUpdate([], { ...base, st: "arr", now: 10000, at: 9500, arr });
+  assert.strictEqual(log.length, 1);
+  assert.strictEqual(log[0].f, 10000 + 75 * 60);
+  assert.strictEqual(log[0].op, true);
+  log = RE.diagUpdate(log, { ...base, st: "arr", now: 10600, at: 10100, arr });   // 10 min hiljem — uut kirjet ei tule
+  assert.strictEqual(log.length, 1);
+  assert.strictEqual(log[0].lc, 10100);
+  log = RE.diagUpdate(log, { ...base, st: "wet", now: 15000, at: 14500 });
+  assert.strictEqual(log[0].o, 14500);                                            // algus vahemikus lc…o
+  let miss = RE.diagUpdate([], { ...base, st: "arr", now: 0, at: 0, arr: { min: 10, max: 20, via: "motion" } });
+  miss = RE.diagUpdate(miss, { ...base, st: "dry", now: 20 * 60 + 3601, at: 20 * 60 + 3000 });
+  assert.strictEqual(miss[0].o, -1);
+  let many = [];
+  for (let i = 0; i < 60; i++) many = RE.diagUpdate(many, { ...base, st: "arr", now: i * 1000, at: i * 1000, arr });
+  assert.strictEqual(many.length, 50);
+});
 console.log(failed ? failed + " FAILED" : "all passed");
 process.exit(failed ? 1 : 0);

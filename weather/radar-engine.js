@@ -8,11 +8,24 @@
   const N = 120, KM = 2, S = 25;           // 240 × 240 км, поиск сдвига до ±50 км за полчаса
   const CLS = [0.1, 0.3, 0.5, 1, 2, 4, 8, 16, 50]; // мм/ч — те же ступени, что у шкалы Keskkonnaagentuur
   const MID = [0, 0.2, 0.4, 0.7, 1.5, 3, 6, 12, 30, 60]; // типичная сила для класса, мм/ч
+  const HORIZON = 120;     // мин: дальше этого радарный прогноз времени не даёт
 
   const cls = mmh => { let k = 0; while (k < CLS.length && mmh >= CLS[k]) k++; return k; };
   // отражаемость → мм/ч (Маршалл — Палмер, Z = 200·R^1,6); FMI: dBZ = 0,5·пиксель − 32
   const dbzToMmh = dbz => Math.pow(Math.pow(10, dbz / 10) / 200, 1 / 1.6);
   const fiPixelCls = v => (v >= 255 ? -1 : cls(dbzToMmh(0.5 * v - 32)));
+
+  // Время кадра FMI из имени файла «…/202612011630_finland_…» (UTC) → unix-секунды
+  function fmiKeyTime(key) {
+    const s = key.split("/").pop();
+    if (!/^\d{12}/.test(s)) return null;
+    return Date.UTC(+s.slice(0, 4), +s.slice(4, 6) - 1, +s.slice(6, 8), +s.slice(8, 10), +s.slice(10, 12)) / 1000;
+  }
+  // Папки S3 (по дням UTC), нужные для последних 3 часов: после полуночи UTC — и вчерашняя
+  function fmiDays(nowS) {
+    const d = s => new Date(s * 1000).toISOString().slice(0, 10).replace(/-/g, "/");
+    return new Date(nowS * 1000).getUTCHours() < 3 ? [d(nowS - 86400), d(nowS)] : [d(nowS)];
+  }
 
   // Объединение радаров по клеткам: берём больший класс из тех радаров, что здесь измеряют
   function merge(grids) {
@@ -139,13 +152,38 @@
       const [a, b] = etaRange(arr.lo, arr.hi);
       arr.min = a; arr.max = b;
       arr.sure = b - a <= 20;
-      if (a > 120) { out.far = arr.dist; arr = null; } // дальше 2 часов — время не обещаем, говорим только «идёт к вам»
+      arr.open = false;
+      // Радар отвечает только за ближайшие 2 часа (HORIZON):
+      // начало позже — время не называем («идёт к вам»); конец интервала позже — «не раньше чем через a мин»
+      if (a > HORIZON) { out.far = arr.dist; arr = null; }
+      else if (b > HORIZON) { arr.max = HORIZON; arr.open = true; arr.sure = false; }
     }
     out.arr = arr;
     return out;
   }
 
-  const api = { N, KM, S, CLS, MID, cls, dbzToMmh, fiPixelCls, merge, bestShift, motion, motionMulti, etaRange, analyse };
+  // Диагностика прогнозов: каждая оценка «приход» сохраняется (не чаще раза в 15 мин на место),
+  // а позже сверяется с радаром: o — кадр, где осадки уже идут; lc — последний кадр «ещё сухо»
+  // (настоящее начало — между lc и o); o = −1 — за окном прогноза + 60 мин осадки не пришли.
+  const DIAG_MAX = 50;
+  function diagUpdate(log, r) {
+    log = Array.isArray(log) ? log.slice() : [];
+    for (const e of log) {
+      if (e.k !== r.k || e.o != null) continue;
+      if (r.st === "wet" && r.at != null && r.at > e.at) e.o = r.at;
+      else if (r.now > e.t + 60 * 60) e.o = -1;
+      else if (r.at != null && r.at > (e.lc || 0) && r.st !== "err" && r.st !== "stale" && r.st !== "nocov") e.lc = r.at;
+    }
+    if (r.st === "arr" && r.arr) {
+      const last = log.filter(e => e.k === r.k).pop();
+      if (!last || r.now - last.m >= 15 * 60)
+        log.push({ k: r.k, n: r.n, src: r.src, m: Math.round(r.now), at: r.at, age: Math.round(r.age), u: r.used,
+          f: Math.round(r.now + r.arr.min * 60), t: Math.round(r.now + r.arr.max * 60), op: !!r.arr.open, s: !!r.arr.sure, v: r.arr.via });
+    }
+    return log.slice(-DIAG_MAX);
+  }
+
+  const api = { N, KM, S, CLS, MID, HORIZON, diagUpdate, cls, dbzToMmh, fiPixelCls, merge, bestShift, motion, motionMulti, etaRange, analyse, fmiKeyTime, fmiDays };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   root.RadarEngine = api;
 })(typeof globalThis !== "undefined" ? globalThis : this);

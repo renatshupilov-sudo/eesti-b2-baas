@@ -55,6 +55,10 @@ class Prefs(ctx: Context) {
     }
     // ── радары (Keskkonnaagentuur + FMI): общая оценка Nowcast, та же, что на сайте
     fun saveNowcast(json: String) { p.edit().putString("nc", json).apply() }
+    /** Журнал прогнозов радара (JSON, до 50 записей) — показывается на сайте по ссылке «Диагностика». */
+    var diag: String?
+        get() = p.getString("diag", null)
+        set(v) { p.edit().putString("diag", v).apply() }
     /** null — нет свежей оценки (старше 45 мин). */
     fun nowcast(): Nowcast.Saved? {
         val s = Nowcast.fromJson(p.getString("nc", null)) ?: return null
@@ -74,5 +78,7 @@ class Prefs(ctx: Context) {
         get() = p.getBoolean("asked_notify", false)
         set(v) = p.edit().putBoolean("asked_notify", v).apply()
 
+    /** Ключи версии 1.4 (старая радарная оценка), которые 1.5 больше не читает. Настройки пользователя не трогаем. */
+    fun dropLegacy() { if (p.contains("rad_at") || p.contains("rad_start") || p.contains("rad_wet")) p.edit().remove("rad_at").remove("rad_start").remove("rad_wet").apply() }
     fun clearEe() { p.edit().remove("warn_cat").remove("warn_area").apply() }
 }

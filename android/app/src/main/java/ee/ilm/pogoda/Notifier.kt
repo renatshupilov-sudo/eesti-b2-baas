@@ -59,7 +59,9 @@ object Notifier {
         if (rad != null && rad.st == "arr" && rad.arrTo > now && rad.arrFrom - now <= 90 * 60 && now - prefs.rainNotifiedAt > 3 * 3600) {
             val hm = SimpleDateFormat("HH:mm", Locale.getDefault()).apply { tz?.let { timeZone = java.util.TimeZone.getTimeZone(it) } }
             val a = ((rad.arrFrom - now) / 60).coerceAtLeast(0).toInt(); val b = ((rad.arrTo - now) / 60).toInt()
-            val text = ctx.getString(R.string.n_rain_text, hm.format(Date(maxOf(rad.arrFrom, now) * 1000)), hm.format(Date(rad.arrTo * 1000)), a, b) +
+            val t1 = hm.format(Date(maxOf(rad.arrFrom, now) * 1000))
+            val text = (if (rad.open) ctx.getString(R.string.n_rain_text_open, t1, a)
+                        else ctx.getString(R.string.n_rain_text, t1, hm.format(Date(rad.arrTo * 1000)), a, b)) +
                 (if (rad.sure) "" else " " + ctx.getString(R.string.n_rain_unsure))
             post(ctx, CH_RAIN, ID_RAIN, ctx.getString(R.string.n_rain_title, place), text)
             prefs.rainNotifiedAt = now

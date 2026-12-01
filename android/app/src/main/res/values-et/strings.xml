@@ -37,6 +37,7 @@
     </string-array>
     <string name="radar_now">📡 Praegu sajab (radar)</string>
     <string name="radar_range">📡 Sadu umbes %1$s–%2$s (radar)</string>
+    <string name="radar_range_open">📡 Sadu alates ~%1$s (radar)</string>
     <string name="warn_line">⚠️ Hoiatus: %1$s</string>
     <string name="web_offline">Internet puudub. Ava rakendus uuesti, kui võrk on olemas.</string>
     <string name="cfg_fc_hours">Tunniti</string>
@@ -47,6 +48,7 @@
     <string name="ch_warn">Ametlikud hoiatused</string>
     <string name="n_rain_title">📡 Varsti sajab · %1$s</string>
     <string name="n_rain_text">Radarite järgi algab sadu umbes kell %1$s–%2$s (%3$d–%4$d min pärast).</string>
+    <string name="n_rain_text_open">Radarite järgi algab sadu kõige varem kell %1$s (%2$d min pärast või hiljem).</string>
     <string name="n_rain_unsure">Prognoos on ebakindel.</string>
     <string name="n_warn_title">⚠️ Hoiatus: %1$s</string>
     <string name="n_warn_text">Keskkonnaagentuur, %1$s. Täpsemalt rakenduses.</string>

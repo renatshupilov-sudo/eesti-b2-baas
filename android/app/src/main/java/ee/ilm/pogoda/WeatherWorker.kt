@@ -18,6 +18,7 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
     override fun doWork(): Result {
         val prefs = Prefs(applicationContext)
         return try {
+            prefs.dropLegacy()
             val lat = prefs.lat(); val lon = prefs.lon()
             prefs.forecastJson = WeatherApi.fetch(lat, lon)
             // Эстония: официальное предупреждение Keskkonnaagentuur (ошибки здесь не мешают прогнозу)
@@ -25,7 +26,12 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
                 try { prefs.saveWarning(EeApi.warning(lat, lon)) } catch (e: Exception) { }
             } else prefs.clearEe()
             // радары Эстонии и Финляндии — тот же расчёт, что на сайте (Nowcast сам отмечает ошибки источников)
-            try { prefs.saveNowcast(Nowcast.toJson(Nowcast.run(lat, lon))) } catch (e: Exception) { }
+            try {
+                val nc = Nowcast.run(lat, lon, cacheDir = java.io.File(applicationContext.cacheDir, "radar"))
+                prefs.saveNowcast(Nowcast.toJson(nc))
+                val k = String.format(java.util.Locale.US, "%.2f,%.2f", lat, lon)
+                prefs.diag = Nowcast.diagUpdate(prefs.diag, k, prefs.placeName() ?: if (prefs.useGps) null else "Narva", nc)
+            } catch (e: Exception) { }
             WeatherWidget.renderAll(applicationContext)
             try { Notifier.check(applicationContext, org.json.JSONObject(prefs.forecastJson ?: "{}").optString("timezone", null)) } catch (e: Exception) { }
             Result.success()

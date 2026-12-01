@@ -1,5 +1,6 @@
 package ee.ilm.pogoda
 
+import java.io.File
 import java.time.Instant
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -36,7 +37,29 @@ object Nowcast {
 
     private fun nearT(list: List<F>, t: Long): F? = list.filter { abs(it.t - t) <= 150 }.minByOrNull { abs(it.t - t) }
 
-    fun run(lat: Double, lon: Double, now: Long = System.currentTimeMillis() / 1000): Out {
+    /**
+     * Сетки прошлых кадров не меняются: храним их на диске (кадр × место, 14,4 КБ), чтобы при следующем
+     * обновлении (через 30 мин) не скачивать кадр «−30 мин» повторно. Старше 4 часов — удаляются.
+     */
+    class GridCache(private val dir: File?) {
+        init { dir?.mkdirs(); prune() }
+        private fun file(id: String) = dir?.let { File(it, id.replace(Regex("[^A-Za-z0-9._-]"), "_") + ".g") }
+        fun get(id: String, make: () -> ByteArray): ByteArray {
+            val f = file(id)
+            if (f != null && f.length() == (RadarEngine.N * RadarEngine.N).toLong()) try { return f.readBytes() } catch (e: Exception) { }
+            val g = make()
+            if (f != null) try { f.writeBytes(g) } catch (e: Exception) { }
+            return g
+        }
+        private fun prune() {
+            val old = System.currentTimeMillis() - 4 * 3600 * 1000L
+            dir?.listFiles()?.forEach { if (it.lastModified() < old) it.delete() }
+        }
+    }
+
+    fun run(lat: Double, lon: Double, now: Long = System.currentTimeMillis() / 1000, cacheDir: File? = null): Out {
+        val cache = GridCache(cacheDir)
+        val place = String.format(java.util.Locale.US, "%.3f_%.3f", lat, lon)
         val n = RadarEngine.N
         val (pts, _) = RadarEngine.gridPts(lat, lon)
         val probe = listOf(pts[0], pts[n - 1], pts[pts.size - n], pts[pts.size - 1], doubleArrayOf(lat, lon))
@@ -78,7 +101,7 @@ object Nowcast {
             val g = times.map { t ->
                 val f = nearT(lists[k]!!, t)
                 if (f == null) null else try {
-                    if (k == "ee") EeApi.grid("cmp_cap", f.id, lat, lon) else FmiRadar.grid(f.id, lat, lon)
+                    cache.get("$k-${f.t}-$place") { if (k == "ee") EeApi.grid("cmp_cap", f.id, lat, lon) else FmiRadar.grid(f.id, lat, lon) }
                 } catch (e: Exception) { if (t == t0) { srcs[k]!!.st = "err" }; null }
             }
             if (g[0] == null) { srcs[k]!!.st = "err"; continue }
@@ -102,6 +125,34 @@ object Nowcast {
         return Out(ee, fi, t0, mv, used, RadarEngine.analyse(g0, mv, age, nc, horizon), now)
     }
 
+    // ---- диагностика: тот же журнал, что RE.diagUpdate на сайте (поля k n src m at age u f t op s v lc o) ----
+    const val DIAG_MAX = 50
+    fun diagUpdate(logJson: String?, k: String, n: String?, o: Out): String {
+        val log = try { JSONArray(logJson ?: "[]") } catch (e: Exception) { JSONArray() }
+        val st = o.state; val at = o.at
+        var last: JSONObject? = null
+        for (i in 0 until log.length()) {
+            val e = log.optJSONObject(i) ?: continue
+            if (e.optString("k") != k) continue
+            last = e
+            if (e.has("o")) continue
+            when {
+                st == "wet" && at != null && at > e.optLong("at") -> e.put("o", at)
+                o.now > e.optLong("t") + 3600 -> e.put("o", -1)
+                at != null && at > e.optLong("lc", 0) && st !in listOf("err", "stale", "nocov") -> e.put("lc", at)
+            }
+        }
+        val r = o.a?.arr
+        if (st == "arr" && r != null && (last == null || o.now - last.optLong("m") >= 15 * 60)) {
+            log.put(JSONObject().put("k", k).put("n", n ?: k).put("src", "app").put("m", o.now).put("at", at ?: JSONObject.NULL)
+                .put("age", if (at != null) ((o.now - at) / 60.0).roundToInt() else 0).put("u", JSONArray(o.used))
+                .put("f", o.now + r.min * 60L).put("t", o.now + r.max * 60L).put("op", r.open).put("s", r.sure).put("v", r.via))
+        }
+        val out = JSONArray()
+        for (i in maxOf(0, log.length() - DIAG_MAX) until log.length()) out.put(log.get(i))
+        return out.toString()
+    }
+
     // ---- хранение (для виджета и уведомлений) ----
 
     fun toJson(o: Out): String {
@@ -111,18 +162,18 @@ object Nowcast {
         o.mv?.let { j.put("kmh", it.kmh).put("from", it.from) }
         o.a?.let { a ->
             j.put("nowCls", a.nowCls)
-            a.arr?.let { r -> j.put("arrFrom", o.now + r.min * 60L).put("arrTo", o.now + r.max * 60L).put("arrCls", r.cls).put("sure", r.sure).put("via", r.via).put("dist", r.dist ?: -1) }
+            a.arr?.let { r -> j.put("arrFrom", o.now + r.min * 60L).put("arrTo", o.now + r.max * 60L).put("arrCls", r.cls).put("sure", r.sure).put("open", r.open).put("via", r.via).put("dist", r.dist ?: -1) }
             a.far?.let { j.put("far", it) }
         }
         return j.toString()
     }
 
     /** Сохранённая оценка: st, начало/конец интервала прихода (unix-сек), свежесть. */
-    class Saved(val st: String, val now: Long, val arrFrom: Long, val arrTo: Long, val sure: Boolean, val used: List<String>)
+    class Saved(val st: String, val now: Long, val arrFrom: Long, val arrTo: Long, val sure: Boolean, val used: List<String>, val open: Boolean = false)
     fun fromJson(s: String?): Saved? = try {
         val j = JSONObject(s ?: return null)
         val u = j.optJSONArray("used") ?: JSONArray()
         Saved(j.getString("st"), j.getLong("now"), j.optLong("arrFrom", 0), j.optLong("arrTo", 0), j.optBoolean("sure", false),
-            (0 until u.length()).map { u.getString(it) })
+            (0 until u.length()).map { u.getString(it) }, j.optBoolean("open", false))
     } catch (e: Exception) { null }
 }
