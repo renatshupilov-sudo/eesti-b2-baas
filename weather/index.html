@@ -666,7 +666,7 @@ const STR = {
     rmAway: ". К вам осадки не движутся.", rmStill: "📡 По радару осадки почти не движутся.",
     srcFI: "🇫🇮 Радар Финляндии",
     srcAUTO: "📡 Эстония + Финляндия",
-    autoNote: "Два радара вместе: Keskkonnaagentuur (Эстония) и Ilmatieteen laitos (Финляндия). Где эстонский радар не измеряет, показан финский. Серым — зона без радаров: там осадки неизвестны, а не отсутствуют. Последний час обоих радаров, дальше — прогноз эстонского.",
+    autoNote: "Два радара вместе: Keskkonnaagentuur (Эстония) и Ilmatieteen laitos (Финляндия). Где эстонский радар не измеряет, показан финский. Серым — зона без радаров: там осадки неизвестны, а не отсутствуют. Последние 2 часа обоих радаров, дальше — прогноз эстонского. Финский радар публикует кадры на 5–10 минут позже: для самых свежих кадров рядом со временем указано время финского кадра.",
     fiNote: "Радар Финляндии (Ilmatieteen laitos, открытые данные на AWS, CC BY 4.0): последний час, кадр каждые 10 минут. Хорошо видит Финский залив и север Эстонии, в том числе Нарву. Цвета — как у шкалы ниже.",
     fiNA: "Радар Финляндии сейчас недоступен.",
     fiLoading: "Загрузка радара Финляндии…",
@@ -826,7 +826,7 @@ const STR = {
     rmAway: ". Sinu poole sadu ei liigu.", rmStill: "📡 Radari järgi sajualad peaaegu ei liigu.",
     srcFI: "🇫🇮 Soome radar",
     srcAUTO: "📡 Eesti + Soome",
-    autoNote: "Kaks radarit koos: Keskkonnaagentuur (Eesti) ja Ilmatieteen laitos (Soome). Kus Eesti radar ei mõõda, on näha Soome oma. Hall – radariteta ala: seal pole sademed teada, mitte puudu. Mõlema radari viimane tund, edasi Eesti radari prognoos.",
+    autoNote: "Kaks radarit koos: Keskkonnaagentuur (Eesti) ja Ilmatieteen laitos (Soome). Kus Eesti radar ei mõõda, on näha Soome oma. Hall – radariteta ala: seal pole sademed teada, mitte puudu. Mõlema radari viimased 2 tundi, edasi Eesti radari prognoos. Soome radari kaadrid ilmuvad 5–10 minutit hiljem: kõige värskemate kaadrite juures on näidatud Soome kaadri aeg.",
     fiNote: "Soome radar (Ilmatieteen laitos, avaandmed AWS-is, CC BY 4.0): viimane tund, kaader iga 10 minuti järel. Näeb hästi Soome lahte ja Põhja-Eestit, ka Narvat. Värvid nagu all oleval skaalal.",
     fiNA: "Soome radar pole praegu saadaval.",
     fiLoading: "Soome radari laadimine…",
@@ -2383,10 +2383,10 @@ const radar = (() => {
     try { keys = await fiKeys(); } catch (e) { console.warn("FMI list", e); }
     const past = eeAll, now = Date.now() / 1000;
     let times;
-    if (src === "auto" && past.length) {
-      // последний момент, когда есть кадры обоих радаров (если FMI нет — последний кадр EE)
-      const both = past.filter(f => nearT(keys, f.t)), last = (both.length && past[past.length - 1].t - both[both.length - 1].t <= 900 ? both : past).slice(-1)[0].t;
-      times = past.filter(f => f.t >= last - 3600 && f.t <= last && Math.round((last - f.t) / 60) % 10 === 0).map(f => f.t);
+    const eePast = eeFrames.filter(f => !f.fc);
+    if (src === "auto" && eePast.length) {
+      // то же окно, что у радара Эстонии: 2 часа до его последнего кадра, каждые 10 минут
+      times = eePast.map(f => f.t);
     }
     else { const last = keys.length ? keys[keys.length - 1].t : 0; times = keys.filter(k => k.t >= last - 3600 && Math.round((last - k.t) / 60) % 10 === 0).map(k => k.t); }
     times = times.filter(x => now - x < 3 * 3600);
@@ -2397,7 +2397,11 @@ const radar = (() => {
     // уже собранные кадры (те же файлы FI и EE) берём как есть — заново не скачиваем
     const id = f => (f.fi ? f.fi.key : "") + "|" + (f.ee ? f.ee.iso : "");
     const old = new Map(mixFrames.map(f => [id(f), f]));
-    mixFrames = times.map(tt => ({ t: tt, fi: nearT(keys, tt), ee: src === "auto" ? nearT(past, tt) : null, ov: null, p: null }))
+    // FMI публикует кадры на ~5–10 мин позже: для самых свежих кадров EE берём последний кадр FI
+    // (не старше 15 мин) и показываем его время отдельно
+    const lastFi = keys.length ? keys[keys.length - 1] : null;
+    const fiFor = tt => nearT(keys, tt) || (src === "auto" && lastFi && tt > lastFi.t && tt - lastFi.t <= 900 ? lastFi : null);
+    mixFrames = times.map(tt => ({ t: tt, fi: fiFor(tt), ee: src === "auto" ? nearT(past, tt) : null, ov: null, p: null }))
       .filter(f => f.fi || f.ee).map(f => { const o = old.get(id(f)); if (o) { old.delete(id(f)); return o; } return f; });
     old.forEach(f => { if (f.ov) { fiLayer.removeLayer(f.ov); URL.revokeObjectURL(f.ov._url); } });
     if (mixFrames.length) { await mixRender(mixFrames[mixFrames.length - 1]).catch(() => null); preloadMix(); }
@@ -2805,7 +2809,9 @@ const radar = (() => {
       if (!cur.ov) mixRender(cur).catch(() => null);
       mixFrames.forEach((e, n) => e.ov && e.ov.setOpacity(n === f.i ? 0.8 : 0));
       $("frame").value = pos;
-      $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : "");
+      // кадр Финляндии старше кадра Эстонии (FMI публикует позже) — показываем его время
+      $("frameTime").textContent = fmtTime(f.time) + (pos === nowPos ? t("nowSfx") : "") +
+        (cur.fi && cur.ee && Math.abs(cur.fi.t - f.time) > 150 ? " · 🇫🇮 " + fmtTime(cur.fi.t) : "");
       $("frameTag").hidden = true;
       return;
     }
