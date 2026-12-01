@@ -19,6 +19,7 @@ class WeatherWidget : AppWidgetProvider() {
 
     override fun onUpdate(ctx: Context, mgr: AppWidgetManager, ids: IntArray) {
         ids.forEach { render(ctx, mgr, it) }
+        scheduleMidnight(ctx)
         WeatherWorker.schedule(ctx)
         // прогноз старше 30 минут — обновить сразу
         if (System.currentTimeMillis() - Prefs(ctx).forecastAt > 30 * 60 * 1000L) WeatherWorker.runNow(ctx)
@@ -28,7 +29,7 @@ class WeatherWidget : AppWidgetProvider() {
         super.onReceive(ctx, intent)
         when (intent.action) {
             AlarmManager.ACTION_NEXT_ALARM_CLOCK_CHANGED,
-            Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED -> renderAll(ctx)
+            Intent.ACTION_LOCALE_CHANGED, Intent.ACTION_TIMEZONE_CHANGED, Intent.ACTION_TIME_CHANGED, ACTION_DATE -> renderAll(ctx)
         }
     }
 
@@ -49,9 +50,32 @@ class WeatherWidget : AppWidgetProvider() {
         /** «−3» без знака градуса — чтобы «макс/мин» помещались в узкую ячейку. */
         private fun shortT(v: Double): String = fmtTemp(v).removeSuffix("°")
 
+        private const val ACTION_DATE = "ee.ilm.pogoda.DATE"
+
         fun renderAll(ctx: Context) {
             val mgr = AppWidgetManager.getInstance(ctx)
-            mgr.getAppWidgetIds(ComponentName(ctx, WeatherWidget::class.java)).forEach { render(ctx, mgr, it) }
+            val ids = mgr.getAppWidgetIds(ComponentName(ctx, WeatherWidget::class.java))
+            ids.forEach { render(ctx, mgr, it) }
+            if (ids.isNotEmpty()) scheduleMidnight(ctx)
+        }
+
+        /** Дата пишется самим приложением (на выбранном языке), поэтому в полночь виджет перерисовывается. */
+        private fun scheduleMidnight(ctx: Context) {
+            val c = java.util.Calendar.getInstance().apply {
+                add(java.util.Calendar.DAY_OF_YEAR, 1)
+                set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0); set(java.util.Calendar.SECOND, 5); set(java.util.Calendar.MILLISECOND, 0)
+            }
+            val pi = PendingIntent.getBroadcast(ctx, 3, Intent(ctx, WeatherWidget::class.java).setAction(ACTION_DATE),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)
+            val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
+            am.setWindow(AlarmManager.RTC, c.timeInMillis, 60 * 1000L, pi)
+        }
+
+        /** «Пн, 1 декабря» / «Esmaspäev, 1. detsember» — без TextClock: он берёт язык телефона, а не выбранный. */
+        fun dateText(ctx: Context, d: Date = Date()): String {
+            val loc = Lang.locale(ctx)
+            val s = SimpleDateFormat(if (loc.language == "et") "EEEE, d. MMMM" else "EEE, d MMMM", loc).format(d)
+            return s.replaceFirstChar { it.titlecase(loc) }
         }
 
         fun render(ctx: Context, mgr: AppWidgetManager, id: Int) {
@@ -68,6 +92,8 @@ class WeatherWidget : AppWidgetProvider() {
             v.setInt(R.id.bg, "setColorFilter", if (look.light) 0xFFF4F5F7.toInt() else 0xFF172034.toInt())
             v.setInt(R.id.bg, "setImageAlpha", Math.round(255 * (100 - look.alpha) / 100f))
 
+            v.setTextViewText(R.id.date, dateText(ctx))
+
             // секунды
             v.setViewVisibility(R.id.clock, if (look.seconds) View.GONE else View.VISIBLE)
             v.setViewVisibility(R.id.clock_sec, if (look.seconds) View.VISIBLE else View.GONE)
@@ -76,7 +102,8 @@ class WeatherWidget : AppWidgetProvider() {
             val am = ctx.getSystemService(Context.ALARM_SERVICE) as AlarmManager
             val next = am.nextAlarmClock
             if (look.alarm && next != null) {
-                val f = SimpleDateFormat("HH:mm · EE", Lang.locale(ctx))
+                // по-эстонски сокращение дня — одна буква («K»), поэтому полностью: «07:03 · kolmapäev»
+                val f = SimpleDateFormat(if (Lang.code(ctx) == "et") "HH:mm · EEEE" else "HH:mm · EE", Lang.locale(ctx))
                 v.setTextViewText(R.id.alarm, "⏰ " + f.format(Date(next.triggerTime)))
                 v.setViewVisibility(R.id.alarm, View.VISIBLE)
             } else {

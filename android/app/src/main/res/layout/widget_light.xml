@@ -21,8 +21,8 @@
                 <TextClock android:id="@+id/clock_sec" android:layout_width="wrap_content" android:layout_height="wrap_content"
                     android:format24Hour="HH:mm:ss" android:format12Hour="h:mm:ss" android:textColor="#FF191919" android:textSize="40sp"
                     android:fontFamily="sans-serif-light" android:includeFontPadding="false" android:maxLines="1" android:visibility="gone" />
-                <TextClock android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content"
-                    android:format24Hour="EEE, d MMMM" android:format12Hour="EEE, d MMMM" android:textColor="#FF191919" android:textSize="13sp"
+                <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#FF191919" android:textSize="13sp"
                     android:textStyle="bold" android:layout_marginTop="2dp" android:maxLines="1" />
                 <TextView android:id="@+id/alarm" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#FF191919" android:textSize="12sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="4dp" />
