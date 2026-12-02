@@ -162,6 +162,28 @@ th { color: var(--text-2); font-weight: 600; }
   padding: 8px 12px; min-height: 40px; display: inline-flex; align-items: center; text-decoration: none; }
 .btnlink:hover { background: var(--surface-2); }
 .road-now { margin-top: 8px; font-size: 14px; color: var(--text-2); }
+/* Источник значения: станция / модель / радар / дорога */
+.now-t { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.src-b { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; line-height: 1;
+  padding: 3px 5px; border-radius: 4px; vertical-align: 1px; border: 1px solid currentColor; opacity: .9; white-space: nowrap; }
+.src-obs { color: var(--ok-mark); } .src-model { color: var(--text-2); } .src-radar { color: var(--info-mark); } .src-road { color: var(--warn-mark); }
+.obs-from { font-size: 12px; opacity: .8; }
+.obs-line { margin-top: 10px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
+.obs-line b { color: var(--text); }
+.obs-line select { font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; max-width: 100%; }
+.obs-line .far { color: var(--warn-ink); }
+.obs-cmp { margin-top: 8px; font-size: 13px; }
+.obs-cmp summary { cursor: pointer; color: var(--info-mark); }
+.obs-cmp table { width: 100%; border-collapse: collapse; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.obs-cmp th, .obs-cmp td { text-align: left; padding: 4px 6px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.obs-cmp th { color: var(--text-2); font-weight: 600; font-size: 12px; }
+.obs-cmp .sub { display: block; font-size: 11px; color: var(--text-2); }
+.obs-cmp .big { font-weight: 700; }
+.obs-cmp .note { color: var(--text-2); margin: 6px 0 0; }
+.obs-check { margin-top: 4px; }
+.obs-pin { font-size: 11px; font-weight: 700; color: #191919; text-shadow: 0 0 2px #fff, 0 0 3px #fff; white-space: nowrap; pointer-events: none; }
+.zoom-far .obs-pin { display: none; }
+.obs-sq { width: 12px; height: 12px; border: 2px solid #fff; box-shadow: 0 0 0 1px #333; transform: rotate(45deg); box-sizing: border-box; }
 .road-now b { color: var(--text); }
 .road-now a { color: var(--info-mark); }
 /* карта на весь экран */
@@ -364,13 +386,18 @@ footer a { color: inherit; }
   <section class="card" aria-labelledby="h-now">
     <h2 id="h-now" data-i="hNow">Сейчас</h2>
     <div class="now">
-      <div class="now-temp" id="nowTemp">—</div>
+      <div class="now-t"><div class="now-temp" id="nowTemp">—</div><span class="src-b" id="nowTempSrc" hidden></span></div>
       <div>
         <div class="now-desc" id="nowDesc">—</div>
         <div class="facts" id="nowFacts"></div>
         <div class="road-now" id="roadNow" hidden></div>
       </div>
     </div>
+    <div class="obs-line" id="obsLine" hidden></div>
+    <details class="obs-cmp" id="obsCmp" hidden>
+      <summary id="obsCmpSum"></summary>
+      <div id="obsCmpBody"></div>
+    </details>
     <div class="story" id="story" hidden aria-live="polite"><span class="story-ic" id="storyIc" aria-hidden="true"></span><div><b id="storyMain"></b><div class="story-sub" id="storySub" hidden></div></div></div>
     <div class="strip" id="strip6" role="list"></div>
   </section>
@@ -384,6 +411,7 @@ footer a { color: inherit; }
         <p id="whereSub" class="msg"></p>
         <p id="whereRadar" class="radar-line" hidden></p>
         <p id="whereSrc" class="radar-src" hidden></p>
+        <p id="whereObs" class="radar-src obs-check" hidden></p>
         <div class="legend">
           <span><i class="sw" style="background:var(--grid)"></i><span data-i="lgDry">сухо</span></span>
           <span><i class="sw" style="background:#7fc4f5"></i><span data-i="lgLight">слабые</span></span>
@@ -441,6 +469,7 @@ footer a { color: inherit; }
       <button type="button" data-m="precip" aria-pressed="true" data-i="modePrecip">🌧 Осадки</button>
       <button type="button" data-m="temp" aria-pressed="false" data-i="modeTemp">🌡 Температура</button>
       <button type="button" data-m="roads" aria-pressed="false" data-i="modeRoads">🛣 Дороги</button>
+      <button type="button" data-m="obs" aria-pressed="false" data-i="modeObs">📍 Станции</button>
     </div>
     <div class="maps srcs" id="rsrc" role="group" aria-label="Радар">
       <button type="button" data-s="ee" aria-pressed="false" data-i="srcEE">🇪🇪 Радар Эстонии</button>
@@ -475,12 +504,13 @@ footer a { color: inherit; }
       <li data-i="apk1"></li><li data-i="apk2"></li><li data-i="apk3"></li><li data-i="apk4"></li>
     </ol>
   </details>
-  <p class="msg" style="margin:0 0 8px;font-size:12px">v16 · 01.12.2026</p>
+  <p class="msg" style="margin:0 0 8px;font-size:12px">v17 · 02.12.2026 · <a href="statistics/" data-i="statLink">📊 Точность прогноза</a></p>
   <p style="margin:0 0 24px"><button type="button" id="btnHowInstall" data-i="howInstall">📲 Как установить приложение</button></p>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="radar-engine.js?v16"></script>
+<script src="stations.js?v17"></script>
 <script>
 "use strict";
 const NARVA = { name: "Нарва", lat: 59.3772, lon: 28.1903 };
@@ -868,6 +898,83 @@ const STR = {
     d14note: "Mida kaugem päev, seda ebatäpsem prognoos: pärast 7 päeva näitab see pigem üldist suunda.",
   },
 };
+// v17: наземные станции (Keskkonnaagentuur, FMI, дорожные) — подписи источников и сравнение с моделью
+Object.assign(STR.ru, {
+  statLink: "📊 Точность прогноза",
+  modeObs: "📍 Станции",
+  srcB_obs: "станция", srcB_model: "модель", srcB_radar: "радар", srcB_road: "дорога",
+  srcT_obs: "Измерено на метеостанции", srcT_model: "Расчёт модели Open-Meteo (не измерение)",
+  srcT_radar: "Оценка по радару", srcT_road: "Дорожная станция Transpordiamet",
+  obsSt: (n, d, tm, age) => "Станция <b>" + n + "</b> · " + d + " км · измерено в " + tm + " (" + age + ")",
+  obsAgo: m => m < 60 ? m + " мин назад" : Math.floor(m / 60) + " ч " + (m % 60) + " мин назад",
+  obsFar: d => "⚠️ Станция далеко (" + d + " км): значения у вас могут отличаться.",
+  obsNone: "Свежих измерений метеостанций ближе 30 км нет — показан расчёт модели.",
+  obsNA: "Данные метеостанций сейчас недоступны — показан расчёт модели.",
+  obsStale: (n, age) => "Данные станции " + n + " устарели (" + age + ") — показан расчёт модели.",
+  obsAuto: "автоматически", obsChoose: "Станция",
+  obsOrg: { ee: "Keskkonnaagentuur", fi: "FMI (Финляндия)", road: "Transpordiamet" },
+  obsWx: "На станции", obsPr1h: v => "Осадки за час <b>" + v + " мм</b>", obsDew: "Точка росы", obsDewCalc: "расчёт по t и влажности",
+  obsVis: "Видимость", obsSnow: "Снег", obsRoad: "поверхность дороги",
+  cmpSum: "Станция и модель: сравнение", cmpPar: "Величина", cmpObs: "Станция", cmpMod: "Модель", cmpDiff: "Разница",
+  cmpNA: "нет сопоставимого", cmpNote: "Модель взята на тот же момент, что и измерение. Осадки и порыв (EE) — за час; порыв FMI — за 10 минут, сравнивается с 15-минутным значением модели. Станция не измеряет величину — строки нет. Δ = станция − модель.",
+  cmpNoObs: "Нет станции со свежими данными для сравнения.",
+  par_t: "Температура", par_td: "Точка росы", par_rh: "Влажность", par_p: "Давление", par_ws: "Ветер", par_wd: "Направление ветра",
+  par_wg: "Порыв", par_pr1h: "Осадки за час", par_vis: "Видимость", par_snow: "Снежный покров", par_wx: "Явление", par_road: "Поверхность дороги",
+  wawa: { recent: "осадки в последний час", precip: "осадки", drizzle: "морось", freezing: "переохлаждённые осадки", rain: "дождь", sleet: "мокрый снег", snow: "снег", hail: "град", none: "без осадков" },
+  kindW: { rain: "дождь", drizzle: "морось", snow: "снег", sleet: "мокрый снег", freezing: "переохлаждённые осадки (гололёд)", hail: "град", precip: "осадки" },
+  pcOk: (n, d, k) => "✓ Станция " + n + " (" + d + " км) подтверждает: " + k + ".",
+  pcStOnly: (n, d, k) => "Станция " + n + " (" + d + " км) фиксирует: " + k + ", а радар — нет. Слабые осадки и морось радар может не видеть.",
+  pcStOut: (n, d, k) => "Станция " + n + " (" + d + " км) фиксирует: " + k + ". Радар видит осадки у станции, но не над вами — станция вне вашей зоны осадков.",
+  pcRadOnly: n => "Радар видит осадки, а станция " + n + " — нет. Радар измеряет в воздухе: осадки могут не долетать до земли.",
+  pcRadOut: n => "Радар видит осадки над вами, но не у станции " + n + " — станция вне зоны осадков.",
+  pcModelOnly: k => "Модель показывает " + k + ", но ни радары, ни станция осадков не видят.",
+  pcDry: (n, d) => "Станция " + n + " (" + d + " км): осадков нет.",
+  pcDryHour: (n, d) => "Станция " + n + " (" + d + " км): за последний час осадков не было.",
+  pcRecent: (n, d, mm) => "Станция " + n + " (" + d + " км): осадки были в последний час" + (mm ? " (" + mm + " мм)" : "") + ".",
+  pcNoRadar: "Радар здесь недоступен — проверка только по станции.",
+  pcNoSensor: "Станции с датчиком осадков ближе 30 км нет: «нет данных» не значит «сухо».",
+  pcStale: (n, age) => "Данные станции " + n + " об осадках устарели (" + age + ") — не используются.",
+  obsMapNote: (n, tm) => "Метеостанции Эстонии и Финляндии (кружки) и дорожные станции (ромбы), " + n + ": цвет — температура воздуха (у дорожных — дороги). Бледные — данные старше нормы. Нажмите на станцию: все измерения и время. Загружено " + tm + ".",
+  obsMapNA: "Не удалось загрузить данные станций.",
+});
+Object.assign(STR.et, {
+  statLink: "📊 Prognoosi täpsus",
+  modeObs: "📍 Jaamad",
+  srcB_obs: "jaam", srcB_model: "mudel", srcB_radar: "radar", srcB_road: "tee",
+  srcT_obs: "Mõõdetud ilmajaamas", srcT_model: "Open-Meteo mudeli arvutus (mitte mõõtmine)",
+  srcT_radar: "Radari hinnang", srcT_road: "Transpordiameti teeilmajaam",
+  obsSt: (n, d, tm, age) => "Jaam <b>" + n + "</b> · " + d + " km · mõõdetud kell " + tm + " (" + age + ")",
+  obsAgo: m => m < 60 ? m + " min tagasi" : Math.floor(m / 60) + " h " + (m % 60) + " min tagasi",
+  obsFar: d => "⚠️ Jaam on kaugel (" + d + " km): teie juures võivad väärtused erineda.",
+  obsNone: "Lähemal kui 30 km värskeid ilmajaama mõõtmisi pole — näidatud on mudeli arvutus.",
+  obsNA: "Ilmajaamade andmed pole praegu kättesaadavad — näidatud on mudeli arvutus.",
+  obsStale: (n, age) => "Jaama " + n + " andmed on vananenud (" + age + ") — näidatud on mudeli arvutus.",
+  obsAuto: "automaatselt", obsChoose: "Jaam",
+  obsOrg: { ee: "Keskkonnaagentuur", fi: "FMI (Soome)", road: "Transpordiamet" },
+  obsWx: "Jaamas", obsPr1h: v => "Sademed tunnis <b>" + v + " mm</b>", obsDew: "Kastepunkt", obsDewCalc: "arvutatud temperatuurist ja niiskusest",
+  obsVis: "Nähtavus", obsSnow: "Lumi", obsRoad: "teepind",
+  cmpSum: "Jaam ja mudel: võrdlus", cmpPar: "Suurus", cmpObs: "Jaam", cmpMod: "Mudel", cmpDiff: "Vahe",
+  cmpNA: "võrreldavat pole", cmpNote: "Mudeli väärtus on samal hetkel kui mõõtmine. Sademed ja puhang (EE) — tunni kohta; FMI puhang — 10 minuti kohta, võrreldakse mudeli 15 minuti väärtusega. Kui jaam suurust ei mõõda, rida puudub. Δ = jaam − mudel.",
+  cmpNoObs: "Värskete andmetega jaama võrdluseks pole.",
+  par_t: "Temperatuur", par_td: "Kastepunkt", par_rh: "Niiskus", par_p: "Õhurõhk", par_ws: "Tuul", par_wd: "Tuule suund",
+  par_wg: "Puhang", par_pr1h: "Sademed tunnis", par_vis: "Nähtavus", par_snow: "Lumikate", par_wx: "Nähtus", par_road: "Teepind",
+  wawa: { recent: "sademed viimase tunni jooksul", precip: "sademed", drizzle: "uduvihm", freezing: "jäätuvad sademed", rain: "vihm", sleet: "lörts", snow: "lumi", hail: "rahe", none: "sademeteta" },
+  kindW: { rain: "vihma", drizzle: "uduvihma", snow: "lund", sleet: "lörtsi", freezing: "jäätuvaid sademeid (jäide)", hail: "rahet", precip: "sademeid" },
+  pcOk: (n, d, k) => "✓ Jaam " + n + " (" + d + " km) kinnitab: sajab " + k + ".",
+  pcStOnly: (n, d, k) => "Jaam " + n + " (" + d + " km) registreerib " + k + ", radar aga mitte. Nõrka sadu ja uduvihma radar ei pruugi näha.",
+  pcStOut: (n, d, k) => "Jaam " + n + " (" + d + " km) registreerib " + k + ". Radar näeb sadu jaama juures, kuid mitte teie kohal — jaam on väljaspool teie sajuala.",
+  pcRadOnly: n => "Radar näeb sadu, jaam " + n + " aga mitte. Radar mõõdab õhus: sademed ei pruugi maapinnani jõuda.",
+  pcRadOut: n => "Radar näeb sadu teie kohal, kuid mitte jaama " + n + " juures — jaam on sajualast väljas.",
+  pcModelOnly: k => "Mudel näitab " + k + ", kuid ei radarid ega jaam sademeid ei näe.",
+  pcDry: (n, d) => "Jaam " + n + " (" + d + " km): ei saja.",
+  pcDryHour: (n, d) => "Jaam " + n + " (" + d + " km): viimase tunni jooksul sademeid ei olnud.",
+  pcRecent: (n, d, mm) => "Jaam " + n + " (" + d + " km): viimase tunni jooksul sadas" + (mm ? " (" + mm + " mm)" : "") + ".",
+  pcNoRadar: "Radar pole siin kättesaadav — kontroll ainult jaama järgi.",
+  pcNoSensor: "Sademeanduriga jaama lähemal kui 30 km pole: „andmeid pole“ ei tähenda „kuiv“.",
+  pcStale: (n, age) => "Jaama " + n + " sademeandmed on vananenud (" + age + ") — neid ei kasutata.",
+  obsMapNote: (n, tm) => "Eesti ja Soome ilmajaamad (ringid) ja teeilmajaamad (rombid), " + n + ": värv — õhutemperatuur (teejaamadel teepind). Kahvatud — andmed on vanemad kui tavaliselt. Vajuta jaamale: kõik mõõtmised ja aeg. Laaditud " + tm + ".",
+  obsMapNA: "Jaamade andmeid ei õnnestunud laadida.",
+});
 const t = (k, ...a) => { const v = STR[LANG][k]; return typeof v === "function" ? v(...a) : v; };
 const adv = (k, ...a) => { const v = STR[LANG].adv[k]; return typeof v === "function" ? v(...a) : v; };
 
@@ -942,7 +1049,7 @@ function centerUrl() {
     current: "temperature_2m,apparent_temperature,relative_humidity_2m,precipitation,weather_code,cloud_cover,pressure_msl,wind_speed_10m,wind_direction_10m,wind_gusts_10m",
     minutely_15: "temperature_2m,precipitation,snowfall,wind_gusts_10m",
     past_minutely_15: "2", forecast_minutely_15: "10",
-    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,visibility,snow_depth,relative_humidity_2m",
+    hourly: "temperature_2m,precipitation,precipitation_probability,snowfall,weather_code,wind_gusts_10m,wind_speed_850hPa,wind_direction_850hPa,visibility,snow_depth,relative_humidity_2m,dew_point_2m,pressure_msl,wind_speed_10m,wind_direction_10m",
     past_hours: "6", forecast_hours: "25",
     daily: "weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_min,precipitation_sum,snowfall_sum,precipitation_probability_max,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,sunrise,sunset,daylight_duration",
     forecast_days: "15",
@@ -1004,6 +1111,7 @@ async function load() {
     render(lastData);
     loadOfficialWarning();
     loadRoads();
+    loadObs();
     lastUpdated = offlineSaved ? offlineSaved / 1000 : Date.now() / 1000;
     showUpdated();
   } catch (e) {
@@ -1047,7 +1155,7 @@ function analyse(c, ring) {
       return { ...pt, now: nowP, snow: isSnow(nowP, nowS), next, level: intensity(nowP, isSnow(nowP, nowS)) };
     });
   }
-  return { cur: c.current, slots, steer, codes2h, ring: ringRes, daily: c.daily, hourly: c.hourly };
+  return { cur: c.current, slots, steer, codes2h, ring: ringRes, daily: c.daily, hourly: c.hourly, m15: c.minutely_15 };
 }
 
 function render(d) {
@@ -1067,28 +1175,44 @@ function render(d) {
 }
 
 function renderNow(d) {
-  const c = d.cur;
+  const c = d.cur, P = obsPick(), by = P ? P.by : {}, m = P && P.main && !P.main.stale ? P.main : null;
+  const from = x => (x && (!m || x.st.id !== m.st.id) ? ' <span class="obs-from">(' + esc(x.st.name) + ", " + Math.round(x.d) + " " + t("kmU") + ")</span>" : "");
+  const B = (k, x) => " " + srcBadge(k) + (k === "obs" ? from(x) : "");
+  const tb = $("nowTempSrc");
+  if (m) { $("nowTemp").textContent = fmtT(m.val.v); setBadge(tb, "obs"); }
+  else { $("nowTemp").textContent = fmtT(c.temperature_2m); setBadge(tb, "model"); }
   const [desc, icon] = wmo(c.weather_code);
-  $("nowTemp").textContent = fmtT(c.temperature_2m);
-  $("nowDesc").textContent = icon + " " + desc;
-  const wd = dirL(dirOf(c.wind_direction_10m));
-  $("nowFacts").innerHTML = [
-    t("feels") + " <b>" + fmtT(c.apparent_temperature) + "</b>",
-    (LANG === "et" ? "<b>" + wd.w.charAt(0).toUpperCase() + wd.w.slice(1) : t("wind") + " <b>" + wd.w) + ' <span class="wind-arrow" style="transform:rotate(' + (c.wind_direction_10m + 180) + 'deg)" aria-hidden="true">↑</span> ' + fmtNum(Math.round(c.wind_speed_10m)) + " " + t("ms") + "</b>, " + t("gusts") + " <b>" + fmtNum(Math.round(c.wind_gusts_10m)) + " " + t("ms") + "</b>",
-    t("humidity") + " <b>" + Math.round(c.relative_humidity_2m) + "%</b>",
-    t("clouds") + " <b>" + Math.round(c.cloud_cover) + "%</b>",
-    t("pressure", c.pressure_msl),
-    ...extraFacts(d),
-  ].map(s => "<span>" + s + "</span>").join("");
+  $("nowDesc").innerHTML = esc(icon + " " + desc) + B("model");
+  const facts = [t("feels") + " <b>" + fmtT(c.apparent_temperature) + "</b>" + B("model")];
+  // ветер: скорость и направление — с одной станции; порыв — с неё же, иначе отдельной строкой из модели
+  const ow = by.ws && by.wd && by.ws.st.id === by.wd.st.id ? by.ws : null;
+  const ws = ow ? ow.val.v : c.wind_speed_10m, wdir = ow ? by.wd.val.v : c.wind_direction_10m;
+  const og = ow && by.wg && by.wg.st.id === ow.st.id ? by.wg : null;
+  const wd = dirL(dirOf(wdir));
+  const gustTxt = g => t("gusts") + " <b>" + fmtNum(Math.round(g)) + " " + t("ms") + "</b>";
+  facts.push((LANG === "et" ? "<b>" + wd.w.charAt(0).toUpperCase() + wd.w.slice(1) : t("wind") + " <b>" + wd.w) + ' <span class="wind-arrow" style="transform:rotate(' + (wdir + 180) + 'deg)" aria-hidden="true">↑</span> ' +
+    fmtNum(Math.round(ws)) + " " + t("ms") + "</b>" + (!ow || og ? ", " + gustTxt(og ? og.val.v : c.wind_gusts_10m) : "") + (ow ? B("obs", ow) : B("model")));
+  if (ow && !og) facts.push(gustTxt(c.wind_gusts_10m) + B("model"));
+  facts.push(t("humidity") + " <b>" + Math.round(by.rh ? by.rh.val.v : c.relative_humidity_2m) + "%</b>" + (by.rh ? B("obs", by.rh) : B("model")));
+  facts.push(t("clouds") + " <b>" + Math.round(c.cloud_cover) + "%</b>" + B("model"));
+  facts.push(t("pressure", by.p ? by.p.val.v : c.pressure_msl) + (by.p ? B("obs", by.p) : B("model")));
+  if (by.wx) facts.push(t("obsWx") + ": <b>" + esc(wxText(by.wx.st)) + "</b>" + B("obs", by.wx));
+  if (by.pr1h) facts.push(t("obsPr1h", fmtNum(by.pr1h.val.v)) + B("obs", by.pr1h));
+  if (by.td) facts.push(t("obsDew") + " <b>" + fmtT(by.td.val.v) + "</b>" + B("obs", by.td) + (by.td.val.calc ? ' <span class="obs-from">(' + t("obsDewCalc") + ")</span>" : ""));
+  $("nowFacts").innerHTML = [...facts, ...extraFacts(d, by, B)].map(s => "<span>" + s + "</span>").join("");
+  renderObsLine(P);
+  renderCmp(P);
 }
-// Видимость, снежный покров, восход и закат
-function extraFacts(d) {
+// Видимость, снежный покров (станция, если меряет; иначе модель), восход и закат
+function extraFacts(d, by, B) {
+  by = by || {}; B = B || (() => "");
   const out = [], h = d.hourly, now = Date.now() / 1000;
   const hi = h ? slotIndex(h.time, now) : -1;
-  const vis = h && h.visibility ? h.visibility[hi] : null;
-  if (vis != null) out.push((vis < 1000 ? "🌫️ " : "") + t("vis", vis < 1000 ? Math.round(vis / 100) * 100 + " " + t("mU") : fmtNum(Math.round(vis / 1000)) + " " + t("kmU")));
-  const sd = h && h.snow_depth ? h.snow_depth[hi] : null;
-  if (sd != null && sd >= 0.005) out.push("❄️ " + t("snowDepth", Math.round(sd * 100)));
+  const vis = by.vis ? by.vis.val.v : h && h.visibility ? h.visibility[hi] : null;
+  if (vis != null) out.push((vis < 1000 ? "🌫️ " : "") + t("vis", vis < 1000 ? Math.round(vis / 100) * 100 + " " + t("mU") : fmtNum(Math.round(vis / 1000)) + " " + t("kmU")) + (by.vis ? B("obs", by.vis) : B("model")));
+  // снег: станция FMI — в см (0 — снега нет, показываем только если есть); модель — в метрах
+  const sdCm = by.snow ? by.snow.val.v : h && h.snow_depth && h.snow_depth[hi] != null ? h.snow_depth[hi] * 100 : null;
+  if (sdCm != null && sdCm >= 0.5) out.push("❄️ " + t("snowDepth", Math.round(sdCm)) + (by.snow ? B("obs", by.snow) : B("model")));
   const dl = d.daily;
   if (dl && dl.sunrise) {
     const i = Math.max(0, dl.time.findIndex((x, k) => x <= now && (dl.time[k + 1] == null || dl.time[k + 1] > now)));
@@ -2048,7 +2172,7 @@ async function nowcast(eeList, eeErr) {
         nc = await eeNowcastPoint(ee.fc).catch(() => null);
       }
       if (place !== PLACE) return;
-      res = { src, at: t0, age: (now - t0) / 60, mv, used, a: RE.analyse(g0, mv, (now - t0) / 60, nc, horizon) };
+      res = { src, at: t0, age: (now - t0) / 60, mv, used, a: RE.analyse(g0, mv, (now - t0) / 60, nc, horizon), g0, plat: place.lat, plon: place.lon };
     }
   }
   NC = res;
@@ -2148,6 +2272,7 @@ function renderRadarPoint() {
   if (main.dataset.model) main.textContent = main.dataset.model;
   const txt = radarLine(), st = ncState();
   $("whereSrc").textContent = srcLine(); $("whereSrc").hidden = !$("whereSrc").textContent;
+  const op = obsPrecipLine(); $("whereObs").innerHTML = op ? srcBadge("obs") + " " + esc(op) : ""; $("whereObs").hidden = !op;
   if (!txt) { el.hidden = true; renderStory(); return; }
   // «сейчас не идёт» по радару — то же правило, что в строке «Сейчас» (приход позже 20 минут — тоже «не идёт»)
   const soon = st === "arr" && NC.a.arr.min <= 20;
@@ -2208,7 +2333,7 @@ function renderRoadInfo() {
   const st = near.find(s => s.road != null && s.warn !== "stale");
   // строка «Дорога» в блоке «Сейчас»
   if (st) {
-    $("roadNow").innerHTML = "🛣 " + esc(t("roadNear", st.name, Math.round(st.d))) + ": <b>" + fmtT(st.road) + "</b>" +
+    $("roadNow").innerHTML = "🛣 " + esc(t("roadNear", st.name, Math.round(st.d))) + ": <b>" + fmtT(st.road) + "</b> " + srcBadge("road") +
       (st.status ? " · " + esc(roadTxt(st.status)) : "");
     $("roadNow").hidden = false;
   } else $("roadNow").hidden = true;
@@ -2222,6 +2347,161 @@ function renderRoadInfo() {
       ' · <a href="' + esc(camsUrl()) + '" target="_blank" rel="noopener">' + esc(t("cams")) + "</a></div></div>";
   } else $("roadAlert").innerHTML = "";
   radar.drawRoads();
+  if (lastData) renderCmp(obsPick());
+}
+
+// ───────── Наземные метеостанции (stations.js): Keskkonnaagentuur, FMI, дорожные ─────────
+// Измерение станции показываем вместо модели только если оно свежее и станция ближе 30 км; иначе — модель с пометкой.
+const ST = typeof Stations !== "undefined" ? Stations : null;
+const OBS_TTL = 10 * 60 * 1000;            // данные станций обновляются раз в 10 мин (FMI) / раз в час (EE)
+let obsData = null, obsSeq = 0;           // { key, ee: [...], fi: [...], st: { ee, fi }, at }
+const obsPlaceKey = () => PLACE.lat.toFixed(2) + "," + PLACE.lon.toFixed(2);
+const nearEE = (lat, lon) => lat > 56.8 && lat < 60.7 && lon > 20.8 && lon < 29.6;
+async function fetchOk(url, as) {
+  const r = await fetch(url, { cache: "no-cache" });
+  if (!r.ok) throw new Error("HTTP " + r.status);
+  return as === "text" ? r.text() : r.json();
+}
+let eeObsMemo = null;                      // список эстонских станций общий для всех мест
+async function eeObs() {
+  if (eeObsMemo && Date.now() - eeObsMemo.at < OBS_TTL) return eeObsMemo.list;
+  const list = ST.parseEE(await fetchOk(ST.EE_URL));
+  if (!list.length) throw new Error("EE: empty");
+  eeObsMemo = { at: Date.now(), list };
+  return list;
+}
+async function loadObs(force) {
+  if (!ST) return;
+  const key = obsPlaceKey(), seq = ++obsSeq, now = Date.now() / 1000;
+  if (!force && obsData && obsData.key === key && Date.now() - obsData.at < OBS_TTL) { obsRender(); return; }
+  const { lat, lon } = PLACE, st = { ee: "off", fi: "off" };
+  const [ee, fi] = await Promise.all([
+    nearEE(lat, lon) ? eeObs().then(l => (st.ee = "ok", l)).catch(e => { console.warn("obs ee", e); st.ee = "err"; return []; }) : [],
+    ST.fiRelevant(lat, lon) ? fetchOk(ST.fiUrl(now, ST.fiBoxAround(lat, lon)), "text").then(x => (st.fi = "ok", ST.parseFI(x))).catch(e => { console.warn("obs fi", e); st.fi = "err"; return []; }) : [],
+  ]);
+  if (seq !== obsSeq) return;
+  obsData = { key, ee, fi, st, at: Date.now() };
+  obsRender();
+}
+function obsRender() { if (lastData) { renderNow(lastData); renderRadarPoint(); } }
+// ручной выбор станции — для каждого места свой (localStorage «wx.st»)
+function manualSt() { try { return JSON.parse(store.get("wx.st") || "{}")[obsPlaceKey()] || null; } catch (e) { return null; } }
+function setManualSt(id) {
+  let m = {};
+  try { m = JSON.parse(store.get("wx.st") || "{}") || {}; } catch (e) {}
+  if (id) m[obsPlaceKey()] = id; else delete m[obsPlaceKey()];
+  store.set("wx.st", JSON.stringify(m));
+}
+const obsList = () => (obsData && obsData.key === obsPlaceKey() ? [...obsData.ee, ...obsData.fi] : null);
+function obsPick() {
+  const l = obsList();
+  return ST && l ? ST.pick(l, PLACE.lat, PLACE.lon, Date.now() / 1000, manualSt()) : null;
+}
+function srcBadge(k) { return '<span class="src-b src-' + k + '" title="' + esc(t("srcT_" + k)) + '">' + esc(t("srcB_" + k)) + "</span>"; }
+function setBadge(el, k) { el.className = "src-b src-" + k; el.textContent = t("srcB_" + k); el.title = t("srcT_" + k); el.hidden = false; }
+// Текст явления: у EE — их собственный текст (ru/et), у FMI — по коду wawa
+function wxText(st) {
+  const w = st.v.wx;
+  if (!w) return "";
+  if (st.src === "ee") return (LANG === "ru" ? w.ru : w.et) || w.en;
+  return t("wawa")[ST.wawaKind(w.code)] || "";
+}
+const ageTxt = at => t("obsAgo", Math.max(0, Math.round(Date.now() / 1000 / 60 - at / 60)));
+function renderObsLine(P) {
+  const el = $("obsLine");
+  if (!ST || !obsData || obsData.key !== obsPlaceKey()) { el.hidden = true; return; }
+  const now = Date.now() / 1000, list = obsList(), parts = [];
+  const errs = Object.values(obsData.st).filter(x => x !== "off"), allErr = errs.length && errs.every(x => x === "err");
+  const m = P && P.main;
+  if (allErr) parts.push(esc(t("obsNA")));
+  else if (m && !m.stale) {
+    parts.push(t("obsSt", esc(m.st.name), Math.round(m.d), fmtTime(m.val.at), ageTxt(m.val.at)) + " · " + esc(t("obsOrg")[m.st.src]));
+    if (m.far) parts.push('<span class="far">' + esc(t("obsFar", Math.round(m.d))) + "</span>");
+  } else if (m && m.stale) parts.push(esc(t("obsStale", m.st.name, m.val ? ageTxt(m.val.at) : "—")));
+  else parts.push(esc(t("obsNone")));
+  // ручной выбор: станции до 60 км с температурой воздуха
+  const near = ST.nearby(list, PLACE.lat, PLACE.lon, now, ST.LIST_KM).filter(x => x.st.v.t).sort((a, b) => a.d - b.d).slice(0, 15);
+  const cur = P && P.manual ? m.st.id : "";
+  if (near.length) {
+    parts.push('<label>' + esc(t("obsChoose")) + ': <select id="obsSel"><option value="">' + esc(t("obsAuto")) + "</option>" +
+      near.map(x => '<option value="' + esc(x.st.id) + '"' + (x.st.id === cur ? " selected" : "") + ">" + esc(x.st.name + " — " + Math.round(x.d) + " " + t("kmU") + " · " +
+        fmtT(x.st.v.t.v) + " · " + fmtTime(x.st.v.t.at) + (ST.fresh(x.st, "t", now) ? "" : " ⏳")) + "</option>").join("") + "</select></label>");
+  }
+  el.innerHTML = parts.join("<br>");
+  el.hidden = false;
+  const sel = $("obsSel");
+  if (sel) sel.onchange = () => { setManualSt(sel.value); obsRender(); };
+}
+// Сравнение «станция — модель» на момент измерения: только сопоставимые величины и интервалы
+function renderCmp(P) {
+  const box = $("obsCmp"), d = lastData;
+  if (!ST || !obsData || obsData.key !== obsPlaceKey() || !d) { box.hidden = true; return; }
+  box.hidden = false;
+  $("obsCmpSum").textContent = t("cmpSum");
+  const by = (P && P.by) || {}, mod = { hourly: d.hourly, minutely_15: d.m15 };
+  const f1 = v => fmtNum(v);
+  const FMT = {
+    t: v => fmtT(v), td: v => fmtT(v), rh: v => Math.round(v) + "%", p: v => f1(v) + " hPa",
+    ws: v => f1(v) + " " + t("ms"), wg: v => f1(v) + " " + t("ms"), wd: v => Math.round(v) + "° " + dirL(dirOf(v)).s,
+    pr1h: v => f1(v) + " " + t("mm"), vis: v => fmtNum(v / 1000) + " " + t("kmU"), snow: v => Math.round(v) + " " + t("cm"),
+  };
+  const DF = { t: v => f1(v) + "°", td: v => f1(v) + "°", rh: v => Math.round(v) + "%", p: v => f1(v), ws: f1, wg: f1, wd: v => Math.round(v) + "°", pr1h: f1, vis: v => fmtNum(v / 1000), snow: v => Math.round(v) };
+  const rows = [];
+  for (const k of ["t", "td", "rh", "p", "ws", "wd", "wg", "pr1h", "vis", "snow"]) {
+    const x = by[k];
+    if (!x) continue;
+    const o = x.val, mv = ST.modelAt(mod, k, o);
+    const diff = mv ? (k === "wd" ? ST.angDiff(o.v, mv.v) : o.v - mv.v) : null;
+    rows.push("<tr><td>" + esc(t("par_" + k)) + (o.calc ? '<span class="sub">' + esc(t("obsDewCalc")) + "</span>" : "") + (o.gw ? '<span class="sub">' + (o.gw === 60 ? "1 h" : "10 min") + "</span>" : "") +
+      '</td><td><span class="big">' + esc(FMT[k](o.v)) + '</span><span class="sub">' + esc(x.st.name + " · " + Math.round(x.d) + " " + t("kmU") + " · " + fmtTime(o.at)) + "</span></td><td>" +
+      (mv ? esc(FMT[k](mv.v)) + '<span class="sub">' + fmtTime(mv.at) + (mv.how === "15" ? " · 15 min" : "") + "</span>" : '<span class="sub">' + esc(t("cmpNA")) + "</span>") + "</td><td>" +
+      (diff == null ? "—" : '<span class="big">' + (diff > 0 ? "+" : "") + esc(DF[k](diff)).replace("-", "−") + "</span>") + "</td></tr>");
+  }
+  if (by.wx) {
+    const h = d.hourly, at = by.wx.val.at, j = h ? h.time.findIndex(x => Math.abs(x - at) <= 1800) : -1;
+    rows.push("<tr><td>" + esc(t("par_wx")) + '</td><td><span class="big">' + esc(wxText(by.wx.st)) + '</span><span class="sub">' + esc(by.wx.st.name + " · " + fmtTime(at)) + "</span></td><td>" +
+      (j >= 0 ? esc(wmo(h.weather_code[j])[0]) + '<span class="sub">' + fmtTime(h.time[j]) + "</span>" : "—") + "</td><td>—</td></tr>");
+  }
+  // поверхность дороги — отдельно от воздуха, сравнивать с моделью нечего
+  const rd = roads ? ST.best(ST.parseRoads(roads), PLACE.lat, PLACE.lon, Date.now() / 1000, "road") : null;
+  if (rd) rows.push("<tr><td>" + esc(t("par_road")) + " " + srcBadge("road") + '</td><td><span class="big">' + esc(fmtT(rd.val.v)) + '</span><span class="sub">' + esc(rd.st.name + " · " + Math.round(rd.d) + " " + t("kmU") + " · " + fmtTime(rd.val.at)) + "</span></td><td>—</td><td>—</td></tr>");
+  $("obsCmpBody").innerHTML = rows.length
+    ? '<div style="overflow-x:auto"><table><tr><th>' + [t("cmpPar"), t("cmpObs"), t("cmpMod"), t("cmpDiff")].map(esc).join("</th><th>") + "</th></tr>" + rows.join("") + '</table></div><p class="note">' + esc(t("cmpNote")) + "</p>"
+    : '<p class="note">' + esc(t("cmpNoObs")) + "</p>";
+}
+// Проверка осадков по станции: радар меряет в воздухе над большой площадью, станция — у земли в одной точке.
+// Отсутствие данных — это «неизвестно», а не «сухо».
+function obsPrecipLine() {
+  if (!ST || !obsData || obsData.key !== obsPlaceKey() || !lastData) return "";
+  const now = Date.now() / 1000, list = obsList();
+  const near = ST.nearby(list, PLACE.lat, PLACE.lon, now, ST.MAX_KM);
+  const man = manualSt();
+  const withSensor = near.filter(x => x.st.v.wx || x.st.v.pr1h || x.st.v.ri);
+  if (man) withSensor.sort((a, b) => (b.st.id === man) - (a.st.id === man));
+  const cand = withSensor.map(x => ({ ...x, o: ST.precipObs(x.st, now) }));
+  const use = cand.find(x => x.o.state !== "unknown");
+  if (!use) {
+    if (cand.length) { const x = cand[0], v = x.st.v.wx || x.st.v.pr1h || x.st.v.ri; return t("pcStale", x.st.name, ageTxt(v.at)); }
+    return t("pcNoSensor");
+  }
+  const n = use.st.name, d = Math.round(use.d), o = use.o, kw = k => t("kindW")[k] || t("kindW").precip;
+  const st = ncState();
+  const rWet = st === "wet", rDry = ["dry", "away", "near", "far", "arr"].includes(st);
+  const atSt = NC && NC.g0 && RE ? ST.gridAt(NC.g0, RE.N, RE.KM, NC.plat, NC.plon, use.st.lat, use.st.lon) : null;
+  const s0 = lastData.slots && lastData.slots[0];
+  const mWet = s0 && s0.precip >= WET15;
+  const radarNote = !rWet && !rDry ? " " + t("pcNoRadar") : "";
+  if (o.state === "yes") {
+    if (rWet) return t("pcOk", n, d, kw(o.kind));
+    if (rDry && atSt > 0) return t("pcStOut", n, d, kw(o.kind));
+    if (rDry) return t("pcStOnly", n, d, kw(o.kind));
+    return t("pcOk", n, d, kw(o.kind)).replace(/^✓ /, "") + radarNote;
+  }
+  if (o.state === "recent") return t("pcRecent", n, d, o.mm ? fmtNum(o.mm) : "") + radarNote;
+  // станция: сейчас сухо
+  if (rWet) return atSt === 0 ? t("pcRadOut", n) : t("pcRadOnly", n);
+  if (rDry && mWet) return t("pcModelOnly", kw(precipKind(s0.precip, s0.snow, lastData.hourly.weather_code[slotIndex(lastData.hourly.time, now)], s0.temp)));
+  return (o.by === "pr1h" ? t("pcDryHour", n, d) : t("pcDry", n, d)) + radarNote;
 }
 
 // ───────── Карта: радар (прошлое) + прогноз модели (2 часа вперёд) ─────────
@@ -2266,7 +2546,7 @@ const radar = (() => {
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
   let mode = "precip";
-  let roadLayer = null;
+  let roadLayer = null, obsLayer = null, obsMap = null;
   // источник радара: Эстония (Keskkonnaagentuur, с прогнозом радара) или Европа (RainViewer + модель)
   let src = store.get("wx.rsrc2") || (EE_IN(PLACE.lat, PLACE.lon) || fiIn(PLACE.lat, PLACE.lon) ? "auto" : "rv");
   const isEE = () => src === "ee" || src === "auto";
@@ -2289,6 +2569,7 @@ const radar = (() => {
     eeLayer = L.layerGroup().addTo(map);
     fiLayer = L.layerGroup().addTo(map);
     roadLayer = L.layerGroup();
+    obsLayer = L.layerGroup();
     // кнопка «на весь экран»
     const Fs = L.Control.extend({ options: { position: "topright" }, onAdd() {
       const b = L.DomUtil.create("a", "leaflet-bar fs-btn");
@@ -2357,6 +2638,7 @@ const radar = (() => {
   }
   function reload() {
     if (mode === "roads") return loadRoads(true).then(drawRoads);
+    if (mode === "obs") return loadObsMap(true).then(drawObs);
     if (mode === "temp") return loadTemp().then(buildTempTimeline);
     return Promise.all([loadRadar(), loadGrid(), loadEE()]).then(async () => {
       if (src === "fi" || src === "auto") await buildMix();
@@ -2539,24 +2821,29 @@ const radar = (() => {
   function setMode(m) {
     if (m === mode) return;
     mode = m; stop();
+    // слой станций: кольцо 30 км и стрелка радара мешают читать подписи станций
+    if (ringCircle) { if (m === "obs") map.removeLayer(ringCircle); else ringCircle.addTo(map); }
+    if (steerLayer) { if (m === "obs") map.removeLayer(steerLayer); else steerLayer.addTo(map); }
     $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
     $("scalePrecip").hidden = m !== "precip";
     $("scaleTemp").hidden = m === "precip";
-    $("radarCtl").hidden = m === "roads";
+    $("radarCtl").hidden = m === "roads" || m === "obs";
     srcButtons();
-    if (m === "roads") {
+    if (m === "roads" || m === "obs") {
       eeFrames.forEach(f => f.ov.setOpacity(0));
       hideMix();
       radarLayers.forEach(l => l.setOpacity(0));
       gridCells.forEach(c => c.setStyle({ fillOpacity: 0 }));
       map.removeLayer(tLayer);
-      roadLayer.addTo(map);
+      map.removeLayer(m === "roads" ? obsLayer : roadLayer);
+      (m === "roads" ? roadLayer : obsLayer).addTo(map);
       map.setView([PLACE.lat, PLACE.lon], 7);
-      loadRoads().then(drawRoads);
+      if (m === "roads") loadRoads().then(drawRoads); else { radarMsg(); loadObsMap().then(drawObs); }
       radarMsg();
       return;
     }
     map.removeLayer(roadLayer);
+    map.removeLayer(obsLayer);
     if (m === "temp") {
       eeFrames.forEach(f => f.ov.setOpacity(0));
       hideMix();
@@ -2569,6 +2856,62 @@ const radar = (() => {
       map.setView([PLACE.lat, PLACE.lon], 7);
     }
     reload();
+  }
+  // ── Режим «Станции»: метеостанции Эстонии и Финляндии (кружки) и дорожные станции (ромбы)
+  async function loadObsMap(force) {
+    if (!ST) return null;
+    if (!force && obsMap && Date.now() - obsMap.at < OBS_TTL) return obsMap;
+    const now = Date.now() / 1000;
+    const [ee, fi] = await Promise.all([
+      eeObs().catch(e => { console.warn("obs map ee", e); return null; }),
+      fetchOk(ST.fiUrl(now), "text").then(x => ST.parseFI(x)).catch(e => { console.warn("obs map fi", e); return null; }),
+      loadRoads(),
+    ]);
+    obsMap = { at: Date.now(), ee, fi, ok: !!(ee || fi) };
+    return obsMap;
+  }
+  function obsPopup(s, now) {
+    const v = s.v, rows = [];
+    const line = (k, txt) => rows.push(esc(t("par_" + k)) + ": <b>" + esc(txt) + "</b>");
+    if (v.t) line("t", fmtT(v.t.v));
+    if (v.road) line("road", fmtT(v.road.v));
+    if (v.ws) line("ws", fmtNum(v.ws.v) + " " + t("ms") + (v.wd ? " · " + dirL(dirOf(v.wd.v)).s + " (" + Math.round(v.wd.v) + "°)" : ""));
+    if (v.wg) line("wg", fmtNum(v.wg.v) + " " + t("ms") + " (" + (v.wg.gw === 60 ? "1 h" : "10 min") + ")");
+    if (v.rh) line("rh", Math.round(v.rh.v) + "%");
+    if (v.td) line("td", fmtT(v.td.v) + (v.td.calc ? " *" : ""));
+    if (v.p) line("p", fmtNum(v.p.v) + " hPa");
+    if (v.pr1h) line("pr1h", fmtNum(v.pr1h.v) + " " + t("mm"));
+    if (v.ri) rows.push(esc(LANG === "et" ? "Sademete intensiivsus" : "Интенсивность осадков") + ": <b>" + fmtNum(v.ri.v) + " " + esc(t("mmh")) + "</b>");
+    if (v.wx) line("wx", wxText(s));
+    if (v.vis) line("vis", fmtNum(v.vis.v / 1000) + " " + t("kmU"));
+    if (v.snow) line("snow", Math.round(v.snow.v) + " " + t("cm"));
+    if (s.status) rows.push(esc(roadTxt(s.status)));
+    const ats = Object.values(v).map(x => x.at).filter(Boolean), last = ats.length ? Math.max(...ats) : null;
+    const old = s.src !== "road" && !Object.keys(v).some(k => ST.fresh(s, k, now));
+    const d = distKm(PLACE.lat, PLACE.lon, s.lat, s.lon);
+    return '<div class="road-pop"><b class="t">' + esc(s.name) + "</b><br><span style=\"opacity:.75\">" + esc(t("obsOrg")[s.src]) + " · " + Math.round(d) + " " + esc(t("kmU")) + "</span><br>" +
+      (rows.length ? rows.join("<br>") : "—") + "<br><span style=\"opacity:.75\">" + (last ? esc(fmtTime(last) + " · " + ageTxt(last)) : "—") + (old ? " ⏳" : "") + "</span></div>";
+  }
+  function drawObs() {
+    if (!map || !obsLayer) return;
+    obsLayer.clearLayers();
+    const now = Date.now() / 1000;
+    const list = [...((obsMap && obsMap.ee) || []), ...((obsMap && obsMap.fi) || []), ...(roads && ST ? ST.parseRoads(roads) : [])];
+    for (const s of list) {
+      const road = s.src === "road", tv = road ? (s.v.road || s.v.t) : s.v.t;
+      const fr = tv && (road ? ST.ageMin(tv, now) <= ST.FRESH_MIN.road : ST.fresh(s, "t", now));
+      const fill = tv ? "rgb(" + tempRgb(tv.v).join(",") + ")" : "#9aa0a6";
+      let mk;
+      if (road) mk = L.marker([s.lat, s.lon], { icon: L.divIcon({ className: "", iconSize: [12, 12], iconAnchor: [6, 6], html: '<div class="obs-sq" style="background:' + fill + ";opacity:" + (fr ? 1 : 0.4) + '"></div>' }) });
+      else mk = L.circleMarker([s.lat, s.lon], { radius: 7, weight: 2, color: s.src === "fi" ? "#1d4ed8" : "#ffffff", fillColor: fill, fillOpacity: fr ? 0.95 : 0.35, opacity: fr ? 1 : 0.5 });
+      mk.bindPopup(() => obsPopup(s, Date.now() / 1000)).addTo(obsLayer);
+      if (tv && fr && !road) {
+        const w = s.v.ws ? " " + (s.v.wd ? '<span style="display:inline-block;transform:rotate(' + (s.v.wd.v + 180) + 'deg)">↑</span>' : "") + Math.round(s.v.ws.v) : "";
+        L.marker([s.lat, s.lon], { interactive: false, keyboard: false,
+          icon: L.divIcon({ className: "", iconSize: [60, 14], iconAnchor: [30, -8], html: '<div class="obs-pin">' + fmtT(tv.v) + w + "</div>" }) }).addTo(obsLayer);
+      }
+    }
+    if (mode === "obs") radarMsg();
   }
   function tempScale() {
     // шкала от −20 до +25 одним плавным градиентом
@@ -2764,6 +3107,11 @@ const radar = (() => {
   }
 
   function radarMsg() {
+    if (mode === "obs") {
+      const n = obsMap ? ((obsMap.ee || []).length + (obsMap.fi || []).length + (roads ? roads.stations.length : 0)) : 0;
+      $("radarMsg").innerHTML = !obsMap ? esc(t("loading")) : obsMap.ok ? esc(t("obsMapNote", n, fmtTime(obsMap.at / 1000))) : '<span class="err">' + esc(t("obsMapNA")) + "</span>";
+      return;
+    }
     if (mode === "roads") {
       $("radarMsg").innerHTML = roads ? esc(t("roadsNote", roads.stations.length, fmtTime(roads.updated))) : '<span class="err">' + esc(t("roadsNA")) + "</span>";
       return;
@@ -2855,7 +3203,8 @@ const radar = (() => {
   function setSteer(steer, ring) {
     if (!map) return;
     if (steerLayer) map.removeLayer(steerLayer);
-    steerLayer = L.layerGroup().addTo(map);
+    steerLayer = L.layerGroup();
+    if (mode !== "obs") steerLayer.addTo(map);
     if (ring) ring.forEach(p => {
       if (p.level) L.circleMarker([p.lat, p.lon], { radius: 6, weight: 2, color: "#fff", fillColor: LEVEL_HEX[p.level], fillOpacity: 1 })
         .bindTooltip(dirL(p).s + ": " + t("level")[p.level]).addTo(steerLayer);
@@ -2952,7 +3301,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.8";
+const APK_LATEST = "1.9";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {

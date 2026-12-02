@@ -140,8 +140,14 @@ class WeatherWidget : AppWidgetProvider() {
             val hm = SimpleDateFormat("HH:mm", Lang.locale(ctx)).apply { timeZone = tz }
             val hh = SimpleDateFormat("HH", Lang.locale(ctx)).apply { timeZone = tz }
             v.setTextViewText(R.id.w_icon, wmoIcon(fc.code))
-            v.setTextViewText(R.id.w_temp, fmtTemp(fc.temp))
-            v.setTextViewText(R.id.w_place, prefs.placeName() ?: ctx.getString(R.string.narva))
+            // температура: свежее измерение станции ≤ 30 км, иначе модель; источник и возраст — под температурой
+            val nowS0 = System.currentTimeMillis() / 1000
+            val st = prefs.station(nowS0)
+            val place = prefs.placeName() ?: ctx.getString(R.string.narva)
+            v.setTextViewText(R.id.w_temp, fmtTemp(st?.t ?: fc.temp))
+            v.setTextViewText(R.id.w_place, if (st != null)
+                ctx.getString(R.string.st_line, place, st.name, Math.round(st.km).toInt(), Math.max(0L, (nowS0 - st.at) / 60).toInt())
+                else ctx.getString(R.string.model_line, place))
             v.setTextViewText(R.id.w_hilo, if (fc.tmax != null && fc.tmin != null) "↑ ${fmtTemp(fc.tmax)} ↓ ${fmtTemp(fc.tmin)}" else "")
             // строка об осадках: свежая оценка радаров точнее модели на ближайшие 2 часа (интервал, как на сайте)
             val nowS = System.currentTimeMillis() / 1000
@@ -190,7 +196,7 @@ class WeatherWidget : AppWidgetProvider() {
                 if (h == null) { v.setTextViewText(H_T[k], ""); v.setTextViewText(H_I[k], ""); v.setTextViewText(H_V[k], ""); continue }
                 v.setTextViewText(H_T[k], if (k == 0) ctx.getString(R.string.now) else hh.format(Date(h.first * 1000)))
                 v.setTextViewText(H_I[k], wmoIcon(h.second))
-                v.setTextViewText(H_V[k], fmtTemp(if (k == 0) fc.temp else h.third))
+                v.setTextViewText(H_V[k], fmtTemp(if (k == 0) (st?.t ?: fc.temp) else h.third))
             }
             return v
         }

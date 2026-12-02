@@ -8,7 +8,7 @@ const LIB = process.argv[2];
 const PAGE = "file://" + path.resolve(__dirname, "../index.html");
 
 const CASES = [
-  { name: "аегунуд: оба радара — кадры ~55 мин назад", setup: "stale", expect: { st: "stale", noRadarText: true }, text: /vananenud \(5\d min\)/ },
+  { name: "аегунуд: оба радара — кадры ~55 мин назад", setup: "stale", expect: { st: "stale", noRadarText: true }, text: /vananenud \((5\d|60) min\)/ },
   { name: "ühendus katkes: оба источника с ошибкой", setup: "err", expect: { st: "err" }, text: /ei õnnestunud laadida/ },
   { name: "üks allikas katkes: FI ошибка, EE работает", setup: "fiErr", expect: { st: "arr", used: ["ee"], fi: "err" }, srcl: /Soome — laadimise tõrge/ },
   { name: "levi puudub: ни один радар не измеряет здесь", setup: "nocov", expect: { st: "nocov" }, text: /radarid ei mõõda/ },

@@ -1,0 +1,62 @@
+name: Forecast accuracy monitor
+# Мониторинг точности прогнозов (v17): раз в 15 минут — прогнозы Open-Meteo, радаров EE/FI и AUTO + наблюдения станций
+# → ветка monitor-data (runs/*.jsonl только дописываются, история коммитов сохраняется).
+# Статистика (stats.json) пересчитывается раз в час, отчёт reports/*.md — раз в 7 дней.
+# Сбор останавливается сам через 30 дней после первого запуска (файл start.txt в ветке monitor-data).
+# Расписание GitHub работает только из основной ветки (main).
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: monitor-data
+  cancel-in-progress: false
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            tools
+            weather/radar-engine.js
+            weather/stations.js
+            weather/sw.js
+            weather/statistics/summary.js
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Get data branch
+        run: |
+          if git ls-remote --exit-code --heads origin monitor-data >/dev/null; then
+            git clone -q --depth 1 --branch monitor-data "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" data
+          else
+            mkdir data && cd data && git init -q -b monitor-data && date -u +%s > start.txt
+            git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git"
+          fi
+      - name: Check 30-day window
+        id: win
+        run: |
+          start=$(cat data/start.txt 2>/dev/null || date -u +%s)
+          if [ $(( $(date -u +%s) - start )) -gt $(( 30 * 86400 )) ]; then echo "Monitoring window (30 days) is over"; echo "on=0" >> "$GITHUB_OUTPUT"; else echo "on=1" >> "$GITHUB_OUTPUT"; fi
+      - name: Install
+        if: steps.win.outputs.on == '1'
+        run: cd tools && npm install --no-save --no-audit --no-fund pngjs@7.0.0 geotiff@2.1.3
+      - name: Collect forecasts and observations
+        if: steps.win.outputs.on == '1'
+        run: node tools/monitor.js data
+      - name: Verify and publish
+        if: steps.win.outputs.on == '1'
+        run: |
+          # статистика — раз в час (меньше роста истории ветки), отчёт — раз в 7 дней
+          if [ "$(date -u +%M)" -lt 15 ] || [ ! -f data/stats.json ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then node tools/monitor-stats.js data --report; fi
+          cd data
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Monitor $(date -u +%Y-%m-%dT%H:%MZ)"
+          for i in 1 2 3; do git push -q origin monitor-data && break; sleep $((i * 5)); git pull -q --rebase origin monitor-data; done

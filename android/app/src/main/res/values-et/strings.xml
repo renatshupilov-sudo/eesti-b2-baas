@@ -52,4 +52,7 @@
     <string name="n_rain_unsure">Prognoos on ebakindel.</string>
     <string name="n_warn_title">⚠️ Hoiatus: %1$s</string>
     <string name="n_warn_text">Keskkonnaagentuur, %1$s. Täpsemalt rakenduses.</string>
+    <!-- виджет: источник температуры «сейчас» — станция (название, расстояние, возраст измерения) или модель -->
+    <string name="st_line">%1$s · 🌡 %2$s %3$d km · %4$d min</string>
+    <string name="model_line">%1$s · mudel</string>
 </resources>

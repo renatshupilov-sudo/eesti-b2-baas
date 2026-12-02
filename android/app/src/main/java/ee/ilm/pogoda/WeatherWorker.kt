@@ -25,6 +25,8 @@ class WeatherWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params
             if (EeApi.inEstonia(lat, lon)) {
                 try { prefs.saveWarning(EeApi.warning(lat, lon)) } catch (e: Exception) { }
             } else prefs.clearEe()
+            // метеостанция для температуры «сейчас»; при ошибке сети остаётся прежнее измерение (виджет сам проверит его возраст)
+            try { prefs.saveStation(Stations.fetch(lat, lon)) } catch (e: Exception) { }
             // радары Эстонии и Финляндии — тот же расчёт, что на сайте (Nowcast сам отмечает ошибки источников)
             try {
                 val nc = Nowcast.run(lat, lon, cacheDir = java.io.File(applicationContext.cacheDir, "radar"))

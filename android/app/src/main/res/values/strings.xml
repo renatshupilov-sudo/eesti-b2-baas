@@ -52,4 +52,7 @@
     <string name="n_rain_unsure">Прогноз неточный.</string>
     <string name="n_warn_title">⚠️ Предупреждение: %1$s</string>
     <string name="n_warn_text">Keskkonnaagentuur, %1$s. Подробнее — в приложении.</string>
+    <!-- виджет: источник температуры «сейчас» — станция (название, расстояние, возраст измерения) или модель -->
+    <string name="st_line">%1$s · 🌡 %2$s %3$d км · %4$d мин</string>
+    <string name="model_line">%1$s · модель</string>
 </resources>

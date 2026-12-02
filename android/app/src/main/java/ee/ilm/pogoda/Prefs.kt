@@ -68,6 +68,21 @@ class Prefs(ctx: Context) {
         val s = Nowcast.fromJson(p.getString("nc", null)) ?: return null
         return if (System.currentTimeMillis() / 1000 - s.now > 45 * 60) null else s
     }
+    // ── метеостанция (v1.9): ближайшая подходящая, только температура воздуха
+    fun saveStation(x: Stations.Pick?) {
+        val e = p.edit()
+        if (x == null) e.remove("st_src").remove("st_name").remove("st_km").remove("st_t").remove("st_at")
+        else e.putString("st_src", x.src).putString("st_name", x.name).putFloat("st_km", x.km.toFloat()).putFloat("st_t", x.t.toFloat()).putLong("st_at", x.at)
+        e.putString("st_place", String.format(java.util.Locale.US, "%.3f,%.3f", lat(), lon())).apply()
+    }
+    /** null — нет станции, измерение устарело или сохранено для другого места. */
+    fun station(nowS: Long = System.currentTimeMillis() / 1000): Stations.Pick? {
+        val src = p.getString("st_src", null) ?: return null
+        if (p.getString("st_place", null) != String.format(java.util.Locale.US, "%.3f,%.3f", lat(), lon())) return null
+        val at = p.getLong("st_at", 0)
+        if ((nowS - at) / 60 > Stations.freshMin(src)) return null
+        return Stations.Pick(src, p.getString("st_name", "") ?: "", p.getFloat("st_km", 0f).toDouble(), p.getFloat("st_t", 0f).toDouble(), at)
+    }
     // ── уведомления: «осадки начнутся», новое официальное предупреждение
     var notify: Boolean
         get() = p.getBoolean("notify", true)

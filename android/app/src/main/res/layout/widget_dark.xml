@@ -45,7 +45,7 @@
                 </LinearLayout>
                 <TextView android:id="@+id/w_place" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#E6FFFFFF" android:textSize="12sp"
-        android:shadowColor="#73000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3" android:maxLines="1" android:includeFontPadding="false" />
+        android:shadowColor="#73000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3" android:maxLines="1" android:ellipsize="end" android:maxWidth="190dp" android:includeFontPadding="false" />
                 <TextView android:id="@+id/w_hilo" android:layout_width="wrap_content" android:layout_height="wrap_content"
         android:textColor="#E6FFFFFF" android:textSize="12sp"
         android:shadowColor="#73000000" android:shadowDx="0" android:shadowDy="1" android:shadowRadius="3" android:maxLines="1" android:includeFontPadding="false" />

@@ -2,11 +2,12 @@
 // Страница: сначала сеть, без сети — сохранённая копия.
 // Прогноз и радар: сначала сеть, без сети — последний сохранённый ответ.
 // Leaflet с CDN: из кэша. Плитки карт не кэшируем (их слишком много).
-const VERSION = "wx-v16";
+const VERSION = "wx-v17";
 const SHELL = [
   "./",
   "./index.html",
   "./radar-engine.js?v16",
+  "./stations.js?v17",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
   "./icons/icon-512.png",
