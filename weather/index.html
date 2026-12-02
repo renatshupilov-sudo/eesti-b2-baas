@@ -236,6 +236,10 @@ body.map-open .qnav, body.map-open .fab { display: none; }
 .tlabel { font-size: 11px; font-weight: 700; color: #191919; text-align: center; line-height: 16px; white-space: nowrap;
   text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; pointer-events: none; font-variant-numeric: tabular-nums; }
 .zoom-far .tlabel { display: none; }
+.track-lbl { font-size: 12px; font-weight: 700; color: #191919; text-align: center; white-space: nowrap; text-shadow: 0 0 2px #fff, 0 0 3px #fff, 0 0 4px #fff; }
+.track-eta { background: #fff; color: #191919; border: 1px solid #9aa0a6; border-radius: 8px; padding: 3px 8px; font-size: 12px; line-height: 1.35;
+  text-align: center; white-space: nowrap; box-shadow: 0 1px 4px rgba(0,0,0,.25); }
+.track-eta b { font-size: 13px; }
 .move-arrow svg { display: block; filter: drop-shadow(0 0 2px rgba(255,255,255,.9)); }
 .msg { color: var(--text-2); font-size: 14px; }
 .err { color: var(--serious-ink); }
@@ -659,7 +663,7 @@ const STR = {
       warmer: d => "📈 Заметно теплее, чем накануне: на " + d + "°.",
       walk: "🚶 Хорошая погода для прогулки.",
     },
-    maps: { osm: "Обычная", light: "Светлая", dark: "Тёмная", sat: "Спутник", topo: "Рельеф" },
+    maps: { osm: "Обычная", sat: "Спутник", topo: "Рельеф" },
     mapFail: "Карта не загрузилась.", radarNA: "Радар сейчас недоступен.", gridNA: "Прогноз на карте временно недоступен.",
     radarNote: "Синие пятна радара показывают осадки за последние 2 часа. Дальше идёт прогноз модели на 2 часа вперёд: цветные клетки около 40 км.",
     noData: "нет данных", nowSfx: " · сейчас", inMin: m => " · через " + m + " мин", arrowTitle: "Движение облаков",
@@ -742,7 +746,11 @@ const STR = {
     rmNote: "Стрелка — движение осадков по радарам Эстонии и Финляндии: последний кадр сравнивается с кадрами 30 и 60 минут назад и ищется сдвиг, при котором области осадков совпадают лучше всего. Если два получаса дают разный результат или осадков мало, прогноз помечается как неточный. Время прихода — интервал: скорость ± погрешность и возраст кадра. Если по радарам движение определить не удалось, стрелка показывает ветер на высоте около 1,5 км (по модели).",
     warnTitle: (cat, area) => "Предупреждение: " + cat + " (" + area + ")",
     warnUntil: v => "До " + v + ".", warnEtOnly: "(текст Keskkonnaagentuur на эстонском)",
-    tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух.",
+    tempNote: "Цвет — температура у земли (точки прогноза через ~25 км, между ними плавный переход): синий холоднее, красный теплее. Белая линия — граница 0°. Нажмите на карту — покажет температуру в этом месте. ▶ — как за сутки движется холодный и тёплый воздух. Кружки — метеостанции сейчас; кольцо — станция отличается от прогноза больше чем на 1,5° (красное — теплее, синее — холоднее).",
+    tObsPop: (o, tm, m) => "станция " + o + " (" + tm + ") · прогноз " + m,
+    trackWet: "здесь идут осадки", trackArr: (a, b) => "осадки ~" + a + "–" + b, trackArrO: a => "осадки не раньше " + a,
+    trackSpeed: (kmh, to) => kmh + " км/ч " + to,
+    trackNote: "Пунктир — где будут осадки через 30 и 60 минут, если продолжат двигаться так же (по последним кадрам радара).",
     tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hApk: "Виджет с часами для Android",
     apkText: "Часы, дата, ближайший будильник и погода на рабочем столе. Нажатие на часы открывает будильник, на погоду — это приложение. Прозрачность фона настраивается.",
@@ -818,7 +826,7 @@ const STR = {
       warmer: d => "📈 Märgatavalt soojem kui eelmisel päeval: " + d + "° võrra.",
       walk: "🚶 Hea ilm jalutamiseks.",
     },
-    maps: { osm: "Tavaline", light: "Hele", dark: "Tume", sat: "Satelliit", topo: "Reljeef" },
+    maps: { osm: "Tavaline", sat: "Satelliit", topo: "Reljeef" },
     mapFail: "Kaart ei laadinud.", radarNA: "Radar pole praegu saadaval.", gridNA: "Kaardi prognoos pole ajutiselt saadaval.",
     radarNote: "Radari sinised laigud näitavad viimase 2 tunni sademeid. Edasi tuleb mudeli prognoos 2 tundi ette: värvilised ruudud on umbes 40 km.",
     noData: "andmed puuduvad", nowSfx: " · praegu", inMin: m => " · " + m + " min pärast", arrowTitle: "Pilvede liikumine",
@@ -902,7 +910,11 @@ const STR = {
     rmNote: "Nool näitab sademete liikumist Eesti ja Soome radari järgi: viimast kaadrit võrreldakse 30 ja 60 minuti taguste kaadritega ning leitakse nihe, mille korral sademealad kõige paremini kattuvad. Kui kaks pooltundi annavad erineva tulemuse või sademeid on vähe, on prognoos märgitud ebakindlaks. Saabumisaeg on vahemik: kiirus ± viga ja kaadri vanus. Kui radarite järgi liikumist määrata ei õnnestu, näitab nool tuult umbes 1,5 km kõrgusel (mudeli järgi).",
     warnTitle: (cat, area) => "Hoiatus: " + cat + " (" + area + ")",
     warnUntil: v => "Kuni " + v + ".", warnEtOnly: "",
-    tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub.",
+    tempNote: "Värv näitab õhutemperatuuri maapinna lähedal (prognoosipunktid ~25 km tagant, vahepeal sujuv üleminek): sinine on külmem, punane soojem. Valge joon on 0° piir. Puuduta kaarti, et näha selle koha temperatuuri. ▶ näitab, kuidas külm ja soe õhk ööpäeva jooksul liigub. Ringid on ilmajaamad praegu; rõngas jaama ümber: mõõdetud temperatuur erineb prognoosist üle 1,5° (punane — soojem, sinine — külmem).",
+    tObsPop: (o, tm, m) => "jaam " + o + " (" + tm + ") · prognoos " + m,
+    trackWet: "siin sajab", trackArr: (a, b) => "sadu ~" + a + "–" + b, trackArrO: a => "sadu mitte enne " + a,
+    trackSpeed: (kmh, to) => kmh + " km/h " + to,
+    trackNote: "Katkendjoon näitab, kus on sadu 30 ja 60 minuti pärast, kui see liigub samamoodi edasi (viimaste radarikaadrite järgi).",
     tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hApk: "Kellaga vidin Androidile",
     apkText: "Kell, kuupäev, järgmine äratus ja ilm avakuval. Kella puudutus avab äratuse, ilma puudutus selle rakenduse. Tausta läbipaistvust saab muuta.",
@@ -2381,7 +2393,8 @@ function renderRoadInfo() {
 // ───────── Наземные метеостанции (stations.js): Keskkonnaagentuur, FMI, дорожные ─────────
 // Измерение станции показываем вместо модели только если оно свежее и станция ближе 30 км; иначе — модель с пометкой.
 const ST = typeof Stations !== "undefined" ? Stations : null;
-const OBS_TTL = 10 * 60 * 1000;            // данные станций обновляются раз в 10 мин (FMI) / раз в час (EE)
+const OBS_TTL = 10 * 60 * 1000;
+const TOBS_DIFF = 1.5;                       // °C: на карте температуры кольцо вокруг станции, если модель ошибается больше            // данные станций обновляются раз в 10 мин (FMI) / раз в час (EE)
 let obsData = null, obsSeq = 0;           // { key, ee: [...], fi: [...], st: { ee, fi }, at }
 const obsPlaceKey = () => PLACE.lat.toFixed(2) + "," + PLACE.lon.toFixed(2);
 const nearEE = (lat, lon) => lat > 56.8 && lat < 60.7 && lon > 20.8 && lon < 29.6;
@@ -2544,10 +2557,6 @@ function obsPrecipLine() {
 const BASEMAPS = {
   osm: { name: "Обычная", url: "https://tile.openstreetmap.org/{z}/{x}/{y}.png", opt: { maxZoom: 18,
     attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' } },
-  light: { name: "Светлая", url: "https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", opt: { subdomains: "abcd", maxZoom: 18,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>' } },
-  dark: { name: "Тёмная", url: "https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", opt: { subdomains: "abcd", maxZoom: 18,
-    attribution: '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>, © <a href="https://carto.com/attributions">CARTO</a>' } },
   sat: { name: "Спутник", url: "https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}", opt: { maxZoom: 18,
     attribution: "Imagery © Esri, Maxar, Earthstar Geographics" } },
   topo: { name: "Рельеф", url: "https://{s}.tile.opentopomap.org/{z}/{x}/{y}.png", opt: { subdomains: "abc", maxZoom: 17,
@@ -2582,7 +2591,7 @@ const radar = (() => {
   let timeline = [], pos = 0, nowPos = 0, timer = null;
   let steerLayer = null, cityMarker = null, ringCircle = null, lastLabelDir = "right";
   let mode = "precip";
-  let roadLayer = null, obsLayer = null, obsMap = null;
+  let roadLayer = null, obsLayer = null, obsMap = null, tObsLayer = null, trackLayer = null;
   // источник радара: Эстония (Keskkonnaagentuur, с прогнозом радара) или Европа (RainViewer + модель)
   let src = store.get("wx.rsrc2") || (EE_IN(PLACE.lat, PLACE.lon) || fiIn(PLACE.lat, PLACE.lon) ? "auto" : "rv");
   const isEE = () => src === "ee" || src === "auto";
@@ -2606,6 +2615,8 @@ const radar = (() => {
     fiLayer = L.layerGroup().addTo(map);
     roadLayer = L.layerGroup();
     obsLayer = L.layerGroup();
+    tObsLayer = L.layerGroup();
+    trackLayer = L.layerGroup(); if (mode === "precip") trackLayer.addTo(map);
     // кнопка «на весь экран»
     const Fs = L.Control.extend({ options: { position: "topright" }, onAdd() {
       const b = L.DomUtil.create("a", "leaflet-bar fs-btn");
@@ -2872,6 +2883,7 @@ const radar = (() => {
     // слой станций: кольцо 30 км и стрелка радара мешают читать подписи станций
     if (ringCircle) { if (m === "obs") map.removeLayer(ringCircle); else ringCircle.addTo(map); }
     if (steerLayer) { if (m === "obs") map.removeLayer(steerLayer); else steerLayer.addTo(map); }
+    if (trackLayer) { if (m === "precip") trackLayer.addTo(map); else map.removeLayer(trackLayer); }
     $("modes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === m));
     $("scalePrecip").hidden = m !== "precip";
     $("scaleTemp").hidden = m === "precip";
@@ -2996,6 +3008,7 @@ const radar = (() => {
       tgrid = { pts, dLon, times: arr[0].hourly.time, temps: arr.map(x => x.hourly.temperature_2m) };
       tAt = Date.now();
       tLayer.clearLayers();
+      tObsLayer.clearLayers();
       // плавная заливка: картинка, растянутая от первой до последней точки сетки
       const lat0 = PLACE.lat - h * TGRID_DLAT, lat1 = PLACE.lat + h * TGRID_DLAT;
       const lon0 = PLACE.lon - h * dLon, lon1 = PLACE.lon + h * dLon;
@@ -3008,6 +3021,7 @@ const radar = (() => {
         tLabels.push({ n, m: L.marker([pt.lat, pt.lon], { interactive: false, keyboard: false,
           icon: L.divIcon({ className: "", iconSize: [40, 16], iconAnchor: [20, 8], html: '<div class="tlabel"></div>' }) }).addTo(tLayer) });
       });
+      tLayer.addLayer(tObsLayer);  // метеостанции — поверх поля и подписей
     } catch (e) {
       console.error(e);
       tgrid = null;
@@ -3064,6 +3078,29 @@ const radar = (() => {
       if (el) el.firstChild.textContent = v == null ? "" : (Math.round(v) > 0 ? "+" : "") + String(Math.round(v)).replace("-", "−");
     });
     if (tPopup) { map.closePopup(tPopup); tPopup = null; }
+    drawTempObs(k);
+  }
+  // Метеостанции поверх поля температуры — только для текущего часа (измерение есть только «сейчас»).
+  // Кольцо: станция отличается от модели больше чем на 1,5° (красное — теплее модели, синее — холоднее).
+  function drawTempObs(k) {
+    if (!tObsLayer) return;
+    tObsLayer.clearLayers();
+    const now = Date.now() / 1000;
+    if (!tgrid || !ST || k !== slotIndex(tgrid.times, now)) return;
+    if (!obsMap || Date.now() - obsMap.at > OBS_TTL) {
+      loadObsMap().then(m => { if (m && mode === "temp" && tCur === k) drawTempObs(k); });
+      if (!obsMap) return;
+    }
+    for (const s of [...(obsMap.ee || []), ...(obsMap.fi || [])]) {
+      const tv = s.v.t;
+      if (!tv || !ST.fresh(s, "t", now)) continue;
+      const mv = tempAt(s.lat, s.lon, k);
+      if (mv == null) continue;
+      const dv = tv.v - mv;
+      if (Math.abs(dv) > TOBS_DIFF) L.circleMarker([s.lat, s.lon], { radius: 12, weight: 2.5, color: dv > 0 ? "#c92a2a" : "#1f63d1", fill: false, interactive: false }).addTo(tObsLayer);
+      L.circleMarker([s.lat, s.lon], { radius: 6, weight: 1.5, color: "#191919", fillColor: "rgb(" + tempRgb(tv.v).join(",") + ")", fillOpacity: 1 })
+        .bindPopup(() => "<b>" + esc(s.name) + "</b><br>" + esc(t("tObsPop", fmtT(tv.v), fmtTime(tv.at), fmtT(Math.round(mv * 10) / 10)))).addTo(tObsLayer);
+    }
   }
 
   async function loadRadar() {
@@ -3154,7 +3191,12 @@ const radar = (() => {
     else $("frameTime").textContent = t("noData");
   }
 
+  // под картой осадков: пояснение к пунктиру пути осадков, если он нарисован
   function radarMsg() {
+    radarMsg0();
+    if (mode === "precip" && trackLayer && trackLayer.getLayers().length) $("radarMsg").insertAdjacentHTML("beforeend", " " + esc(t("trackNote")));
+  }
+  function radarMsg0() {
     if (mode === "obs") {
       const n = obsMap ? ((obsMap.ee || []).length + (obsMap.fi || []).length + (roads ? roads.stations.length : 0)) : 0;
       $("radarMsg").innerHTML = !obsMap ? esc(t("loading")) : obsMap.ok ? esc(t("obsMapNote", n, fmtTime(obsMap.at / 1000))) : '<span class="err">' + esc(t("obsMapNA")) + "</span>";
@@ -3250,6 +3292,7 @@ const radar = (() => {
   }
   function setSteer(steer, ring) {
     if (!map) return;
+    drawTrack();
     if (steerLayer) map.removeLayer(steerLayer);
     steerLayer = L.layerGroup();
     if (mode !== "obs") steerLayer.addTo(map);
@@ -3268,6 +3311,94 @@ const radar = (() => {
             '<line x1="0" y1="-6" x2="0" y2="-20" stroke="#191919" stroke-width="3" stroke-linecap="round"/><path d="M0,-29 L-7,-18 L7,-18 Z" fill="#191919"/></svg></div>' }),
       }).addTo(steerLayer);
     }
+  }
+  // ── Путь осадков: где будут области осадков через 30 и 60 минут, если продолжат двигаться так же
+  // (то же движение, по которому считается время прихода). Контур — по сетке радара 4 × 4 км, сглаженной,
+  // чтобы отдельные пиксели не рисовали «шум».
+  function trackChains(g, N) {
+    const M = N / 2, f = new Float32Array(M * M), b = new Float32Array(M * M);
+    for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+      let w = 0;
+      for (let j = 0; j < 2; j++) for (let i = 0; i < 2; i++) if (g[(2 * y + j) * N + 2 * x + i] > 0) w++;
+      f[y * M + x] = w / 4;
+    }
+    for (let y = 0; y < M; y++) for (let x = 0; x < M; x++) {
+      let sum = 0, n = 0;
+      for (let j = -1; j <= 1; j++) for (let i = -1; i <= 1; i++) { const yy = y + j, xx = x + i; if (yy >= 0 && xx >= 0 && yy < M && xx < M) { sum += f[yy * M + xx]; n++; } }
+      b[y * M + x] = sum / n;
+    }
+    const ISO = 0.3, v = (x, y) => (x < 0 || y < 0 || x >= M || y >= M ? 0 : b[y * M + x]);
+    const segs = [];
+    // marching squares по углам клеток (x, y) … (x+1, y+1); точки — в координатах грубой сетки
+    for (let y = -1; y < M; y++) for (let x = -1; x < M; x++) {
+      const a = v(x, y), c = v(x + 1, y), d = v(x + 1, y + 1), e = v(x, y + 1);
+      const k = (a > ISO ? 8 : 0) | (c > ISO ? 4 : 0) | (d > ISO ? 2 : 0) | (e > ISO ? 1 : 0);
+      if (k === 0 || k === 15) continue;
+      const lerp = (p, q) => (ISO - p) / (q - p);
+      const T = [x + lerp(a, c), y], R = [x + 1, y + lerp(c, d)], B = [x + lerp(e, d), y + 1], Lf = [x, y + lerp(a, e)];
+      const add = (p, q) => segs.push([p, q]);
+      switch (k) {
+        case 1: case 14: add(Lf, B); break;
+        case 2: case 13: add(B, R); break;
+        case 3: case 12: add(Lf, R); break;
+        case 4: case 11: add(T, R); break;
+        case 5: add(Lf, T); add(B, R); break;
+        case 6: case 9: add(T, B); break;
+        case 7: case 8: add(Lf, T); break;
+        case 10: add(T, R); add(Lf, B); break;
+      }
+    }
+    // отрезки → цепочки (нужны для пунктира и подписи)
+    const key = p => p[0].toFixed(3) + "," + p[1].toFixed(3), ends = new Map(), used = new Uint8Array(segs.length);
+    segs.forEach((sg, i) => sg.forEach(p => { const kk = key(p); if (!ends.has(kk)) ends.set(kk, []); ends.get(kk).push(i); }));
+    const chains = [];
+    for (let i = 0; i < segs.length; i++) {
+      if (used[i]) continue;
+      used[i] = 1;
+      const ch = [segs[i][0], segs[i][1]];
+      for (const dir of [1, 0]) {
+        for (;;) {
+          const tip = dir ? ch[ch.length - 1] : ch[0], nx = (ends.get(key(tip)) || []).find(j => !used[j]);
+          if (nx == null) break;
+          used[nx] = 1;
+          const sg = segs[nx], p = key(sg[0]) === key(tip) ? sg[1] : sg[0];
+          if (dir) ch.push(p); else ch.unshift(p);
+        }
+      }
+      if (ch.length >= 6) chains.push(ch);   // мелкие пятна (меньше ~12 км по контуру) не рисуем
+    }
+    return chains.map(ch => ch.map(([x, y]) => [2 * x + 0.5, 2 * y + 0.5]));  // → индексы мелкой сетки
+  }
+  function drawTrack() {
+    if (!trackLayer) return;
+    trackLayer.clearLayers();
+    const r = NC, mv = r && r.mv;
+    if (!r || !r.g0 || !mv || mv.kmh < 5 || r.plat !== PLACE.lat || r.plon !== PLACE.lon) return;
+    const N = RE.N, half = N * RE.KM / 2, dLat = half / 111.2, cosL = Math.cos(r.plat * Math.PI / 180), dLon = half / (111.2 * cosL);
+    const chains = trackChains(r.g0, N);
+    if (!chains.length) return;
+    const age = r.age || 0;
+    [[30, 0.95, "8 6"], [60, 0.6, "3 6"]].forEach(([min, op, dash]) => {
+      const h = (age + min) / 60, sLat = mv.vy * h / 111.2, sLon = mv.vx * h / (111.2 * cosL);
+      const ll = chains.map(ch => ch.map(([x, y]) => [r.plat + dLat - (y + 0.5) * 2 * dLat / N + sLat, r.plon - dLon + (x + 0.5) * 2 * dLon / N + sLon]));
+      L.polyline(ll, { color: "#ffffff", weight: 4, opacity: op * 0.8, interactive: false }).addTo(trackLayer);
+      L.polyline(ll, { color: "#191919", weight: 2, opacity: op, dashArray: dash, interactive: false }).addTo(trackLayer);
+      // подпись — у самого длинного контура, в точке, дальше всего продвинутой по направлению движения
+      const big = ll.reduce((a, b) => (b.length > a.length ? b : a));
+      const ux = mv.vx / mv.kmh, uy = mv.vy / mv.kmh;
+      const tip = big.reduce((a, b) => ((b[1] - a[1]) * cosL * ux + (b[0] - a[0]) * uy > 0 ? b : a));
+      L.marker(tip, { interactive: false, keyboard: false,
+        icon: L.divIcon({ className: "", iconSize: [64, 16], iconAnchor: [32, -4], html: '<div class="track-lbl">+' + min + " " + esc(t("min")) + "</div>" }) }).addTo(trackLayer);
+    });
+    // у места: когда придут осадки (как в тексте «Где осадки»)
+    const a = r.a, st = ncState();
+    let txt = "";
+    if (st === "wet") txt = t("trackWet");
+    else if (st === "arr" && a.arr) { const [t1, t2] = ncTimes(a.arr); txt = a.arr.open ? t("trackArrO", t1) : t("trackArr", t1, t2); }
+    if (txt) L.marker([PLACE.lat, PLACE.lon], { interactive: false, keyboard: false,
+      icon: L.divIcon({ className: "", iconSize: [150, 40], iconAnchor: [75, -14],
+        html: '<div class="track-eta"><b>' + esc(txt) + "</b><br>" + esc(t("trackSpeed", Math.round(mv.kmh), dirL(dirOf(mv.from)).to)) + "</div>" }) }).addTo(trackLayer);
+    if (mode === "precip") radarMsg();
   }
   return { init, reload, recenter, setSteer, relabel, drawRoads };
 })();
