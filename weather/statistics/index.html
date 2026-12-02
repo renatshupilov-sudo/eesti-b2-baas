@@ -98,6 +98,8 @@ dl.help dd { margin: 0; color: var(--text-2); }
 <script>
 "use strict";
 const DATA_URL = "https://raw.githubusercontent.com/renatshupilov-sudo/eesti-b2-baas/monitor-data/stats.json";
+// запасной путь, если raw.githubusercontent недоступен в сети пользователя
+const DATA_API = "https://api.github.com/repos/renatshupilov-sudo/eesti-b2-baas/contents/stats.json?ref=monitor-data";
 const CITY = { narva: "Narva", "narva-joesuu": "Narva-Jõesuu", sillamae: "Sillamäe", johvi: "Jõhvi", tallinn: "Tallinn", tartu: "Tartu", helsinki: "Helsinki" };
 const SRCS = ["om", "ee", "fi", "auto"];
 const COLOR = { om: "var(--s1)", ee: "var(--s2)", fi: "var(--s3)", auto: "var(--s4)" };
@@ -106,7 +108,8 @@ const STR = {
     title: "Точность прогноза", back: "← к прогнозу погоды", city: "Город", src: "Источник", ver: "Версия", all: "все", allSrc: "все источники", days: n => n + " дн.",
     srcN: { om: "Модель Open-Meteo", ee: "Радар Эстонии", fi: "Радар Финляндии", auto: "AUTO (EE+FI)", obs: "Метеостанции" },
     loading: "Загрузка…", none: "Данных мониторинга пока нет. Сбор начинается после публикации версии 17 (GitHub Actions, раз в 15 минут) и идёт 30 дней.",
-    fail: "Не удалось загрузить статистику. Попробуйте позже.",
+    fail: "Не удалось загрузить статистику.",
+    retry: "Повторить",
     period: (a, b, n) => "Данные: " + a + " — " + b + " · запусков: " + n,
     upd: s => "Обновлено: " + s,
     few: "Пока недостаточно данных для надёжных выводов: метрика показывается, когда сравнений достаточно (температура ≥ 20, осадки ≥ 30, время начала ≥ 5).",
@@ -132,7 +135,8 @@ const STR = {
     title: "Prognoosi täpsus", back: "← ilmaprognoosi juurde", city: "Linn", src: "Allikas", ver: "Versioon", all: "kõik", allSrc: "kõik allikad", days: n => n + " p",
     srcN: { om: "Mudel Open-Meteo", ee: "Eesti radar", fi: "Soome radar", auto: "AUTO (EE+FI)", obs: "Ilmajaamad" },
     loading: "Laadimine…", none: "Seireandmeid veel pole. Kogumine algab pärast versiooni 17 avaldamist (GitHub Actions, iga 15 minuti järel) ja kestab 30 päeva.",
-    fail: "Statistika laadimine ebaõnnestus. Proovige hiljem.",
+    fail: "Statistika laadimine ebaõnnestus.",
+    retry: "Proovi uuesti",
     period: (a, b, n) => "Andmed: " + a + " — " + b + " · käivitusi: " + n,
     upd: s => "Uuendatud: " + s,
     few: "Usaldusväärseteks järeldusteks pole veel piisavalt andmeid: näitaja kuvatakse, kui võrdlusi on piisavalt (temperatuur ≥ 20, sademed ≥ 30, algusaeg ≥ 5).",
@@ -161,7 +165,7 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const T = () => STR[LANG];
 const F = { city: "all", src: "all", ver: "all", days: 30 };
-let DATA = null, ERR = false;
+let DATA = null, ERR = false, ERR_MSG = "";
 
 const nf = (x, d = 1) => (x == null || !isFinite(x) ? null : new Intl.NumberFormat(LANG, { maximumFractionDigits: d, minimumFractionDigits: d }).format(Math.abs(x) < 0.5 * 10 ** -d ? 0 : x));
 const pct = x => (x == null || !isFinite(x) ? null : Math.round(x * 100) + "%");
@@ -202,7 +206,7 @@ function render() {
   $("help").innerHTML = '<dl class="help">' + L.help.map(([a, b]) => "<dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd>").join("") + "</dl>";
 
   const st = $("status"), box = $("content");
-  if (!DATA) { st.innerHTML = '<p class="note">' + esc(ERR ? L.fail : L.loading) + "</p>"; box.innerHTML = ""; return; }
+  if (!DATA) { st.innerHTML = '<p class="note">' + esc(ERR ? L.fail : L.loading) + (ERR ? ' <button type="button" id="retry">' + esc(L.retry) + "</button>" + (ERR_MSG ? '<br><small>' + esc(ERR_MSG) + "</small>" : "") : "") + "</p>"; box.innerHTML = ""; return; }
   const m = DATA.meta;
   if (!m.runs) { st.innerHTML = '<p class="note">' + esc(L.none) + "</p>"; box.innerHTML = ""; return; }
   st.innerHTML = "<div>" + esc(L.period(tsFmt(m.first), tsFmt(m.last), m.runs)) + '</div><div class="muted">' + esc(L.upd(tsFmt(m.gen))) + "</div>";
@@ -303,9 +307,24 @@ $("fSrc").onchange = e => { F.src = e.target.value; render(); };
 $("fVer").onchange = e => { F.ver = e.target.value; render(); };
 render();
 const q = new URLSearchParams(location.search).get("data");
-fetch(q && /^[\w./-]+\.json$/.test(q) ? q : DATA_URL, { cache: "no-store" })
-  .then(r => { if (r.status === 404) return { meta: { runs: 0 }, cells: [] }; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-  .then(j => { DATA = j; render(); }, e => { console.warn("stats", e); ERR = true; render(); });
+const EMPTY = { meta: { runs: 0 }, cells: [] };
+function get(url, hdr) {
+  const ac = typeof AbortController === "function" ? new AbortController() : null;
+  const tm = ac && setTimeout(() => ac.abort(), 20000);
+  return fetch(url, { cache: "no-store", headers: hdr || {}, signal: ac ? ac.signal : undefined })
+    .then(r => { if (r.status === 404) return EMPTY; if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+    .finally(() => tm && clearTimeout(tm));
+}
+function load() {
+  ERR = false; ERR_MSG = ""; render();
+  const p = q && /^[\w./-]+\.json$/.test(q) ? get(q)
+    : get(DATA_URL).catch(e1 => get(DATA_API, { Accept: "application/vnd.github.raw+json" }).catch(e2 => { throw new Error((e1 && e1.message) + " / " + (e2 && e2.message)); }));
+  p.then(j => { if (!j || !j.meta || !Array.isArray(j.cells)) throw new Error("bad data"); DATA = j; })
+   .catch(e => { console.warn("stats", e); ERR = true; ERR_MSG = String(e && e.message || e); })
+   .then(render);
+}
+document.addEventListener("click", e => { if (e.target.id === "retry") load(); });
+load();
 </script>
 </body>
 </html>
