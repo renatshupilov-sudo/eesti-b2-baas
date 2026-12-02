@@ -154,7 +154,18 @@ class WidgetConfigActivity : Activity() {
             setOnClickListener { save() }
         })
 
-        setContentView(ScrollView(this).apply { addView(col); setBackgroundColor(cBgPage) })
+        val scroll = ScrollView(this).apply { addView(col); setBackgroundColor(cBgPage); clipToPadding = false }
+        setContentView(scroll)
+        // Android 15: окно рисуется под строкой состояния и панелью навигации — отступаем на их высоту,
+        // иначе кнопку «Готово» закрывают системные кнопки
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            scroll.setOnApplyWindowInsetsListener { v, ins ->
+                val b = ins.getInsets(android.view.WindowInsets.Type.systemBars() or android.view.WindowInsets.Type.displayCutout())
+                v.setPadding(b.left, b.top, b.right, b.bottom)
+                android.view.WindowInsets.CONSUMED
+            }
+            scroll.requestApplyInsets()
+        }
         // текст переключателей и радиокнопок — тоже цветом темы
         listOf<TextView>(rbEt, rbRu, dark, light, swAlarm, swHours, swSec, rbGps, rbNarva, rbHours, rbDays, swNotify).forEach { it.setTextColor(cText) }
 

@@ -34,6 +34,7 @@
   --warn-bg: #fff4d6; --warn-ink: #7a5300; --warn-mark: #f2a600;
   --serious-bg: #ffe6da; --serious-ink: #8a2f06; --serious-mark: #e4602a;
   --info-bg: #e3effd; --info-ink: #174a8a; --info-mark: #257de0;
+  --t-cold: #1f63d1; --t-warm: #d6302f;
   --ok-bg: #e2f5e6; --ok-ink: #0b5a1a; --ok-mark: #0aac23;
   color-scheme: light;
 }
@@ -45,6 +46,7 @@
     --warn-bg: #3a2f10; --warn-ink: #ffd57a; --warn-mark: #f2a600;
     --serious-bg: #41210f; --serious-ink: #ffb18c; --serious-mark: #f07a45;
     --info-bg: #142a45; --info-ink: #a9cdf7; --info-mark: #4b9bf0;
+    --t-cold: #5ea8ff; --t-warm: #ff6b5e;
     --ok-bg: #12301a; --ok-ink: #9be3a8; --ok-mark: #0aac23;
     color-scheme: dark;
   }
@@ -56,6 +58,7 @@
   --warn-bg: #3a2f10; --warn-ink: #ffd57a; --warn-mark: #f2a600;
   --serious-bg: #41210f; --serious-ink: #ffb18c; --serious-mark: #f07a45;
   --info-bg: #142a45; --info-ink: #a9cdf7; --info-mark: #4b9bf0;
+  --t-cold: #5ea8ff; --t-warm: #ff6b5e;
   --ok-bg: #12301a; --ok-ink: #9be3a8; --ok-mark: #0aac23;
   color-scheme: dark;
 }
@@ -168,6 +171,12 @@ th { color: var(--text-2); font-weight: 600; }
   padding: 3px 5px; border-radius: 4px; vertical-align: 1px; border: 1px solid currentColor; opacity: .9; white-space: nowrap; }
 .src-obs { color: var(--ok-mark); } .src-model { color: var(--text-2); } .src-radar { color: var(--info-mark); } .src-road { color: var(--warn-mark); }
 .obs-from { font-size: 12px; opacity: .8; }
+/* Измерено станцией — жирно; модель — обычным начертанием */
+.facts .f-obs b { font-weight: 800; }
+.facts .f-mdl b { font-weight: 400; }
+.now-temp { font-weight: 500; }
+.now-temp.is-obs { font-weight: 800; }
+.obs-key b { font-weight: 800; color: var(--text); }
 .obs-line { margin-top: 10px; font-size: 13px; color: var(--text-2); line-height: 1.5; }
 .obs-line b { color: var(--text); }
 .obs-line select { font: inherit; color: inherit; background: var(--surface-2); border: 1px solid var(--border); border-radius: 6px; padding: 2px 4px; max-width: 100%; }
@@ -189,6 +198,15 @@ th { color: var(--text-2); font-weight: 600; }
 /* карта на весь экран */
 .map-full { position: fixed !important; inset: 0; z-index: 3000; height: 100% !important; width: 100% !important; border-radius: 0 !important; }
 body.map-open { overflow: hidden; }
+body.map-open .qnav, body.map-open .fab { display: none; }
+.map-full { height: 100dvh !important; }
+/* верх экрана телефона занят строкой состояния и всплывающими плашками — кнопки карты ниже */
+.map-full .leaflet-top { top: calc(env(safe-area-inset-top, 0px) + 48px); }
+.map-x { display: none; }
+.map-full .map-x { display: flex; position: absolute; z-index: 1000; left: 50%; transform: translateX(-50%);
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
+  border: 0; border-radius: 24px; background: #191919; color: #fff; font: inherit; font-size: 16px; font-weight: 600;
+  box-shadow: 0 2px 10px rgba(0,0,0,.35); cursor: pointer; }
 .fs-btn { width: 34px; height: 34px; font-size: 18px; line-height: 34px; text-align: center; cursor: pointer; background: #fff; color: #191919; }
 .road-pin { font-size: 11px; font-weight: 700; color: #191919; text-shadow: 0 0 2px #fff, 0 0 3px #fff; white-space: nowrap; pointer-events: none; }
 .zoom-far .road-pin { display: none; }
@@ -386,7 +404,7 @@ footer a { color: inherit; }
   <section class="card" aria-labelledby="h-now">
     <h2 id="h-now" data-i="hNow">Сейчас</h2>
     <div class="now">
-      <div class="now-t"><div class="now-temp" id="nowTemp">—</div><span class="src-b" id="nowTempSrc" hidden></span></div>
+      <div class="now-t"><div class="now-temp" id="nowTemp">—</div></div>
       <div>
         <div class="now-desc" id="nowDesc">—</div>
         <div class="facts" id="nowFacts"></div>
@@ -666,7 +684,7 @@ const STR = {
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · виджет «Eesti ilm R»", appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
-    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
     roadVals: (r, a) => "дорога " + r + ", воздух " + a,
     roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
@@ -825,7 +843,7 @@ const STR = {
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · vidin „Eesti ilm R“", appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
-    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
     roadVals: (r, a) => "tee " + r + ", õhk " + a,
     roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
@@ -903,6 +921,8 @@ Object.assign(STR.ru, {
   statLink: "📊 Точность прогноза",
   modeObs: "📍 Станции",
   srcB_obs: "станция", srcB_model: "модель", srcB_radar: "радар", srcB_road: "дорога",
+  obsKey: "<b>жирным</b> — измерено станцией, обычным — модель",
+  obsAlso: s => "часть значений — " + s,
   srcT_obs: "Измерено на метеостанции", srcT_model: "Расчёт модели Open-Meteo (не измерение)",
   srcT_radar: "Оценка по радару", srcT_road: "Дорожная станция Transpordiamet",
   obsSt: (n, d, tm, age) => "Станция <b>" + n + "</b> · " + d + " км · измерено в " + tm + " (" + age + ")",
@@ -941,6 +961,8 @@ Object.assign(STR.et, {
   statLink: "📊 Prognoosi täpsus",
   modeObs: "📍 Jaamad",
   srcB_obs: "jaam", srcB_model: "mudel", srcB_radar: "radar", srcB_road: "tee",
+  obsKey: "<b>paksult</b> — mõõdetud jaamas, tavaliselt — mudel",
+  obsAlso: s => "osa väärtusi — " + s,
   srcT_obs: "Mõõdetud ilmajaamas", srcT_model: "Open-Meteo mudeli arvutus (mitte mõõtmine)",
   srcT_radar: "Radari hinnang", srcT_road: "Transpordiameti teeilmajaam",
   obsSt: (n, d, tm, age) => "Jaam <b>" + n + "</b> · " + d + " km · mõõdetud kell " + tm + " (" + age + ")",
@@ -1176,13 +1198,18 @@ function render(d) {
 
 function renderNow(d) {
   const c = d.cur, P = obsPick(), by = P ? P.by : {}, m = P && P.main && !P.main.stale ? P.main : null;
-  const from = x => (x && (!m || x.st.id !== m.st.id) ? ' <span class="obs-from">(' + esc(x.st.name) + ", " + Math.round(x.d) + " " + t("kmU") + ")</span>" : "");
-  const B = (k, x) => " " + srcBadge(k) + (k === "obs" ? from(x) : "");
-  const tb = $("nowTempSrc");
-  if (m) { $("nowTemp").textContent = fmtT(m.val.v); setBadge(tb, "obs"); }
-  else { $("nowTemp").textContent = fmtT(c.temperature_2m); setBadge(tb, "model"); }
+  // источник показываем начертанием: измерено станцией — жирно, модель — обычным шрифтом (метка-маркер, без плашек)
+  // станции, кроме основной, с которых взяты отдельные значения — перечисляем один раз в строке о станции
+  const others = new Map();
+  const B = (k, x) => { if (k === "obs" && x && (!m || x.st.id !== m.st.id)) others.set(x.st.id, x.st.name + " " + Math.round(x.d) + " " + t("kmU")); return k === "obs" ? "<!--obs-->" : ""; };
+  nowOthers = others;
+  const tv = m ? m.val.v : c.temperature_2m, te = $("nowTemp");
+  te.textContent = fmtT(tv);
+  te.classList.toggle("is-obs", !!m);
+  te.title = t(m ? "srcT_obs" : "srcT_model");
+  te.style.color = tempColor(tv);
   const [desc, icon] = wmo(c.weather_code);
-  $("nowDesc").innerHTML = esc(icon + " " + desc) + B("model");
+  $("nowDesc").textContent = icon + " " + desc;
   const facts = [t("feels") + " <b>" + fmtT(c.apparent_temperature) + "</b>" + B("model")];
   // ветер: скорость и направление — с одной станции; порыв — с неё же, иначе отдельной строкой из модели
   const ow = by.ws && by.wd && by.ws.st.id === by.wd.st.id ? by.ws : null;
@@ -1199,7 +1226,8 @@ function renderNow(d) {
   if (by.wx) facts.push(t("obsWx") + ": <b>" + esc(wxText(by.wx.st)) + "</b>" + B("obs", by.wx));
   if (by.pr1h) facts.push(t("obsPr1h", fmtNum(by.pr1h.val.v)) + B("obs", by.pr1h));
   if (by.td) facts.push(t("obsDew") + " <b>" + fmtT(by.td.val.v) + "</b>" + B("obs", by.td) + (by.td.val.calc ? ' <span class="obs-from">(' + t("obsDewCalc") + ")</span>" : ""));
-  $("nowFacts").innerHTML = [...facts, ...extraFacts(d, by, B)].map(s => "<span>" + s + "</span>").join("");
+  $("nowFacts").innerHTML = [...facts, ...extraFacts(d, by, B)].map(s => s.includes("<!--obs-->") ? '<span class="f-obs" title="' + esc(t("srcT_obs")) + '">' + s + "</span>"
+    : /<b>/.test(s) && !/^🌅|sunTxt/.test(s) ? '<span class="f-mdl" title="' + esc(t("srcT_model")) + '">' + s + "</span>" : "<span>" + s + "</span>").join("");
   renderObsLine(P);
   renderCmp(P);
 }
@@ -2272,7 +2300,7 @@ function renderRadarPoint() {
   if (main.dataset.model) main.textContent = main.dataset.model;
   const txt = radarLine(), st = ncState();
   $("whereSrc").textContent = srcLine(); $("whereSrc").hidden = !$("whereSrc").textContent;
-  const op = obsPrecipLine(); $("whereObs").innerHTML = op ? srcBadge("obs") + " " + esc(op) : ""; $("whereObs").hidden = !op;
+  const op = obsPrecipLine(); $("whereObs").innerHTML = op ? esc(op) : ""; $("whereObs").hidden = !op;
   if (!txt) { el.hidden = true; renderStory(); return; }
   // «сейчас не идёт» по радару — то же правило, что в строке «Сейчас» (приход позже 20 минут — тоже «не идёт»)
   const soon = st === "arr" && NC.a.arr.min <= 20;
@@ -2333,7 +2361,7 @@ function renderRoadInfo() {
   const st = near.find(s => s.road != null && s.warn !== "stale");
   // строка «Дорога» в блоке «Сейчас»
   if (st) {
-    $("roadNow").innerHTML = "🛣 " + esc(t("roadNear", st.name, Math.round(st.d))) + ": <b>" + fmtT(st.road) + "</b> " + srcBadge("road") +
+    $("roadNow").innerHTML = "🛣 " + esc(t("roadNear", st.name, Math.round(st.d))) + ": <b>" + fmtT(st.road) + "</b>" +
       (st.status ? " · " + esc(roadTxt(st.status)) : "");
     $("roadNow").hidden = false;
   } else $("roadNow").hidden = true;
@@ -2397,8 +2425,13 @@ function obsPick() {
   const l = obsList();
   return ST && l ? ST.pick(l, PLACE.lat, PLACE.lon, Date.now() / 1000, manualSt()) : null;
 }
+// Цвет температуры: холоднее +8° — всё синее (полностью к −4°), теплее — к красному (полностью к +25°)
+function tempColor(v) {
+  if (v == null || !isFinite(v)) return "";
+  const cold = v < 8 ? Math.min(100, Math.round((8 - v) / 12 * 100)) : 0, warm = v > 8 ? Math.min(100, Math.round((v - 8) / 17 * 100)) : 0;
+  return cold ? "color-mix(in oklab, var(--t-cold) " + cold + "%, var(--text))" : warm ? "color-mix(in oklab, var(--t-warm) " + warm + "%, var(--text))" : "";
+}
 function srcBadge(k) { return '<span class="src-b src-' + k + '" title="' + esc(t("srcT_" + k)) + '">' + esc(t("srcB_" + k)) + "</span>"; }
-function setBadge(el, k) { el.className = "src-b src-" + k; el.textContent = t("srcB_" + k); el.title = t("srcT_" + k); el.hidden = false; }
 // Текст явления: у EE — их собственный текст (ru/et), у FMI — по коду wawa
 function wxText(st) {
   const w = st.v.wx;
@@ -2407,6 +2440,7 @@ function wxText(st) {
   return t("wawa")[ST.wawaKind(w.code)] || "";
 }
 const ageTxt = at => t("obsAgo", Math.max(0, Math.round(Date.now() / 1000 / 60 - at / 60)));
+let nowOthers = new Map();
 function renderObsLine(P) {
   const el = $("obsLine");
   if (!ST || !obsData || obsData.key !== obsPlaceKey()) { el.hidden = true; return; }
@@ -2419,6 +2453,8 @@ function renderObsLine(P) {
     if (m.far) parts.push('<span class="far">' + esc(t("obsFar", Math.round(m.d))) + "</span>");
   } else if (m && m.stale) parts.push(esc(t("obsStale", m.st.name, m.val ? ageTxt(m.val.at) : "—")));
   else parts.push(esc(t("obsNone")));
+  if (!allErr && ((m && !m.stale) || nowOthers.size))
+    parts.push('<span class="obs-key">' + t("obsKey") + "</span>" + (nowOthers.size ? " · " + esc(t("obsAlso", [...nowOthers.values()].join(", "))) : ""));
   // ручной выбор: станции до 60 км с температурой воздуха
   const near = ST.nearby(list, PLACE.lat, PLACE.lon, now, ST.LIST_KM).filter(x => x.st.v.t).sort((a, b) => a.d - b.d).slice(0, 15);
   const cur = P && P.manual ? m.st.id : "";
@@ -2579,6 +2615,11 @@ const radar = (() => {
       this._b = b; return b;
     } });
     fsCtl = new Fs().addTo(map);
+    // крупная кнопка «Закрыть» внизу полноэкранной карты — удобно нажимать пальцем
+    const mx = L.DomUtil.create("button", "map-x", map.getContainer());
+    mx.type = "button"; mx.id = "mapX"; mx.textContent = "✕ " + t("mapClose");
+    L.DomEvent.disableClickPropagation(mx);
+    L.DomEvent.on(mx, "click", e => { L.DomEvent.preventDefault(e); if (full) toggleFull(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape" && full) toggleFull(); });
     tLayer = L.layerGroup();
     $("rsrc").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setSrc(b.dataset.s); });
@@ -2612,6 +2653,7 @@ const radar = (() => {
     srcButtons();
     tempScale();
     if (fsCtl) fsCtl._b.title = t(full ? "fullscreenExit" : "fullscreen");
+    if ($("mapX")) $("mapX").textContent = "✕ " + t("mapClose");
     cityLabel(lastLabelDir);
     radarMsg();
     if (timeline.length) show(pos); else $("frameTime").textContent = t("noData");
@@ -2788,8 +2830,14 @@ const radar = (() => {
 
   // ── Режим «Температура»: сетка 11×11 точек, почасовой прогноз на сутки
   let full = false, fsCtl = null;
-  function toggleFull() {
+  // кнопка «Назад» телефона закрывает полноэкранную карту
+  window.addEventListener("popstate", () => { if (full) toggleFull(true); });
+  function toggleFull(fromBack) {
     full = !full;
+    try {
+      if (full) history.pushState({ wxMap: 1 }, "");
+      else if (!fromBack && history.state && history.state.wxMap) history.back();
+    } catch (e) {}
     map.getContainer().classList.toggle("map-full", full);
     document.body.classList.toggle("map-open", full);
     fsCtl._b.textContent = full ? "✕" : "⛶";
@@ -3301,7 +3349,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.9";
+const APK_LATEST = "1.10";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {
