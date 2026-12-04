@@ -16,6 +16,22 @@ android {
         versionCode = 12
         versionName = "1.11"
     }
+    buildFeatures { buildConfig = true }
+
+    // Две версии из одного кода: обычная и «Lite» (сайт открывается сразу в лайт-режиме:
+    // только 14 дней и карта). Lite ставится рядом с обычной — свой значок и свой виджет.
+    flavorDimensions += "edition"
+    productFlavors {
+        create("full") {
+            dimension = "edition"
+            buildConfigField("boolean", "LITE", "false")
+        }
+        create("lite") {
+            dimension = "edition"
+            applicationIdSuffix = ".lite"
+            buildConfigField("boolean", "LITE", "true")
+        }
+    }
 
     // Ключ подписи и пароль хранятся вне репозитория: android/keystore.properties
     // (storeFile, storePassword, keyAlias, keyPassword). Без него собирается неподписанный release.

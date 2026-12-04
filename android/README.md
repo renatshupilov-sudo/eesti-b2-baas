@@ -14,9 +14,15 @@
 
 ```
 export ANDROID_HOME=/путь/к/android-sdk   # нужны platforms;android-35 и build-tools;35.0.0
-./gradlew assembleRelease
-cp app/build/outputs/apk/release/app-release.apk ../weather/app/pogoda.apk
+./gradlew assembleFullRelease assembleLiteRelease
+cp app/build/outputs/apk/full/release/app-full-release.apk ../weather/app/pogoda.apk
+cp app/build/outputs/apk/lite/release/app-lite-release.apk ../weather/app/pogoda-lite.apk
 ```
+
+Две версии из одного кода (`productFlavors` в `app/build.gradle.kts`):
+- **full** — «Eesti ilm R» (`ee.ilm.pogoda`), весь сайт;
+- **lite** — «Eesti ilm R Lite» (`ee.ilm.pogoda.lite`), сайт сразу в лайт-режиме (только 14 дней и карта),
+  виджет тот же. Ставится рядом с обычной версией.
 
 Перед выпуском новой версии увеличьте `versionCode` и `versionName` в `app/build.gradle.kts`.
 

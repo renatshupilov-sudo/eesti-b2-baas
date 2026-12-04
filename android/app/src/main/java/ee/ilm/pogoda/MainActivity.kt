@@ -27,7 +27,7 @@ class MainActivity : Activity() {
             setGeolocationEnabled(true)
             // сайт узнаёт, что открыт в приложении (и прячет предложение скачать APK)
             val ver = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (e: Exception) { null } ?: "1"
-            userAgentString = "$userAgentString EestiIlmR/$ver"
+            userAgentString = "$userAgentString EestiIlmR/$ver" + if (BuildConfig.LITE) " EestiIlmRLite" else ""
         }
         // журнал прогнозов фоновых обновлений (для страницы ?diag, только чтение) и язык виджета
         web.addJavascriptInterface(object {
@@ -64,7 +64,7 @@ class MainActivity : Activity() {
         // скачивание (новая версия APK) — через браузер, WebView сам файлы не скачивает
         web.setDownloadListener { url, _, _, _, _ -> startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
         setContentView(web)
-        if (state != null) web.restoreState(state) else web.loadUrl(SITE_URL)
+        if (state != null) web.restoreState(state) else web.loadUrl(if (BuildConfig.LITE) "$SITE_URL?lite=1" else SITE_URL)
 
         // освежить координаты и прогноз для виджета, пока приложение открыто
         val prefs = Prefs(this)

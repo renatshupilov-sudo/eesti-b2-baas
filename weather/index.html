@@ -556,6 +556,8 @@ footer a { color: inherit; }
     <summary data-i="apkLine">⬇️ Android-приложение и виджет (APK)</summary>
     <p style="margin:8px 0" data-i="apkText"></p>
     <a class="apk-btn" href="app/pogoda.apk" download="pogoda.apk" data-i="apkBtn">⬇️ Скачать APK</a>
+    <p style="margin:10px 0 6px" data-i="apkLiteText"></p>
+    <a class="apk-btn" href="app/pogoda-lite.apk" download="pogoda-lite.apk" data-i="apkLiteBtn">⚡ Скачать Lite APK</a>
     <ol class="apk-steps">
       <li data-i="apk1"></li><li data-i="apk2"></li><li data-i="apk3"></li><li data-i="apk4"></li>
     </ol>
@@ -720,7 +722,7 @@ const STR = {
     qnNow: "⬆ Сейчас", qn2h: "2 ч", qnHours: "По часам", qn14: "14 дней", qnMap: "Карта", toTop: "Наверх",
     byHour: "по часам", dayTap: "Нажмите на график — покажет данные на этот час.",
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
-    appInfo: v => "✅ Eesti ilm R " + v + " · виджет «Eesti ilm R»", appUpdate: v => "⬆️ Доступно обновление " + v,
+    appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · виджет «" + n + "»"; }, appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
     fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
@@ -788,7 +790,7 @@ const STR = {
     tempNA: "Карта температур временно недоступна.", inHours: h => " · через " + h + " ч",
     hApk: "Виджет с часами для Android",
     apkText: "Часы, дата, ближайший будильник и погода на рабочем столе. Нажатие на часы открывает будильник, на погоду — это приложение. Прозрачность фона настраивается.",
-    apkBtn: "⬇️ Скачать APK (0,3 МБ)",
+    apkBtn: "⬇️ Скачать APK (0,3 МБ)", apkLiteBtn: "⚡ Скачать Lite APK", apkLiteText: "Lite — отдельное приложение «Eesti ilm R Lite»: только прогноз на 14 дней и карта, виджет такой же. Ставится рядом с обычным.",
     apk1: "Нажмите «Скачать APK» и откройте скачанный файл.",
     apk2: "Если Android спросит — разрешите Chrome устанавливать приложения («Неизвестные приложения»).",
     apk3: "Нажмите «Установить». Приложение «Eesti ilm R» появится в списке приложений.",
@@ -883,7 +885,7 @@ const STR = {
     qnNow: "⬆ Praegu", qn2h: "2 h", qnHours: "Tunnid", qn14: "14 päeva", qnMap: "Kaart", toTop: "Üles",
     byHour: "tunniti", dayTap: "Puuduta graafikut — näitab selle tunni andmeid.",
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
-    appInfo: v => "✅ Eesti ilm R " + v + " · vidin „Eesti ilm R“", appUpdate: v => "⬆️ Saadaval uuendus " + v,
+    appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · vidin „" + n + "“"; }, appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
     fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
@@ -952,7 +954,7 @@ const STR = {
     tempNA: "Temperatuurikaart pole ajutiselt saadaval.", inHours: h => " · " + h + " h pärast",
     hApk: "Kellaga vidin Androidile",
     apkText: "Kell, kuupäev, järgmine äratus ja ilm avakuval. Kella puudutus avab äratuse, ilma puudutus selle rakenduse. Tausta läbipaistvust saab muuta.",
-    apkBtn: "⬇️ Laadi alla APK (0,3 MB)",
+    apkBtn: "⬇️ Laadi alla APK (0,3 MB)", apkLiteBtn: "⚡ Laadi alla Lite APK", apkLiteText: "Lite on eraldi rakendus „Eesti ilm R Lite“: ainult 14 päeva prognoos ja kaart, vidin on sama. Saab paigaldada tavalise kõrvale.",
     apk1: "Vajuta „Laadi alla APK“ ja ava allalaaditud fail.",
     apk2: "Kui Android küsib, luba Chrome'il rakendusi installida („Tundmatud rakendused“).",
     apk3: "Vajuta „Installi“. Rakendus „Eesti ilm R“ ilmub rakenduste loendisse.",
@@ -3559,6 +3561,9 @@ const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platfo
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
 const APK_LATEST = "1.11";
+// приложение «Eesti ilm R Lite» добавляет ещё «EestiIlmRLite»: всегда лайт-режим, своё обновление
+const APP_LITE = /EestiIlmRLite/.test(navigator.userAgent);
+const APK_FILE = APP_LITE ? "app/pogoda-lite.apk" : "app/pogoda.apk";
 const verLess = (a, b) => { const x = a.split(".").map(Number), y = b.split(".").map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0); } return false; };
 function renderAppInfo() {
@@ -3567,7 +3572,7 @@ function renderAppInfo() {
     // в приложении: ни карточки установки, ни APK-блока — только версия и, если есть, обновление
     $("apkCard").hidden = true; $("installCard").hidden = true; $("btnHowInstall").hidden = true;
     info.innerHTML = '<span class="ok">' + esc(t("appInfo", APP_VER)) + "</span>" +
-      (verLess(APP_VER, APK_LATEST) ? '<a href="app/pogoda.apk" download="pogoda.apk">' + esc(t("appUpdate", APK_LATEST)) + "</a>" : "");
+      (verLess(APP_VER, APK_LATEST) ? '<a href="' + APK_FILE + '" download="' + APK_FILE.slice(4) + '">' + esc(t("appUpdate", APK_LATEST)) + "</a>" : "");
     info.hidden = false;
   } else {
     info.hidden = true;
@@ -3640,12 +3645,13 @@ $("themeBtn").addEventListener("click", () => {
 // ?lite=1 / ?lite=0 в адресе включает/выключает; выбор запоминается (в приложении тоже)
 const LITE_Q = new URLSearchParams(location.search).get("lite");
 if (LITE_Q === "1" || LITE_Q === "0") store.set("wx.lite", LITE_Q);
-let LITE = store.get("wx.lite") === "1", liteTab = "days";
+let LITE = APP_LITE || store.get("wx.lite") === "1", liteTab = "days";
 function applyLite() {
   document.body.classList.toggle("lite", LITE);
   document.body.classList.toggle("tab-map", LITE && liteTab === "map");
   $("liteTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === liteTab));
   $("liteBtn").textContent = t(LITE ? "liteOff" : "liteOn");
+  $("liteBtn").hidden = APP_LITE;
   setTimeout(() => { radar.resize(); if (!LITE && lastData) { renderCharts(lastData.slots); renderHourly(lastData); } }, 60);
 }
 function setLiteTab(tab, fromBack) {
