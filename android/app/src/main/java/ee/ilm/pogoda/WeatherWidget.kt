@@ -111,7 +111,9 @@ class WeatherWidget : AppWidgetProvider() {
             }
 
             // нажатие на часы → будильник; на остальное → приложение
-            val alarmIntent = Intent(AlarmClock.ACTION_SHOW_ALARMS).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            // через свой невидимый экран: некоторые оболочки (MIUI/HyperOS и др.) не дают виджету
+            // напрямую открыть чужое приложение, пока ему не разрешён запуск в фоне
+            val alarmIntent = Intent(ctx, ClockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
             v.setOnClickPendingIntent(R.id.clock_area, PendingIntent.getActivity(ctx, 1, alarmIntent, flags))
             val appIntent = Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
