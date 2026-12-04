@@ -33,6 +33,11 @@ class WeatherWidget : AppWidgetProvider() {
         }
     }
 
+    // виджет растянули или сжали — подобрать макет (обычный или крупный)
+    override fun onAppWidgetOptionsChanged(ctx: Context, mgr: AppWidgetManager, id: Int, opts: android.os.Bundle) {
+        render(ctx, mgr, id)
+    }
+
     override fun onDeleted(ctx: Context, ids: IntArray) {
         val p = Prefs(ctx)
         ids.forEach { p.deleteWidget(it) }
@@ -78,6 +83,21 @@ class WeatherWidget : AppWidgetProvider() {
             return s.replaceFirstChar { it.titlecase(loc) }
         }
 
+        /**
+         * Крупный макет — только если он точно помещается по высоте (иначе обрежется снизу).
+         * Высоту сообщает рабочий стол; учитываем масштаб шрифта телефона: при крупном шрифте
+         * обычный макет и так заполняет виджет.
+         */
+        private fun fitsBig(ctx: Context, id: Int): Boolean {
+            val o = AppWidgetManager.getInstance(ctx).getAppWidgetOptions(id) ?: return false
+            val portrait = ctx.resources.configuration.orientation != android.content.res.Configuration.ORIENTATION_LANDSCAPE
+            val h = o.getInt(if (portrait) AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT else AppWidgetManager.OPTION_APPWIDGET_MIN_HEIGHT)
+            if (h <= 0) return false
+            val f = ctx.resources.configuration.fontScale
+            // крупный макет при шрифте 100%: ~250 dp (отступы 22 + время с датой и будильником ~132 + ряд ~70 + нижняя строка ~25)
+            return h >= 30 + 225 * f
+        }
+
         fun render(ctx: Context, mgr: AppWidgetManager, id: Int) {
             mgr.updateAppWidget(id, build(Lang.wrap(ctx), id))
         }
@@ -86,7 +106,13 @@ class WeatherWidget : AppWidgetProvider() {
         fun build(ctx: Context, id: Int, override: WidgetLook? = null): RemoteViews {
             val prefs = Prefs(ctx)
             val look = override ?: WidgetLook(prefs.alpha(id), prefs.light(id), prefs.showAlarm(id), prefs.showHours(id), prefs.seconds(id), prefs.byDays(id))
-            val v = RemoteViews(ctx.packageName, if (look.light) R.layout.widget_light else R.layout.widget_dark)
+            val big = override == null && fitsBig(ctx, id)
+            val v = RemoteViews(ctx.packageName, when {
+                big && look.light -> R.layout.widget_light_big
+                big -> R.layout.widget_dark_big
+                look.light -> R.layout.widget_light
+                else -> R.layout.widget_dark
+            })
 
             // фон: цвет и прозрачность (0% — сплошной, 100% — только текст)
             v.setInt(R.id.bg, "setColorFilter", if (look.light) 0xFFF4F5F7.toInt() else 0xFF172034.toInt())

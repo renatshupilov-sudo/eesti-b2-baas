@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Крупный вариант (виджет высокий, напр. 4×3): тот же макет, шрифты крупнее, ряд прогноза занимает свободную высоту.
+     Сгенерировано: см. android/README.md. Тёмный и светлый варианты отличаются только цветами текста. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root" android:layout_width="match_parent" android:layout_height="match_parent">
+
+    <ImageView android:id="@+id/bg" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:src="@drawable/widget_bg" android:scaleType="fitXY" android:importantForAccessibility="no" />
+
+    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical" android:gravity="center_vertical" android:paddingStart="16dp" android:paddingEnd="16dp"
+        android:paddingTop="12dp" android:paddingBottom="10dp">
+
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+
+            <!-- Часы: нажатие открывает будильник -->
+            <LinearLayout android:id="@+id/clock_area" android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:orientation="vertical">
+                <TextClock android:id="@+id/clock" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:format24Hour="HH:mm" android:format12Hour="h:mm" android:textColor="#FF191919" android:textSize="76sp"
+                    android:fontFamily="sans-serif-light" android:includeFontPadding="false" android:maxLines="1" />
+                <TextClock android:id="@+id/clock_sec" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:format24Hour="HH:mm:ss" android:format12Hour="h:mm:ss" android:textColor="#FF191919" android:textSize="64sp"
+                    android:fontFamily="sans-serif-light" android:includeFontPadding="false" android:maxLines="1" android:visibility="gone" />
+                <TextView android:id="@+id/date" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:textColor="#FF191919" android:textSize="16sp"
+                    android:textStyle="bold" android:layout_marginTop="2dp" android:maxLines="1" />
+                <TextView android:id="@+id/alarm" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="15sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="4dp" />
+            </LinearLayout>
+
+            <!-- Погода: нажатие открывает приложение -->
+            <LinearLayout android:id="@+id/weather_area" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:orientation="vertical" android:gravity="end">
+                <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+                    <TextView android:id="@+id/w_icon" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="32sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginEnd="4dp" />
+                    <TextView android:id="@+id/w_temp" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="36sp" android:textStyle="bold" android:maxLines="1" android:includeFontPadding="false" android:text="—" />
+                </LinearLayout>
+                <TextView android:id="@+id/w_place" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:ellipsize="end" android:maxWidth="190dp" android:includeFontPadding="false" />
+                <TextView android:id="@+id/w_hilo" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="14sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout android:id="@+id/hours" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center_vertical"
+            android:orientation="horizontal" android:layout_marginTop="8dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h0_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h0_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h0_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h1_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h1_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h1_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h2_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h2_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h2_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h3_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h3_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h3_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h4_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h4_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h4_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:orientation="vertical" android:gravity="center_horizontal">
+                <TextView android:id="@+id/h5_t" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+                <TextView android:id="@+id/h5_i" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textSize="22sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginTop="2dp" android:layout_marginBottom="2dp" />
+                <TextView android:id="@+id/h5_v" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF191919" android:textStyle="bold" android:textSize="13sp" android:maxLines="1" android:includeFontPadding="false" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView android:id="@+id/warn" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="6dp" android:textColor="#FFB45309" android:textSize="14sp" android:textStyle="bold"
+            android:maxLines="1" android:ellipsize="end" android:visibility="gone" />
+
+        <LinearLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="horizontal" android:layout_marginTop="6dp" android:gravity="center_vertical">
+            <TextView android:id="@+id/summary" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
+                android:textColor="#FF191919" android:textSize="14sp" android:maxLines="1" android:ellipsize="end" />
+            <TextView android:id="@+id/wind" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="#FF55595F" android:textSize="14sp" android:maxLines="1" android:includeFontPadding="false" android:layout_marginStart="8dp" />
+            <!-- настройки виджета: не все рабочие столы (OnePlus и др.) дают открыть их долгим нажатием -->
+            <TextView android:id="@+id/cfg" android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:text="⚙" android:textSize="17sp" android:alpha="0.75" android:includeFontPadding="false"
+                android:paddingStart="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:contentDescription="@string/config_title" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Прозрачная кнопка поверх времени (верхний слой): некоторые рабочие столы (OnePlus) не передают
+         касание по часам, поэтому ловим его отдельным пустым слоем на левой половине сверху. -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/clock_hit" android:layout_width="0dp" android:layout_height="150dp" android:layout_weight="1"
+            android:contentDescription="@string/clock_open" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+    </LinearLayout>
+</FrameLayout>
