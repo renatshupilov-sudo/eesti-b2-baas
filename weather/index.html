@@ -315,6 +315,32 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
   padding: 12px 18px; border-radius: 12px; }
 .apk-steps { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--text-2); }
 .apk-steps li { margin: 4px 0; }
+/* ── лайт-версия: только 14 дней и карта, переключение вкладками вверху ── */
+.lite-tabs, .lite-sw { display: none; }
+.lite-sw { margin: 18px 0 4px; text-align: center; }
+.lite-sw button { min-height: 40px; padding: 6px 16px; border-radius: 99px; font-weight: 600; }
+body.lite { --lite-h: calc(max(8px, env(safe-area-inset-top)) + 57px); }
+body.lite .lite-tabs { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 2000; gap: 8px;
+  padding: max(8px, env(safe-area-inset-top)) 12px 8px; background: var(--bg); border-bottom: 1px solid var(--border); }
+.lite-tabs button { flex: 1; min-height: 40px; border-radius: 99px; font-size: 15px; font-weight: 700; }
+.lite-tabs button[aria-selected="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
+.lite-sw, body.lite .lite-sw { display: block; }
+body.lite .qnav, body.lite .fab, body.lite .full-only, body.lite #installCard { display: none !important; }
+body.lite .wrap { padding-top: calc(var(--lite-h) + 8px); }
+body.lite .leaflet-bar.fs-btn:not(.loc-btn), body.lite .map-x { display: none !important; }
+/* вкладка «Карта»: карта со всеми кнопками на весь экран под вкладками */
+body.lite.tab-map { overflow: hidden; }
+body.lite.tab-map .wrap > :not(#secRadar) { display: none !important; }
+body.lite.tab-map #secRadar { position: fixed; top: var(--lite-h); left: 0; right: 0; bottom: 0; margin: 0; z-index: 10;
+  display: flex; flex-direction: column; gap: 6px; padding: 8px 10px max(8px, env(safe-area-inset-bottom)); border: 0; border-radius: 0; box-shadow: none; }
+body.lite.tab-map #secRadar h2 { display: none; }
+body.lite.tab-map #secRadar .maps { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin: 0; flex: none; }
+body.lite.tab-map #secRadar .maps::-webkit-scrollbar { display: none; }
+body.lite.tab-map #secRadar .maps button { flex: none; }
+body.lite.tab-map #map { flex: 1 1 auto; height: auto !important; min-height: 200px; }
+body.lite.tab-map #secRadar > :not(#map) { flex: none; }
+body.lite.tab-map #radarMsg { max-height: 5.2em; overflow-y: auto; font-size: 13px; }
+body.lite:not(.tab-map) #secRadar { display: none; }
 /* быстрая навигация и «наверх» */
 .card { scroll-margin-top: 64px; }
 #diag table { border-collapse: collapse; font-size: 13px; width: 100%; }
@@ -361,6 +387,10 @@ footer a { color: inherit; }
 </style>
 </head>
 <body>
+<nav class="lite-tabs" id="liteTabs" role="tablist">
+  <button type="button" role="tab" data-tab="days" aria-selected="true" data-i="lite14">📅 14 дней</button>
+  <button type="button" role="tab" data-tab="map" aria-selected="false" data-i="liteMap">🗺 Карта</button>
+</nav>
 <nav class="qnav" id="qnav" hidden aria-label="Navigatsioon">
   <button type="button" data-t="h-now" data-i="qnNow">⬆ Сейчас</button>
   <button type="button" data-t="h-2h" data-i="qn2h">2 ч</button>
@@ -408,7 +438,7 @@ footer a { color: inherit; }
   <div class="alerts" id="roadAlert" aria-live="polite"></div>
   <div class="alerts" id="alerts" aria-live="polite"></div>
 
-  <section class="card" aria-labelledby="h-now">
+  <section class="card full-only" aria-labelledby="h-now">
     <h2 id="h-now" data-i="hNow">Сейчас</h2>
     <div class="now">
       <div class="now-t"><div class="now-temp" id="nowTemp">—</div></div>
@@ -427,7 +457,7 @@ footer a { color: inherit; }
     <div class="strip" id="strip6" role="list"></div>
   </section>
 
-  <section class="card" aria-labelledby="h-where">
+  <section class="card full-only" aria-labelledby="h-where">
     <h2 id="h-where" data-i="hWhere">Откуда идут осадки</h2>
     <div class="where">
       <svg class="compass" id="compass" viewBox="-100 -100 200 200" width="200" height="200" role="img" aria-label="Осадки вокруг выбранного места" data-i-aria="compassAria"></svg>
@@ -449,7 +479,7 @@ footer a { color: inherit; }
     </div>
   </section>
 
-  <section class="card" aria-labelledby="h-2h">
+  <section class="card full-only" aria-labelledby="h-2h">
     <h2 id="h-2h" data-i="h2h">Ближайшие 2 часа</h2>
     <p id="summary2h" style="margin:0 0 8px"></p>
     <div class="chart-title"><span data-i="chTemp">Температура, °C</span><span id="tempDelta"></span></div>
@@ -466,12 +496,12 @@ footer a { color: inherit; }
     </details>
   </section>
 
-  <section class="card" aria-labelledby="h-days">
+  <section class="card full-only" aria-labelledby="h-days">
     <h2 id="h-days" data-i="hDays">Следующие 3 дня и советы</h2>
     <div class="days" id="days"><p class="msg" data-i="loading">Загрузка…</p></div>
   </section>
 
-  <section class="card" aria-labelledby="h-hourly">
+  <section class="card full-only" aria-labelledby="h-hourly">
     <h2 id="h-hourly" data-i="hHourly">Почасовой прогноз</h2>
     <p class="msg" style="margin:0 0 6px" data-i="hourlyNote"></p>
     <div class="chart-title"><span data-i="chTemp">Температура, °C</span><span id="hourRange"></span></div>
@@ -488,7 +518,7 @@ footer a { color: inherit; }
     <p class="msg" style="margin:10px 0 0" data-i="d14note"></p>
   </section>
 
-  <section class="card" aria-labelledby="h-radar">
+  <section class="card" id="secRadar" aria-labelledby="h-radar">
     <h2 id="h-radar" data-i="hRadar">Радар и прогноз осадков</h2>
     <div class="maps modes" id="modes" role="group" aria-label="Слой">
       <button type="button" data-m="precip" aria-pressed="true" data-i="modePrecip">🌧 Осадки</button>
@@ -519,6 +549,7 @@ footer a { color: inherit; }
     <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
+  <p class="lite-sw"><button type="button" id="liteBtn"></button></p>
   <footer id="footer"></footer>
   <p class="app-info" id="appInfo" hidden></p>
   <details class="apk-line" id="apkCard">
@@ -613,7 +644,7 @@ const STR = {
     table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
-    footer: 'Данные и лицензии: прогноз — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); радар Эстонии и официальные предупреждения — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (данные используются с указанием источника, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">условия</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>); радар Финляндии — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">открытые данные</a> на AWS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; радар вне Эстонии и Финляндии — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; дорожные станции — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; названия мест — Nominatim. Радары России не используются. Обновляется автоматически каждые 10 минут.',
+    footer: 'Данные и лицензии: прогноз — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); радар Эстонии и официальные предупреждения — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (данные используются с указанием источника, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">условия</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>); радар Финляндии — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">открытые данные</a> на AWS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; радар вне Эстонии и Финляндии — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; дорожные станции — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; названия мест — Nominatim. Радары России не используются. Обновляется автоматически каждые 10 минут.',
     updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
     loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
     feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
@@ -691,7 +722,7 @@ const STR = {
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · виджет «Eesti ilm R»", appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
-    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
     roadVals: (r, a) => "дорога " + r + ", воздух " + a,
     roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
@@ -776,7 +807,7 @@ const STR = {
     table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
-    footer: 'Andmed ja litsentsid: prognoos — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Eesti radar ja ametlikud hoiatused — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (andmeid kasutatakse allikale viidates, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">tingimused</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>); Soome radar — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">avaandmed</a> AWS-is, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; radar väljaspool Eestit ja Soomet — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; teeilmajaamad — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, CARTO, Esri, OpenTopoMap; kohanimed — Nominatim. Venemaa radareid ei kasutata. Uueneb automaatselt iga 10 minuti järel.',
+    footer: 'Andmed ja litsentsid: prognoos — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Eesti radar ja ametlikud hoiatused — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (andmeid kasutatakse allikale viidates, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">tingimused</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>); Soome radar — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">avaandmed</a> AWS-is, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; radar väljaspool Eestit ja Soomet — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; teeilmajaamad — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; kohanimed — Nominatim. Venemaa radareid ei kasutata. Uueneb automaatselt iga 10 minuti järel.',
     updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
     loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
     feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
@@ -854,7 +885,7 @@ const STR = {
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · vidin „Eesti ilm R“", appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
-    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
     roadVals: (r, a) => "tee " + r + ", õhk " + a,
     roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
@@ -1056,6 +1087,7 @@ function setLang(l) {
   appLang();
   setTZ(TZ);
   applyStatic();
+  $("liteBtn").textContent = t(LITE ? "liteOff" : "liteOn");
   renderPlaceName();
   radar.relabel();
   if (lastData) render(lastData);
@@ -3433,7 +3465,7 @@ const radar = (() => {
         html: '<div class="track-eta"><b>' + esc(txt) + "</b><br>" + esc(t("trackSpeed", Math.round(mv.kmh), dirL(dirOf(mv.from)).to)) + "</div>" }) }).addTo(trackLayer);
     if (mode === "precip") radarMsg();
   }
-  return { init, reload, recenter, setSteer, relabel, drawRoads };
+  return { init, reload, recenter, setSteer, relabel, drawRoads, resize: () => map && map.invalidateSize() };
 })();
 
 // ───────── Выбор места: GPS, поиск, Нарва ─────────
@@ -3604,6 +3636,38 @@ $("themeBtn").addEventListener("click", () => {
   onScroll();
 })();
 
+// ───────── Лайт-версия ─────────
+// ?lite=1 / ?lite=0 в адресе включает/выключает; выбор запоминается (в приложении тоже)
+const LITE_Q = new URLSearchParams(location.search).get("lite");
+if (LITE_Q === "1" || LITE_Q === "0") store.set("wx.lite", LITE_Q);
+let LITE = store.get("wx.lite") === "1", liteTab = "days";
+function applyLite() {
+  document.body.classList.toggle("lite", LITE);
+  document.body.classList.toggle("tab-map", LITE && liteTab === "map");
+  $("liteTabs").querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === liteTab));
+  $("liteBtn").textContent = t(LITE ? "liteOff" : "liteOn");
+  setTimeout(() => { radar.resize(); if (!LITE && lastData) { renderCharts(lastData.slots); renderHourly(lastData); } }, 60);
+}
+function setLiteTab(tab, fromBack) {
+  if (tab === liteTab) return;
+  liteTab = tab;
+  try {
+    if (tab === "map") history.pushState({ wxLite: 1 }, "");
+    else if (!fromBack && history.state && history.state.wxLite) history.back();
+  } catch (e) {}
+  store.set("wx.liteTab", tab);
+  applyLite();
+  if (tab === "days") scrollTo(0, 0);
+}
+// «Назад» на телефоне с карты возвращает к 14 дням
+addEventListener("popstate", () => { if (LITE && liteTab === "map") setLiteTab("days", true); });
+$("liteTabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLiteTab(b.dataset.tab); });
+$("liteBtn").addEventListener("click", () => {
+  LITE = !LITE; store.set("wx.lite", LITE ? "1" : "0");
+  if (!LITE && liteTab === "map") setLiteTab("days");
+  applyLite(); scrollTo(0, 0);
+});
+
 // ───────── Запуск ─────────
 applyStatic();
 renderAppInfo();
@@ -3615,6 +3679,8 @@ renderPlaceName();
 showInstall();
 $("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 radar.init();
+applyLite();
+if (LITE && store.get("wx.liteTab") === "map") setLiteTab("map");
 load();
 refreshGps();
 $("btnGps").addEventListener("click", useGps);
