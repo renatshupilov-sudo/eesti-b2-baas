@@ -207,6 +207,9 @@ body.map-open .qnav, body.map-open .fab { display: none; }
   bottom: calc(env(safe-area-inset-bottom, 0px) + 84px); align-items: center; gap: 8px; min-height: 48px; padding: 0 22px;
   border: 0; border-radius: 24px; background: #191919; color: #fff; font: inherit; font-size: 16px; font-weight: 600;
   box-shadow: 0 2px 10px rgba(0,0,0,.35); cursor: pointer; }
+.leaflet-bar a.loc-btn { display: flex; align-items: center; justify-content: center; color: #1a73e8; }
+.loc-btn.busy { animation: locpulse 1s infinite; }
+@keyframes locpulse { 50% { opacity: .35; } }
 .fs-btn { width: 34px; height: 34px; font-size: 18px; line-height: 34px; text-align: center; cursor: pointer; background: #fff; color: #191919; }
 .road-pin { font-size: 11px; font-weight: 700; color: #191919; text-shadow: 0 0 2px #fff, 0 0 3px #fff; white-space: nowrap; pointer-events: none; }
 .zoom-far .road-pin { display: none; }
@@ -688,7 +691,7 @@ const STR = {
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · виджет «Eesti ilm R»", appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
-    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
     roadVals: (r, a) => "дорога " + r + ", воздух " + a,
     roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
@@ -851,7 +854,7 @@ const STR = {
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
     appInfo: v => "✅ Eesti ilm R " + v + " · vidin „Eesti ilm R“", appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
-    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
     roadVals: (r, a) => "tee " + r + ", õhk " + a,
     roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
@@ -2626,6 +2629,16 @@ const radar = (() => {
       this._b = b; return b;
     } });
     fsCtl = new Fs().addTo(map);
+    // кнопка «где я сейчас»: свежие координаты, синяя точка с кругом точности
+    const Loc = L.Control.extend({ options: { position: "topright" }, onAdd() {
+      const b = L.DomUtil.create("a", "leaflet-bar fs-btn loc-btn");
+      b.href = "#"; b.setAttribute("role", "button"); b.title = t("locate"); b.setAttribute("aria-label", t("locate"));
+      b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4" stroke="currentColor" stroke-width="2"/></svg>';
+      L.DomEvent.on(b, "click", e => { L.DomEvent.preventDefault(e); locateMe(b); });
+      L.DomEvent.disableClickPropagation(b);
+      return b;
+    } });
+    new Loc().addTo(map);
     // крупная кнопка «Закрыть» внизу полноэкранной карты — удобно нажимать пальцем
     const mx = L.DomUtil.create("button", "map-x", map.getContainer());
     mx.type = "button"; mx.id = "mapX"; mx.textContent = "✕ " + t("mapClose");
@@ -3284,11 +3297,31 @@ const radar = (() => {
     clearInterval(timer); timer = null;
     $("play").textContent = "▶"; $("play").setAttribute("aria-label", t("play"));
   }
+  let meLayer = null;
+  function locateMe(btn) {
+    if (!navigator.geolocation) return;
+    btn.classList.add("busy");
+    gpsFix(0, pos => {
+      btn.classList.remove("busy");
+      const lat = pos.coords.latitude, lon = pos.coords.longitude, acc = Math.round(pos.coords.accuracy || 0);
+      // место «GPS» следует за человеком: сдвинулись больше чем на 0,5 км — прогноз для новой точки
+      if (PLACE.gps && distKm(lat, lon, PLACE.lat, PLACE.lon) > 0.5) setGpsPlace(lat, lon);
+      if (meLayer) map.removeLayer(meLayer);
+      meLayer = L.layerGroup().addTo(map);
+      if (acc > 30 && acc < 20000) L.circle([lat, lon], { radius: acc, color: "#1a73e8", weight: 1, fillColor: "#1a73e8", fillOpacity: 0.12, interactive: false }).addTo(meLayer);
+      L.circleMarker([lat, lon], { radius: 7, color: "#fff", weight: 2.5, fillColor: "#1a73e8", fillOpacity: 1 })
+        .bindTooltip(t("meAcc", acc)).addTo(meLayer);
+      map.setView([lat, lon], Math.max(map.getZoom(), acc > 3000 ? 10 : 12));
+    }, err => {
+      btn.classList.remove("busy");
+      placeMsg('<span class="err">' + esc(t(err.code === 1 ? "geoDenied" : err.code === 3 ? "geoTimeout" : "geoFail")) + "</span>");
+    });
+  }
   function cityLabel(dir) {
     lastLabelDir = dir;
     cityMarker.unbindTooltip();
     const off = { right: [8, 0], left: [-8, 0], top: [0, -8], bottom: [0, 8] }[dir];
-    cityMarker.bindTooltip(placeLabel(), { permanent: true, direction: dir, offset: off });
+    cityMarker.bindTooltip(placeLabel(), { direction: dir, offset: off });
   }
   function setSteer(steer, ring) {
     if (!map) return;
@@ -3440,19 +3473,32 @@ async function reverseName(lat, lon) {
     return a.city || a.town || a.village || a.hamlet || a.suburb || a.municipality || a.county || null;
   } catch (e) { return null; }
 }
+// maxAge — сколько секунд можно брать уже известную телефону точку (0 — только свежая)
+function gpsFix(maxAge, ok, fail) {
+  navigator.geolocation.getCurrentPosition(ok, fail, { enableHighAccuracy: true, timeout: 20000, maximumAge: maxAge * 1000 });
+}
+async function setGpsPlace(lat, lon) {
+  lat = +lat.toFixed(4); lon = +lon.toFixed(4);
+  applyPlace({ name: "GPS", lat, lon, gps: true });
+  const nm = await reverseName(lat, lon);
+  if (nm && PLACE.gps && PLACE.lat === lat) { PLACE.city = nm; PLACE.name = nm; savePlace(PLACE); renderPlaceName(); radar.relabel(); }
+}
 function useGps() {
   if (!navigator.geolocation) { placeMsg('<span class="err">' + esc(t("noGeo")) + "</span>"); return; }
   placeMsg(esc(t("locating")));
-  navigator.geolocation.getCurrentPosition(async pos => {
-    const lat = +pos.coords.latitude.toFixed(4), lon = +pos.coords.longitude.toFixed(4);
-    placeMsg("");
-    applyPlace({ name: "GPS", lat, lon, gps: true });
-    const nm = await reverseName(lat, lon);
-    if (nm && PLACE.gps && PLACE.lat === lat) { PLACE.city = nm; PLACE.name = nm; savePlace(PLACE); renderPlaceName(); radar.relabel(); }
-  }, err => {
+  gpsFix(0, pos => { placeMsg(""); setGpsPlace(pos.coords.latitude, pos.coords.longitude); }, err => {
     const why = t(err.code === 1 ? "geoDenied" : err.code === 3 ? "geoTimeout" : "geoFail");
     placeMsg('<span class="err">' + esc(why) + "</span>");
-  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 5 * 60 * 1000 });
+  });
+}
+// при открытии: место «GPS» сохранено с прошлого раза — тихо уточнить, если разрешение уже дано
+function refreshGps() {
+  if (!PLACE.gps || !navigator.geolocation) return;
+  const go = () => gpsFix(120, pos => {
+    if (PLACE.gps && distKm(pos.coords.latitude, pos.coords.longitude, PLACE.lat, PLACE.lon) > 0.5) setGpsPlace(pos.coords.latitude, pos.coords.longitude);
+  }, () => {});
+  if (navigator.permissions && navigator.permissions.query) navigator.permissions.query({ name: "geolocation" }).then(r => { if (r.state === "granted") go(); }, () => {});
+  else if (APP_VER) go();
 }
 async function searchPlace(q) {
   q = q.trim();
@@ -3570,6 +3616,7 @@ showInstall();
 $("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
 radar.init();
 load();
+refreshGps();
 $("btnGps").addEventListener("click", useGps);
 $("btnNarva").addEventListener("click", () => applyPlace({ ...NARVA }));
 $("searchForm").addEventListener("submit", e => { e.preventDefault(); searchPlace($("q").value); });
