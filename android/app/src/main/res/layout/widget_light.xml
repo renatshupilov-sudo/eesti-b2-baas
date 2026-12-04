@@ -118,4 +118,12 @@
                 android:paddingStart="12dp" android:paddingTop="4dp" android:paddingBottom="4dp" android:contentDescription="@string/config_title" />
         </LinearLayout>
     </LinearLayout>
+
+    <!-- Прозрачная кнопка поверх времени (верхний слой): некоторые рабочие столы (OnePlus) не передают
+         касание по часам, поэтому ловим его отдельным пустым слоем на левой половине сверху. -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <FrameLayout android:id="@+id/clock_hit" android:layout_width="0dp" android:layout_height="96dp" android:layout_weight="1"
+            android:contentDescription="@string/clock_open" />
+        <FrameLayout android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1" />
+    </LinearLayout>
 </FrameLayout>
