@@ -55,4 +55,5 @@
     <!-- виджет: источник температуры «сейчас» — станция (название, расстояние, возраст измерения) или модель -->
     <string name="st_line">%1$s · 🌡 %2$s %3$d km · %4$d min</string>
     <string name="model_line">%1$s · mudel</string>
+    <string name="clock_fail">„Kella“ ei õnnestunud avada: telefon ei luba. Ava Seaded → Rakendused → %1$s → luba teiste rakenduste käivitamine / hüpikaknad.</string>
 </resources>

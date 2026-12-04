@@ -115,8 +115,10 @@ class WeatherWidget : AppWidgetProvider() {
             // напрямую открыть чужое приложение, пока ему не разрешён запуск в фоне
             val alarmIntent = Intent(ctx, ClockActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             val flags = PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            // если будильник заведён — ссылка самих «Часов» на него (её запуск оболочки не блокируют)
-            v.setOnClickPendingIntent(R.id.clock_area, next?.showIntent ?: PendingIntent.getActivity(ctx, 1, alarmIntent, flags))
+            // ClockActivity сама пробует ссылку будильника, стандартное действие и приложения часов.
+            // Назначаем и на область, и на каждую строку — на случай, если рабочий стол не передаёт касание родителю.
+            val clockPi = PendingIntent.getActivity(ctx, 1, alarmIntent, flags)
+            for (cid in intArrayOf(R.id.clock_area, R.id.clock, R.id.clock_sec, R.id.date, R.id.alarm)) v.setOnClickPendingIntent(cid, clockPi)
             // ⚙ — настройки именно этого виджета
             val cfgIntent = Intent(ctx, WidgetConfigActivity::class.java)
                 .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, id)

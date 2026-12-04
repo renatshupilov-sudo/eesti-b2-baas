@@ -3560,7 +3560,7 @@ const standalone = () => matchMedia("(display-mode: standalone)").matches || nav
 const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 // Android-приложение «Eesti ilm R» добавляет в User-Agent «EestiIlmR/версия»
 const APP_VER = (navigator.userAgent.match(/EestiIlmR\/([\d.]+)/) || [])[1] || null;
-const APK_LATEST = "1.13";
+const APK_LATEST = "1.14";
 // приложение «Eesti ilm R Lite» добавляет ещё «EestiIlmRLite»: всегда лайт-режим, своё обновление
 const APP_LITE = /EestiIlmRLite/.test(navigator.userAgent);
 const APK_FILE = APP_LITE ? "app/pogoda-lite.apk" : "app/pogoda.apk";
