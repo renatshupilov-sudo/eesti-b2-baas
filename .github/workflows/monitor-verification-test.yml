@@ -1,0 +1,22 @@
+name: Monitor verification tests
+on:
+  pull_request:
+    paths:
+      - 'tools/**'
+      - 'weather/stations.js'
+      - 'weather/statistics/summary.js'
+      - '.github/workflows/monitor-verification-test.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --check tools/monitor.js
+      - run: node --check weather/stations.js
+      - run: node --test tools/monitor-verification-m2.test.js
