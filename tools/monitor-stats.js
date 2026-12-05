@@ -4,11 +4,11 @@
 //
 // Правила (одни для всех источников):
 //  • Осадки «в ближайшие 60 мин» по станции, записанной в момент выдачи прогноза (станции не смешиваем):
-//      ДА  — станция видит осадки (текущая погода) в [t, t+60], или осадки за час > 0 с концом часа в [t+30, t+75];
-//      НЕТ — ни одного «да», и «сухо» отмечено: FMI (данные раз в 10 мин) ≥ 3 раза, Keskkonnaagentuur (раз в час) ≥ 1 раз в [t, t+75];
+//      ДА — положительное наблюдение внутри окна или полностью вложенный положительный часовой итог;
+//      НЕТ — сухие интервалы полностью покрывают окно; большие пробелы не интерполируются.
 //      иначе — «нет данных», в оценку не входит (отсутствие измерения ≠ отсутствие осадков).
 //  • Начало осадков: только если в момент выдачи у станции сухо; наблюдённое начало — первое «да» в (t, t+120].
-//  • Конец осадков: только Open-Meteo (радары конец не прогнозируют); наблюдённый конец — первое «сухо» после t.
+//  • Конец осадков: только Open-Meteo; интервальная оценка, как и для начала.
 //  • Температура: прогноз Open-Meteo на час H против станции, измерившей ровно в H (±5 мин), заблаговременность 1/3/6/12/24 ч.
 //  • AUTO = радар EE+FI, если он измеряет над городом; иначе модель (как на сайте). Тип осадков у AUTO — из модели.
 "use strict";
@@ -17,7 +17,7 @@ const { cell, summarize, HOR, MIN_N } = require("../weather/statistics/summary.j
 const ALG = require("./algorithms.js");
 // Формат stats.json и правила сверки. Статистика каждый раз пересчитывается из ВСЕХ сырых записей runs/*.jsonl,
 // поэтому изменение правил (METHOD) применяется ко всей истории одинаково — периоды остаются сопоставимыми.
-const SCHEMA = 2, METHOD = "m1", CADENCE_MIN = 15;
+const SCHEMA = 2, METHOD = "m2", CADENCE_MIN = 15;
 const SRC = ["om", "ee", "fi", "auto"];
 
 function load(dir) {
@@ -38,6 +38,10 @@ function obsIndex(runs, city) {
     const o = r.c[city] && r.c[city].obs; if (!o) continue;
     if (o.p) { if (!P.has(o.p.id)) P.set(o.p.id, new Map()); P.get(o.p.id).set(o.p.at, o.p); }
     if (o.t) { if (!T.has(o.t.id)) T.set(o.t.id, new Map()); T.get(o.t.id).set(o.t.at, o.t.v); }
+    for (const h of o.history || []) {
+      if (h.p) { if (!P.has(h.id)) P.set(h.id, new Map()); const m = P.get(h.id), old = m.get(h.p.at); m.set(h.p.at, {...old,...h.p, s: h.p.s === "unknown" && old ? old.s : h.p.s}); }
+      if (h.t != null) { if (!T.has(h.id)) T.set(h.id, new Map()); T.get(h.id).set(h.at, h.t); }
+    }
   }
   const sorted = new Map([...P].map(([id, m]) => [id, [...m.values()].sort((a, b) => a.at - b.at)]));
   return { P: sorted, T };
@@ -45,29 +49,54 @@ function obsIndex(runs, city) {
 // Осадки у станции в окне [a, a+60 мин]: "y" | "n" | null
 function observed(list, a, fi) {
   if (!list) return null;
-  let yes = false, no = 0;
+  const b = a + 3600, gap = fi ? 1200 : 3900;
+  // Positive point observations must be inside the target window.
+  if (list.some(x => x.at >= a && x.at <= b && x.s === "yes")) return "y";
+  // A positive hourly total proves rain only if its entire accumulation window is inside.
+  if (list.some(x => x.pr1h > 0 && x.prAt - 3600 >= a && x.prAt <= b)) return "y";
+  // Zero hourly totals cover their own accumulation interval; point observations
+  // cover at most the nominal sampling cadence, never an arbitrarily long gap.
+  const intervals = [];
   for (const x of list) {
-    if (x.at >= a && x.at <= a + 3600 && x.s === "yes") yes = true;
-    if (x.pr1h > 0 && x.prAt >= a + 1800 && x.prAt <= a + 4500) yes = true;
-    if (x.at >= a && x.at <= a + 4500 && x.s === "recent" && x.at >= a + 1800) yes = true;
-    if (x.at >= a && x.at <= a + 4500 && x.s === "no") no++;
+    if (x.pr1h === 0 && Number.isFinite(x.prAt)) intervals.push([x.prAt - 3600, x.prAt]);
   }
-  if (yes) return "y";
-  return no >= (fi ? 3 : 1) ? "n" : null;
+  const dry = list.filter(x => x.s === "no" && x.by !== "pr1h");
+  for (let i=1;i<dry.length;i++) {
+    const l=dry[i-1].at, h=dry[i].at;
+    if (h-l <= gap && !list.some(x => x.at>l && x.at<h && x.s !== "no" && x.s !== "unknown")) intervals.push([l,h]);
+  }
+  if (list.some(x=>x.s==="recent" && x.at>=a && x.at<=b && !(x.pr1h===0))) return null;
+  let covered=a;
+  for (const [l,h] of intervals.sort((x,y)=>x[0]-y[0])) {
+    if (l>covered) break;
+    if (h>covered) covered=h;
+  }
+  return covered>=b ? "n" : null;
 }
-// Наблюдённое начало — интервал (последнее «сухо», первое «да"]: у FMI ~10 мин, у Keskkonnaagentuur до часа
-function onsetObs(list, a) {
-  let prev = a;
+function stateAt(list, a) {
+  let best=null;
   for (const x of list || []) {
-    if (x.at <= a) continue;
-    if (x.at > a + 7200) break;
-    if (x.s === "yes") return { lo: prev, hi: x.at };
-    if (x.s === "no") prev = x.at;
+    const gap=x.id && x.id.startsWith("fi:") ? 1200 : 3900;
+    if (x.at<=a && a-x.at<=gap && (!best || x.at>best.at)) best=x;
+  }
+  return best;
+}
+function transition(list, a, from, to, horizon) {
+  const initial=stateAt(list,a);
+  if (!initial || initial.s!==from || initial.by==="pr1h") return null;
+  const gap=initial.id && initial.id.startsWith("fi:") ? 1200 : 3900;
+  let prev=initial.at;
+  for (const x of list || []) {
+    if (x.at<=a) continue;
+    if (x.at>a+horizon || x.at-prev>gap) return null;
+    if (x.s===to && x.by!=="pr1h") return {lo:Math.max(a,prev),hi:x.at};
+    if (x.s===from && x.by!=="pr1h") prev=x.at;
+    else if (x.s!=="unknown") return null;
   }
   return null;
 }
-const endObs = (list, a) => { for (const x of list || []) if (x.at > a && x.at <= a + 3 * 3600 && x.s === "no") return x.at; return null; };
-const stateAt = (list, a) => { let b = null; for (const x of list || []) if (Math.abs(x.at - a) <= (x.id && x.id.startsWith("fi:") ? 900 : 3900) && (!b || Math.abs(x.at - a) < Math.abs(b.at - a))) b = x; return b; };
+const onsetObs=(list,a)=>transition(list,a,"no","yes",7200);
+const endObs=(list,a)=>transition(list,a,"yes","no",10800);
 const normKind = k => (k === "drizzle" ? "rain" : k === "hail" ? "rain" : k);
 
 // прогноз источника на 60 мин: { y60, on, win:[lo,hi], end, kind } или null (источник не дал прогноза)
@@ -123,8 +152,8 @@ function compute(runs, nowS) {
       for (const s of SRC) {
         const f = fc(c, s); if (!f) continue;
         const z = get(d, city, s, r);
-        if (ob == null) { z.un++; continue; }
-        if (f.y60 && ob === "y") z.h++; else if (!f.y60 && ob === "y") z.m++; else if (f.y60 && ob === "n") z.f++; else z.cn++;
+        if (ob == null) z.un++;
+        else if (f.y60 && ob === "y") z.h++; else if (!f.y60 && ob === "y") z.m++; else if (f.y60 && ob === "n") z.f++; else z.cn++;
         if (dryNow) {
           const o = onsetObs(list, r.run);
           if (o && f.on != null && f.on > 0) {
@@ -134,7 +163,7 @@ function compute(runs, nowS) {
             if (f.win && f.win[0] <= hi && f.win[1] >= lo) z.inW++;
           } else if (o && o.hi - r.run <= 3600) z.onMiss++;
         }
-        if (s === "om" && wetNow && f.end != null) { const te = endObs(list, r.run); if (te != null) { const e = f.end - (te - r.run) / 60; z.en++; z.enA += Math.abs(e); z.enB += e; } }
+        if (s === "om" && wetNow && f.end != null && nowS-r.run>=10800+900) { const te = endObs(list, r.run); if (te) { const lo=(te.lo-r.run)/60, hi=(te.hi-r.run)/60; const e=f.end<lo?f.end-lo:f.end>hi?f.end-hi:0; z.en++; z.enA += Math.abs(e); z.enB += e; } }
         if (ob === "y" && f.kind && now0 && now0.kind && ["rain", "snow", "sleet", "drizzle", "freezing"].includes(now0.kind)) { z.ty++; if (normKind(f.kind) === normKind(now0.kind)) z.tyOk++; }
       }
     }
@@ -225,4 +254,4 @@ function main() {
   console.log("stats: runs", runs.length, "cells", cells.length, "coverage", cov.total.runs + "/" + cov.total.exp, "missed", cov.total.missed, "bytes", meta.size.statsBytes);
 }
 if (require.main === module) main();
-module.exports = { observed, compute, summarize, fc, report, obsIndex, coverage, load };
+module.exports = { observed, stateAt, onsetObs, endObs, compute, summarize, fc, report, obsIndex, coverage, load };
