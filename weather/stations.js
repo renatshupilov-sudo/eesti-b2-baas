@@ -95,7 +95,7 @@
   }
 
   // FMI multipointcoverage: позиции «lat lon время» и строки значений в порядке параметров
-  function parseFI(xml) {
+  function parseFI(xml, withHistory = false) {
     const s = String(xml || "");
     const names = new Map();               // «lat lon» → { id, name }
     for (const m of s.matchAll(/<target:Location gml:id="obsloc-fmisid-(\d+)-pos">([\s\S]*?)<\/target:Location>/g)) {
@@ -112,11 +112,17 @@
     if (!pos || !val || !fields.length) return [];
     const P = pos[1].trim().split(/\n/).map(l => l.trim().split(/\s+/).map(Number));
     const V = val[1].trim().split(/\n/).map(l => l.trim().split(/\s+/).map(x => (x === "NaN" ? null : Number(x))));
-    const by = new Map();
+    const by = new Map(), history = new Map();
     for (let i = 0; i < P.length && i < V.length; i++) {
       const [la, lo, t] = P[i], key = la.toFixed(5) + " " + lo.toFixed(5);
       let st = by.get(key);
       if (!st) { const id = pts.get(key), nm = id && names.get(id); st = { id: "fi:" + (id || key), src: "fi", name: nm ? nm.name : key, kind: "", lat: la, lon: lo, raw: {} }; by.set(key, st); }
+      if (withHistory) {
+        if (!history.has(key)) history.set(key, new Map());
+        const h = history.get(key), v = h.get(t) || {};
+        fields.forEach((f, k) => { const x = V[i][k]; if (!Number.isFinite(x)) return; if (f === 't2m') v.t = { v: x, at: t }; if (f === 'wawa') v.wx = { code: Math.round(x), at: t }; if (f === 'ri_10min' && x >= 0) v.ri = { v: x, at: t }; if (f === 'r_1h' && x >= 0) v.pr1h = { v: x, at: t }; });
+        h.set(t, v);
+      }
       fields.forEach((f, k) => { const x = V[i][k]; if (x != null && Number.isFinite(x) && (!st.raw[f] || st.raw[f].at <= t)) st.raw[f] = { v: x, at: t }; });
     }
     const MAP = { t2m: "t", ws_10min: "ws", wd_10min: "wd", rh: "rh", td: "td", r_1h: "pr1h", ri_10min: "ri", snow_aws: "snow", p_sea: "p", vis: "vis" };
@@ -130,7 +136,7 @@
       addDew(v);
       const n = st.name.toLowerCase();
       const f = /majakka|luoto|bogskär|utö|märket|kallbådan|rankki|rönnskär|harmaja|isosaari|tiiriniemi/.test(n) ? 1.5 : /satama|saari|sataman/.test(n) ? 1.25 : 1;
-      out.push({ id: st.id, src: "fi", name: st.name, kind: "", lat: st.lat, lon: st.lon, f, v });
+      out.push({ id: st.id, src: "fi", name: st.name, kind: "", lat: st.lat, lon: st.lon, f, v, ...(withHistory ? { history: [...(history.get(st.lat.toFixed(5) + ' ' + st.lon.toFixed(5)) || new Map())].sort((a,b) => a[0]-b[0]).map(([at,v]) => ({at,v})) } : {}) });
     }
     return out;
   }
