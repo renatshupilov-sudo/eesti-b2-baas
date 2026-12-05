@@ -272,12 +272,6 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .day ul { margin: 0; padding-left: 18px; font-size: 14px; }
 .day li { margin: 3px 0; }
 @media (max-width: 760px) { .days { grid-template-columns: 1fr; } }
-.hdr-btns { display: flex; gap: 8px; align-items: center; }
-.langs { display: flex; }
-.langs button { padding: 8px 10px; font-weight: 600; font-size: 14px; }
-.langs button:first-child { border-radius: 10px 0 0 10px; }
-.langs button:last-child { border-radius: 0 10px 10px 0; margin-left: -1px; }
-@media (max-width: 420px) { #refresh { font-size: 0; padding: 8px 12px; } #refresh::before { content: "↻"; font-size: 18px; } }
 .install { display: flex; gap: 12px; align-items: center; background: var(--info-bg); color: var(--info-ink);
   border: 1px solid var(--info-mark); border-radius: 14px; padding: 12px; margin-bottom: 12px; }
 .install img { width: 44px; height: 44px; border-radius: 10px; flex: none; }
@@ -316,15 +310,12 @@ button[aria-pressed="true"] { background: var(--info-bg); color: var(--info-ink)
 .apk-steps { margin: 12px 0 0; padding-left: 20px; font-size: 14px; color: var(--text-2); }
 .apk-steps li { margin: 4px 0; }
 /* ── лайт-версия: только 14 дней и карта, переключение вкладками вверху ── */
-.lite-tabs, .lite-sw { display: none; }
-.lite-sw { margin: 18px 0 4px; text-align: center; }
-.lite-sw button { min-height: 40px; padding: 6px 16px; border-radius: 99px; font-weight: 600; }
+.lite-tabs { display: none; }
 body.lite { --lite-h: calc(max(8px, env(safe-area-inset-top)) + 57px); }
 body.lite .lite-tabs { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 2000; gap: 8px;
   padding: max(8px, env(safe-area-inset-top)) 12px 8px; background: var(--bg); border-bottom: 1px solid var(--border); }
 .lite-tabs button { flex: 1; min-height: 40px; border-radius: 99px; font-size: 15px; font-weight: 700; }
 .lite-tabs button[aria-selected="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); }
-.lite-sw, body.lite .lite-sw { display: block; }
 body.lite .qnav, body.lite .fab, body.lite .full-only, body.lite #installCard { display: none !important; }
 body.lite .wrap { padding-top: calc(var(--lite-h) + 8px); }
 body.lite .leaflet-bar.fs-btn:not(.loc-btn), body.lite .map-x { display: none !important; }
@@ -342,8 +333,28 @@ body.lite.tab-map #secRadar > :not(#map) { flex: none; }
 body.lite.tab-map #radarMsg { max-height: 5.2em; overflow-y: auto; font-size: 13px; }
 body.lite:not(.tab-map) #secRadar { display: none; }
 /* пояснения скрыты, пока не нажата ℹ️ «Информация» */
-#btnInfo[aria-pressed="true"] { background: var(--info-mark); border-color: var(--info-mark); }
 body:not(.info-on) .hint { display: none !important; }
+/* шапка: только ⚙; настройки — отдельное окно */
+.gear { font-size: 20px; padding: 6px 10px; min-height: 42px; min-width: 44px; }
+dialog.sheet { border: 1px solid var(--border); border-radius: 16px; padding: 0 16px 16px; width: min(420px, calc(100% - 24px));
+  background: var(--surface); color: var(--text); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+dialog.sheet::backdrop { background: rgba(0,0,0,.45); }
+.sheet-h { display: flex; justify-content: space-between; align-items: center; padding: 12px 0 6px; font-size: 18px; }
+.sheet-x { border: 0; background: none; font-size: 20px; padding: 6px 10px; }
+.set-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-top: 1px solid var(--border); flex-wrap: wrap; }
+.seg { display: flex; }
+.seg button { padding: 8px 12px; font-weight: 600; font-size: 14px; border-radius: 0; margin-left: -1px; }
+.seg button:first-child { border-radius: 10px 0 0 10px; margin-left: 0; }
+.seg button:last-child { border-radius: 0 10px 10px 0; }
+.seg button[aria-pressed="true"] { background: var(--info-mark); color: #fff; border-color: var(--info-mark); position: relative; }
+.tgl { width: 52px; height: 30px; padding: 0; border-radius: 99px; position: relative; background: var(--surface-2); }
+.tgl i { position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.3); transition: left .15s; }
+.tgl[aria-pressed="true"] { background: var(--info-mark); border-color: var(--info-mark); }
+.tgl[aria-pressed="true"] i { left: 25px; }
+.set-acts { display: flex; flex-direction: column; gap: 8px; padding-top: 12px; border-top: 1px solid var(--border); }
+.set-acts button { min-height: 44px; font-weight: 600; }
+/* быстрая навигация закреплена вверху всегда */
+body:not(.lite) .wrap { padding-top: calc(max(8px, env(safe-area-inset-top)) + 60px); }
 /* быстрая навигация и «наверх» */
 .card { scroll-margin-top: 64px; }
 #diag table { border-collapse: collapse; font-size: 13px; width: 100%; }
@@ -394,8 +405,8 @@ footer a { color: inherit; }
   <button type="button" role="tab" data-tab="days" aria-selected="true" data-i="lite14">📅 14 дней</button>
   <button type="button" role="tab" data-tab="map" aria-selected="false" data-i="liteMap">🗺 Карта</button>
 </nav>
-<nav class="qnav" id="qnav" hidden aria-label="Navigatsioon">
-  <button type="button" data-t="h-now" data-i="qnNow">⬆ Сейчас</button>
+<nav class="qnav" id="qnav" aria-label="Navigatsioon">
+  <button type="button" data-t="h-now" data-i="qnNow">Сейчас</button>
   <button type="button" data-t="h-2h" data-i="qn2h">2 ч</button>
   <button type="button" data-t="h-hourly" data-i="qnHours">По часам</button>
   <button type="button" data-t="h-14" data-i="qn14">14 дней</button>
@@ -408,15 +419,28 @@ footer a { color: inherit; }
       <h1><span data-i="title">Погода</span> · <span id="placeName">Нарва</span></h1>
       <div class="sub" id="updated" data-i="loading">Загрузка…</div>
     </div>
-    <div class="hdr-btns">
-      <div class="langs" id="langs" role="group" aria-label="Keel / Язык">
-        <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="et" aria-pressed="false">ET</button>
-      </div>
-      <button id="btnInfo" type="button" aria-pressed="false" aria-label="Информация" title="Информация" data-i-aria="infoBtn">ℹ️</button>
-      <button id="themeBtn" type="button" aria-label="Тема">🌓</button>
-      <button id="refresh" type="button" data-i="refresh" data-i-aria="refreshAria" aria-label="Обновить">↻ Обновить</button>
-    </div>
+    <button id="btnSettings" class="gear" type="button" aria-label="Настройки" data-i-aria="settings">⚙️</button>
   </header>
+
+  <!-- Настройки: язык, тема, пояснения, лайт-версия, обновить -->
+  <dialog id="settings" class="sheet" aria-labelledby="setTitle">
+    <div class="sheet-h"><b id="setTitle" data-i="settings">Настройки</b>
+      <button type="button" id="setClose" class="sheet-x" aria-label="Закрыть" data-i-aria="close">✕</button></div>
+    <div class="set-row"><span data-i="setLang">Язык</span>
+      <div class="seg" id="langs" role="group" aria-label="Keel / Язык">
+        <button type="button" data-l="ru" aria-pressed="true">Русский</button><button type="button" data-l="et" aria-pressed="false">Eesti</button>
+      </div></div>
+    <div class="set-row"><span data-i="setTheme">Тема</span>
+      <div class="seg" id="themes" role="group">
+        <button type="button" data-th="auto" data-i="thAuto">Авто</button><button type="button" data-th="light" data-i="thLight">Светлая</button><button type="button" data-th="dark" data-i="thDark">Тёмная</button>
+      </div></div>
+    <div class="set-row"><span data-i="setInfo">Пояснения к разделам</span>
+      <button type="button" id="btnInfo" class="tgl" aria-pressed="false" aria-labelledby="setInfoLbl"><i></i></button><span id="setInfoLbl" hidden data-i="setInfo">Пояснения к разделам</span></div>
+    <div class="set-acts">
+      <button type="button" id="liteBtn"></button>
+      <button type="button" id="refresh" data-i="refresh">↻ Обновить</button>
+    </div>
+  </dialog>
 
   <div class="install" id="installCard" hidden>
     <img src="icons/icon-192.png" alt="">
@@ -553,7 +577,6 @@ footer a { color: inherit; }
     <p class="msg" id="radarMsg" style="margin:8px 0 0" data-i="radarLoading">Загрузка радара…</p>
   </section>
 
-  <p class="lite-sw"><button type="button" id="liteBtn"></button></p>
   <footer id="footer"></footer>
   <p class="app-info" id="appInfo" hidden></p>
   <details class="apk-line" id="apkCard">
@@ -652,7 +675,7 @@ const STR = {
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
     footer: 'Данные и лицензии: прогноз — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); радар Эстонии и официальные предупреждения — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (данные используются с указанием источника, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">условия</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>); радар Финляндии — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">открытые данные</a> на AWS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; радар вне Эстонии и Финляндии — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; дорожные станции — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; названия мест — Nominatim. Радары России не используются. Обновляется автоматически каждые 10 минут.',
     updating: "Обновление…", updatedAt: t => "Обновлено в " + t + " · прогноз Open-Meteo",
-    loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите «Обновить».",
+    loadErr: m => "Не удалось загрузить прогноз (" + m + "). Проверьте интернет и нажмите ⚙️ → «Обновить».",
     feels: "Ощущается", wind: "Ветер", gusts: "порывы", ms: "м/с", mm: "мм", cm: "см", humidity: "Влажность", clouds: "Облачность",
     pressure: hpa => "Давление <b>" + Math.round(hpa * 0.750062) + " мм рт. ст.</b>",
     level: ["сухо", "слабые осадки", "умеренные осадки", "сильные осадки", "снег"], per15: " мм/15 мин",
@@ -702,12 +725,12 @@ const STR = {
     selHint: "Нажмите на график или на время под ним — здесь появятся данные на этот час.",
     modePrecip: "🌧 Осадки", modeTemp: "🌡 Температура",
     theme_auto: "Тема: как в телефоне", theme_light: "Тема: светлая", theme_dark: "Тема: тёмная",
-    qnNow: "⬆ Сейчас", qn2h: "2 ч", qnHours: "По часам", qn14: "14 дней", qnMap: "Карта", toTop: "Наверх",
+    qnNow: "Сейчас", qn2h: "2 ч", qnHours: "По часам", qn14: "14 дней", qnMap: "Карта", toTop: "Наверх",
     byHour: "по часам", dayTap: "Нажмите на график — покажет данные на этот час.",
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
     appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · виджет «" + n + "»"; }, appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
-    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", infoBtn: "Информация: показать пояснения", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", settings: "Настройки", close: "Закрыть", setLang: "Язык", setTheme: "Тема", setInfo: "Пояснения к разделам", thAuto: "Авто", thLight: "Светлая", thDark: "Тёмная", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
     roadVals: (r, a) => "дорога " + r + ", воздух " + a,
     roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
@@ -794,7 +817,7 @@ const STR = {
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
     footer: 'Andmed ja litsentsid: prognoos — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Eesti radar ja ametlikud hoiatused — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (andmeid kasutatakse allikale viidates, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">tingimused</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>); Soome radar — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">avaandmed</a> AWS-is, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; radar väljaspool Eestit ja Soomet — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; teeilmajaamad — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; kohanimed — Nominatim. Venemaa radareid ei kasutata. Uueneb automaatselt iga 10 minuti järel.',
     updating: "Uuendamine…", updatedAt: t => "Uuendatud kell " + t + " · prognoos Open-Meteo",
-    loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta „Uuenda“.",
+    loadErr: m => "Prognoosi ei õnnestunud laadida (" + m + "). Kontrolli internetiühendust ja vajuta ⚙️ → „Uuenda“.",
     feels: "Tundub nagu", wind: "Tuul", gusts: "puhangud", ms: "m/s", mm: "mm", cm: "cm", humidity: "Niiskus", clouds: "Pilvisus",
     pressure: hpa => "Õhurõhk <b>" + Math.round(hpa) + " hPa</b>",
     level: ["kuiv", "nõrgad sademed", "mõõdukad sademed", "tugevad sademed", "lumi"], per15: " mm/15 min",
@@ -844,12 +867,12 @@ const STR = {
     selHint: "Puuduta graafikut või kellaaega selle all: siin kuvatakse selle aja andmed.",
     modePrecip: "🌧 Sademed", modeTemp: "🌡 Temperatuur",
     theme_auto: "Teema: nagu telefonis", theme_light: "Teema: hele", theme_dark: "Teema: tume",
-    qnNow: "⬆ Praegu", qn2h: "2 h", qnHours: "Tunnid", qn14: "14 päeva", qnMap: "Kaart", toTop: "Üles",
+    qnNow: "Praegu", qn2h: "2 h", qnHours: "Tunnid", qn14: "14 päeva", qnMap: "Kaart", toTop: "Üles",
     byHour: "tunniti", dayTap: "Puuduta graafikut — näitab selle tunni andmeid.",
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
     appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · vidin „" + n + "“"; }, appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
-    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", infoBtn: "Teave: näita selgitusi", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", settings: "Seaded", close: "Sulge", setLang: "Keel", setTheme: "Teema", setInfo: "Selgitused jaotiste juures", thAuto: "Auto", thLight: "Hele", thDark: "Tume", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
     roadVals: (r, a) => "tee " + r + ", õhk " + a,
     roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
@@ -1051,7 +1074,6 @@ function setLang(l) {
   setTZ(TZ);
   applyStatic();
   $("liteBtn").textContent = t(LITE ? "liteOff" : "liteOn");
-  $("btnInfo").title = t("infoBtn");
   renderPlaceName();
   radar.relabel();
   if (lastData) render(lastData);
@@ -3533,21 +3555,40 @@ if ("serviceWorker" in navigator && (location.protocol === "https:" || location.
 }
 
 // ───────── Тема: авто (как в телефоне) → светлая → тёмная ─────────
-const THEMES = ["auto", "light", "dark"], THEME_ICON = { auto: "🌓", light: "☀️", dark: "🌙" };
+const THEMES = ["auto", "light", "dark"];
 let themeMode = (() => { const v = store.get("wx.theme"); return THEMES.includes(v) ? v : "auto"; })();
 function applyTheme() {
   if (themeMode === "auto") delete document.documentElement.dataset.theme;
   else document.documentElement.dataset.theme = themeMode;
-  const b = $("themeBtn");
-  b.textContent = THEME_ICON[themeMode];
-  b.setAttribute("aria-label", t("theme_" + themeMode));
-  b.title = t("theme_" + themeMode);
+  $("themes").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.th === themeMode));
 }
-$("themeBtn").addEventListener("click", () => {
-  themeMode = THEMES[(THEMES.indexOf(themeMode) + 1) % THEMES.length];
+$("themes").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  themeMode = b.dataset.th;
   store.set("wx.theme", themeMode);
   applyTheme();
 });
+
+// ───────── Окно настроек ─────────
+(() => {
+  const dlg = $("settings");
+  const close = fromBack => {
+    if (!dlg.open) return;
+    dlg.close();
+    try { if (!fromBack && history.state && history.state.wxSet) history.back(); } catch (e) {}
+  };
+  $("btnSettings").addEventListener("click", () => {
+    dlg.showModal();
+    try { history.pushState({ wxSet: 1 }, ""); } catch (e) {}
+  });
+  $("setClose").addEventListener("click", () => close());
+  dlg.addEventListener("cancel", e => { e.preventDefault(); close(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) close(); }); // нажатие мимо окна
+  addEventListener("popstate", () => close(true));                       // «Назад» на телефоне
+  // «Обновить» и смена версии закрывают окно — результат виден сразу
+  $("refresh").addEventListener("click", () => close());
+  $("liteBtn").addEventListener("click", () => close());
+})();
 
 // ───────── Быстрая навигация и «наверх» ─────────
 (() => {
@@ -3560,7 +3601,7 @@ $("themeBtn").addEventListener("click", () => {
   $("strip6").addEventListener("click", () => $("h-hourly").closest("section").scrollIntoView({ behavior: "smooth", block: "start" }));
   const onScroll = () => {
     const show = scrollY > 420;
-    nav.hidden = !show; top.hidden = !show;
+    top.hidden = !show;
     // подсветить раздел, который сейчас вверху экрана
     let cur = btns[0];
     btns.forEach(b => { if (secOf(b).getBoundingClientRect().top < 120) cur = b; });
@@ -3574,7 +3615,6 @@ $("themeBtn").addEventListener("click", () => {
 function applyInfo(on) {
   document.body.classList.toggle("info-on", on);
   $("btnInfo").setAttribute("aria-pressed", on);
-  $("btnInfo").title = t("infoBtn");
 }
 applyInfo(store.get("wx.info") === "1");
 $("btnInfo").addEventListener("click", () => {
