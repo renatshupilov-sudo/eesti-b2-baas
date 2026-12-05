@@ -1,13 +1,13 @@
 name: Forecast accuracy monitor
 # Мониторинг точности прогнозов (v17): раз в 15 минут — прогнозы Open-Meteo, радаров EE/FI и AUTO + наблюдения станций
 # → ветка monitor-data (runs/*.jsonl только дописываются, история коммитов сохраняется).
-# Статистика (stats.json) пересчитывается раз в час, отчёт reports/*.md — раз в 7 дней.
+# Статистика (stats.json) пересчитывается после каждого сбора, отчёт reports/*.md — раз в 7 дней.
 # Сбор бессрочный. runs/*.jsonl никогда не переписываются и не удаляются; stats.json пересчитывается из них целиком.
 # Полнота (ожидаемые / фактические запуски, пропуски) и объём данных — в stats.json → coverage и meta.size.
 # Расписание GitHub работает только из основной ветки (main).
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
@@ -49,11 +49,12 @@ jobs:
         run: |
           # размер репозитория (КБ) — для контроля роста, пишется в stats.json → meta.size.repoKB
           export REPO_KB=$(gh api "repos/${GITHUB_REPOSITORY}" --jq .size 2>/dev/null || echo "")
-          # статистика — раз в час (меньше роста истории ветки), отчёт — раз в 7 дней
-          if [ "$(date -u +%M)" -lt 15 ] || [ ! -f data/stats.json ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then node tools/monitor-stats.js data --report; fi
+          # статистика — после каждого успешного сбора, отчёт — раз в 7 дней
+          node tools/monitor-stats.js data --report
           cd data
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Monitor $(date -u +%Y-%m-%dT%H:%MZ)"
-          for i in 1 2 3; do git push -q origin monitor-data && break; sleep $((i * 5)); git pull -q --rebase origin monitor-data; done
+          for i in 1 2 3; do git push -q origin monitor-data && exit 0; sleep $((i * 5)); git pull -q --rebase origin monitor-data; done
+          exit 1
