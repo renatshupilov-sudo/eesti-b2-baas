@@ -243,6 +243,21 @@ function obsFor(c, list, now) {
     const pr = s.st.v.pr1h; if (pr && ST.fresh(s.st, "pr1h", now)) { o.p.pr1h = pr.v; o.p.prAt = pr.at; }
     break;
   }
+  // Archive historical samples from the selected stations without changing the live forecast.
+  const selected = new Set([o.t && o.t.id, o.p && o.p.id].filter(Boolean));
+  o.history = [];
+  for (const st of list) {
+    if (!selected.has(st.id) || !st.history) continue;
+    for (const h of st.history) {
+      if (h.at > now) continue;
+      const row = { id: st.id, at: h.at };
+      if (h.v.t) row.t = h.v.t.v;
+      const q = ST.precipObs({ ...st, v: h.v }, h.at);
+      if (q.state !== "unknown") { row.p = { id: st.id, at: q.at, s: q.state, kind: q.kind, by: q.by }; }
+      if (h.v.pr1h) { row.p = row.p || {id: st.id, at: h.at, s: "unknown"}; row.p.pr1h = h.v.pr1h.v; row.p.prAt = h.v.pr1h.at; }
+      if (row.t != null || row.p) o.history.push(row);
+    }
+  }
   return o;
 }
 
@@ -254,7 +269,7 @@ async function main() {
   // станции
   let list = [];
   try { list = list.concat(ST.parseEE(await get(ST.EE_URL, "json"))); run.src.eeObs = "ok"; } catch (e) { run.src.eeObs = "err"; console.warn("ee obs", e.message); }
-  try { list = list.concat(ST.parseFI(await get(ST.fiUrl(now, [21, 58.5, 30, 61.5]), "text"))); run.src.fiObs = "ok"; } catch (e) { run.src.fiObs = "err"; console.warn("fi obs", e.message); }
+  try { list = list.concat(ST.parseFI(await get(ST.fiUrl(now, [21, 58.5, 30, 61.5]), "text"), true)); run.src.fiObs = "ok"; } catch (e) { run.src.fiObs = "err"; console.warn("fi obs", e.message); }
   // радары: списки кадров
   const ee = { past: [], fc: [], err: false }, fi = { past: [], err: false };
   try {
