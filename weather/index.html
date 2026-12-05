@@ -341,6 +341,9 @@ body.lite.tab-map #map { flex: 1 1 auto; height: auto !important; min-height: 20
 body.lite.tab-map #secRadar > :not(#map) { flex: none; }
 body.lite.tab-map #radarMsg { max-height: 5.2em; overflow-y: auto; font-size: 13px; }
 body.lite:not(.tab-map) #secRadar { display: none; }
+/* пояснения скрыты, пока не нажата ℹ️ «Информация» */
+#btnInfo[aria-pressed="true"] { background: var(--info-mark); border-color: var(--info-mark); }
+body:not(.info-on) .hint { display: none !important; }
 /* быстрая навигация и «наверх» */
 .card { scroll-margin-top: 64px; }
 #diag table { border-collapse: collapse; font-size: 13px; width: 100%; }
@@ -409,6 +412,7 @@ footer a { color: inherit; }
       <div class="langs" id="langs" role="group" aria-label="Keel / Язык">
         <button type="button" data-l="ru" aria-pressed="true">RU</button><button type="button" data-l="et" aria-pressed="false">ET</button>
       </div>
+      <button id="btnInfo" type="button" aria-pressed="false" aria-label="Информация" title="Информация" data-i-aria="infoBtn">ℹ️</button>
       <button id="themeBtn" type="button" aria-label="Тема">🌓</button>
       <button id="refresh" type="button" data-i="refresh" data-i-aria="refreshAria" aria-label="Обновить">↻ Обновить</button>
     </div>
@@ -474,7 +478,7 @@ footer a { color: inherit; }
           <span><i class="sw" style="background:#0e3d7e"></i><span data-i="lgHeavy">сильные</span></span>
           <span><i class="sw" style="background:var(--snow)"></i><span data-i="lgSnow">снег</span></span>
         </div>
-        <p class="msg" style="margin-top:8px" id="whereNote" data-i="whereNote">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
+        <p class="msg hint" style="margin-top:8px" id="whereNote" data-i="whereNote">Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.</p>
       </div>
     </div>
   </section>
@@ -497,13 +501,13 @@ footer a { color: inherit; }
   </section>
 
   <section class="card full-only" aria-labelledby="h-days">
-    <h2 id="h-days" data-i="hDays">Следующие 3 дня и советы</h2>
+    <h2 id="h-days" data-i="hDays">Следующие 3 дня</h2>
     <div class="days" id="days"><p class="msg" data-i="loading">Загрузка…</p></div>
   </section>
 
   <section class="card full-only" aria-labelledby="h-hourly">
     <h2 id="h-hourly" data-i="hHourly">Почасовой прогноз</h2>
-    <p class="msg" style="margin:0 0 6px" data-i="hourlyNote"></p>
+    <p class="msg hint" style="margin:0 0 6px" data-i="hourlyNote"></p>
     <div class="chart-title"><span data-i="chTemp">Температура, °C</span><span id="hourRange"></span></div>
     <div class="chart" id="hourTemp"></div>
     <div class="chart-title"><span data-i="chHourPrecip">Осадки за час, мм</span><span id="hourTotal"></span></div>
@@ -515,7 +519,7 @@ footer a { color: inherit; }
   <section class="card" aria-labelledby="h-14">
     <h2 id="h-14" data-i="h14">Прогноз на 14 дней</h2>
     <div id="days14"><p class="msg" data-i="loading">Загрузка…</p></div>
-    <p class="msg" style="margin:10px 0 0" data-i="d14note"></p>
+    <p class="msg hint" style="margin:10px 0 0" data-i="d14note"></p>
   </section>
 
   <section class="card" id="secRadar" aria-labelledby="h-radar">
@@ -643,7 +647,7 @@ const STR = {
     lgDry: "сухо", lgLight: "слабые", lgMod: "умеренные", lgHeavy: "сильные", lgSnow: "снег",
     whereNote: "Точки на круге показывают, есть ли осадки сейчас в 40 км от выбранного места. Стрелка в центре показывает, куда ветер на высоте около 1,5 км несёт облака.",
     h2h: "Ближайшие 2 часа", chTemp: "Температура, °C", chPrecip: "Осадки за 15 минут, мм", chGust: "Порывы ветра, м/с",
-    table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня и советы", hRadar: "Карта: осадки и температура",
+    table15: "Таблица по 15 минутам", hDays: "Следующие 3 дня", hRadar: "Карта: осадки и температура",
     mapsAria: "Вид карты", mapAria: "Карта радара", play: "Воспроизвести", pause: "Пауза", frameAria: "Кадр радара",
     tagFc: "прогноз", scaleLo: "слабые", scaleHi: "ливень", radarLoading: "Загрузка радара…",
     footer: 'Данные и лицензии: прогноз — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); радар Эстонии и официальные предупреждения — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (данные используются с указанием источника, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">условия</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">радар</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">предупреждения</a>); радар Финляндии — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">открытые данные</a> на AWS, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; радар вне Эстонии и Финляндии — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; дорожные станции — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); карты © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; названия мест — Nominatim. Радары России не используются. Обновляется автоматически каждые 10 минут.',
@@ -678,27 +682,6 @@ const STR = {
     dayNames: ["Завтра", "Послезавтра"], noDaily: "Прогноз по дням недоступен.",
     dSnow: v => "снег " + v + " см", dPrecip: v => "осадки " + v + " мм",
     dWind: (d, g) => "ветер " + d.w + ", порывы до " + g + " м/с",
-    adv: {
-      frost: f => "🥶 Сильный мороз (ощущается до " + f + "). Тёплая зимняя куртка, шапка, варежки, шарф на лицо. Долго на улице не стойте.",
-      freezing: "🧥 Морозно. Зимняя куртка, шапка, перчатки, тёплая обувь.",
-      cold: "🧥 Холодно. Тёплая куртка, шапка и перчатки.",
-      cool: "🧥 Прохладно. Куртка, лучше непромокаемая.",
-      fresh: "🧥 Свежо. Лёгкая куртка или кофта.",
-      hot: "☀️ Жарко. Пейте больше воды, нужен головной убор.",
-      warm: "👕 Тепло, лёгкая одежда.",
-      thunder: "⛈️ Гроза. Не стойте под деревьями и на открытых местах.",
-      snowHeavy: v => "❄️ Снегопад (до " + v + " см). Заложите больше времени на дорогу.",
-      snowLight: "🌨️ Небольшой снег.",
-      rainHeavy: v => "🌧️ Сильный дождь (" + v + " мм). Нужны зонт и непромокаемая обувь.",
-      umbrella: p => "☂️ Возьмите зонт" + (p != null ? " (вероятность дождя " + p + "%)" : "") + ".",
-      freezingRain: "🧊 Ледяной дождь. На дорогах и тротуарах будет очень скользко.",
-      ice: "🧊 Температура переходит через 0°, утром и вечером возможен гололёд. Нужна обувь с нескользящей подошвой.",
-      storm: g => "🌪️ Штормовой ветер (порывы до " + g + " м/с). Уберите вещи с балкона, у моря опасно.",
-      wind: g => "💨 Сильный ветер, порывы до " + g + " м/с.",
-      colder: d => "📉 Заметно холоднее, чем накануне: на " + d + "°.",
-      warmer: d => "📈 Заметно теплее, чем накануне: на " + d + "°.",
-      walk: "🚶 Хорошая погода для прогулки.",
-    },
     maps: { osm: "Обычная", sat: "Спутник", topo: "Рельеф" },
     mapFail: "Карта не загрузилась.", radarNA: "Радар сейчас недоступен.", gridNA: "Прогноз на карте временно недоступен.",
     radarNote: "Синие пятна радара показывают осадки за последние 2 часа. Дальше идёт прогноз модели на 2 часа вперёд: цветные клетки около 40 км.",
@@ -724,7 +707,7 @@ const STR = {
     apkLine: "⬇️ Android-приложение и виджет «Eesti ilm R» (APK)",
     appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · виджет «" + n + "»"; }, appUpdate: v => "⬆️ Доступно обновление " + v,
     modeRoads: "🛣 Дороги", cams: "📷 Камеры", camOpen: "камера и снимки",
-    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
+    fullscreen: "Карта на весь экран", fullscreenExit: "Закрыть полноэкранный режим", mapClose: "Закрыть карту", infoBtn: "Информация: показать пояснения", lite14: "📅 14 дней", liteMap: "🗺 Карта", liteOn: "⚡ Лайт-версия: только 14 дней и карта", liteOff: "↩ Полная версия", locate: "Где я сейчас", meAcc: (m) => "Вы здесь (точность ±" + m + " м)",
     roadNear: (n, d) => "Дорога (" + n + ", " + d + " км)",
     roadVals: (r, a) => "дорога " + r + ", воздух " + a,
     roadWarnTitle: (n, d) => "Скользкая дорога рядом: " + n + " (" + d + " км)",
@@ -806,7 +789,7 @@ const STR = {
     lgDry: "kuiv", lgLight: "nõrgad", lgMod: "mõõdukad", lgHeavy: "tugevad", lgSnow: "lumi",
     whereNote: "Ringil olevad punktid näitavad, kas valitud kohast 40 km kaugusel praegu sajab. Keskel olev nool näitab, kuhu tuul umbes 1,5 km kõrgusel pilvi kannab.",
     h2h: "Järgmised 2 tundi", chTemp: "Temperatuur, °C", chPrecip: "Sademed 15 minuti kohta, mm", chGust: "Tuulepuhangud, m/s",
-    table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva ja nõuanded", hRadar: "Kaart: sademed ja temperatuur",
+    table15: "Tabel 15 minuti kaupa", hDays: "Järgmised 3 päeva", hRadar: "Kaart: sademed ja temperatuur",
     mapsAria: "Kaardi tüüp", mapAria: "Radarikaart", play: "Esita", pause: "Paus", frameAria: "Radarikaader",
     tagFc: "prognoos", scaleLo: "nõrk", scaleHi: "paduvihm", radarLoading: "Radari laadimine…",
     footer: 'Andmed ja litsentsid: prognoos — <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>); Eesti radar ja ametlikud hoiatused — Keskkonnaagentuur, <a href="https://www.ilmateenistus.ee/" target="_blank" rel="noopener">ilmateenistus.ee</a> (andmeid kasutatakse allikale viidates, <a href="https://www.ilmateenistus.ee/teenused/ilmainfo/" target="_blank" rel="noopener">tingimused</a>; <a href="https://www.ilmateenistus.ee/ilm/ilmavaatlused/radaripildid/" target="_blank" rel="noopener">radaripildid</a>, <a href="https://www.ilmateenistus.ee/hoiatused/" target="_blank" rel="noopener">hoiatused</a>); Soome radar — Ilmatieteen laitos (FMI), <a href="https://en.ilmatieteenlaitos.fi/open-data" target="_blank" rel="noopener">avaandmed</a> AWS-is, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>; radar väljaspool Eestit ja Soomet — <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>; teeilmajaamad — <a href="https://www.balticroads.net/" target="_blank" rel="noopener">balticroads.net</a> (Transpordiamet); kaardid © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>, Esri, OpenTopoMap; kohanimed — Nominatim. Venemaa radareid ei kasutata. Uueneb automaatselt iga 10 minuti järel.',
@@ -841,27 +824,6 @@ const STR = {
     dayNames: ["Homme", "Ülehomme"], noDaily: "Päevade prognoos pole saadaval.",
     dSnow: v => "lund " + v + " cm", dPrecip: v => "sademeid " + v + " mm",
     dWind: (d, g) => d.w + ", puhangud kuni " + g + " m/s",
-    adv: {
-      frost: f => "🥶 Käre pakane (tundub kuni " + f + "). Soe talvejope, müts, labakindad, sall näo ette. Ära ole kaua õues.",
-      freezing: "🧥 Pakane. Talvejope, müts, kindad, soojad jalanõud.",
-      cold: "🧥 Külm. Soe jope, müts ja kindad.",
-      cool: "🧥 Jahe. Jope, soovitavalt veekindel.",
-      fresh: "🧥 Värske. Kerge jope või kampsun.",
-      hot: "☀️ Palav. Joo rohkem vett, kanna peakatet.",
-      warm: "👕 Soe, sobivad kerged riided.",
-      thunder: "⛈️ Äike. Ära seisa puude all ega lagedal.",
-      snowHeavy: v => "❄️ Lumesadu (kuni " + v + " cm). Arvesta teel olles lisaajaga.",
-      snowLight: "🌨️ Vähene lumesadu.",
-      rainHeavy: v => "🌧️ Tugev vihm (" + v + " mm). Vaja on vihmavarju ja veekindlaid jalanõusid.",
-      umbrella: p => "☂️ Võta vihmavari kaasa" + (p != null ? " (vihma tõenäosus " + p + "%)" : "") + ".",
-      freezingRain: "🧊 Jäätuv vihm. Teed ja kõnniteed on väga libedad.",
-      ice: "🧊 Temperatuur kõigub ümber 0°, hommikul ja õhtul võib olla libe. Kanna libisemiskindla tallaga jalanõusid.",
-      storm: g => "🌪️ Tormituul (puhangud kuni " + g + " m/s). Korista asjad rõdult, mere ääres on ohtlik.",
-      wind: g => "💨 Tugev tuul, puhangud kuni " + g + " m/s.",
-      colder: d => "📉 Märgatavalt külmem kui eelmisel päeval: " + d + "° võrra.",
-      warmer: d => "📈 Märgatavalt soojem kui eelmisel päeval: " + d + "° võrra.",
-      walk: "🚶 Hea ilm jalutamiseks.",
-    },
     maps: { osm: "Tavaline", sat: "Satelliit", topo: "Reljeef" },
     mapFail: "Kaart ei laadinud.", radarNA: "Radar pole praegu saadaval.", gridNA: "Kaardi prognoos pole ajutiselt saadaval.",
     radarNote: "Radari sinised laigud näitavad viimase 2 tunni sademeid. Edasi tuleb mudeli prognoos 2 tundi ette: värvilised ruudud on umbes 40 km.",
@@ -887,7 +849,7 @@ const STR = {
     apkLine: "⬇️ Androidi rakendus ja vidin „Eesti ilm R“ (APK)",
     appInfo: v => { const n = APP_LITE ? "Eesti ilm R Lite" : "Eesti ilm R"; return "✅ " + n + " " + v + " · vidin „" + n + "“"; }, appUpdate: v => "⬆️ Saadaval uuendus " + v,
     modeRoads: "🛣 Teed", cams: "📷 Kaamerad", camOpen: "kaamera ja pildid",
-    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
+    fullscreen: "Kaart täisekraanil", fullscreenExit: "Sulge täisekraan", mapClose: "Sulge kaart", infoBtn: "Teave: näita selgitusi", lite14: "📅 14 päeva", liteMap: "🗺 Kaart", liteOn: "⚡ Lihtne versioon: ainult 14 päeva ja kaart", liteOff: "↩ Täisversioon", locate: "Kus ma olen", meAcc: (m) => "Sa oled siin (täpsus ±" + m + " m)",
     roadNear: (n, d) => "Tee (" + n + ", " + d + " km)",
     roadVals: (r, a) => "tee " + r + ", õhk " + a,
     roadWarnTitle: (n, d) => "Libe tee lähedal: " + n + " (" + d + " km)",
@@ -1046,7 +1008,6 @@ Object.assign(STR.et, {
   obsMapNA: "Jaamade andmeid ei õnnestunud laadida.",
 });
 const t = (k, ...a) => { const v = STR[LANG][k]; return typeof v === "function" ? v(...a) : v; };
-const adv = (k, ...a) => { const v = STR[LANG].adv[k]; return typeof v === "function" ? v(...a) : v; };
 
 // 8 направлений по-эстонски: s — сокращение, w — название ветра, from — «откуда», side — «где», to — «куда»
 const DIRS_ET = [
@@ -1090,6 +1051,7 @@ function setLang(l) {
   setTZ(TZ);
   applyStatic();
   $("liteBtn").textContent = t(LITE ? "liteOff" : "liteOn");
+  $("btnInfo").title = t("infoBtn");
   renderPlaceName();
   radar.relabel();
   if (lastData) render(lastData);
@@ -1523,40 +1485,7 @@ function renderAlerts(d, info) {
   $("gustMax").textContent = t("max", Math.round(gustMax));
 }
 
-// ───────── 3 дня: прогноз и советы ─────────
-function adviceFor(d, i, prevMax) {
-  const tmax = d.temperature_2m_max[i], tmin = d.temperature_2m_min[i];
-  const feel = d.apparent_temperature_min[i];
-  const pr = d.precipitation_sum[i] || 0, sn = d.snowfall_sum[i] || 0;
-  const prob = d.precipitation_probability_max ? d.precipitation_probability_max[i] : null;
-  const gust = d.wind_gusts_10m_max[i], code = d.weather_code[i];
-  const a = [];
-  // одежда по температуре (с учётом «ощущается»)
-  const t = Math.min(tmax, feel + 3);
-  if (feel <= -20) a.push(adv("frost", fmtT(feel)));
-  else if (tmax <= -5) a.push(adv("freezing"));
-  else if (tmax <= 3) a.push(adv("cold"));
-  else if (t <= 10) a.push(adv("cool"));
-  else if (t <= 17) a.push(adv("fresh"));
-  else if (tmax >= 27) a.push(adv("hot"));
-  else a.push(adv("warm"));
-  // осадки
-  if (code >= 95) a.push(adv("thunder"));
-  if (sn >= 5) a.push(adv("snowHeavy", Math.round(sn)));
-  else if (sn >= 1) a.push(adv("snowLight"));
-  if (sn < 1 && pr >= 10) a.push(adv("rainHeavy", Math.round(pr)));
-  else if (sn < 1 && (pr >= 1 || (prob != null && prob >= 60))) a.push(adv("umbrella", prob));
-  if (code === 56 || code === 57 || code === 66 || code === 67) a.push(adv("freezingRain"));
-  else if (tmin < 0 && tmax > 0 && (pr > 0.5 || sn > 0)) a.push(adv("ice"));
-  // ветер
-  if (gust >= 20) a.push(adv("storm", Math.round(gust)));
-  else if (gust >= 15) a.push(adv("wind", Math.round(gust)));
-  // перепад
-  if (prevMax != null && Math.abs(tmax - prevMax) >= 5)
-    a.push(adv(tmax < prevMax ? "colder" : "warmer", Math.round(Math.abs(tmax - prevMax))));
-  if (a.length === 1 && code <= 2 && gust < 12) a.push(adv("walk"));
-  return a;
-}
+// ───────── 3 дня ─────────
 function renderDays(d) {
   const dd = d.daily;
   if (!dd || !dd.time || dd.time.length < 2) { $("days").innerHTML = '<p class="msg">' + esc(t("noDaily")) + "</p>"; return; }
@@ -1576,8 +1505,7 @@ function renderDays(d) {
     html += '<article class="day"><div class="day-h"><b>' + esc(title) + '</b><span class="msg">' + esc(dateFmt.format(dt)) + "</span></div>" +
       '<div class="day-ic" aria-hidden="true">' + icon + "</div>" +
       '<div class="day-t">' + fmtT(dd.temperature_2m_max[i]) + " <span>/ " + fmtT(dd.temperature_2m_min[i]) + "</span></div>" +
-      '<div class="day-f">' + esc(facts.join(" · ")) + "</div>" +
-      "<ul>" + adviceFor(dd, i, dd.temperature_2m_max[i - 1]).map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></article>";
+      '<div class="day-f">' + esc(facts.join(" · ")) + "</div></article>";
   }
   $("days").innerHTML = html;
 }
@@ -2552,7 +2480,7 @@ function renderCmp(P) {
   const rd = roads ? ST.best(ST.parseRoads(roads), PLACE.lat, PLACE.lon, Date.now() / 1000, "road") : null;
   if (rd) rows.push("<tr><td>" + esc(t("par_road")) + " " + srcBadge("road") + '</td><td><span class="big">' + esc(fmtT(rd.val.v)) + '</span><span class="sub">' + esc(rd.st.name + " · " + Math.round(rd.d) + " " + t("kmU") + " · " + fmtTime(rd.val.at)) + "</span></td><td>—</td><td>—</td></tr>");
   $("obsCmpBody").innerHTML = rows.length
-    ? '<div style="overflow-x:auto"><table><tr><th>' + [t("cmpPar"), t("cmpObs"), t("cmpMod"), t("cmpDiff")].map(esc).join("</th><th>") + "</th></tr>" + rows.join("") + '</table></div><p class="note">' + esc(t("cmpNote")) + "</p>"
+    ? '<div style="overflow-x:auto"><table><tr><th>' + [t("cmpPar"), t("cmpObs"), t("cmpMod"), t("cmpDiff")].map(esc).join("</th><th>") + "</th></tr>" + rows.join("") + '</table></div><p class="note hint">' + esc(t("cmpNote")) + "</p>"
     : '<p class="note">' + esc(t("cmpNoObs")) + "</p>";
 }
 // Проверка осадков по станции: радар меряет в воздухе над большой площадью, станция — у земли в одной точке.
@@ -3239,37 +3167,38 @@ const radar = (() => {
   }
 
   // под картой осадков: пояснение к пунктиру пути осадков, если он нарисован
+  const hint = html => '<span class="hint">' + html + "</span>";
   function radarMsg() {
     radarMsg0();
-    if (mode === "precip" && trackLayer && trackLayer.getLayers().length) $("radarMsg").insertAdjacentHTML("beforeend", " " + esc(t("trackNote")));
+    if (mode === "precip" && trackLayer && trackLayer.getLayers().length) $("radarMsg").insertAdjacentHTML("beforeend", " " + hint(esc(t("trackNote"))));
   }
   function radarMsg0() {
     if (mode === "obs") {
       const n = obsMap ? ((obsMap.ee || []).length + (obsMap.fi || []).length + (roads ? roads.stations.length : 0)) : 0;
-      $("radarMsg").innerHTML = !obsMap ? esc(t("loading")) : obsMap.ok ? esc(t("obsMapNote", n, fmtTime(obsMap.at / 1000))) : '<span class="err">' + esc(t("obsMapNA")) + "</span>";
+      $("radarMsg").innerHTML = !obsMap ? esc(t("loading")) : obsMap.ok ? hint(esc(t("obsMapNote", n, fmtTime(obsMap.at / 1000)))) : '<span class="err">' + esc(t("obsMapNA")) + "</span>";
       return;
     }
     if (mode === "roads") {
-      $("radarMsg").innerHTML = roads ? esc(t("roadsNote", roads.stations.length, fmtTime(roads.updated))) : '<span class="err">' + esc(t("roadsNA")) + "</span>";
+      $("radarMsg").innerHTML = roads ? hint(esc(t("roadsNote", roads.stations.length, fmtTime(roads.updated)))) : '<span class="err">' + esc(t("roadsNA")) + "</span>";
       return;
     }
     if (mode === "temp") {
-      $("radarMsg").innerHTML = (tgrid ? "" : '<span class="err">' + esc(t("tempNA")) + "</span> ") + esc(t("tempNote"));
+      $("radarMsg").innerHTML = (tgrid ? "" : '<span class="err">' + esc(t("tempNA")) + "</span> ") + hint(esc(t("tempNote")));
       return;
     }
     const msgs = [];
-    if (src === "auto" && (mixFrames.length || eeFrames.length)) { $("radarMsg").innerHTML = esc(t(mixFrames.some(f => f.fi) ? "autoNote" : "eeNote")); return; }
+    if (src === "auto" && (mixFrames.length || eeFrames.length)) { $("radarMsg").innerHTML = hint(esc(t(mixFrames.some(f => f.fi) ? "autoNote" : "eeNote"))); return; }
     if (src === "fi" || src === "auto") {
       if (!mixFrames.length) msgs.push('<span class="err">' + esc(t("fiNA")) + "</span>");
-      else { $("radarMsg").innerHTML = esc(t("fiNote")); return; }
+      else { $("radarMsg").innerHTML = hint(esc(t("fiNote"))); return; }
     }
     if (src === "ee") {
       if (!eeFrames.length) msgs.push('<span class="err">' + esc(t("eeNA")) + "</span>");
-      else { msgs.push(esc(t("eeNote"))); $("radarMsg").innerHTML = msgs.join(" "); return; }
+      else { msgs.push(hint(esc(t("eeNote")))); $("radarMsg").innerHTML = msgs.join(" "); return; }
     }
     if (!radarFrames.length) msgs.push('<span class="err">' + esc(t("radarNA")) + "</span>");
     if (!grid) msgs.push('<span class="err">' + esc(t("gridNA")) + "</span>");
-    msgs.push(esc(t("radarNote")));
+    msgs.push(hint(esc(t("radarNote"))));
     $("radarMsg").innerHTML = msgs.join(" ");
   }
   function paintGrid(k) {
@@ -3640,6 +3569,19 @@ $("themeBtn").addEventListener("click", () => {
   addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 })();
+
+// ───────── «Информация»: показать/скрыть все пояснения ─────────
+function applyInfo(on) {
+  document.body.classList.toggle("info-on", on);
+  $("btnInfo").setAttribute("aria-pressed", on);
+  $("btnInfo").title = t("infoBtn");
+}
+applyInfo(store.get("wx.info") === "1");
+$("btnInfo").addEventListener("click", () => {
+  const on = !document.body.classList.contains("info-on");
+  store.set("wx.info", on ? "1" : "0");
+  applyInfo(on);
+});
 
 // ───────── Лайт-версия ─────────
 // ?lite=1 / ?lite=0 в адресе включает/выключает; выбор запоминается (в приложении тоже)
