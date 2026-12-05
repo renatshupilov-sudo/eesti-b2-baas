@@ -14,13 +14,20 @@
 "use strict";
 const fs = require("fs"), path = require("path");
 const { cell, summarize, HOR, MIN_N } = require("../weather/statistics/summary.js");
+const ALG = require("./algorithms.js");
+// Формат stats.json и правила сверки. Статистика каждый раз пересчитывается из ВСЕХ сырых записей runs/*.jsonl,
+// поэтому изменение правил (METHOD) применяется ко всей истории одинаково — периоды остаются сопоставимыми.
+const SCHEMA = 2, METHOD = "m1", CADENCE_MIN = 15;
 const SRC = ["om", "ee", "fi", "auto"];
 
 function load(dir) {
   const rd = path.join(dir, "runs"), runs = [];
   if (!fs.existsSync(rd)) return runs;
   for (const f of fs.readdirSync(rd).filter(f => f.endsWith(".jsonl")).sort())
-    for (const line of fs.readFileSync(path.join(rd, f), "utf8").split("\n")) { if (!line.trim()) continue; try { runs.push(JSON.parse(line)); } catch (e) {} }
+    for (const line of fs.readFileSync(path.join(rd, f), "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      try { const r = JSON.parse(line); r.a = r.a || ALG.LEGACY; runs.push(r); } catch (e) {}
+    }
   return runs.sort((a, b) => a.run - b.run);
 }
 
@@ -76,8 +83,9 @@ function fc(r, s) {
 
 
 function compute(runs, nowS) {
-  const days = new Map(), key = (d, c, s, v) => d + "|" + c + "|" + s + "|" + v;
-  const get = (d, c, s, v) => { const k = key(d, c, s, v); if (!days.has(k)) days.set(k, Object.assign(cell(), { d, c, s, v })); return days.get(k); };
+  // ячейка = день × город × источник × версия алгоритма (a); версия сайта (v) — для справки
+  const days = new Map();
+  const get = (d, c, s, r) => { const k = d + "|" + c + "|" + s + "|" + r.a; if (!days.has(k)) days.set(k, Object.assign(cell(), { d, c, s, a: r.a, v: r.v })); return days.get(k); };
   const cities = new Set();
   runs.forEach(r => Object.keys(r.c).forEach(k => cities.add(k)));
   for (const city of cities) {
@@ -88,17 +96,17 @@ function compute(runs, nowS) {
       // доступность и свежесть источников (в момент запуска)
       const av = { om: r.src.om === "ok", ee: c.src && c.src.ee.st, fi: c.src && c.src.fi.st };
       for (const s of SRC) {
-        const z = get(d, city, s, r.v);
+        const z = get(d, city, s, r);
         if (s === "om") { z.av++; if (av.om) z.avOk++; }
         else if (s === "auto") { z.av++; if (c.auto && c.auto.cov) z.avOk++; if (c.auto && c.auto.age != null) { z.age += c.auto.age; z.ageN++; } }
         else if (av[s] && av[s] !== "off") { z.av++; if (av[s] === "ok") z.avOk++; if (c.src[s].age != null) { z.age += c.src[s].age; z.ageN++; } }
       }
-      const st = get(d, city, "obs", r.v);
+      const st = get(d, city, "obs", r);
       st.av++; if (c.obs && c.obs.t) { st.avOk++; st.age += (r.run - c.obs.t.at) / 60; st.ageN++; }
       if (!mature) continue;
       // температура (только модель; у радара температуры нет)
       if (c.om && c.obs && c.obs.t) {
-        const tl = idx.T.get(c.obs.t.id), z = get(d, city, "om", r.v);
+        const tl = idx.T.get(c.obs.t.id), z = get(d, city, "om", r);
         c.om.th.forEach((fv, j) => {
           const vt = c.om.th0 + j * 3600, h = Math.round((vt - r.run) / 3600);
           if (!HOR.includes(h) || Math.abs((vt - r.run) / 3600 - h) > 0.5 || fv == null || !tl) return;
@@ -114,7 +122,7 @@ function compute(runs, nowS) {
       const now0 = stateAt(list, r.run), dryNow = now0 && now0.s === "no", wetNow = now0 && now0.s === "yes";
       for (const s of SRC) {
         const f = fc(c, s); if (!f) continue;
-        const z = get(d, city, s, r.v);
+        const z = get(d, city, s, r);
         if (ob == null) { z.un++; continue; }
         if (f.y60 && ob === "y") z.h++; else if (!f.y60 && ob === "y") z.m++; else if (f.y60 && ob === "n") z.f++; else z.cn++;
         if (dryNow) {
@@ -136,10 +144,12 @@ function compute(runs, nowS) {
   return [...days.values()].map(round);
 }
 
-function report(cells, from, to, cities) {
+function report(cells, from, to, cities, cov) {
   const f = x => (x == null ? "—" : (Math.round(x * 100) / 100).toString()), pc = x => (x == null ? "—" : Math.round(x * 100) + "%");
   const inP = cells.filter(c => c.d >= from && c.d <= to);
   let md = "# Мониторинг точности " + from + " … " + to + "\n\nИстина — наблюдения метеостанций (Keskkonnaagentuur, FMI). «—» — данных недостаточно.\n\n";
+  if (cov) { const ds = cov.days.filter(z => z.d >= from && z.d <= to), r = ds.reduce((n, z) => n + z.runs, 0), e = ds.reduce((n, z) => n + z.exp, 0);
+    md += "Полнота сбора: " + r + " из " + e + " ожидаемых запусков (" + (e ? Math.round(r / e * 100) : 0) + "%), самый длинный перерыв " + Math.max(0, ...ds.map(z => z.maxGap)) + " мин.\n\n"; }
   md += "| Город | Источник | t MAE/RMSE/bias, °C (n) | POD | FAR | CSI | осадки n (нет данных) | начало: ошибка, мин (n) / в окне | конец, мин | тип | доступность |\n|---|---|---|---|---|---|---|---|---|---|---|\n";
   for (const city of ["all", ...cities]) for (const s of [...SRC, "obs"]) {
     const S = summarize(inP.filter(c => (city === "all" || c.c === city) && c.s === s));
@@ -150,25 +160,69 @@ function report(cells, from, to, cities) {
   return md;
 }
 
+// Полнота сбора: GitHub запускает расписание с задержками и пропусками — фиксируем каждый пропуск.
+// Ожидается запуск раз в CADENCE_MIN минут; интервал больше 1,5 шага — пропущенные запуски.
+function coverage(runs, nowS) {
+  const step = CADENCE_MIN * 60, days = new Map(), gaps = [];
+  const day = t => new Date(t * 1000).toISOString().slice(0, 10);
+  const D = d => { if (!days.has(d)) days.set(d, { d, runs: 0, exp: 0, missed: 0, maxGap: 0, dur: 0, durN: 0 }); return days.get(d); };
+  if (!runs.length) return { cadenceMin: CADENCE_MIN, days: [], gaps: [], total: { runs: 0, exp: 0, missed: 0 } };
+  // ожидаемое число запусков по дням — от первого запуска до «сейчас»
+  for (let t = runs[0].run; t <= nowS; t += step) D(day(t)).exp++;
+  runs.forEach((r, i) => {
+    const z = D(day(r.run)); z.runs++;
+    if (r.dur != null) { z.dur += r.dur; z.durN++; }
+    const nx = i + 1 < runs.length ? runs[i + 1].run : nowS, gap = (nx - r.run) / 60;
+    if (gap > CADENCE_MIN * 1.5) {
+      const missed = Math.round(gap / CADENCE_MIN) - 1;
+      z.missed += missed; z.maxGap = Math.max(z.maxGap, Math.round(gap));
+      gaps.push([r.run, i + 1 < runs.length ? nx : null, missed]);
+    }
+  });
+  const list = [...days.values()].map(z => ({ d: z.d, runs: z.runs, exp: z.exp, missed: z.missed, maxGap: z.maxGap, dur: z.durN ? Math.round(z.dur / z.durN) : null }));
+  const total = list.reduce((a, z) => ({ runs: a.runs + z.runs, exp: a.exp + z.exp, missed: a.missed + z.missed }), { runs: 0, exp: 0, missed: 0 });
+  // в stats.json — последние 200 пропусков (полный список восстанавливается из runs/*.jsonl)
+  return { cadenceMin: CADENCE_MIN, days: list, gaps: gaps.slice(-200), total };
+}
+// Первое и последнее наблюдение станций (по всем городам)
+function obsSpan(runs) {
+  let a = null, b = null;
+  for (const r of runs) for (const k in r.c) { const o = r.c[k].obs || {}; for (const x of [o.t, o.p]) if (x && x.at) { if (a == null || x.at < a) a = x.at; if (b == null || x.at > b) b = x.at; } }
+  return { first: a, last: b };
+}
+function dirBytes(d) { try { return fs.readdirSync(d).reduce((n, f) => n + fs.statSync(path.join(d, f)).size, 0); } catch (e) { return 0; } }
+
 function main() {
   const dir = process.argv[2] || "monitor-data", nowS = Math.round(Date.now() / 1000);
   const runs = load(dir);
   const cells = compute(runs, nowS);
   const cities = [...new Set(runs.flatMap(r => Object.keys(r.c)))];
-  const meta = { gen: nowS, runs: runs.length, first: runs.length ? runs[0].run : null, last: runs.length ? runs[runs.length - 1].run : null,
-    versions: [...new Set(runs.map(r => r.v))], cities, sources: [...SRC, "obs"], minN: MIN_N, hor: HOR };
-  fs.writeFileSync(path.join(dir, "stats.json"), JSON.stringify({ meta, cells }));
+  const cov = coverage(runs, nowS), span = obsSpan(runs);
+  const algs = [...new Set(runs.map(r => r.a))].map(id => { const v = ALG.REG.versions.find(x => x.id === id); return { id, from: v ? v.from : null, note: v ? v.note : "не зарегистрирована" }; });
+  const meta = { schema: SCHEMA, method: METHOD, gen: nowS, runs: runs.length,
+    first: runs.length ? runs[0].run : null, last: runs.length ? runs[runs.length - 1].run : null,  // первый/последний запуск
+    obsFirst: span.first, obsLast: span.last,                                                         // первое/последнее наблюдение станций
+    algs, versions: [...new Set(runs.map(r => r.v))], cities, sources: [...SRC, "obs"], minN: MIN_N, hor: HOR,
+    size: { runsBytes: dirBytes(path.join(dir, "runs")), runsFiles: fs.existsSync(path.join(dir, "runs")) ? fs.readdirSync(path.join(dir, "runs")).length : 0,
+      repoKB: +process.env.REPO_KB || null },
+    legend: "cells: d день (UTC), c город, s источник, a версия алгоритма, v версия сайта; tn/ta/ts/tb — число, сумма |ошибки|, сумма квадратов, сумма ошибок температуры по заблаговременности, ч; " +
+      "h/m/f/cn — попадание/пропуск/ложная тревога/верное «нет» для осадков за 60 мин, un — нет наблюдений; on/onA/onB — число, сумма |ошибки| и ошибок времени начала, мин; inW — начало в предсказанном окне; " +
+      "onMiss — начало не предсказано; en/enA/enB — конец осадков; ty/tyOk — тип осадков; av/avOk — запусков/источник доступен; age/ageN — суммарный возраст данных, мин." };
+  const out = { meta, coverage: cov, cells };
+  let json = JSON.stringify(out);
+  meta.size.statsBytes = json.length; json = JSON.stringify(out);
+  fs.writeFileSync(path.join(dir, "stats.json"), json);
   // недельный отчёт: раз в 7 дней от первого запуска
   if (runs.length && process.argv.includes("--report")) {
     const rdir = path.join(dir, "reports"); fs.mkdirSync(rdir, { recursive: true });
     const have = fs.readdirSync(rdir).filter(f => f.endsWith(".md")).sort(), last = have.length ? Date.parse(have[have.length - 1].slice(0, 10)) / 1000 : runs[0].run;
     if (nowS - last >= 7 * 86400) {
       const to = new Date(nowS * 1000).toISOString().slice(0, 10), from = new Date((nowS - 7 * 86400) * 1000).toISOString().slice(0, 10);
-      fs.writeFileSync(path.join(rdir, to + ".md"), report(cells, from, to, cities));
+      fs.writeFileSync(path.join(rdir, to + ".md"), report(cells, from, to, cities, cov));
       console.log("report", to);
     }
   }
-  console.log("stats: runs", runs.length, "cells", cells.length);
+  console.log("stats: runs", runs.length, "cells", cells.length, "coverage", cov.total.runs + "/" + cov.total.exp, "missed", cov.total.missed, "bytes", meta.size.statsBytes);
 }
 if (require.main === module) main();
-module.exports = { observed, compute, summarize, fc, report, obsIndex };
+module.exports = { observed, compute, summarize, fc, report, obsIndex, coverage, load };

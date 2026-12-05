@@ -19,7 +19,7 @@
     out.on = { n: z.on, miss: z.onMiss }; if (z.on >= MIN_N.on) Object.assign(out.on, { mae: z.onA / z.on, bias: z.onB / z.on, inWin: z.inW / z.on });
     out.end = { n: z.en }; if (z.en >= MIN_N.on) Object.assign(out.end, { mae: z.enA / z.en, bias: z.enB / z.en });
     out.type = { n: z.ty }; if (z.ty >= MIN_N.on) out.type.acc = z.tyOk / z.ty;
-    out.av = { n: z.av, ok: z.av ? z.avOk / z.av : null, age: z.ageN ? z.age / z.ageN : null };
+    out.av = { n: z.av, ok: z.av ? z.avOk / z.av : null, ageN: z.ageN, age: z.ageN ? z.age / z.ageN : null };
     return out;
   }
   const api = { HOR, MIN_N, cell, summarize };

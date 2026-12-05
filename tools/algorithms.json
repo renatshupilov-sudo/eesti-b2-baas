@@ -1,0 +1,17 @@
+{
+  "files": [
+    "weather/radar-engine.js",
+    "weather/stations.js",
+    "tools/monitor.js"
+  ],
+  "versions": [
+    {
+      "id": "a1",
+      "from": "2026-12-02",
+      "note": "v17: радары Keskkonnaagentuur + FMI (объединение — больший класс), движение по кадрам 30/60 мин, Open-Meteo; проверка по станциям EE/FI",
+      "hashes": [
+        "b030637359b7"
+      ]
+    }
+  ]
+}

@@ -54,6 +54,7 @@ th, td { padding: 6px 8px; border-bottom: 1px solid var(--grid); text-align: rig
 th:first-child, td:first-child { text-align: left; }
 thead th { color: var(--text-2); font-weight: 600; font-size: 12.5px; }
 td.na { color: var(--text-2); font-size: 12px; }
+small.nn { color: var(--text-2); font-size: 11px; margin-left: 3px; }
 .key { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
 .legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin: 4px 0 8px; }
 .chart { position: relative; }
@@ -94,7 +95,7 @@ dl.help dd { margin: 0; color: var(--text-2); }
     </details>
   </div>
 </main>
-<script src="summary.js?v17"></script>
+<script src="summary.js?v18"></script>
 <script>
 "use strict";
 const DATA_URL = "https://raw.githubusercontent.com/renatshupilov-sudo/eesti-b2-baas/monitor-data/stats.json";
@@ -105,12 +106,19 @@ const SRCS = ["om", "ee", "fi", "auto"];
 const COLOR = { om: "var(--s1)", ee: "var(--s2)", fi: "var(--s3)", auto: "var(--s4)" };
 const STR = {
   ru: {
-    title: "Точность прогноза", back: "← к прогнозу погоды", city: "Город", src: "Источник", ver: "Версия", all: "все", allSrc: "все источники", days: n => n + " дн.",
+    title: "Точность прогноза", back: "← к прогнозу погоды", city: "Город", src: "Источник", ver: "Версия алгоритма", all: "все", allSrc: "все источники", days: n => n + " дн.", allDays: "всё время",
     srcN: { om: "Модель Open-Meteo", ee: "Радар Эстонии", fi: "Радар Финляндии", auto: "AUTO (EE+FI)", obs: "Метеостанции" },
-    loading: "Загрузка…", none: "Данных мониторинга пока нет. Сбор начинается после публикации версии 17 (GitHub Actions, раз в 15 минут) и идёт 30 дней.",
+    loading: "Загрузка…", none: "Данных мониторинга пока нет. Сбор идёт через GitHub Actions по расписанию раз в 15 минут, бессрочно.",
     fail: "Не удалось загрузить статистику.",
     retry: "Повторить",
-    period: (a, b, n) => "Данные: " + a + " — " + b + " · запусков: " + n,
+    period: (a, b, n) => "Запуски: " + a + " — " + b + " · всего " + n,
+    obsSpan: (a, b) => "Наблюдения станций: " + a + " — " + b,
+    selSpan: (a, b, n) => "В выбранном срезе: " + a + " — " + b + " (" + n + " дн. с данными)",
+    algN: (id, from, note) => "Алгоритм " + id + (from ? " (с " + from + ")" : "") + ": " + note,
+    hCov: "Полнота сбора данных", covRuns: "Запусков", covExp: "Ожидалось", covPct: "Полнота", covMiss: "Пропущено", covGap: "Макс. перерыв, мин", covDur: "Сбор, с",
+    covNote: m => "Расписание GitHub Actions — раз в " + m + " мин, но GitHub запускает его с задержками; пропущенные запуски уменьшают число сравнений, но не искажают их: каждый прогноз сверяется только с наблюдениями после него.",
+    covLast: "Последние пропуски", covFrom: "После запуска", covTo: "Следующий запуск", covN: "Пропущено запусков", covNow: "ещё нет",
+    hSize: "Объём данных", szRuns: (kb, f) => "Сырые записи: " + kb + " КБ в " + f + " файлах", szStats: kb => "stats.json: " + kb + " КБ", szRepo: mb => "Репозиторий целиком: " + mb + " МБ",
     upd: s => "Обновлено: " + s,
     few: "Пока недостаточно данных для надёжных выводов: метрика показывается, когда сравнений достаточно (температура ≥ 20, осадки ≥ 30, время начала ≥ 5).",
     insuff: "мало данных", n: "n",
@@ -129,15 +137,24 @@ const STR = {
       ["CSI", "Попадания / (попадания + промахи + ложные тревоги) (больше — лучше)."],
       ["Время начала", "Ошибка — от прогноза до интервала, в котором станция заметила начало (у FMI ~10 мин, у Keskkonnaagentuur до часа)."],
       ["MAE / RMSE / смещение", "Средняя абсолютная / среднеквадратичная ошибка и средняя разность «прогноз − станция»."],
-      ["Хранение", "Прогнозы записываются до события и не перезаписываются (ветка monitor-data). Время — UTC, показ — по Таллину."]],
+      ["Хранение", "Прогнозы записываются до события и не перезаписываются (ветка monitor-data), сбор бессрочный. Статистика каждый раз пересчитывается из всех сырых записей, поэтому периоды сопоставимы. Время — UTC, показ — по Таллину."],
+      ["Версия алгоритма", "Меняется только при изменении кода прогноза (не при каждом обновлении сайта). Статистика разных версий не смешивается, если выбрать версию в фильтре."],
+      ["n", "Размер выборки: сколько сравнений вошло в показатель. У POD/FAR/CSI n — знаменатель формулы (случаи с осадками), поэтому он меньше общего числа сравнений. Показатель считается при ≥ 20 сравнениях (температура), ≥ 30 (осадки, все сравнения), ≥ 5 (время начала)."]],
   },
   et: {
-    title: "Prognoosi täpsus", back: "← ilmaprognoosi juurde", city: "Linn", src: "Allikas", ver: "Versioon", all: "kõik", allSrc: "kõik allikad", days: n => n + " p",
+    title: "Prognoosi täpsus", back: "← ilmaprognoosi juurde", city: "Linn", src: "Allikas", ver: "Algoritmi versioon", all: "kõik", allSrc: "kõik allikad", days: n => n + " p", allDays: "kogu aeg",
     srcN: { om: "Mudel Open-Meteo", ee: "Eesti radar", fi: "Soome radar", auto: "AUTO (EE+FI)", obs: "Ilmajaamad" },
-    loading: "Laadimine…", none: "Seireandmeid veel pole. Kogumine algab pärast versiooni 17 avaldamist (GitHub Actions, iga 15 minuti järel) ja kestab 30 päeva.",
+    loading: "Laadimine…", none: "Seireandmeid veel pole. Kogumine käib GitHub Actionsi ajakava järgi iga 15 minuti järel, tähtajatult.",
     fail: "Statistika laadimine ebaõnnestus.",
     retry: "Proovi uuesti",
-    period: (a, b, n) => "Andmed: " + a + " — " + b + " · käivitusi: " + n,
+    period: (a, b, n) => "Käivitused: " + a + " — " + b + " · kokku " + n,
+    obsSpan: (a, b) => "Jaamade mõõtmised: " + a + " — " + b,
+    selSpan: (a, b, n) => "Valitud lõikes: " + a + " — " + b + " (" + n + " andmetega päeva)",
+    algN: (id, from, note) => "Algoritm " + id + (from ? " (alates " + from + ")" : "") + ": " + note,
+    hCov: "Andmete kogumise täielikkus", covRuns: "Käivitusi", covExp: "Oodatud", covPct: "Täielikkus", covMiss: "Vahele jäänud", covGap: "Pikim paus, min", covDur: "Kogumine, s",
+    covNote: m => "GitHub Actionsi ajakava on iga " + m + " min järel, kuid GitHub käivitab seda viivitustega; vahele jäänud käivitused vähendavad võrdluste arvu, kuid ei moonuta neid: iga prognoosi võrreldakse ainult hilisemate mõõtmistega.",
+    covLast: "Viimased vahelejäämised", covFrom: "Pärast käivitust", covTo: "Järgmine käivitus", covN: "Vahele jäi", covNow: "veel pole",
+    hSize: "Andmemaht", szRuns: (kb, f) => "Toorandmed: " + kb + " KB, " + f + " faili", szStats: kb => "stats.json: " + kb + " KB", szRepo: mb => "Kogu hoidla: " + mb + " MB",
     upd: s => "Uuendatud: " + s,
     few: "Usaldusväärseteks järeldusteks pole veel piisavalt andmeid: näitaja kuvatakse, kui võrdlusi on piisavalt (temperatuur ≥ 20, sademed ≥ 30, algusaeg ≥ 5).",
     insuff: "vähe andmeid", n: "n",
@@ -156,7 +173,9 @@ const STR = {
       ["CSI", "Tabamused / (tabamused + möödalaskmised + valehäired) (suurem on parem)."],
       ["Algusaeg", "Viga — prognoosist vahemikuni, kus jaam alguse registreeris (FMI ~10 min, Keskkonnaagentuur kuni tund)."],
       ["MAE / RMSE / nihe", "Keskmine absoluutne / ruutkeskmine viga ja keskmine vahe «prognoos − jaam»."],
-      ["Säilitamine", "Prognoosid salvestatakse enne sündmust ega kirjutata üle (haru monitor-data). Aeg — UTC, kuvatakse Tallinna aja järgi."]],
+      ["Säilitamine", "Prognoosid salvestatakse enne sündmust ega kirjutata üle (haru monitor-data), kogumine on tähtajatu. Statistika arvutatakse iga kord kõigist toorandmetest, seega perioodid on võrreldavad. Aeg — UTC, kuvatakse Tallinna aja järgi."],
+      ["Algoritmi versioon", "Muutub ainult prognoosikoodi muutmisel (mitte iga saidi uuendusega). Eri versioonide statistika ei segune, kui filtris versioon valida."],
+      ["n", "Valimi suurus: mitu võrdlust näitajasse läks. POD/FAR/CSI puhul on n valemi nimetaja (sademetega juhtumid), seega väiksem kui võrdluste koguarv. Näitaja arvutatakse, kui võrdlusi on ≥ 20 (temperatuur), ≥ 30 (sademed, kõik võrdlused), ≥ 5 (algusaeg)."]],
   },
 };
 const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
@@ -169,14 +188,18 @@ let DATA = null, ERR = false, ERR_MSG = "";
 
 const nf = (x, d = 1) => (x == null || !isFinite(x) ? null : new Intl.NumberFormat(LANG, { maximumFractionDigits: d, minimumFractionDigits: d }).format(Math.abs(x) < 0.5 * 10 ** -d ? 0 : x));
 const pct = x => (x == null || !isFinite(x) ? null : Math.round(x * 100) + "%");
-const cellTd = (v, n) => (v == null ? '<td class="na">' + esc(T().insuff) + (n != null ? " (" + n + ")" : "") + "</td>" : "<td>" + esc(v) + "</td>");
+// значение показателя + размер выборки (n), по которой он посчитан; мало данных — «мало данных (n=…)»
+const nTag = n => (n != null ? ' <small class="nn">n=' + n + "</small>" : "");
+const cellTd = (v, n) => (v == null ? '<td class="na">' + esc(T().insuff) + nTag(n) + "</td>" : "<td>" + esc(v) + nTag(n) + "</td>");
 const dayFmt = d => new Intl.DateTimeFormat(LANG, { day: "numeric", month: "short", timeZone: "Europe/Tallinn" }).format(new Date(d + "T12:00:00Z"));
 const tsFmt = s => new Intl.DateTimeFormat(LANG, { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit", hour12: false, timeZone: "Europe/Tallinn" }).format(new Date(s * 1000));
 
+// версия алгоритма ячейки (в данных до schema 2 её нет — тогда это a1)
+const algOf = c => c.a || "a1";
 function cellsFor(opts) {
   if (!DATA) return [];
-  const last = DATA.meta.last || DATA.meta.gen, from = new Date((last - (F.days - 1) * 86400) * 1000).toISOString().slice(0, 10);
-  return DATA.cells.filter(c => c.d >= from && (F.ver === "all" || c.v === F.ver) && ((opts.city || F.city) === "all" || c.c === (opts.city || F.city)) && (!opts.src || c.s === opts.src));
+  const last = DATA.meta.last || DATA.meta.gen, from = F.days ? new Date((last - (F.days - 1) * 86400) * 1000).toISOString().slice(0, 10) : "";
+  return DATA.cells.filter(c => c.d >= from && (F.ver === "all" || algOf(c) === F.ver) && ((opts.city || F.city) === "all" || c.c === (opts.city || F.city)) && (!opts.src || c.s === opts.src));
 }
 function rowsBySrc() {
   const list = F.src === "all" ? SRCS : [F.src];
@@ -186,6 +209,26 @@ function table(head, rows) {
   return '<div class="tw"><table><thead><tr>' + head.map(h => "<th>" + esc(h) + "</th>").join("") + "</tr></thead><tbody>" + rows.join("") + "</tbody></table></div>";
 }
 const srcCell = s => '<td><span class="key" style="background:' + (COLOR[s] || "var(--text-2)") + '"></span>' + esc(T().srcN[s]) + "</td>";
+
+// Полнота сбора: ожидаемые и фактические запуски по дням выбранного периода + последние пропуски + объём данных
+function coverageCard(L) {
+  const cv = DATA.coverage; if (!cv) return "";
+  const last = DATA.meta.last || DATA.meta.gen, from = F.days ? new Date((last - (F.days - 1) * 86400) * 1000).toISOString().slice(0, 10) : "";
+  const ds = cv.days.filter(z => z.d >= from);
+  const sum = ds.reduce((a, z) => ({ runs: a.runs + z.runs, exp: a.exp + z.exp, missed: a.missed + z.missed, gap: Math.max(a.gap, z.maxGap) }), { runs: 0, exp: 0, missed: 0, gap: 0 });
+  const pc = (a, b) => (b ? Math.round(a / b * 100) + "%" : "—");
+  const rows = ds.slice().reverse().map(z => "<tr><td>" + esc(dayFmt(z.d)) + "</td><td>" + z.runs + "</td><td>" + z.exp + "</td><td>" + pc(z.runs, z.exp) + "</td><td>" + z.missed + "</td><td>" + z.maxGap + "</td><td>" + (z.dur == null ? "—" : z.dur) + "</td></tr>");
+  rows.unshift("<tr><td><b>" + esc(L.tAll) + "</b></td><td><b>" + sum.runs + "</b></td><td>" + sum.exp + "</td><td><b>" + pc(sum.runs, sum.exp) + "</b></td><td>" + sum.missed + "</td><td>" + sum.gap + "</td><td></td></tr>");
+  const gaps = (cv.gaps || []).filter(g => new Date(g[0] * 1000).toISOString().slice(0, 10) >= from).slice(-10).reverse();
+  const sz = DATA.meta.size || {};
+  return '<div class="card"><h2>' + esc(L.hCov) + "</h2>" + table([L.day, L.covRuns, L.covExp, L.covPct, L.covMiss, L.covGap, L.covDur], rows) +
+    '<p class="muted">' + esc(L.covNote(cv.cadenceMin)) + "</p>" +
+    (gaps.length ? "<details><summary>" + esc(L.covLast) + "</summary>" + table([L.covFrom, L.covTo, L.covN],
+      gaps.map(g => "<tr><td>" + esc(tsFmt(g[0])) + "</td><td>" + esc(g[1] ? tsFmt(g[1]) : L.covNow) + "</td><td>" + g[2] + "</td></tr>")) + "</details>" : "") +
+    '<h2 style="margin-top:14px">' + esc(L.hSize) + '</h2><p class="muted">' +
+    [sz.runsBytes != null ? L.szRuns(Math.round(sz.runsBytes / 1024), sz.runsFiles) : null, sz.statsBytes != null ? L.szStats(Math.round(sz.statsBytes / 1024)) : null,
+      sz.repoKB ? L.szRepo((sz.repoKB / 1024).toFixed(1)) : null].filter(Boolean).map(esc).join(" · ") + "</p></div>";
+}
 
 function render() {
   const L = T();
@@ -198,10 +241,10 @@ function render() {
   $("fCity").value = F.city;
   $("fSrc").innerHTML = '<option value="all">' + esc(L.allSrc) + "</option>" + [...SRCS, "obs"].map(s => '<option value="' + s + '">' + esc(L.srcN[s]) + "</option>").join("");
   $("fSrc").value = F.src;
-  const vers = (DATA && DATA.meta.versions) || [];
+  const vers = DATA ? (DATA.meta.algs ? DATA.meta.algs.map(a => a.id) : ["a1"]) : [];
   $("fVer").innerHTML = '<option value="all">' + esc(L.all) + "</option>" + vers.map(v => '<option value="' + esc(v) + '">' + esc(v) + "</option>").join("");
   $("fVer").value = F.ver;
-  $("fDays").innerHTML = [7, 14, 30].map(n => '<button type="button" data-d="' + n + '" aria-pressed="' + (F.days === n) + '">' + esc(L.days(n)) + "</button>").join("");
+  $("fDays").innerHTML = [7, 14, 30, 0].map(n => '<button type="button" data-d="' + n + '" aria-pressed="' + (F.days === n) + '">' + esc(n ? L.days(n) : L.allDays) + "</button>").join("");
   $("helpSum").textContent = L.helpSum;
   $("help").innerHTML = '<dl class="help">' + L.help.map(([a, b]) => "<dt>" + esc(a) + "</dt><dd>" + esc(b) + "</dd>").join("") + "</dl>";
 
@@ -209,7 +252,12 @@ function render() {
   if (!DATA) { st.innerHTML = '<p class="note">' + esc(ERR ? L.fail : L.loading) + (ERR ? ' <button type="button" id="retry">' + esc(L.retry) + "</button>" + (ERR_MSG ? '<br><small>' + esc(ERR_MSG) + "</small>" : "") : "") + "</p>"; box.innerHTML = ""; return; }
   const m = DATA.meta;
   if (!m.runs) { st.innerHTML = '<p class="note">' + esc(L.none) + "</p>"; box.innerHTML = ""; return; }
-  st.innerHTML = "<div>" + esc(L.period(tsFmt(m.first), tsFmt(m.last), m.runs)) + '</div><div class="muted">' + esc(L.upd(tsFmt(m.gen))) + "</div>";
+  const sel = [...new Set(cellsFor({}).map(c => c.d))].sort();
+  st.innerHTML = "<div>" + esc(L.period(tsFmt(m.first), tsFmt(m.last), m.runs)) + "</div>" +
+    (m.obsFirst ? "<div>" + esc(L.obsSpan(tsFmt(m.obsFirst), tsFmt(m.obsLast))) + "</div>" : "") +
+    (sel.length ? "<div>" + esc(L.selSpan(dayFmt(sel[0]), dayFmt(sel[sel.length - 1]), sel.length)) + "</div>" : "") +
+    (m.algs || []).map(a => '<div class="muted">' + esc(L.algN(a.id, a.from, a.note)) + "</div>").join("") +
+    '<div class="muted">' + esc(L.upd(tsFmt(m.gen))) + "</div>";
 
   const R = rowsBySrc(), out = [];
   const anyMetric = R.some(r => r.S.t.all.mae != null || r.S.p.csi != null);
@@ -218,25 +266,26 @@ function render() {
   if (F.src !== "obs") {
     // осадки
     out.push('<div class="card"><h2>' + esc(L.hP) + "</h2>" + table([L.src, L.cPod, L.cFar, L.cCsi, L.cHit, L.cFa, L.cMiss, L.cCn, L.cUnk],
-      R.map(({ s, S }) => "<tr>" + srcCell(s) + cellTd(pct(S.p.pod), S.p.n) + cellTd(pct(S.p.far)) + cellTd(pct(S.p.csi)) +
+      R.map(({ s, S }) => "<tr>" + srcCell(s) + cellTd(pct(S.p.pod), S.p.h + S.p.m) + cellTd(pct(S.p.far), S.p.h + S.p.f) + cellTd(pct(S.p.csi), S.p.h + S.p.m + S.p.f) +
         "<td>" + S.p.h + "</td><td>" + S.p.f + "</td><td>" + S.p.m + "</td><td>" + S.p.cn + "</td><td>" + S.p.unk + "</td></tr>")) +
       '<p class="muted">' + esc(L.autoNote) + "</p></div>");
     // начало и конец
     out.push('<div class="card"><h2>' + esc(L.hOn) + "</h2>" + table([L.src, L.cOn, L.cOnB, L.cWin, L.cOnMiss, L.cEnd, L.cType],
-      R.map(({ s, S }) => "<tr>" + srcCell(s) + cellTd(nf(S.on.mae, 0), S.on.n) + cellTd(nf(S.on.bias, 0)) + cellTd(pct(S.on.inWin)) + "<td>" + S.on.miss + "</td>" +
+      R.map(({ s, S }) => "<tr>" + srcCell(s) + cellTd(nf(S.on.mae, 0), S.on.n) + cellTd(nf(S.on.bias, 0), S.on.n) + cellTd(pct(S.on.inWin), S.on.n) + "<td>" + S.on.miss + "</td>" +
         (s === "om" ? cellTd(nf(S.end.mae, 0), S.end.n) : "<td>—</td>") + (s === "om" || s === "auto" ? cellTd(pct(S.type.acc), S.type.n) : "<td>—</td>") + "</tr>")) + "</div>");
     // температура
     if (F.src === "all" || F.src === "om" || F.src === "auto") {
       const S = WxSummary.summarize(cellsFor({ src: "om" }));
       out.push('<div class="card"><h2>' + esc(L.hT) + "</h2>" + table(["", L.cMae, L.cRmse, L.cBias, L.n],
-        [...WxSummary.HOR.map(h => [L.hor(h), S.t[h]]), [L.tAll, S.t.all]].map(([lab, x]) => "<tr><td>" + esc(lab) + "</td>" + cellTd(nf(x.mae, 2), x.n) + cellTd(nf(x.rmse, 2)) + cellTd(nf(x.bias, 2)) + "<td>" + x.n + "</td></tr>")) +
+        [...WxSummary.HOR.map(h => [L.hor(h), S.t[h]]), [L.tAll, S.t.all]].map(([lab, x]) => "<tr><td>" + esc(lab) + "</td>" + cellTd(nf(x.mae, 2), x.n) + cellTd(nf(x.rmse, 2), x.n) + cellTd(nf(x.bias, 2), x.n) + "<td>" + x.n + "</td></tr>")) +
         '<p class="muted">' + esc(L.tempNote) + "</p></div>");
     }
   }
   // доступность
   const avList = F.src === "all" ? [...SRCS, "obs"] : [F.src];
   out.push('<div class="card"><h2>' + esc(L.hAv) + "</h2>" + table([L.src, L.cAv, L.cAge, L.n],
-    avList.map(s => { const S = WxSummary.summarize(cellsFor({ src: s })); return "<tr>" + srcCell(s) + cellTd(pct(S.av.ok)) + cellTd(nf(S.av.age, 0)) + "<td>" + S.av.n + "</td></tr>"; })) + "</div>");
+    avList.map(s => { const S = WxSummary.summarize(cellsFor({ src: s })); return "<tr>" + srcCell(s) + cellTd(pct(S.av.ok), S.av.n) + cellTd(nf(S.av.age, 0), S.av.ageN) + "<td>" + S.av.n + "</td></tr>"; })) + "</div>");
+  out.push(coverageCard(L));
   // тренд
   out.push('<div class="card"><h2>' + esc(L.hTr) + '</h2><div class="filters"><label>' + esc(L.trMetric) + ' <select id="trM">' +
     [["csi", L.trCsi], ["mae", L.trMae], ["av", L.trAv]].map(([k, n]) => '<option value="' + k + '"' + (k === TR ? " selected" : "") + ">" + esc(n) + "</option>").join("") +
@@ -256,9 +305,9 @@ function drawTrend() {
     const cs = cellsFor({ src: s }).filter(c => c.d === d);
     // по дням — меньшие пороги не используем: тот же summarize, недостаточно — null
     const S = WxSummary.summarize(cs);
-    return TR === "csi" ? S.p.csi : TR === "mae" ? S.t.all.mae : S.av.ok;
+    return TR === "csi" ? { y: S.p.csi, n: S.p.h + S.p.m + S.p.f } : TR === "mae" ? { y: S.t.all.mae, n: S.t.all.n } : { y: S.av.ok, n: S.av.n };
   };
-  const series = srcs.map(s => ({ s, v: days.map(d => val(s, d)) }));
+  const series = srcs.map(s => { const vn = days.map(d => val(s, d)); return { s, v: vn.map(x => x.y), n: vn.map(x => x.n) }; });
   if (!days.length || !series.some(x => x.v.some(v => v != null))) { el.innerHTML = '<p class="muted">' + esc(L.insuff) + "</p>"; return; }
   const W = 720, H = 240, P = { l: 44, r: 16, t: 12, b: 28 };
   const all = series.flatMap(x => x.v).filter(v => v != null);
@@ -280,7 +329,7 @@ function drawTrend() {
   svg += '<rect x="' + P.l + '" y="' + P.t + '" width="' + (W - P.l - P.r) + '" height="' + (H - P.t - P.b) + '" fill="transparent" id="hit"/></svg>';
   const fmtV = y => (y == null ? "—" : pctM ? Math.round(y * 100) + "%" : nf(y, 2) + " °C");
   const legend = series.length > 1 ? '<div class="legend">' + series.map(x => '<span><span class="key" style="background:' + COLOR[x.s] + '"></span>' + esc(L.srcN[x.s]) + "</span>").join("") + "</div>" : '<div class="legend"><span>' + esc(L.srcN[series[0].s]) + "</span></div>";
-  const tbl = "<details><summary>" + esc(L.tableView) + "</summary>" + table([L.day, ...series.map(x => L.srcN[x.s])], days.map((d, i) => "<tr><td>" + esc(dayFmt(d)) + "</td>" + series.map(x => "<td>" + esc(fmtV(x.v[i])) + "</td>").join("") + "</tr>")) + "</details>";
+  const tbl = "<details><summary>" + esc(L.tableView) + "</summary>" + table([L.day, ...series.map(x => L.srcN[x.s])], days.map((d, i) => "<tr><td>" + esc(dayFmt(d)) + "</td>" + series.map(x => "<td>" + esc(fmtV(x.v[i])) + nTag(x.n[i]) + "</td>").join("") + "</tr>")) + "</details>";
   el.innerHTML = legend + '<div class="chart">' + svg + '<div class="tip" hidden></div></div>' + tbl;
   const svgEl = el.querySelector("svg"), tip = el.querySelector(".tip"), xh = el.querySelector("#xh");
   const move = ev => {
@@ -288,7 +337,7 @@ function drawTrend() {
     let i = 0, bd = 1e9; days.forEach((_, k) => { const dd = Math.abs(X(k) - x); if (dd < bd) { bd = dd; i = k; } });
     xh.setAttribute("x1", X(i)); xh.setAttribute("x2", X(i)); xh.setAttribute("visibility", "visible");
     tip.hidden = false;
-    tip.innerHTML = "<b>" + esc(dayFmt(days[i])) + "</b><br>" + series.map(x => '<span class="key" style="background:' + COLOR[x.s] + '"></span>' + esc(L.srcN[x.s]) + ": " + esc(fmtV(x.v[i]))).join("<br>");
+    tip.innerHTML = "<b>" + esc(dayFmt(days[i])) + "</b><br>" + series.map(x => '<span class="key" style="background:' + COLOR[x.s] + '"></span>' + esc(L.srcN[x.s]) + ": " + esc(fmtV(x.v[i])) + nTag(x.n[i])).join("<br>");
     const px = X(i) * r.width / W;
     tip.style.left = Math.min(Math.max(0, px + 12), r.width - tip.offsetWidth) + "px"; tip.style.top = "8px";
   };
@@ -300,7 +349,7 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button");
   if (!b) return;
   if (b.dataset.l) { LANG = b.dataset.l; store.set("wx.lang", LANG); render(); }
-  if (b.dataset.d) { F.days = +b.dataset.d; render(); }
+  if (b.dataset.d != null) { F.days = +b.dataset.d; render(); }
 });
 $("fCity").onchange = e => { F.city = e.target.value; render(); };
 $("fSrc").onchange = e => { F.src = e.target.value; render(); };

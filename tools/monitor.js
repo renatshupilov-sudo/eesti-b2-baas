@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Мониторинг точности прогнозов (v17). Запускается GitHub Actions раз в 15 минут.
-// Каждый запуск ДОПИСЫВАЕТ одну строку JSON в <dir>/runs/ГГГГ-ММ-ДД.jsonl (UTC) — ранее записанное не меняется:
+// Запуски бессрочные. Каждый запуск ДОПИСЫВАЕТ одну строку JSON в <dir>/runs/ГГГГ-ММ-ДД.jsonl (UTC) — ранее записанное не меняется:
 //   • прогнозы, выданные СЕЙЧАС: Open-Meteo, радар EE, радар FI, AUTO (EE+FI как на сайте);
 //   • наблюдения метеостанций (Keskkonnaagentuur, FMI) — независимая проверка (радар не сверяется сам с собой).
 // Сверка прогнозов с более поздними наблюдениями — в tools/monitor-stats.js.
@@ -11,6 +11,7 @@ const RE = require("../weather/radar-engine.js");
 const ST = require("../weather/stations.js");
 const { PNG } = require("pngjs");
 const GeoTIFF = require("geotiff");
+const ALG = require("./algorithms.js");
 
 const CITIES = [
   { k: "narva", n: "Narva", lat: 59.3772, lon: 28.1903 },
@@ -248,7 +249,8 @@ function obsFor(c, list, now) {
 async function main() {
   const dir = process.argv[2] || "monitor-data", now = Math.round(Date.now() / 1000);
   const ver = (fs.readFileSync(path.join(__dirname, "../weather/sw.js"), "utf8").match(/VERSION = "wx-(v\d+)"/) || [])[1] || "?";
-  const run = { v: ver, run: now, src: {}, c: {} };
+  // f — формат записи (2: добавлены a и dur), v — версия сайта, a — версия алгоритма прогноза (tools/algorithms.json)
+  const run = { f: 2, v: ver, a: ALG.current().id, run: now, src: {}, c: {} };
   // станции
   let list = [];
   try { list = list.concat(ST.parseEE(await get(ST.EE_URL, "json"))); run.src.eeObs = "ok"; } catch (e) { run.src.eeObs = "err"; console.warn("ee obs", e.message); }
@@ -274,6 +276,7 @@ async function main() {
   }
   const day = new Date(now * 1000).toISOString().slice(0, 10);
   fs.mkdirSync(path.join(dir, "runs"), { recursive: true });
+  run.dur = Math.round(Date.now() / 1000) - now; // длительность сбора, с (расход GitHub Actions)
   fs.appendFileSync(path.join(dir, "runs", day + ".jsonl"), JSON.stringify(run) + "\n");
   console.log("run", new Date(now * 1000).toISOString(), JSON.stringify(run.src), Object.entries(run.c).map(([k, r]) =>
     k + ":" + (r.auto ? (r.auto.y60 ? "Y" : "n") : "-") + "/" + (r.om ? (r.om.y60 ? "Y" : "n") : "-") + "/" + (r.obs.p ? r.obs.p.s : "?") + "/" + (r.obs.t ? r.obs.t.v : "?")).join(" "));

@@ -17,3 +17,6 @@ jobs:
           grep -q "errors 0" build.log
       - name: Built files must match the committed ones
         run: git diff --exit-code -- content
+      # мониторинг: изменения кода прогноза должны быть отмечены версией алгоритма (tools/algorithms.json)
+      - name: Forecast algorithm version is registered
+        run: node tools/algorithms.js --check
