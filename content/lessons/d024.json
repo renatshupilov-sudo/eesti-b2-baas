@@ -1,0 +1,233 @@
+{
+ "id": "d024",
+ "day": 24,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kas terviseandmeid tasub teadusele jagada?",
+ "title_ru": "Стоит ли делиться данными о здоровье с наукой",
+ "topic": "teadus ja tehnoloogia",
+ "goal_ru": "Письмо-рассуждение (около 180 слов) о науке и защите данных. Грамматика — глаголы с приставкой-наречием (läbi viima, välja töötama, tagasi võtma).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "teadustöö",
+     "ru": "научная работа, исследования",
+     "example": "Teadustöö rahastamine on viimastel aastatel kasvanud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/teadust%C3%B6%C3%B6/1",
+     "audio_file": "audio/9f8eec7b139e6322.mp3",
+     "audio_file_m": "audio/d8a5ffe14b930081.mp3"
+    },
+    {
+     "et": "andmekaitse",
+     "ru": "защита данных",
+     "example": "Andmekaitse reeglid määravad, kes võib isikuandmeid töödelda.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/andmekaitse/1",
+     "audio_file": "audio/82935b60b7cc43fe.mp3",
+     "audio_file_m": "audio/445bb448c9ead469.mp3"
+    },
+    {
+     "et": "isikuandmed",
+     "ru": "персональные данные",
+     "example": "Terviseandmed on eriti tundlikud isikuandmed.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/isikuandmed/1",
+     "audio_file": "audio/a2ddbeb928582108.mp3",
+     "audio_file_m": "audio/db99ce3dd0170538.mp3"
+    },
+    {
+     "et": "nõusolek",
+     "ru": "согласие",
+     "example": "Uuringus osalemiseks on vaja kirjalikku nõusolekut.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/n%C3%B5usolek/1",
+     "audio_file": "audio/5bda00025efb59d5.mp3",
+     "audio_file_m": "audio/e319abf81bef6ce9.mp3"
+    },
+    {
+     "et": "kodeerima",
+     "ru": "кодировать, обезличивать",
+     "example": "Andmed kodeeritakse, et uurija ei näeks inimese nime.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kodeerima/1",
+     "audio_file": "audio/38a1bb3671e4e31d.mp3",
+     "audio_file_m": "audio/9900c3d5e0e47d9e.mp3"
+    },
+    {
+     "et": "avastus",
+     "ru": "открытие",
+     "example": "Teadlaste avastus aitab haigust varem diagnoosida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/avastus/1",
+     "audio_file": "audio/7f529e9996fc1e68.mp3",
+     "audio_file_m": "audio/e5e6561b202c2772.mp3"
+    },
+    {
+     "et": "lekkima",
+     "ru": "утекать (о данных)",
+     "example": "Häkkerirünnaku järel lekkisid tuhanded paroolid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lekkima/1",
+     "audio_file": "audio/8e8dd5574cc3f1c7.mp3",
+     "audio_file_m": "audio/0f84b40d4efb5096.mp3"
+    },
+    {
+     "et": "ennetama",
+     "ru": "предупреждать, предотвращать",
+     "example": "Geeniandmed võivad aidata haigusi ennetada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ennetama/1",
+     "audio_file": "audio/3d92dc5bf5bd6d24.mp3",
+     "audio_file_m": "audio/dde544256bd20b40.mp3"
+    },
+    {
+     "et": "väärkasutus",
+     "ru": "злоупотребление, неправомерное использование",
+     "example": "Seadus peab kaitsma andmeid väärkasutuse eest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4%C3%A4rkasutus/1",
+     "audio_file": "audio/720627cd8d60baf3.mp3",
+     "audio_file_m": "audio/de1b9b53d90254ef.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kujuta ette, mulle pakuti võimalust liituda ühe suure terviseuuringuga. Vastutasuks saaksin teada oma pärilikest terviseriskidest.\nMees: Ja kas liitud?\nNaine: Mõtlen veel. Ühelt poolt on huvitav teada, kas mul on mõne haiguse risk suurem. Teiselt poolt ei taha ma, et mu andmed kuhugi lekiksid.\nMees: Minu teada andmed kodeeritakse ja teadlased ei näe nimesid. Ma ise liitusin juba kolm aastat tagasi.\nNaine: Siis loen enne otsustamist tingimused hoolikalt läbi.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida naisele pakuti?",
+     "options": [
+      "uut töökohta laboris",
+      "võimalust liituda terviseuuringuga",
+      "tasuta arstivisiiti"
+     ],
+     "answer": 1,
+     "explain_ru": "«mulle pakuti võimalust liituda ühe suure terviseuuringuga»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis teeb naise murelikuks?",
+     "options": [
+      "et tema andmed võivad lekkida",
+      "et uuring on kallis",
+      "et ta peab arsti juurde minema"
+     ],
+     "answer": 0,
+     "explain_ru": "«ei taha ma, et mu andmed kuhugi lekiksid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida naine enne otsustamist teeb?",
+     "options": [
+      "küsib arstilt nõu",
+      "loeb tingimused hoolikalt läbi",
+      "ootab kolm aastat"
+     ],
+     "answer": 1,
+     "explain_ru": "«Siis loen enne otsustamist tingimused hoolikalt läbi». Три года назад присоединился мужчина."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/fdeace0369394e47.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Ühendverbid: läbi viima, välja töötama",
+   "rule_ru": "Многие глаголы состоят из глагола и частицы-наречия, и вместе у них новое значение: läbi viima (проводить), välja töötama (разрабатывать), tagasi võtma (отзывать), kokku leppima (договориться), ette nägema (предусматривать). В главном предложении частица стоит после глагола, часто в конце: Ülikool viis uuringu läbi. В придаточном (et, kas, kui) и после модального глагола частица идёт перед глаголом в конце: …, et ülikool uuringu läbi viis; Ülikool tahab uuringu läbi viia.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Ülikool viis eelmisel aastal ___ suure terviseuuringu.",
+     "answer": [
+      "läbi"
+     ],
+     "explain_ru": "läbi viima — проводить (исследование, опрос)."
+    },
+    {
+     "kind": "gap",
+     "q": "Osaleja võib oma nõusoleku igal ajal ___ võtta.",
+     "answer": [
+      "tagasi"
+     ],
+     "explain_ru": "tagasi võtma — отозвать (согласие, заявление)."
+    },
+    {
+     "kind": "gap",
+     "q": "Teadlased töötasid ___ uue testi, mis leiab haiguse varem.",
+     "answer": [
+      "välja"
+     ],
+     "explain_ru": "välja töötama — разработать."
+    },
+    {
+     "kind": "mc",
+     "q": "Seadus ___ ette, et andmeid võib kasutada ainult teadustööks.",
+     "options": [
+      "näeb",
+      "vaatab",
+      "teeb"
+     ],
+     "answer": 0,
+     "explain_ru": "ette nägema — предусматривать: Seadus näeb ette … (закон предусматривает)."
+    },
+    {
+     "kind": "mc",
+     "q": "Vali õige sõnajärg: «Ma ei tea, …»",
+     "options": [
+      "kas nad uuringu läbi viisid",
+      "kas nad viisid läbi uuringu",
+      "kas läbi nad uuringu viisid"
+     ],
+     "answer": 0,
+     "explain_ru": "В придаточном предложении глагол уходит в конец, частица — прямо перед ним: … uuringu läbi viisid."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: arvamuskirjutis",
+   "prompt_et": "Paljud teadusuuringud vajavad inimeste terviseandmeid. Kirjutage arvamuskirjutis teemal «Kas oma terviseandmeid tasub teadusele jagada?». Kirjutage:\n• millist kasu võib andmete jagamine tuua;\n• milliseid riske te näete;\n• millistel tingimustel oleksite ise valmis oma andmeid jagama.",
+   "prompt_ru": "Второй текст письменной части (около 180 слов). Структура: вступление → польза → риски → ваше условие → вывод. Обязательно выразите собственное мнение и оставьте 3 минуты на проверку.",
+   "words": {
+    "min": 160,
+    "max": 200
+   },
+   "checklist": [
+    "Есть заголовок и вступление, где понятна тема",
+    "Раскрыты все три пункта задания, каждый — в отдельном абзаце",
+    "Собственное мнение выражено ясно (minu arvates, olen veendunud, et …)",
+    "Минимум три связки: esiteks / teiseks, samas, lisaks, seetõttu",
+    "Хотя бы один глагол с частицей (läbi viima, tagasi võtma, välja töötama)",
+    "Последний абзац — вывод (Kokkuvõtteks …)",
+    "160–200 слов"
+   ],
+   "phrases": [
+    "Tänapäeval …",
+    "Esiteks …, teiseks …",
+    "Samas ei tohi alahinnata …",
+    "Lisaks sellele …",
+    "Mina oleksin valmis …, kui …",
+    "Kokkuvõtteks arvan, et …"
+   ],
+   "model": "Kas oma terviseandmeid tasub teadusele jagada?\n\nTänapäeva meditsiin areneb kiiresti ja suur osa avastustest põhineb andmetel. Mida rohkem inimesi uuringutes osaleb, seda täpsemad on tulemused. Seetõttu küsitakse meilt üha sagedamini, kas oleme nõus oma terviseandmeid teadusele andma.\n\nAndmete jagamisest võib olla palju kasu. Esiteks aitavad suured andmekogud leida haiguste põhjuseid ja välja töötada uusi ravimeid. Teiseks võib inimene ise saada teavet oma terviseriskide kohta ja haigusi varem ennetada. Sellest võidab lõpuks kogu ühiskond.\n\nSamas ei tohi riske alahinnata. Terviseandmed on väga tundlikud ja nende lekkimine võib inimesele kahju teha, näiteks tööle kandideerimisel või kindlustuse ostmisel. Lisaks ei tea inimene alati, kes ja milleks tema andmeid hiljem kasutab.\n\nMina oleksin valmis oma andmeid jagama, kui need on kodeeritud ja nende kasutamine on seadusega selgelt piiratud. Samuti peaks mul olema võimalus oma nõusolek igal ajal tagasi võtta.\n\nKokkuvõtteks arvan, et andmete jagamine on mõistlik, kui riik suudab tagada nende kaitse. Usaldus on teaduse jaoks sama tähtis kui andmed ise.",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните свой текст с образцом по чек-листу. В рассуждении «за и против» важно не только перечислить аргументы, но и прийти к своему выводу с условием (Olen nõus, kui …). Проверьте порядок слов в глаголах с частицей: в главном предложении «Teadlased töötasid välja testi», в придаточном «…, et teadlased testi välja töötasid». Если чек-лист выполнен меньше чем на 80%, перепишите абзац о рисках."
+  }
+ ],
+ "minutes": 36
+}

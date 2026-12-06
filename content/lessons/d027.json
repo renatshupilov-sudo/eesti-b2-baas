@@ -1,0 +1,300 @@
+{
+ "id": "d027",
+ "day": 27,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Jooksubuum: mood või tervis?",
+ "title_ru": "Беговой бум: мода или здоровье?",
+ "topic": "sport ja liikumine",
+ "goal_ru": "Чтение статьи о любительском спорте с мнениями двух экспертов. Грамматика — отрицание: ei, mitte, ega и слова на -gi/-ki (keegi, midagi, kunagi).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "harrastussport",
+     "ru": "любительский спорт",
+     "example": "Harrastussport on viimastel aastatel muutunud väga populaarseks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/harrastussport/1",
+     "audio_file": "audio/952ec416f8aff112.mp3",
+     "audio_file_m": "audio/b566643f1d5ea224.mp3"
+    },
+    {
+     "et": "vastupidavus",
+     "ru": "выносливость",
+     "example": "Pikk jooksmine arendab vastupidavust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vastupidavus/1",
+     "audio_file": "audio/5d5cb97ffeb465e3.mp3",
+     "audio_file_m": "audio/e36f4d1fa1dca242.mp3"
+    },
+    {
+     "et": "vigastus",
+     "ru": "травма",
+     "example": "Liiga kiire koormuse tõstmine võib põhjustada vigastuse.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vigastus/1",
+     "audio_file": "audio/5ecc459ae16bc8b2.mp3",
+     "audio_file_m": "audio/d29e6942f980ec40.mp3"
+    },
+    {
+     "et": "koormus",
+     "ru": "нагрузка",
+     "example": "Treeningkoormust tuleb tõsta järk-järgult.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/koormus/1",
+     "audio_file": "audio/1d8f4eef2de8d592.mp3",
+     "audio_file_m": "audio/baa2a1e43af4357c.mp3"
+    },
+    {
+     "et": "osavõtutasu",
+     "ru": "стартовый взнос",
+     "example": "Maratoni osavõtutasu on sel aastal kõrgem.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/osav%C3%B5tutasu/1",
+     "audio_file": "audio/11aadd04a96f62fe.mp3",
+     "audio_file_m": "audio/06180bea938ffec0.mp3"
+    },
+    {
+     "et": "istuv eluviis",
+     "ru": "сидячий образ жизни",
+     "example": "Istuv eluviis suurendab südamehaiguste riski.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/istuv%20eluviis/1",
+     "audio_file": "audio/d526926f2d6c038a.mp3",
+     "audio_file_m": "audio/fd8b64c13795e15c.mp3"
+    },
+    {
+     "et": "kohanema",
+     "ru": "приспосабливаться",
+     "example": "Keha vajab aega, et uue koormusega kohaneda.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kohanema/1",
+     "audio_file": "audio/ba8bc2bb4ed6f229.mp3",
+     "audio_file_m": "audio/a4f0bc3fbe818860.mp3"
+    },
+    {
+     "et": "ühel meelel olema",
+     "ru": "быть единодушными",
+     "example": "Eksperdid on ühel meelel, et liikumine on kasulik.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BChel%20meelel%20olema/1",
+     "audio_file": "audio/0808053aa719462e.mp3",
+     "audio_file_m": "audio/94aa81a44b3fac58.mp3"
+    },
+    {
+     "et": "järk-järgult",
+     "ru": "постепенно",
+     "example": "Tõsta distantsi järk-järgult.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/j%C3%A4rk-j%C3%A4rgult/1",
+     "audio_file": "audio/92ccf0fbdd04d843.mp3",
+     "audio_file_m": "audio/c162197ad7c6cb50.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kas sa oled kevadjooksuks juba registreerunud?\nNaine: Ei ole veel. Kümme kilomeetrit tundub mulle praegu liiga pikk.\nMees: Siis vali viie kilomeetri distants. Kui registreerud enne märtsi lõppu, on osavõtutasu poole väiksem.\nNaine: See on hea mõte. Aga ma ei ole talvel peaaegu üldse jooksnud.\nMees: Meil on kolmapäeviti pargis jooksutrenn algajatele. Tule kaasa, koos on lihtsam alustada.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks ei ole naine veel registreerunud?",
+     "options": [
+      "Osavõtutasu on liiga kõrge.",
+      "Kümme kilomeetrit tundub talle liiga pikk.",
+      "Tal ei ole kevadel aega."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kümme kilomeetrit tundub mulle praegu liiga pikk»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis juhtub, kui registreeruda enne märtsi lõppu?",
+     "options": [
+      "Saab tasuta särgi.",
+      "Osavõtutasu on poole väiksem.",
+      "Saab valida stardiaja."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui registreerud enne märtsi lõppu, on osavõtutasu poole väiksem»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida mees naisele pakub?",
+     "options": [
+      "tulla kolmapäeviti algajate jooksutrenni",
+      "osta uued jooksujalanõud",
+      "joosta koos kümme kilomeetrit"
+     ],
+     "answer": 0,
+     "explain_ru": "«Meil on kolmapäeviti pargis jooksutrenn algajatele. Tule kaasa»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/f933bd7ce5c30422.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "В статье два эксперта — социолог и врач. При чтении отмечайте, кто что говорит: в вопросах часто проверяют именно это.",
+   "text": "Jooksubuum: mood või tervis?\n\nVeel paarkümmend aastat tagasi oli maratonijooksja haruldane nähtus, keda vaadati imestusega. Täna osaleb suurtel rahvajooksudel kümneid tuhandeid inimesi ning populaarseimad võistlused on täis juba mõni päev pärast registreerimise algust. Mis on selle buumi taga?\n\nSpordisotsioloog Tõnu Raud näeb mitut põhjust. «Kõigepealt on jooksmine odav ja paindlik. Pole vaja ei kallist varustust ega kindlat treeninguaega: jooksma saab minna kas või enne tööd,» selgitab ta. Teiseks pakuvad nutikellad ja rakendused võimalust oma arengut mõõta ning tulemusi teistega jagada. «Paljude jaoks on just see motivatsiooni allikas. Sõbrad näevad, et sa käisid jooksmas, ja see paneb järgmisel päeval uuesti minema.»\n\nKolmas põhjus on sotsiaalne. Linnades on tekkinud jooksuklubid, kus ühine trenn lõpeb sageli kohvi ja jutuajamisega. Mitme küsitluse järgi ei ole harrastajate jaoks kõige olulisem mitte tulemus, vaid kogukonnatunne ja hea enesetunne.\n\nArstid on jooksubuumi üle rõõmsad, kuid hoiatavad ka liialduste eest. Sporditraumatoloog Eva Sild märgib, et tema vastuvõtule satub üha rohkem algajaid, kes on liiga kiiresti liiga suure koormuse võtnud. «Inimene, kes pole kümme aastat sporti teinud, registreerib end jaanuaris maratonile ja hakkab kohe pikki distantse jooksma. Põlved ega kõõlused ei jõua sellega kohaneda,» ütleb ta. Sild soovitab tõsta nädalast koormust järk-järgult ning kombineerida jooksmist jõutreeninguga.\n\nKriitikud juhivad tähelepanu ka sellele, et rahvajooksud on muutunud kalliks. Suurte võistluste osavõtutasu võib ulatuda saja euroni, lisaks kulub raha varustusele ja reisidele. Raud tunnistab, et seetõttu ei ole jooksubuum jõudnud kõigi ühiskonnarühmadeni. «Kõige rohkem liiguvad need, kes on niigi haritud ja hea sissetulekuga. Suurim väljakutse on jõuda inimesteni, kelle eluviis on istuv ja kellel puudub harjumus liikuda.»\n\nSellegipoolest on mõlemad eksperdid ühel meelel: iga liigutus on parem kui mitte midagi. Ja kui maraton tundub liiga hirmutav, võib alustada kiirest jalutuskäigust.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kuidas suhtuti maratonijooksjatesse paarkümmend aastat tagasi?",
+     "options": [
+      "Neid peeti kangelasteks.",
+      "Neid vaadati imestusega.",
+      "Neid ei märgatud üldse."
+     ],
+     "answer": 1,
+     "explain_ru": "«maratonijooksja haruldane nähtus, keda vaadati imestusega» — imestus = удивление."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on jooksmine Tõnu Raua sõnul populaarne?",
+     "options": [
+      "See on odav ja paindlik.",
+      "Riik maksab treeningute eest.",
+      "See on moes ainult noorte seas."
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõigepealt on jooksmine odav ja paindlik»."
+    },
+    {
+     "kind": "tf",
+     "q": "Raua sõnul on nutikellad ja rakendused paljudele motivatsiooniallikaks.",
+     "answer": true,
+     "explain_ru": "«Paljude jaoks on just see motivatsiooni allikas» — возможность измерять прогресс и делиться им."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on küsitluste järgi harrastajatele kõige olulisem?",
+     "options": [
+      "hea tulemus",
+      "auhinnad",
+      "kogukonnatunne ja hea enesetunne"
+     ],
+     "answer": 2,
+     "explain_ru": "«ei ole … kõige olulisem mitte tulemus, vaid kogukonnatunne ja hea enesetunne»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks satuvad paljud algajad arsti vastuvõtule?",
+     "options": [
+      "Nad võtavad liiga kiiresti liiga suure koormuse.",
+      "Nad jooksevad halbades jalanõudes.",
+      "Nad ei söö piisavalt."
+     ],
+     "answer": 0,
+     "explain_ru": "«algajaid, kes on liiga kiiresti liiga suure koormuse võtnud»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitab Eva Sild?",
+     "options": [
+      "joosta ainult suvel",
+      "tõsta koormust järk-järgult ja teha ka jõutreeningut",
+      "loobuda maratonist"
+     ],
+     "answer": 1,
+     "explain_ru": "«Sild soovitab tõsta nädalast koormust järk-järgult ning kombineerida jooksmist jõutreeninguga»."
+    },
+    {
+     "kind": "tf",
+     "q": "Suurte võistluste osavõtutasu on enamasti alla kümne euro.",
+     "answer": false,
+     "explain_ru": "«Suurte võistluste osavõtutasu võib ulatuda saja euroni» — до ста евро."
+    },
+    {
+     "kind": "mc",
+     "q": "Keda jooksubuum Raua sõnul kõige vähem puudutab?",
+     "options": [
+      "haritud ja hea sissetulekuga inimesi",
+      "jooksuklubide liikmeid",
+      "istuva eluviisiga inimesi, kellel puudub liikumisharjumus"
+     ],
+     "answer": 2,
+     "explain_ru": "«Suurim väljakutse on jõuda inimesteni, kelle eluviis on istuv ja kellel puudub harjumus liikuda» — образованные и обеспеченные, наоборот, двигаются больше всех."
+    },
+    {
+     "kind": "tf",
+     "q": "Eksperdid arvavad, et kui maraton tundub liiga raske, ei tasu üldse liikuma hakata.",
+     "answer": false,
+     "explain_ru": "«iga liigutus on parem kui mitte midagi … võib alustada kiirest jalutuskäigust»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Eitus: ei, mitte, ega, -gi/-ki",
+   "rule_ru": "ei + основа глагола — отрицание сказуемого: ei jookse; в прошедшем ei + -nud: ei jooksnud. mitte — отрицание отдельного слова: mitte tulemus, vaid enesetunne (не результат, а …). ei … ega … — «ни … ни …»: Pole vaja ei varustust ega treenerit. Местоимения с -gi/-ki в отрицании: keegi (никто), midagi (ничего), kunagi (никогда), kuskil (нигде). Ma ei näinud kedagi. После глухих согласных (k, p, t, s, h, f, š) частица пишется -ki: üks → ükski (ни один): Ükski ei tulnud.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Eile ma ___ jooksmas, sest oli liiga külm.",
+     "answer": [
+      "ei käinud"
+     ],
+     "explain_ru": "Отрицание прошедшего: ei + -nud форма: ei käinud.",
+     "hint": "käima"
+    },
+    {
+     "kind": "gap",
+     "q": "Oluline ei ole tulemus, ___ hea enesetunne.",
+     "answer": [
+      "vaid"
+     ],
+     "explain_ru": "ei ole …, vaid … — «не …, а …»."
+    },
+    {
+     "kind": "gap",
+     "q": "Pole vaja ___ kallist varustust ega kindlat treeninguaega.",
+     "answer": [
+      "ei"
+     ],
+     "explain_ru": "ei … ega … — «ни … ни …»."
+    },
+    {
+     "kind": "mc",
+     "q": "Ma ei tunne jooksuklubis veel ___.",
+     "options": [
+      "keegi",
+      "kedagi",
+      "kellegi"
+     ],
+     "answer": 1,
+     "explain_ru": "tundma требует партитива; в отрицании объект всегда в партитиве → kedagi."
+    },
+    {
+     "kind": "mc",
+     "q": "Ta ei ole ___ maratoni jooksnud.",
+     "options": [
+      "alati",
+      "iga kord",
+      "kunagi"
+     ],
+     "answer": 2,
+     "explain_ru": "В отрицании «никогда» = kunagi (ei ole kunagi …)."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. В статье два голоса: социолог (почему бегают: дёшево, гаджеты, сообщество; кто НЕ бегает) и врач (травмы, постепенная нагрузка). На экзамене вопросы часто проверяют, КТО что сказал, — подчёркивайте имена и их глаголы (selgitab, märgib, tunnistab). Отрицание: ei + основа / -nud, mitte — для одного слова, ei … ega — «ни … ни», в отрицании объект в партитиве (kedagi, midagi)."
+  }
+ ],
+ "minutes": 34
+}
