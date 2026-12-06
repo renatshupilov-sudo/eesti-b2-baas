@@ -1,0 +1,306 @@
+{
+ "id": "d025",
+ "day": 25,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Mõisast sai kool",
+ "title_ru": "Из поместья — школа",
+ "topic": "kultuur ja ajalugu",
+ "goal_ru": "Аудирование: радиорепортаж (около 2 минут) об истории эстонских мызных школ и короткий диалог о ночи музеев. Грамматика — три прошедших времени: lihtminevik, täisminevik, enneminevik.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "mõis",
+     "ru": "мыза, поместье",
+     "example": "Paljud Eesti koolid asuvad endistes mõisates.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/m%C3%B5is/1",
+     "audio_file": "audio/7ac9393c24de1e6a.mp3",
+     "audio_file_m": "audio/2fb12e465144fe6a.mp3"
+    },
+    {
+     "et": "kultuuripärand",
+     "ru": "культурное наследие",
+     "example": "Kultuuripärandi hoidmine on iga põlvkonna kohustus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kultuurip%C3%A4rand/1",
+     "audio_file": "audio/77656c91c0216745.mp3",
+     "audio_file_m": "audio/67c21940c1a27912.mp3"
+    },
+    {
+     "et": "muinsuskaitse",
+     "ru": "охрана памятников старины",
+     "example": "Hoone on muinsuskaitse all, seega ei tohi selle fassaadi muuta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/muinsuskaitse/1",
+     "audio_file": "audio/1ab48360f4a62695.mp3",
+     "audio_file_m": "audio/c7e5307dcee37b85.mp3"
+    },
+    {
+     "et": "taastama",
+     "ru": "восстанавливать, реставрировать",
+     "example": "Peahoone taastati vanade jooniste järgi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/taastama/1",
+     "audio_file": "audio/790739fefa0397be.mp3",
+     "audio_file_m": "audio/0873b2e9732d0a8c.mp3"
+    },
+    {
+     "et": "võõrandama",
+     "ru": "отчуждать, национализировать",
+     "example": "Maareformiga võõrandati mõisamaad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%B5%C3%B5randama/1",
+     "audio_file": "audio/740ec4d898124b71.mp3",
+     "audio_file_m": "audio/92d3e1551af480ac.mp3"
+    },
+    {
+     "et": "lagunema",
+     "ru": "разрушаться, приходить в упадок",
+     "example": "Nõukogude ajal lagunesid paljud mõisahooned.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lagunema/1",
+     "audio_file": "audio/a78f4b90f0195f22.mp3",
+     "audio_file_m": "audio/1beeb0b822aec2cf.mp3"
+    },
+    {
+     "et": "ülalpidamine",
+     "ru": "содержание (здания)",
+     "example": "Suure hoone ülalpidamine on vallale kallis.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BClalpidamine/1",
+     "audio_file": "audio/33fdb4d28305c6bf.mp3",
+     "audio_file_m": "audio/862256afe685ba27.mp3"
+    },
+    {
+     "et": "seinamaaling",
+     "ru": "настенная роспись",
+     "example": "Restauraatorid leidsid seinamaalingu mitme värvikihi alt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/seinamaaling/1",
+     "audio_file": "audio/779d158efa03e9a1.mp3",
+     "audio_file_m": "audio/b32f732bb1e14ccc.mp3"
+    },
+    {
+     "et": "talupoeg",
+     "ru": "крестьянин",
+     "example": "Pärast maareformi said talupojad endale maad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/talupoeg/1",
+     "audio_file": "audio/9a4c7401c8ec23d4.mp3",
+     "audio_file_m": "audio/c300c4d46040fdd7.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kas sa tuled laupäeval muuseumiööle? Sel aastal on teema «Öised lood».\nNaine: Tahaksin, aga kas seal ei ole tohutuid järjekordi?\nMees: Vabaõhumuuseumis olid eelmisel aastal küll pikad järjekorrad, aga meremuuseumisse sai kohe sisse. Ja kõik on tasuta.\nNaine: Hea küll. Kohtume siis kell kaheksa sadama juures, enne kui rahvast liiga palju tuleb.\nMees: Sobib. Võta soojad riided kaasa, osa programmist toimub väljas.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis on sel aastal muuseumiöö teema?",
+     "options": [
+      "«Öised lood»",
+      "«Meri ja sadam»",
+      "«Vanad mõisad»"
+     ],
+     "answer": 0,
+     "explain_ru": "«Sel aastal on teema «Öised lood»»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kus olid eelmisel aastal pikad järjekorrad?",
+     "options": [
+      "meremuuseumis",
+      "vabaõhumuuseumis",
+      "kunstimuuseumis"
+     ],
+     "answer": 1,
+     "explain_ru": "«Vabaõhumuuseumis olid eelmisel aastal küll pikad järjekorrad, aga meremuuseumisse sai kohe sisse»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks soovitab mees soojad riided kaasa võtta?",
+     "options": [
+      "Muuseumid ei ole köetud.",
+      "Osa programmist toimub väljas.",
+      "Nad lähevad laevaga sõitma."
+     ],
+     "answer": 1,
+     "explain_ru": "«Võta soojad riided kaasa, osa programmist toimub väljas»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/fd18ba8e716f1ba2.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 12,
+   "title": "Raadiolugu: mõisakool",
+   "plays": 2,
+   "instruction_et": "Kuulake raadiolugu kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Репортаж около 2 минут: голос диктора и интервью с директором школы. Сначала прочитайте вопросы. Следите за временем событий: до 1919 года, советское время, сегодня.",
+   "transcript": "Eestis on säilinud sadu mõisahooneid, ja paljudes neist on mingil ajal tegutsenud kool. Kuidas see juhtus?\nPärast Vabadussõda, 1919. aastal, võttis Asutav Kogu vastu maaseaduse. Baltisaksa mõisnike maad võõrandati ja jagati talupoegadele ning sõjas osalenutele. Suured peahooned jäid aga tühjaks. Noor riik vajas koole, eriti maal, ja nii kolisidki paljud vallakoolid avaratesse mõisasaalidesse.\nNõukogude ajal kasutati mõisaid väga erinevalt: koolidena, kolhoosikontoritena ja ladudena. Paljud hooned, mida keegi ei hooldanud, lagunesid.\nLeesimäe mõisakooli direktor mäletab hästi, milline oli olukord veel paarkümmend aastat tagasi.\nNaine: Kui ma siia direktoriks tulin, sadas katusest vihma sisse ja talvel oli klassides kõigest kaksteist kraadi sooja. Vald kaalus tõsiselt, kas kool sulgeda ja hoone maha müüa.\nSeekord läks teisiti. Vald sai Euroopa toetust ning maja taastati muinsuskaitse nõuete järgi kuue aasta jooksul.\nNaine: Restauraatorid leidsid värvikihtide alt seinamaalingud, millest keegi ei teadnud. Need olid maalitud juba ammu enne seda, kui mõisas kool avati. Nüüd on maalingud meie aulas ja lapsed on nende üle väga uhked.\nUuenenud maja ei ole siiski kõiki muresid lahendanud. Õpilasi on viimase kümne aastaga jäänud vähemaks ja suure hoone ülalpidamine maksab palju.\nNaine: Me oleme hakanud maja kasutama ka õhtuti. Siin käivad külaelanikud kooris ja tantsuringis, suvel korraldame kontserte. Mõis on jälle küla süda, nagu ta kunagi oli. Ainult et nüüd kuulub ta kõigile.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis juhtus 1919. aasta maaseaduse järel?",
+     "options": [
+      "Mõisad müüdi mõisnikele tagasi.",
+      "Mõisamaad võõrandati ja jagati talupoegadele ja sõjas osalenutele.",
+      "Kõik mõisad muudeti kohe koolideks."
+     ],
+     "answer": 1,
+     "explain_ru": "«Baltisaksa mõisnike maad võõrandati ja jagati talupoegadele ning sõjas osalenutele»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks kolisid paljud koolid mõisatesse?",
+     "options": [
+      "Riik vajas koole ja peahooned olid tühjad.",
+      "Mõisnikud kinkisid hooned koolidele.",
+      "Vanad koolimajad põlesid maha."
+     ],
+     "answer": 0,
+     "explain_ru": "«Suured peahooned jäid aga tühjaks. Noor riik vajas koole … ja nii kolisidki paljud vallakoolid … mõisasaalidesse»."
+    },
+    {
+     "kind": "tf",
+     "q": "Nõukogude ajal kasutati mõisaid ainult koolidena.",
+     "answer": false,
+     "explain_ru": "«koolidena, kolhoosikontoritena ja ladudena» — по-разному, не только как школы."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline oli olukord, kui direktor kooli tuli?",
+     "options": [
+      "Maja oli just remonditud.",
+      "Kool oli suletud.",
+      "Katus lasi vett läbi ja klassides oli külm."
+     ],
+     "answer": 2,
+     "explain_ru": "«sadas katusest vihma sisse ja talvel oli klassides kõigest kaksteist kraadi sooja»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas maja taastati?",
+     "options": [
+      "valla toetusel ühe suvega",
+      "Euroopa toetusega muinsuskaitse nõuete järgi",
+      "külaelanike talgutel"
+     ],
+     "answer": 1,
+     "explain_ru": "«Vald sai Euroopa toetust ning maja taastati muinsuskaitse nõuete järgi kuue aasta jooksul»."
+    },
+    {
+     "kind": "tf",
+     "q": "Seinamaalingud tehti pärast seda, kui mõisas avati kool.",
+     "answer": false,
+     "explain_ru": "«Need olid maalitud juba ammu enne seda, kui mõisas kool avati» — задолго ДО открытия школы."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on koolil praegu mureks?",
+     "options": [
+      "Õpilasi on vähem ja hoone ülalpidamine on kallis.",
+      "Õpetajaid ei jätku.",
+      "Maja on jälle lagunemas."
+     ],
+     "answer": 0,
+     "explain_ru": "«Õpilasi on … jäänud vähemaks ja suure hoone ülalpidamine maksab palju»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tähendab direktori lause «Mõis on jälle küla süda»?",
+     "options": [
+      "Mõisas elab jälle mõisnik.",
+      "Mõis on küla elu keskus.",
+      "Mõis asub küla keskel."
+     ],
+     "answer": 1,
+     "explain_ru": "Переносное значение: «сердце деревни» — центр жизни; там поют в хоре, танцуют, проводят концерты."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/fa644ab8e4efa02b.mp3",
+   "audio_file_m": "audio/928f27a9299bc892.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Minevikuvormid: lihtminevik, täisminevik, enneminevik",
+   "rule_ru": "lihtminevik (-s/-i) — законченное действие в прошлом, часто с указанием времени: Maja taastati 2015. aastal. Ta tuli kooli 2004. täisminevik (olen/on + -nud) — опыт или результат, важный сейчас: Olen selles mõisas käinud. Õpilasi on jäänud vähemaks. enneminevik (olin/oli + -nud) — действие, случившееся ДО другого прошедшего: Kui direktor tuli, oli katus juba aastaid läbi lasknud.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Kui direktor kooli tuli, ___ katus juba aastaid läbi lasknud.",
+     "answer": [
+      "oli"
+     ],
+     "explain_ru": "Действие ДО другого прошедшего (директор пришёл) → enneminevik: oli + -nud."
+    },
+    {
+     "kind": "gap",
+     "q": "Eelmisel aastal ___ vald mõisa katuse.",
+     "answer": [
+      "remontis",
+      "parandas"
+     ],
+     "explain_ru": "Законченное действие с указанием времени (eelmisel aastal) → lihtminevik: remontis.",
+     "hint": "remontima"
+    },
+    {
+     "kind": "gap",
+     "q": "Ma ___ selles mõisas juba kolm korda käinud.",
+     "answer": [
+      "olen"
+     ],
+     "explain_ru": "Опыт к настоящему моменту (juba kolm korda) → täisminevik: olen + -nud."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui me muuseumi jõudsime, ___ näitus juba lõppenud.",
+     "options": [
+      "oli",
+      "on",
+      "sai"
+     ],
+     "answer": 0,
+     "explain_ru": "Выставка закончилась ДО того, как мы пришли → enneminevik: oli lõppenud."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lause räägib kogemusest, mis on oluline praegu?",
+     "options": [
+      "Külastasin Kadrioru lossi eelmisel suvel.",
+      "Olen Kadrioru lossi kaks korda külastanud.",
+      "Olin enne seda Kadrioru lossi külastanud."
+     ],
+     "answer": 1,
+     "explain_ru": "Опыт «на сегодня» → täisminevik (olen külastanud). Первый вариант — конкретное время в прошлом, третий — действие до другого прошлого."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. История мызных школ в трёх шагах: 1919 — земельная реформа и пустые господские дома → школы; советское время — склады и разрушение; сегодня — реставрация и новые заботы. В аудировании о прошлом полезно сразу отмечать, к какому времени относится каждое утверждение: многие ловушки построены на «до» и «после» (enne seda, kui … / pärast). Грамматика: lihtminevik — когда, täisminevik — опыт, enneminevik — до другого события."
+  }
+ ],
+ "minutes": 30
+}

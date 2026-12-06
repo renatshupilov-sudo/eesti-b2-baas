@@ -1,15 +1,20 @@
 {
  "schemaVersion": "1.0",
- "contentVersion": "2026.11.29-1",
- "updatedAt": "2026-11-29",
+ "contentVersion": "2026.12.06-1",
+ "updatedAt": "2026-12-06",
  "language": "et",
  "level": "B2",
- "cycleDays": 21,
+ "cycleDays": 28,
  "dictionary": {
   "name": "EKI Sõnaveeb",
   "urlTemplate": "https://sonaveeb.ee/search/unif/dlall/dsall/{word}/1"
  },
  "changelog": [
+  {
+   "version": "2026.12.06-1",
+   "date": "2026-12-06",
+   "ru": "Неделя 4: семь новых уроков (дни 22–28) — природа (крупные хищники), экология (Балтийское море), наука и данные о здоровье, культура и история (мызные школы), деньги и рассрочка, спорт (беговой бум), язык и многоязычие. Длинное радиоинтервью «Hunt, karu ja ilves meie kõrval» (около 6 минут), неофициальное письмо другу, мини-пробный экзамен в день 28. В план тем добавлены новые темы на следующие недели."
+  },
   {
    "version": "2026.11.29-1",
    "date": "2026-11-29",
@@ -346,6 +351,90 @@
    "minutes": 40,
    "file": "lessons/d021.json",
    "sha256": "cca6e6bd74de0ba807fb64bc2459a13dabfc0f51e81c36d42ea93c809958c2b9"
+  },
+  {
+   "id": "d022",
+   "day": 22,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Hunt, karu ja ilves meie kõrval",
+   "title_ru": "Волк, медведь и рысь рядом с нами",
+   "topic": "loodus",
+   "minutes": 36,
+   "file": "lessons/d022.json",
+   "sha256": "b93a76545ed122f0a04f3e7d173c7682d0752cdba318a7bdb6f4952464a53fbd"
+  },
+  {
+   "id": "d023",
+   "day": 23,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Läänemeri ootab tegusid",
+   "title_ru": "Балтийское море ждёт действий",
+   "topic": "keskkond ja kliima",
+   "minutes": 34,
+   "file": "lessons/d023.json",
+   "sha256": "58aa3f9f881d75ff8bd68bc522484e6731dc500bea922b4fcb488ce30a219f61"
+  },
+  {
+   "id": "d024",
+   "day": 24,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kas terviseandmeid tasub teadusele jagada?",
+   "title_ru": "Стоит ли делиться данными о здоровье с наукой",
+   "topic": "teadus ja tehnoloogia",
+   "minutes": 36,
+   "file": "lessons/d024.json",
+   "sha256": "f0d614128eea228efba4db6a5c291d1fadd57e43d10aadd94d9d08c23442128d"
+  },
+  {
+   "id": "d025",
+   "day": 25,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Mõisast sai kool",
+   "title_ru": "Из поместья — школа",
+   "topic": "kultuur ja ajalugu",
+   "minutes": 30,
+   "file": "lessons/d025.json",
+   "sha256": "21e0ddd34d5dbcbfd5f31cc7c67c6691d6668a1ef91eeee9975dc02b14a859a7"
+  },
+  {
+   "id": "d026",
+   "day": 26,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kiri sõbrale: kas osta järelmaksuga?",
+   "title_ru": "Письмо другу: покупать ли в рассрочку",
+   "topic": "tarbimine ja raha",
+   "minutes": 40,
+   "file": "lessons/d026.json",
+   "sha256": "3f83682cc355392ffe86083b0a3aa691a3830df32998c72918160a5a3bfd6dd6"
+  },
+  {
+   "id": "d027",
+   "day": 27,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Jooksubuum: mood või tervis?",
+   "title_ru": "Беговой бум: мода или здоровье?",
+   "topic": "sport ja liikumine",
+   "minutes": 34,
+   "file": "lessons/d027.json",
+   "sha256": "1e7078d7294faec062f2417161a455abced1ef3fb86e6d17fe7e8833c205f7db"
+  },
+  {
+   "id": "d028",
+   "day": 28,
+   "version": 1,
+   "skill": "proovieksam",
+   "title": "Väike proovieksam: keel ja identiteet",
+   "title_ru": "Мини-пробный экзамен: язык и идентичность",
+   "topic": "keel ja identiteet",
+   "minutes": 40,
+   "file": "lessons/d028.json",
+   "sha256": "f4050ec237f9e9349a86ed71af1c5c74717a81c282f4e9cd72568aa7b89641ff"
   }
  ],
  "modules": [
@@ -535,6 +624,62 @@
      "title": "Sõnavara",
      "topic": "reisimine ja turism",
      "minutes": 4
+    },
+    {
+     "lesson": "d022",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "loodus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d023",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "keskkond ja kliima",
+     "minutes": 5
+    },
+    {
+     "lesson": "d024",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "teadus ja tehnoloogia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d025",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "kultuur ja ajalugu",
+     "minutes": 5
+    },
+    {
+     "lesson": "d026",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "tarbimine ja raha",
+     "minutes": 5
+    },
+    {
+     "lesson": "d026",
+     "block": 3,
+     "title": "Sõbrale kirjutatud kirja väljendid",
+     "topic": "tarbimine ja raha",
+     "minutes": 5
+    },
+    {
+     "lesson": "d027",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "sport ja liikumine",
+     "minutes": 5
+    },
+    {
+     "lesson": "d028",
+     "block": 1,
+     "title": "Sõnavara",
+     "topic": "keel ja identiteet",
+     "minutes": 4
     }
    ]
   },
@@ -717,6 +862,62 @@
      "title": "2. Kuulamine",
      "topic": "reisimine ja turism",
      "minutes": 7
+    },
+    {
+     "lesson": "d022",
+     "block": 1,
+     "title": "Raadiointervjuu: suurkiskjad Eesti metsades",
+     "topic": "loodus",
+     "minutes": 22
+    },
+    {
+     "lesson": "d023",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "keskkond ja kliima",
+     "minutes": 5
+    },
+    {
+     "lesson": "d024",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "teadus ja tehnoloogia",
+     "minutes": 5
+    },
+    {
+     "lesson": "d025",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "kultuur ja ajalugu",
+     "minutes": 5
+    },
+    {
+     "lesson": "d025",
+     "block": 2,
+     "title": "Raadiolugu: mõisakool",
+     "topic": "kultuur ja ajalugu",
+     "minutes": 12
+    },
+    {
+     "lesson": "d026",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "tarbimine ja raha",
+     "minutes": 5
+    },
+    {
+     "lesson": "d027",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "sport ja liikumine",
+     "minutes": 5
+    },
+    {
+     "lesson": "d028",
+     "block": 3,
+     "title": "2. Kuulamine",
+     "topic": "keel ja identiteet",
+     "minutes": 7
     }
    ]
   },
@@ -871,6 +1072,55 @@
      "title": "Kordamine: 3. nädala grammatika",
      "topic": "reisimine ja turism",
      "minutes": 4
+    },
+    {
+     "lesson": "d022",
+     "block": 2,
+     "title": "Olevikukesksõnad: -v ja -tav",
+     "topic": "loodus",
+     "minutes": 6
+    },
+    {
+     "lesson": "d023",
+     "block": 3,
+     "title": "Tegevusnimed: -mine ja -us",
+     "topic": "keskkond ja kliima",
+     "minutes": 5
+    },
+    {
+     "lesson": "d024",
+     "block": 2,
+     "title": "Ühendverbid: läbi viima, välja töötama",
+     "topic": "teadus ja tehnoloogia",
+     "minutes": 6
+    },
+    {
+     "lesson": "d025",
+     "block": 3,
+     "title": "Minevikuvormid: lihtminevik, täisminevik, enneminevik",
+     "topic": "kultuur ja ajalugu",
+     "minutes": 5
+    },
+    {
+     "lesson": "d026",
+     "block": 2,
+     "title": "Tingiva kõneviisi minevik: oleksin teinud",
+     "topic": "tarbimine ja raha",
+     "minutes": 6
+    },
+    {
+     "lesson": "d027",
+     "block": 3,
+     "title": "Eitus: ei, mitte, ega, -gi/-ki",
+     "topic": "sport ja liikumine",
+     "minutes": 5
+    },
+    {
+     "lesson": "d028",
+     "block": 5,
+     "title": "Kordamine: 4. nädala grammatika",
+     "topic": "keel ja identiteet",
+     "minutes": 4
     }
    ]
   },
@@ -941,6 +1191,27 @@
      "title": "3. Lugemine",
      "topic": "reisimine ja turism",
      "minutes": 10
+    },
+    {
+     "lesson": "d023",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "keskkond ja kliima",
+     "minutes": 16
+    },
+    {
+     "lesson": "d027",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "sport ja liikumine",
+     "minutes": 16
+    },
+    {
+     "lesson": "d028",
+     "block": 4,
+     "title": "3. Lugemine",
+     "topic": "keel ja identiteet",
+     "minutes": 10
     }
    ]
   },
@@ -997,6 +1268,27 @@
      "title": "1. Kirjutamine (lühike)",
      "topic": "reisimine ja turism",
      "minutes": 11
+    },
+    {
+     "lesson": "d024",
+     "block": 3,
+     "title": "Kirjutamine: arvamuskirjutis",
+     "topic": "teadus ja tehnoloogia",
+     "minutes": 17
+    },
+    {
+     "lesson": "d026",
+     "block": 4,
+     "title": "Kirjutamine: kiri sõbrale",
+     "topic": "tarbimine ja raha",
+     "minutes": 16
+    },
+    {
+     "lesson": "d028",
+     "block": 2,
+     "title": "1. Kirjutamine (lühike)",
+     "topic": "keel ja identiteet",
+     "minutes": 11
     }
    ]
   }
@@ -1006,9 +1298,10 @@
   {
    "topic": "loodus",
    "ru": "природа",
-   "status": "partly",
+   "status": "done",
    "lessons": [
-    "d007"
+    "d007",
+    "d022"
    ]
   },
   {
@@ -1022,9 +1315,10 @@
   {
    "topic": "keskkond ja kliima",
    "ru": "экология и климат",
-   "status": "partly",
+   "status": "done",
    "lessons": [
-    "d006"
+    "d006",
+    "d023"
    ]
   },
   {
@@ -1046,9 +1340,10 @@
   {
    "topic": "teadus ja tehnoloogia",
    "ru": "наука и технологии",
-   "status": "partly",
+   "status": "done",
    "lessons": [
-    "d011"
+    "d011",
+    "d024"
    ]
   },
   {
@@ -1089,17 +1384,19 @@
   {
    "topic": "kultuur ja ajalugu",
    "ru": "культура и история",
-   "status": "partly",
+   "status": "done",
    "lessons": [
-    "d010"
+    "d010",
+    "d025"
    ]
   },
   {
    "topic": "tarbimine ja raha",
    "ru": "потребление и деньги",
-   "status": "partly",
+   "status": "done",
    "lessons": [
-    "d003"
+    "d003",
+    "d026"
    ]
   },
   {
@@ -1133,6 +1430,64 @@
    "lessons": [
     "d021"
    ]
+  },
+  {
+   "topic": "sport ja liikumine",
+   "ru": "спорт и движение",
+   "status": "done",
+   "lessons": [
+    "d027"
+   ]
+  },
+  {
+   "topic": "keel ja identiteet",
+   "ru": "язык и идентичность",
+   "status": "done",
+   "lessons": [
+    "d028"
+   ]
+  },
+  {
+   "topic": "õigus ja kohus",
+   "ru": "право и суд",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "energeetika",
+   "ru": "энергетика",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "toit ja põllumajandus",
+   "ru": "еда и сельское хозяйство",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "maaelu ja regioonid",
+   "ru": "сельская жизнь и регионы",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "kunst ja looming",
+   "ru": "искусство и творчество",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "tööturg ja ränne",
+   "ru": "рынок труда и миграция",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "digiriik",
+   "ru": "цифровое государство",
+   "status": "planned",
+   "lessons": []
   }
  ]
 }

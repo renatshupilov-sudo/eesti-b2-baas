@@ -1,0 +1,285 @@
+{
+ "id": "d026",
+ "day": 26,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kiri sõbrale: kas osta järelmaksuga?",
+ "title_ru": "Письмо другу: покупать ли в рассрочку",
+ "topic": "tarbimine ja raha",
+ "goal_ru": "Неофициальное письмо другу (около 140 слов), как первое задание письменной части: совет о рассрочке и кредитах. Грамматика — прошедшее время условного наклонения (oleksin teadnud).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "järelmaks",
+     "ru": "рассрочка",
+     "example": "Ostsin pesumasina järelmaksuga.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/j%C3%A4relmaks/1",
+     "audio_file": "audio/418c40eb9e1d6a61.mp3",
+     "audio_file_m": "audio/f3921bbfc96ffae4.mp3"
+    },
+    {
+     "et": "kiirlaen",
+     "ru": "быстрый кредит",
+     "example": "Kiirlaenu intress võib olla väga kõrge.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kiirlaen/1",
+     "audio_file": "audio/99297a3ff3d61463.mp3",
+     "audio_file_m": "audio/de8bec036091d2d6.mp3"
+    },
+    {
+     "et": "krediidi kulukuse määr",
+     "ru": "годовая процентная ставка с учётом всех расходов (полная стоимость кредита)",
+     "example": "Enne lepingu sõlmimist võrdle krediidi kulukuse määra.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/krediidi%20kulukuse%20m%C3%A4%C3%A4r/1",
+     "audio_file": "audio/d02b5186734b087c.mp3",
+     "audio_file_m": "audio/f06734d302884697.mp3"
+    },
+    {
+     "et": "sissemakse",
+     "ru": "первоначальный взнос",
+     "example": "Liisingu sissemakse on tavaliselt vähemalt kümme protsenti.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sissemakse/1",
+     "audio_file": "audio/ad6e6b422e9d9aaf.mp3",
+     "audio_file_m": "audio/9112aed7d7d00369.mp3"
+    },
+    {
+     "et": "kulutused",
+     "ru": "расходы",
+     "example": "Jaanuaris on pere kulutused tavaliselt väiksemad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kulutused/1",
+     "audio_file": "audio/0bbc0155396cd640.mp3",
+     "audio_file_m": "audio/3d1511fe70fc76c1.mp3"
+    },
+    {
+     "et": "säästma",
+     "ru": "копить, экономить",
+     "example": "Säästame raha suvepuhkuse jaoks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%A4%C3%A4stma/1",
+     "audio_file": "audio/9cd16485ea731455.mp3",
+     "audio_file_m": "audio/061948833eeb3727.mp3"
+    },
+    {
+     "et": "võlg",
+     "ru": "долг",
+     "example": "Ta ei suutnud võlga õigel ajal tagasi maksta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%B5lg/1",
+     "audio_file": "audio/1007c760853718a1.mp3",
+     "audio_file_m": "audio/460e0c7084608ffc.mp3"
+    },
+    {
+     "et": "impulssost",
+     "ru": "импульсивная покупка",
+     "example": "Allahindluste ajal tehakse palju impulssoste.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/impulssost/1",
+     "audio_file": "audio/d580579f391fa3eb.mp3",
+     "audio_file_m": "audio/6db1cd9bad5e585d.mp3"
+    },
+    {
+     "et": "finantskirjaoskus",
+     "ru": "финансовая грамотность",
+     "example": "Finantskirjaoskust tuleks õpetada juba koolis.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/finantskirjaoskus/1",
+     "audio_file": "audio/900746f32c8d6346.mp3",
+     "audio_file_m": "audio/eef9088aea379f6d.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Vaata, see teler on täna neljakümne protsendi võrra soodsam! Ostame ära?\nMees: Aga meil on ju teler olemas ja see töötab täiesti korralikult.\nNaine: Jah, aga see on juba vana ja väike.\nMees: Kuule, me leppisime kokku, et sel kuul säästame puhkusereisi jaoks. Pealegi vaatasin eelmisel nädalal sama telerit: siis maksis see vähem kui praegu allahindlusega.\nNaine: Tõesti? Siis see pakkumine polegi nii hea. Jätame ostu ära.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks tahab naine telerit osta?",
+     "options": [
+      "Vana teler läks katki.",
+      "Teler on täna soodushinnaga.",
+      "Ta sai palka juurde."
+     ],
+     "answer": 1,
+     "explain_ru": "«see teler on täna neljakümne protsendi võrra soodsam»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille üle nad olid varem kokku leppinud?",
+     "options": [
+      "et sel kuul säästavad nad puhkusereisi jaoks",
+      "et ostavad uue teleri jõuludeks",
+      "et ei osta midagi järelmaksuga"
+     ],
+     "answer": 0,
+     "explain_ru": "«me leppisime kokku, et sel kuul säästame puhkusereisi jaoks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Eelmisel nädalal oli teler kallim kui praegu.",
+     "answer": false,
+     "explain_ru": "«siis maksis see vähem kui praegu allahindlusega» — неделю назад телевизор был ДЕШЕВЛЕ, «скидка» ненастоящая."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/93f1c4d0f8bb311b.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Tingiva kõneviisi minevik: oleksin teinud",
+   "rule_ru": "«Сделал бы (но не сделал)» — о нереальном прошлом. Форма: oleks + окончание лица + -nud: (ma) oleksin, (sa) oleksid, (ta) oleks, (me) oleksime, (te) oleksite, (nad) oleksid + teinud. Отрицание: ei oleks / poleks + -nud. Типичная модель: Kui ma oleksin hinnad võrrelnud, oleksin raha säästnud. — Если бы я сравнил цены, я бы сэкономил.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Kui ma ___ hinnad varem võrrelnud, oleksin raha säästnud.",
+     "answer": [
+      "oleksin"
+     ],
+     "explain_ru": "Нереальное прошлое, лицо «ma» → oleksin + -nud."
+    },
+    {
+     "kind": "gap",
+     "q": "Kui ta oleks lepingu läbi lugenud, ___ ta seda allkirjastanud.",
+     "answer": [
+      "poleks",
+      "ei oleks"
+     ],
+     "explain_ru": "Отрицание прошедшего условного: poleks / ei oleks + -nud."
+    },
+    {
+     "kind": "gap",
+     "q": "Me oleksime puhkusele sõitnud, kui meil oleks raha ___.",
+     "answer": [
+      "olnud"
+     ],
+     "explain_ru": "oleks + -nud форма от olema: olnud.",
+     "hint": "olema"
+    },
+    {
+     "kind": "mc",
+     "q": "«Если бы ты спросил меня, я бы помог.»",
+     "options": [
+      "Kui sa küsisid minult, ma aitasin.",
+      "Kui sa küsiksid minult, aitaksin.",
+      "Kui sa oleksid minult küsinud, oleksin ma aidanud."
+     ],
+     "answer": 2,
+     "explain_ru": "Нереальное ПРОШЛОЕ → oleksid küsinud … oleksin aidanud. Второй вариант — условное настоящего времени (если бы спросил сейчас)."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline vorm on tingiva kõneviisi minevik?",
+     "options": [
+      "olime ostnud",
+      "oleksime ostnud",
+      "oleme ostnud"
+     ],
+     "answer": 1,
+     "explain_ru": "oleksime + -nud — условное прошедшее. olime ostnud — предпрошедшее, oleme ostnud — перфект."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "phrases",
+   "minutes": 5,
+   "title": "Sõbrale kirjutatud kirja väljendid",
+   "instruction_ru": "Формулы неофициального письма: впишите или выберите — ответ проверится автоматически. Потом используйте их в письме.",
+   "phrases": [
+    "Aitäh kirja eest! (Спасибо за письмо!)",
+    "Mul on hea meel, et … (Я рад(а), что …)",
+    "Soovitan sul … (Советую тебе …)",
+    "Kas sa oled mõelnud, et …? (Ты не думал, что …?)",
+    "Anna teada, … (Дай знать …)",
+    "Kallistades / Parimate soovidega (Обнимаю / С наилучшими пожеланиями)"
+   ],
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Aitäh ___ eest!",
+     "answer": [
+      "kirja"
+     ],
+     "explain_ru": "Aitäh + родительный + eest: kirja eest."
+    },
+    {
+     "kind": "gap",
+     "q": "___ sul enne lepingu sõlmimist hinnad läbi vaadata.",
+     "answer": [
+      "Soovitan",
+      "soovitan"
+     ],
+     "explain_ru": "Soovitan sul + da-инфинитив (vaadata) — советую тебе …"
+    },
+    {
+     "kind": "gap",
+     "q": "Kas sa oled ___, et võiksid paar kuud säästa?",
+     "answer": [
+      "mõelnud"
+     ],
+     "explain_ru": "Kas sa oled mõelnud …? — мягко предлагаем другой вариант.",
+     "hint": "mõtlema"
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lõpetus sobib sõbrale kirjutatud kirja?",
+     "options": [
+      "Lugupidamisega",
+      "Kallistades",
+      "Austusega"
+     ],
+     "answer": 1,
+     "explain_ru": "Kallistades — «обнимаю», для друга. Lugupidamisega и Austusega — официальные письма."
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 16,
+   "title": "Kirjutamine: kiri sõbrale",
+   "prompt_et": "Teie sõber Marko kirjutab, et tahab osta uue telefoni järelmaksuga, sest tal pole praegu piisavalt raha. Kirjutage talle vastuskiri. Kirjutage:\n• oma (või tuttava) kogemusest järelmaksu või laenuga;\n• millele peaks enne lepingu sõlmimist tähelepanu pöörama;\n• millise muu lahenduse te pakute.",
+   "prompt_ru": "Неофициальное письмо — на «ты», тон дружеский, но без сленга. Около 140 слов, все три пункта задания. Используйте хотя бы одну форму oleksin + -nud, рассказывая о своём опыте.",
+   "words": {
+    "min": 120,
+    "max": 160
+   },
+   "checklist": [
+    "Обращение к другу: Tere, Marko! / Hei, Marko!",
+    "Благодарность за письмо или реакция на его новость",
+    "Рассказ о собственном опыте в прошедшем времени",
+    "Хотя бы один совет, что проверить в договоре (krediidi kulukuse määr, lisatasud)",
+    "Альтернативное решение (säästa, osta kasutatud …)",
+    "Хотя бы одна форма oleksin + -nud",
+    "Неофициальное прощание и подпись, 120–160 слов"
+   ],
+   "phrases": [
+    "Aitäh kirja eest!",
+    "Sain aru, et …",
+    "Paar aastat tagasi …",
+    "Kui ma oleksin …, oleksin …",
+    "Soovitan sul …",
+    "Kas sa oled mõelnud, et …?",
+    "Anna teada, mida otsustasid!"
+   ],
+   "model": "Tere, Marko!\n\nAitäh kirja eest! Sain aru, et sul on plaanis osta uus telefon järelmaksuga. Luba mul jagada oma kogemust.\n\nPaar aastat tagasi ostsin samamoodi sülearvuti. Igakuine makse tundus väike, aga lõpuks maksin arvuti eest peaaegu kolmandiku rohkem, kui see poes maksis. Kui ma oleksin lepingu hoolikamalt läbi lugenud, oleksin selle vea vältinud.\n\nSeepärast soovitan sul enne allkirjastamist vaadata krediidi kulukuse määra, mitte ainult kuumakset. Kontrolli ka, kas lepingutasu ja muud lisakulud on hinna sees.\n\nKas sa oled mõelnud, et võiksid paar kuud säästa ja osta telefoni hiljem? Teine võimalus on osta korralik kasutatud telefon, millel on garantii. See on palju odavam.\n\nAnna teada, mida otsustasid!\n\nKallistades\nLiisa",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните письмо с образцом по чек-листу. В неофициальном письме обращаемся на «ты» (soovitan SUL, kontrolli), но пишем полными предложениями. Конструкция «Kui ma oleksin …, oleksin …» показывает экзаменатору уровень B2 — используйте её, когда пишете о своём опыте. Финансовые слова недели: järelmaks, krediidi kulukuse määr, sissemakse, impulssost."
+  }
+ ],
+ "minutes": 40
+}
