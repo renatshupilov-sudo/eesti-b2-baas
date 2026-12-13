@@ -1,0 +1,237 @@
+{
+ "id": "d031",
+ "day": 31,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kas kohalik toit on hinda väärt?",
+ "title_ru": "Стоит ли местная еда своих денег",
+ "topic": "toit ja põllumajandus",
+ "goal_ru": "Письмо-рассуждение (около 180 слов) о местных продуктах и сельском хозяйстве. Грамматика — падеж дополнения: полный (номинатив/генитив) и частичный (партитив).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "talunik",
+     "ru": "фермер, хуторянин",
+     "example": "Talunik müüb oma saaki otse turul.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/talunik/1",
+     "audio_file": "audio/d093e4752c716271.mp3",
+     "audio_file_m": "audio/a077989d0185b753.mp3"
+    },
+    {
+     "et": "omamaine",
+     "ru": "отечественный",
+     "example": "Poed on hakanud omamaist toitu rohkem esile tõstma.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/omamaine/1",
+     "audio_file": "audio/4bd55c99aefb6a72.mp3",
+     "audio_file_m": "audio/49e19d0e3e20854e.mp3"
+    },
+    {
+     "et": "saak",
+     "ru": "урожай",
+     "example": "Põuase suve tõttu jäi kartulisaak väikeseks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/saak/1",
+     "audio_file": "audio/cfbf172e68f119a9.mp3",
+     "audio_file_m": "audio/e7289a66eebd2e7b.mp3"
+    },
+    {
+     "et": "mahepõllumajandus",
+     "ru": "органическое (био-) сельское хозяйство",
+     "example": "Mahepõllumajanduses ei kasutata sünteetilisi väetisi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/mahep%C3%B5llumajandus/1",
+     "audio_file": "audio/225119c05d8d3b12.mp3",
+     "audio_file_m": "audio/8c013671762d5b3e.mp3"
+    },
+    {
+     "et": "hooajaline",
+     "ru": "сезонный",
+     "example": "Hooajalised köögiviljad on suvel kõige odavamad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hooajaline/1",
+     "audio_file": "audio/31ea7ebbf453ebb0.mp3",
+     "audio_file_m": "audio/9c83b078f5c9ac1a.mp3"
+    },
+    {
+     "et": "toidujulgeolek",
+     "ru": "продовольственная безопасность",
+     "example": "Kriisi ajal on toidujulgeolek eriti oluline.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/toidujulgeolek/1",
+     "audio_file": "audio/83ae2a9f3d5420a1.mp3",
+     "audio_file_m": "audio/17b12eb8e1673029.mp3"
+    },
+    {
+     "et": "isevarustatus",
+     "ru": "самообеспеченность",
+     "example": "Eesti isevarustatus piimaga on üle saja protsendi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/isevarustatus/1",
+     "audio_file": "audio/39291b1e2fe6cd54.mp3",
+     "audio_file_m": "audio/0b6b1ac17f2282c4.mp3"
+    },
+    {
+     "et": "kokkuostuhind",
+     "ru": "закупочная цена",
+     "example": "Piima kokkuostuhind langes ja paljud farmerid on raskustes.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kokkuostuhind/1",
+     "audio_file": "audio/0d8772930f08a248.mp3",
+     "audio_file_m": "audio/4d011b1de7e9e7c1.mp3"
+    },
+    {
+     "et": "hoidistama",
+     "ru": "консервировать, заготавливать",
+     "example": "Vanaema hoidistab igal sügisel kurke ja moosi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hoidistama/1",
+     "audio_file": "audio/eed4621de5d68afa.mp3",
+     "audio_file_m": "audio/c8a2c207d82abef3.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kui palju need maasikad maksavad?\nMees: Liiter maksab kuus eurot. Need on täna hommikul korjatud, meie oma talust Põlvamaalt.\nNaine: Poes olid Hispaania maasikad poole odavamad.\nMees: Võib-olla küll, aga need on olnud nädal aega teel ja korjatud toorelt. Proovige, maitse on hoopis teine.\nNaine: Tõesti magusad! Võtan kaks liitrit. Kas teil värskeid kartuleid ka on?\nMees: Esimesed tulevad alles järgmisel nädalal.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kust maasikad pärit on?",
+     "options": [
+      "Hispaaniast",
+      "müüja talust Põlvamaalt",
+      "naabri aiast"
+     ],
+     "answer": 1,
+     "explain_ru": "«meie oma talust Põlvamaalt»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on poe maasikad müüja sõnul halvemad?",
+     "options": [
+      "Need on olnud kaua teel ja korjatud toorelt.",
+      "Need on mahedad.",
+      "Need on külmutatud."
+     ],
+     "answer": 0,
+     "explain_ru": "«need on olnud nädal aega teel ja korjatud toorelt» — toores = незрелый."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida naine täna osta ei saa?",
+     "options": [
+      "maasikaid",
+      "moosi",
+      "värskeid kartuleid"
+     ],
+     "answer": 2,
+     "explain_ru": "«Esimesed tulevad alles järgmisel nädalal» — свежего картофеля ещё нет."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/5d2f494de310f574.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Sihitise kääne: täis- ja osasihitis",
+   "rule_ru": "Полный объект (номинатив или генитив) — действие завершено и объект целиком: Ostsin maasikad (все). Talunik koristas saagi. В повелительном наклонении полный объект в номинативе: Söö supp ära! Частичный объект (партитив): 1) отрицание: Ma ei osta kartuleid; 2) действие не завершено или количество не определено: Ostsin maasikaid (немного клубники); 3) после слов меры: kilo maasikaid; 4) глаголы чувств и процесса: armastama, ootama, otsima, aitama — Armastan värsket leiba.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Me ei osta talvel ___ välismaalt.",
+     "answer": [
+      "kartuleid"
+     ],
+     "explain_ru": "Отрицание → всегда партитив: kartulid → kartuleid.",
+     "hint": "kartulid"
+    },
+    {
+     "kind": "mc",
+     "q": "Ema ostis turult kilo ___.",
+     "options": [
+      "maasikaid",
+      "maasikad",
+      "maasikate"
+     ],
+     "answer": 0,
+     "explain_ru": "После слова меры (kilo, liiter, pakk) — партитив: kilo maasikaid."
+    },
+    {
+     "kind": "mc",
+     "q": "Talunik koristas eile kogu ___ ära.",
+     "options": [
+      "saagi",
+      "saaki",
+      "saak"
+     ],
+     "answer": 0,
+     "explain_ru": "Действие завершено, объект целиком (kogu, ära) → полный объект, генитив: saagi."
+    },
+    {
+     "kind": "gap",
+     "q": "Söö ___ ära, muidu see jahtub! (supp)",
+     "answer": [
+      "supp"
+     ],
+     "explain_ru": "Повелительное наклонение + завершённое действие → полный объект в НОМИНАТИВЕ: Söö supp ära!"
+    },
+    {
+     "kind": "mc",
+     "q": "Ma armastan värsket ___.",
+     "options": [
+      "leiba",
+      "leib",
+      "leiva"
+     ],
+     "answer": 0,
+     "explain_ru": "armastama — глагол чувства, требует партитива: armastan leiba."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: arvamuskirjutis",
+   "prompt_et": "Eesti toit on poes sageli kallim kui imporditud toit. Kirjutage arvamuskirjutis teemal «Kas kohalikku toitu tasub osta ka siis, kui see on kallim?». Kirjutage:\n• milliseid eeliseid on kohalikul toidul;\n• miks kõik inimesed ei saa või ei taha seda osta;\n• millised on teie enda harjumused.",
+   "prompt_ru": "Второй текст письменной части (около 180 слов). Структура: вступление → преимущества → почему не все покупают → ваши привычки → вывод. Используйте хотя бы два разных падежа дополнения (ostan maasikaid / ostsin maasikad).",
+   "words": {
+    "min": 160,
+    "max": 200
+   },
+   "checklist": [
+    "Есть заголовок и вступление, где понятна тема",
+    "Раскрыты все три пункта задания, каждый — в отдельном абзаце",
+    "Минимум два преимущества с пояснением (esiteks …, teiseks …)",
+    "Показана и другая сторона (samas, teisalt)",
+    "Объекты в правильном падеже: ei osta + партитив, kilo + партитив",
+    "Последний абзац — вывод (Kokkuvõtteks …)",
+    "160–200 слов"
+   ],
+   "phrases": [
+    "Poes valides näeme sageli, et …",
+    "Esiteks …, teiseks …",
+    "Samas ei saa eeldada, et …",
+    "Teisalt …",
+    "Mina eelistan …",
+    "Kokkuvõtteks arvan, et …"
+   ],
+   "model": "Kas kohalikku toitu tasub osta ka siis, kui see on kallim?\n\nPoes valides näeme sageli, et Eesti maasikad või kurgid maksavad rohkem kui imporditud. Seetõttu peavad paljud pered iga kord otsustama, kas maksta kohaliku toidu eest lisaraha.\n\nMinu arvates on kohalikul toidul mitu eelist. Esiteks on see värskem, sest see ei ole päevi teel olnud. Teiseks toetame oma ostudega Eesti talunikke ja maapiirkondade töökohti. Kolmandaks on toidu transpordil väiksem keskkonnamõju.\n\nSamas ei saa eeldada, et kõik ostavad ainult kohalikku toitu. Paljude perede eelarve on väga piiratud ja hind on nende jaoks kõige olulisem. Lisaks ei kasva Eestis talvel värskeid köögivilju ilma kasvuhooneteta.\n\nMina ostan kohalikku toitu eelkõige hooajal, kui seda on palju ja hind on mõistlik. Suvel ostan turult marju ja hoidistan osa neist talveks. Talvel valin sageli külmutatud Eesti marju.\n\nKokkuvõtteks arvan, et kohaliku toidu ostmine on hea investeering nii tervisesse kui ka oma piirkonda. Siiski peaks see jääma vabaks valikuks, mitte põhjustama süütunnet.",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните свой текст с образцом по чек-листу. В рассуждении важно показать обе стороны (Samas …, Teisalt …) и закончить своим выводом. Проверьте падежи дополнений: ei osta kartuleid (отрицание → партитив), kilo maasikaid (мера → партитив), koristas saagi ära (завершено → генитив). Если чек-лист выполнен меньше чем на 80%, перепишите абзац о другой стороне вопроса."
+  }
+ ],
+ "minutes": 36
+}

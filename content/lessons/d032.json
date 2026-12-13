@@ -1,0 +1,319 @@
+{
+ "id": "d032",
+ "day": 32,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Tagasi maale",
+ "title_ru": "Обратно в деревню",
+ "topic": "maaelu ja regioonid",
+ "goal_ru": "Аудирование: радиорепортаж (около 2,5 минуты) о деревне, куда переезжают молодые семьи, и короткий диалог о сельском автобусе. Грамматика — причастия прошедшего времени -nud и -tud как определения.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "maapiirkond",
+     "ru": "сельская местность, сельский регион",
+     "example": "Maapiirkondades on teenuseid vähem kui linnades.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/maapiirkond/1",
+     "audio_file": "audio/2436f9cfe44de778.mp3",
+     "audio_file_m": "audio/e5ac39e4433519af.mp3"
+    },
+    {
+     "et": "hajaasustus",
+     "ru": "рассредоточенное (хуторское) расселение",
+     "example": "Hajaasustusega aladel on ühistransporti keeruline korraldada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hajaasustus/1",
+     "audio_file": "audio/c5208713183790cf.mp3",
+     "audio_file_m": "audio/86718121b94976c6.mp3"
+    },
+    {
+     "et": "kaugtöö",
+     "ru": "удалённая работа",
+     "example": "Kaugtöö võimaldab elada maal ja töötada linnafirmas.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kaugt%C3%B6%C3%B6/1",
+     "audio_file": "audio/a6b8f6b5ff5b91ca.mp3",
+     "audio_file_m": "audio/0778f668a38872d1.mp3"
+    },
+    {
+     "et": "tühjenema",
+     "ru": "пустеть",
+     "example": "Paljud külad on viimastel aastakümnetel tühjenenud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%BChjenema/1",
+     "audio_file": "audio/64359452d2f86a17.mp3",
+     "audio_file_m": "audio/99819f27c780df4d.mp3"
+    },
+    {
+     "et": "külaselts",
+     "ru": "сельское общество (объединение жителей)",
+     "example": "Külaselts korraldab igal suvel jaanipidu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/k%C3%BClaselts/1",
+     "audio_file": "audio/bbaa576bbe959348.mp3",
+     "audio_file_m": "audio/b4acaa8320836890.mp3"
+    },
+    {
+     "et": "omavalitsus",
+     "ru": "местное самоуправление",
+     "example": "Kooli pidamine on omavalitsuse ülesanne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/omavalitsus/1",
+     "audio_file": "audio/ae7c901fb2a6235e.mp3",
+     "audio_file_m": "audio/f3430907ab10c834.mp3"
+    },
+    {
+     "et": "pöördumine",
+     "ru": "обращение (письменное)",
+     "example": "Elanikud saatsid vallale pöördumise uue bussiliini asjus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B6%C3%B6rdumine/1",
+     "audio_file": "audio/47e9b8dedc8ca0a8.mp3",
+     "audio_file_m": "audio/dcde98a3d7b47834.mp3"
+    },
+    {
+     "et": "kättesaadav",
+     "ru": "доступный",
+     "example": "Arstiabi peab olema kättesaadav ka maal.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/k%C3%A4ttesaadav/1",
+     "audio_file": "audio/743135386460da51.mp3",
+     "audio_file_m": "audio/95dbd4b9ce7a1591.mp3"
+    },
+    {
+     "et": "eestvedamine",
+     "ru": "руководство, инициатива",
+     "example": "Uus mänguväljak valmis lapsevanemate eestvedamisel.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eestvedamine/1",
+     "audio_file": "audio/1c70aff4c8c2a9d5.mp3",
+     "audio_file_m": "audio/269967f254fe9d2e.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa kuulsid, et vald muudab bussigraafikut? Hommikune buss hakkab sõitma pool tundi varem.\nMees: Mis? Siis ei jõua lapsed ju enam hommikust süüa. Ja tagasi tuleb buss ikka alles kell viis?\nNaine: Jah. Aga külaselts kogub allkirju. Neljapäeval on rahvamajas koosolek, kuhu tuleb ka vallavanem.\nMees: Siis tulen kindlasti. Võtan naabri ka kaasa, tal pole autot ja tema sõltub bussist kõige rohkem.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis bussigraafikus muutub?",
+     "options": [
+      "Hommikune buss sõidab pool tundi varem.",
+      "Õhtune buss jääb ära.",
+      "Buss hakkab sõitma ainult neljapäeviti."
+     ],
+     "answer": 0,
+     "explain_ru": "«Hommikune buss hakkab sõitma pool tundi varem»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis toimub neljapäeval?",
+     "options": [
+      "Uus bussiliin avatakse.",
+      "Rahvamajas on koosolek vallavanemaga.",
+      "Lapsed lähevad ekskursioonile."
+     ],
+     "answer": 1,
+     "explain_ru": "«Neljapäeval on rahvamajas koosolek, kuhu tuleb ka vallavanem»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks võtab mees naabri kaasa?",
+     "options": [
+      "Naaber on külaseltsi juht.",
+      "Naabril ei ole autot ja ta sõltub bussist.",
+      "Naaber töötab vallas."
+     ],
+     "answer": 1,
+     "explain_ru": "«tal pole autot ja tema sõltub bussist kõige rohkem» — sõltuma millestki = зависеть от чего-то."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/a142b59e87af40a4.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 12,
+   "title": "Raadiolugu: küla, mis ärkas uuesti ellu",
+   "plays": 2,
+   "instruction_et": "Kuulake raadiolugu kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Репортаж около 2,5 минуты. Перед прослушиванием прочитайте вопросы и подчеркните ключевые слова: числа, причины, кто что сделал. Ответы идут в порядке текста.",
+   "transcript": "Tere! Saates «Maa ja inimesed» käime täna Võrumaal väikeses külas, kus veel kümme aastat tagasi elas vaid kaheksa inimest, enamasti pensionärid. Täna on külas kolmkümmend elanikku, nende seas üheksa last.\nÜks esimesi uusi tulijaid oli Pärnade pere. Kristjan ja Liis elasid varem Tallinnas korteris ning käisid iga päev kesklinnas tööl. Kui kaugtöö muutus tavaliseks, ostsid nad küla servas mahajäetud talu. «Alguses mõtlesime, et tuleme ainult suveks,» räägib Liis. «Aga juba esimesel sügisel saime aru, et linna me tagasi ei taha.» Kristjan töötab tarkvaraarendajana ühe Soome ettevõtte heaks ja käib Tallinnas kontoris vaid kord kuus. Liis avas talus väikese keraamikatöökoja.\nKõik ei ole siiski olnud lihtne. Suurimaks mureks peavad uued elanikud ühistransporti: buss sõidab maanteele vaid kaks korda päevas ja ilma autota on külas võimatu hakkama saada. Talvel võib lumi teed ummistada ja sahk jõuab kohale alles keskpäeval. Ka kiire internet jõudis külla alles kolm aastat tagasi, pärast seda, kui elanikud olid saatnud vallale mitu pöördumist.\nKõige rohkem kardeti aga, et suletakse lähim kool. Kaks aastat tagasi arutas vald, kas väikest põhikooli on mõtet edasi pidada, sest õpilasi oli alla neljakümne. Külaseltsi eestvedamisel kogusid elanikud allkirju ja tegid vallale ettepaneku muuta kool ühtlasi kogukonnakeskuseks, kus toimuvad kursused ja kus asub ka raamatukogu. Vald nõustus ja nüüd on õpilaste arv taas kasvamas.\nKülaseltsi juht Maie, kes on külas elanud kogu elu, on muutustega rahul. «Kui noored tulid, hakkas küla jälle elama. Korraldame koos talgupäevi ja jaanipidu. Vanad ja uued elanikud õpivad üksteiselt.» Tema sõnul ei piisa siiski ainult entusiasmist: maapiirkonnad vajavad ka riigi tuge, et teenused jääksid inimestele kättesaadavaks.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kui palju inimesi elas külas kümme aastat tagasi?",
+     "options": [
+      "kolmkümmend",
+      "üheksa",
+      "kaheksa"
+     ],
+     "answer": 2,
+     "explain_ru": "«kus veel kümme aastat tagasi elas vaid kaheksa inimest». 30 — сейчас, 9 — число детей сейчас."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis võimaldas Pärnade perel maale kolida?",
+     "options": [
+      "Nad kaotasid Tallinnas töö.",
+      "Kaugtöö muutus tavaliseks.",
+      "Nad pärisid talu."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui kaugtöö muutus tavaliseks, ostsid nad küla servas mahajäetud talu» — хутор они купили, а не унаследовали."
+    },
+    {
+     "kind": "tf",
+     "q": "Pärnad plaanisid algusest peale jäädavalt maale elama jääda.",
+     "answer": false,
+     "explain_ru": "«Alguses mõtlesime, et tuleme ainult suveks» — сначала только на лето."
+    },
+    {
+     "kind": "mc",
+     "q": "Millega tegeleb Liis?",
+     "options": [
+      "Ta peab talus keraamikatöökoda.",
+      "Ta töötab Soome ettevõttes.",
+      "Ta õpetab külakoolis."
+     ],
+     "answer": 0,
+     "explain_ru": "«Liis avas talus väikese keraamikatöökoja». В финской фирме работает Kristjan."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peavad uued elanikud suurimaks mureks?",
+     "options": [
+      "internetti",
+      "ühistransporti",
+      "kooli"
+     ],
+     "answer": 1,
+     "explain_ru": "«Suurimaks mureks peavad uued elanikud ühistransporti» — автобус только два раза в день."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas jõudis külla kiire internet?",
+     "options": [
+      "Selle tõi Soome ettevõte.",
+      "Pärast elanike mitut pöördumist vallale.",
+      "Elanikud ehitasid selle ise."
+     ],
+     "answer": 1,
+     "explain_ru": "«pärast seda, kui elanikud olid saatnud vallale mitu pöördumist»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks kaalus vald kooli sulgemist?",
+     "options": [
+      "Koolimaja oli halvas seisus.",
+      "Õpetajaid ei olnud.",
+      "Õpilasi oli alla neljakümne."
+     ],
+     "answer": 2,
+     "explain_ru": "«sest õpilasi oli alla neljakümne»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida elanikud kooli päästmiseks tegid?",
+     "options": [
+      "kogusid allkirju ja tegid ettepaneku muuta kool ka kogukonnakeskuseks",
+      "korjasid raha uue koolimaja jaoks",
+      "kirjutasid ministrile"
+     ],
+     "answer": 0,
+     "explain_ru": "«kogusid elanikud allkirju ja tegid vallale ettepaneku muuta kool ühtlasi kogukonnakeskuseks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Maie arvates piisab küla elus hoidmiseks elanike entusiasmist.",
+     "answer": false,
+     "explain_ru": "«Tema sõnul ei piisa siiski ainult entusiasmist: maapiirkonnad vajavad ka riigi tuge»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/9cd5c50dd0b8e6e7.mp3",
+   "audio_file_m": "audio/eef4bba6a6348aac.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Minevikukesksõnad -nud ja -tud täiendina",
+   "rule_ru": "Причастие на -nud — действительное («который сделал сам»): kolima → kolinud pere (переехавшая семья). Причастие на -tud/-dud — страдательное («который сделали»): maha jätma → mahajäetud talu (заброшенный хутор), sulgema → suletud kool. Важно: перед существительным эти причастия НЕ склоняются: suletud koolis, mahajäetud talust, maale kolinud peredele.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Pere ostis küla servas ___ talu.",
+     "answer": [
+      "mahajäetud",
+      "maha jäetud"
+     ],
+     "explain_ru": "Хутор бросили (его бросили) → страдательное -tud: mahajäetud.",
+     "hint": "maha jätma"
+    },
+    {
+     "kind": "gap",
+     "q": "Linnast maale ___ pered vajavad kiiret internetti.",
+     "answer": [
+      "kolinud"
+     ],
+     "explain_ru": "Семьи переехали сами → действительное -nud: kolinud.",
+     "hint": "kolima"
+    },
+    {
+     "kind": "mc",
+     "q": "Nad elavad ___ koolimajas.",
+     "options": [
+      "renoveeritud",
+      "renoveeritus",
+      "renoveerituses"
+     ],
+     "answer": 0,
+     "explain_ru": "Причастие -tud как определение не склоняется: renoveeritud koolimajas (в отремонтированном здании)."
+    },
+    {
+     "kind": "mc",
+     "q": "Vald toetab maale elama ___ noori.",
+     "options": [
+      "asunud",
+      "asutud",
+      "asuma"
+     ],
+     "answer": 0,
+     "explain_ru": "Молодые поселились сами → -nud: elama asunud noored; партитив noori, а причастие не меняется."
+    },
+    {
+     "kind": "gap",
+     "q": "Raamatukogu asub kaks aastat tagasi ___ vallamajas.",
+     "answer": [
+      "suletud"
+     ],
+     "explain_ru": "Здание закрыли → страдательное -tud: sulgema → suletud. Перед существительным в инессиве — без изменения.",
+     "hint": "sulgema"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное в репортаже: деревня ожила благодаря удалённой работе; проблемы — транспорт, снег, интернет; школу спасли жители, превратив её в общинный центр; но без поддержки государства не обойтись. Типичная ловушка аудирования — числа: 8 жителей тогда, 30 сейчас, 9 детей. Записывайте числа сразу. Грамматика: kolinud pere (сами переехали), mahajäetud talu (его бросили); перед существительным -nud/-tud не склоняются."
+  }
+ ],
+ "minutes": 31
+}

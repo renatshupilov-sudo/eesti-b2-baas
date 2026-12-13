@@ -1,15 +1,20 @@
 {
  "schemaVersion": "1.0",
- "contentVersion": "2026.12.06-1",
- "updatedAt": "2026-12-06",
+ "contentVersion": "2026.12.13-1",
+ "updatedAt": "2026-12-13",
  "language": "et",
  "level": "B2",
- "cycleDays": 28,
+ "cycleDays": 35,
  "dictionary": {
   "name": "EKI Sõnaveeb",
   "urlTemplate": "https://sonaveeb.ee/search/unif/dlall/dsall/{word}/1"
  },
  "changelog": [
+  {
+   "version": "2026.12.13-1",
+   "date": "2026-12-13",
+   "ru": "Неделя 5: семь новых уроков (дни 29–35) — энергетика, право и суд (примирение), еда и сельское хозяйство, жизнь в деревне, цифровое государство (официальное письмо о сбое e-услуги), искусство (настенные росписи), рынок труда и миграция. Длинное радиоинтервью «Kust tuleb meie elekter homme?» (около 6 минут), чтение с соотнесением абзацев A–E, мини-пробный экзамен в день 35. В план тем добавлены новые темы на следующие недели."
+  },
   {
    "version": "2026.12.06-1",
    "date": "2026-12-06",
@@ -435,6 +440,90 @@
    "minutes": 40,
    "file": "lessons/d028.json",
    "sha256": "f4050ec237f9e9349a86ed71af1c5c74717a81c282f4e9cd72568aa7b89641ff"
+  },
+  {
+   "id": "d029",
+   "day": 29,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Kust tuleb meie elekter homme?",
+   "title_ru": "Откуда завтра возьмётся наше электричество",
+   "topic": "energeetika",
+   "minutes": 36,
+   "file": "lessons/d029.json",
+   "sha256": "a5197f1d92e627b1865bb3cabee7772ff6de41d4f62df5a81f2ac8a362041b7d"
+  },
+  {
+   "id": "d030",
+   "day": 30,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Kohtusse või kokkuleppele?",
+   "title_ru": "В суд или к соглашению?",
+   "topic": "õigus ja kohus",
+   "minutes": 35,
+   "file": "lessons/d030.json",
+   "sha256": "479a9e0fa70a13b262fdd2bc9bc0778a817418e566a6032c2d76c5fd3f97b8f0"
+  },
+  {
+   "id": "d031",
+   "day": 31,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kas kohalik toit on hinda väärt?",
+   "title_ru": "Стоит ли местная еда своих денег",
+   "topic": "toit ja põllumajandus",
+   "minutes": 36,
+   "file": "lessons/d031.json",
+   "sha256": "18de95f1b7ced1a58972c32a42ad6ed31a175f9b6010bb275a0a26e0da204b4a"
+  },
+  {
+   "id": "d032",
+   "day": 32,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Tagasi maale",
+   "title_ru": "Обратно в деревню",
+   "topic": "maaelu ja regioonid",
+   "minutes": 31,
+   "file": "lessons/d032.json",
+   "sha256": "ee178cc77da26438322083162e872d7e2409df48d477f2e62135192b79f34ecf"
+  },
+  {
+   "id": "d033",
+   "day": 33,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "E-teenus ei töötanud",
+   "title_ru": "Электронная услуга не сработала",
+   "topic": "digiriik",
+   "minutes": 40,
+   "file": "lessons/d033.json",
+   "sha256": "b37746735a89835d2a3694375fb0a0192ad4cf07e5cd459507c0515b837fb500"
+  },
+  {
+   "id": "d034",
+   "day": 34,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Kui hallist seinast saab kunst",
+   "title_ru": "Когда серая стена становится искусством",
+   "topic": "kunst ja looming",
+   "minutes": 35,
+   "file": "lessons/d034.json",
+   "sha256": "8ff5e83c87b72b97da617669c137966487499dde88c92cf55420aed5250c6cd3"
+  },
+  {
+   "id": "d035",
+   "day": 35,
+   "version": 1,
+   "skill": "proovieksam",
+   "title": "Väike proovieksam: tööturg ja ränne",
+   "title_ru": "Мини-пробный экзамен: рынок труда и миграция",
+   "topic": "tööturg ja ränne",
+   "minutes": 40,
+   "file": "lessons/d035.json",
+   "sha256": "9132bd7eef9ad6e1aa291d21f92af7707007b33dd9df308f8e4cafe86f8930e7"
   }
  ],
  "modules": [
@@ -680,6 +769,62 @@
      "title": "Sõnavara",
      "topic": "keel ja identiteet",
      "minutes": 4
+    },
+    {
+     "lesson": "d029",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "energeetika",
+     "minutes": 5
+    },
+    {
+     "lesson": "d030",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "õigus ja kohus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d031",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "toit ja põllumajandus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d032",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "maaelu ja regioonid",
+     "minutes": 5
+    },
+    {
+     "lesson": "d033",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "digiriik",
+     "minutes": 5
+    },
+    {
+     "lesson": "d033",
+     "block": 3,
+     "title": "Ametliku kirja väljendid",
+     "topic": "digiriik",
+     "minutes": 5
+    },
+    {
+     "lesson": "d034",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "kunst ja looming",
+     "minutes": 5
+    },
+    {
+     "lesson": "d035",
+     "block": 1,
+     "title": "Sõnavara",
+     "topic": "tööturg ja ränne",
+     "minutes": 4
     }
    ]
   },
@@ -918,6 +1063,62 @@
      "title": "2. Kuulamine",
      "topic": "keel ja identiteet",
      "minutes": 7
+    },
+    {
+     "lesson": "d029",
+     "block": 1,
+     "title": "Raadiointervjuu: Eesti energia tulevik",
+     "topic": "energeetika",
+     "minutes": 22
+    },
+    {
+     "lesson": "d030",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "õigus ja kohus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d031",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "toit ja põllumajandus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d032",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "maaelu ja regioonid",
+     "minutes": 5
+    },
+    {
+     "lesson": "d032",
+     "block": 2,
+     "title": "Raadiolugu: küla, mis ärkas uuesti ellu",
+     "topic": "maaelu ja regioonid",
+     "minutes": 12
+    },
+    {
+     "lesson": "d033",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "digiriik",
+     "minutes": 5
+    },
+    {
+     "lesson": "d034",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "kunst ja looming",
+     "minutes": 5
+    },
+    {
+     "lesson": "d035",
+     "block": 3,
+     "title": "2. Kuulamine",
+     "topic": "tööturg ja ränne",
+     "minutes": 7
     }
    ]
   },
@@ -1121,6 +1322,55 @@
      "title": "Kordamine: 4. nädala grammatika",
      "topic": "keel ja identiteet",
      "minutes": 4
+    },
+    {
+     "lesson": "d029",
+     "block": 2,
+     "title": "Ma-tegevusnimi või da-tegevusnimi?",
+     "topic": "energeetika",
+     "minutes": 6
+    },
+    {
+     "lesson": "d030",
+     "block": 3,
+     "title": "Kaassõnad: üle, tõttu, kohta, pärast, vaatamata",
+     "topic": "õigus ja kohus",
+     "minutes": 6
+    },
+    {
+     "lesson": "d031",
+     "block": 2,
+     "title": "Sihitise kääne: täis- ja osasihitis",
+     "topic": "toit ja põllumajandus",
+     "minutes": 6
+    },
+    {
+     "lesson": "d032",
+     "block": 3,
+     "title": "Minevikukesksõnad -nud ja -tud täiendina",
+     "topic": "maaelu ja regioonid",
+     "minutes": 6
+    },
+    {
+     "lesson": "d033",
+     "block": 2,
+     "title": "Sidesõnad: kuna, kuigi, et, kuni, enne kui",
+     "topic": "digiriik",
+     "minutes": 6
+    },
+    {
+     "lesson": "d034",
+     "block": 3,
+     "title": "Verbirektsioon: osalema milleski, sõltuma millestki",
+     "topic": "kunst ja looming",
+     "minutes": 6
+    },
+    {
+     "lesson": "d035",
+     "block": 5,
+     "title": "Kordamine: 5. nädala grammatika",
+     "topic": "tööturg ja ränne",
+     "minutes": 4
     }
    ]
   },
@@ -1212,6 +1462,27 @@
      "title": "3. Lugemine",
      "topic": "keel ja identiteet",
      "minutes": 10
+    },
+    {
+     "lesson": "d030",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "õigus ja kohus",
+     "minutes": 16
+    },
+    {
+     "lesson": "d034",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "kunst ja looming",
+     "minutes": 16
+    },
+    {
+     "lesson": "d035",
+     "block": 4,
+     "title": "3. Lugemine",
+     "topic": "tööturg ja ränne",
+     "minutes": 10
     }
    ]
   },
@@ -1288,6 +1559,27 @@
      "block": 2,
      "title": "1. Kirjutamine (lühike)",
      "topic": "keel ja identiteet",
+     "minutes": 11
+    },
+    {
+     "lesson": "d031",
+     "block": 3,
+     "title": "Kirjutamine: arvamuskirjutis",
+     "topic": "toit ja põllumajandus",
+     "minutes": 17
+    },
+    {
+     "lesson": "d033",
+     "block": 4,
+     "title": "Kirjutamine: ametlik kiri",
+     "topic": "digiriik",
+     "minutes": 16
+    },
+    {
+     "lesson": "d035",
+     "block": 2,
+     "title": "1. Kirjutamine (lühike)",
+     "topic": "tööturg ja ränne",
      "minutes": 11
     }
    ]
@@ -1450,42 +1742,98 @@
   {
    "topic": "õigus ja kohus",
    "ru": "право и суд",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d030"
+   ]
   },
   {
    "topic": "energeetika",
    "ru": "энергетика",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d029"
+   ]
   },
   {
    "topic": "toit ja põllumajandus",
    "ru": "еда и сельское хозяйство",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d031"
+   ]
   },
   {
    "topic": "maaelu ja regioonid",
    "ru": "сельская жизнь и регионы",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d032"
+   ]
   },
   {
    "topic": "kunst ja looming",
    "ru": "искусство и творчество",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d034"
+   ]
   },
   {
    "topic": "tööturg ja ränne",
    "ru": "рынок труда и миграция",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d035"
+   ]
   },
   {
    "topic": "digiriik",
    "ru": "цифровое государство",
+   "status": "done",
+   "lessons": [
+    "d033"
+   ]
+  },
+  {
+   "topic": "vabatahtlikkus ja kodanikuühiskond",
+   "ru": "волонтёрство и гражданское общество",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "vananemine ja hoolekanne",
+   "ru": "старение и социальная помощь",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "vaimne tervis",
+   "ru": "психическое здоровье",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "loomade heaolu",
+   "ru": "благополучие животных",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "muusika ja pärimus",
+   "ru": "музыка и народные традиции",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "meri ja saared",
+   "ru": "море и острова",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "tehisintellekt",
+   "ru": "искусственный интеллект",
    "status": "planned",
    "lessons": []
   }

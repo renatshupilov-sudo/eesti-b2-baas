@@ -1,0 +1,322 @@
+{
+ "id": "d035",
+ "day": 35,
+ "version": 1,
+ "skill": "proovieksam",
+ "title": "Väike proovieksam: tööturg ja ränne",
+ "title_ru": "Мини-пробный экзамен: рынок труда и миграция",
+ "topic": "tööturg ja ränne",
+ "goal_ru": "Письмо, аудирование и чтение в сжатом виде по таймеру, тема — нехватка работников, иностранные специалисты и возвращение на родину. Итог пятой недели и повторение грамматики недели.",
+ "blocks": [
+  {
+   "type": "intro",
+   "minutes": 1,
+   "title": "Reeglid",
+   "text": "Работайте без словаря и подсказок, как на экзамене. Не открывайте расшифровку и образцы до конца урока. Порядок частей как на настоящем экзамене: письмо → аудирование → чтение. Аудиотекст звучит только один раз."
+  },
+  {
+   "type": "vocab",
+   "minutes": 4,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "tööjõupuudus",
+     "ru": "нехватка рабочей силы",
+     "example": "Tööjõupuudus on kõige teravam tervishoius ja ehituses.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%B6%C3%B6j%C3%B5upuudus/1",
+     "audio_file": "audio/2a49c0474c1160c1.mp3",
+     "audio_file_m": "audio/f91338828b66596f.mp3"
+    },
+    {
+     "et": "välistööjõud",
+     "ru": "иностранная рабочая сила",
+     "example": "Ettevõte kaalub välistööjõu palkamist.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4list%C3%B6%C3%B6j%C3%B5ud/1",
+     "audio_file": "audio/ac49bc89c8131473.mp3",
+     "audio_file_m": "audio/167855db3ccc4e1f.mp3"
+    },
+    {
+     "et": "tööluba",
+     "ru": "разрешение на работу",
+     "example": "Tööloa saamine võib võtta mitu kuud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%B6%C3%B6luba/1",
+     "audio_file": "audio/429632ef15d3b23a.mp3",
+     "audio_file_m": "audio/d01ebbc91a144eb1.mp3"
+    },
+    {
+     "et": "ametiühing",
+     "ru": "профсоюз",
+     "example": "Ametiühing nõuab töötajatele paremaid töötingimusi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ameti%C3%BChing/1",
+     "audio_file": "audio/bfb701f74f67751f.mp3",
+     "audio_file_m": "audio/decec9f0e2119094.mp3"
+    },
+    {
+     "et": "tagasipöörduja",
+     "ru": "вернувшийся (на родину)",
+     "example": "Tagasipöördujatel aitab nõustaja leida tööd ja lasteaiakohta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tagasip%C3%B6%C3%B6rduja/1",
+     "audio_file": "audio/d128e0ace0527014.mp3",
+     "audio_file_m": "audio/05f1d9cd02913824.mp3"
+    },
+    {
+     "et": "ajude äravool",
+     "ru": "утечка мозгов",
+     "example": "Ajude äravool naaberriikidesse teeb tööandjatele muret.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ajude%20%C3%A4ravool/1",
+     "audio_file": "audio/9757d1dc2db5525f.mp3",
+     "audio_file_m": "audio/f30acea21606cfa9.mp3"
+    },
+    {
+     "et": "elamisluba",
+     "ru": "вид на жительство",
+     "example": "Ta kaalub alalise elamisloa taotlemist.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/elamisluba/1",
+     "audio_file": "audio/38282ec83246bb81.mp3",
+     "audio_file_m": "audio/1ef6a9060ee14382.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 11,
+   "title": "1. Kirjutamine (lühike)",
+   "prompt_et": "Teie töökohta tuleb Saksamaalt uus kolleeg Leon. Kirjutage personalijuht Kadrile lühike kiri:\n• pakkuge end Leoni tugiisikuks;\n• kirjutage, mida te esimesel nädalal koos temaga teeksite;\n• küsige, millal Leon tööle tuleb.",
+   "words": {
+    "min": 60,
+    "max": 90
+   },
+   "checklist": [
+    "Обращение: Tere, Kadri!",
+    "Предложение стать опорным лицом (tugiisik)",
+    "Что вы сделаете в первую неделю — в условном наклонении (näitaksin, tutvustaksin)",
+    "Вопрос о дате начала работы",
+    "Прощание и подпись"
+   ],
+   "phrases": [
+    "Kuulsin, et …",
+    "Oleksin hea meelega …",
+    "Esimesel nädalal võiksin …",
+    "Kas oskate öelda, millal …?",
+    "Parimate soovidega"
+   ],
+   "model": "Tere, Kadri!\n\nKuulsin, et meie osakonda tuleb Saksamaalt uus kolleeg Leon. Oleksin hea meelega tema tugiisik, sest olen ise kunagi teises riigis tööd alustanud ja tean, kui raske see on.\n\nEsimesel nädalal tutvustaksin talle kolleege ja meie töökorraldust ning näitaksin, kus on lähim pood ja bussipeatus. Võiksime koos ka lõunal käia.\n\nKas oskate öelda, millal Leon tööle tuleb?\n\nParimate soovidega\nNimi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "listening",
+   "minutes": 7,
+   "title": "2. Kuulamine",
+   "plays": 1,
+   "instruction_ru": "Как первое задание на экзамене — текст звучит только ОДИН раз. Сначала прочитайте вопросы (1 минута).",
+   "transcript": "Tere õhtust! Räägime täna tööturust. Statistikute hinnangul jääb Eestis lähiaastatel tööealisi inimesi järjest vähemaks. Juba praegu on tööandjatel raske leida töötajaid tervishoidu, ehitusse ja tööstusse.\nTööandjate esindajad leiavad, et välistööjõu palkamine peaks olema lihtsam ja kiirem. Praegu võib tööloa saamine võtta mitu kuud. Ametiühingud on aga ettevaatlikumad. Nende sõnul ei tohi välistöötajate palkamine viia selleni, et kõigi palgad jäävad madalaks. Ametiühingud rõhutavad, et ka välistöötajatele tuleb maksta õiglast palka ja tagada samad töötingimused.\nTeine probleem on noorte lahkumine. Igal aastal lahkub Eestist mitu tuhat inimest, kõige sagedamini Soome või teistesse Põhjamaadesse. Samas on viimastel aastatel tagasipöördujaid olnud peaaegu sama palju kui lahkujaid. Paljud tulevad tagasi siis, kui neil on lapsed ja nad soovivad, et lapsed kasvaksid kodumaal. Tagasipöördujate jaoks on loodud nõustamisteenus, mis aitab leida tööd ja lasteaiakohta.\nEkspertide hinnangul ei lahenda tööjõupuudust ükski meede üksi. Vaja on nii välistöötajaid ja tagasipöördujaid kui ka seda, et vanemad inimesed saaksid soovi korral kauem tööl käia.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millistes valdkondades on töötajaid juba praegu raske leida?",
+     "options": [
+      "tervishoius, ehituses ja tööstuses",
+      "kaubanduses ja turismis",
+      "hariduses ja kultuuris"
+     ],
+     "answer": 0,
+     "explain_ru": "«raske leida töötajaid tervishoidu, ehitusse ja tööstusse»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovivad tööandjate esindajad?",
+     "options": [
+      "kõrgemaid makse",
+      "et välistööjõu palkamine oleks lihtsam ja kiirem",
+      "et noored ei lahkuks"
+     ],
+     "answer": 1,
+     "explain_ru": "«välistööjõu palkamine peaks olema lihtsam ja kiirem»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida kardavad ametiühingud?",
+     "options": [
+      "et välismaalased ei õpi eesti keelt",
+      "et kõigi palgad jäävad madalaks",
+      "et töölubade saamine võtab kaua"
+     ],
+     "answer": 1,
+     "explain_ru": "«ei tohi välistöötajate palkamine viia selleni, et kõigi palgad jäävad madalaks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Viimastel aastatel on Eestisse tagasi tulnud peaaegu sama palju inimesi, kui on lahkunud.",
+     "answer": true,
+     "explain_ru": "«tagasipöördujaid olnud peaaegu sama palju kui lahkujaid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal tulevad paljud tagasi?",
+     "options": [
+      "kui nad kaotavad välismaal töö",
+      "kui nad lähevad pensionile",
+      "kui neil on lapsed"
+     ],
+     "answer": 2,
+     "explain_ru": "«Paljud tulevad tagasi siis, kui neil on lapsed»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida arvavad eksperdid?",
+     "options": [
+      "Tööjõupuuduse lahendab välistööjõud.",
+      "Ükski meede ei lahenda probleemi üksi.",
+      "Vanemad inimesed peaksid varem pensionile minema."
+     ],
+     "answer": 1,
+     "explain_ru": "«ei lahenda tööjõupuudust ükski meede üksi» — нужны и иностранцы, и вернувшиеся, и пожилые работники."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/bd52d8cff0b773a0.mp3",
+   "audio_file_m": "audio/fce10cc39045427c.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 10,
+   "title": "3. Lugemine",
+   "instruction_ru": "Прочитайте текст и ответьте на вопросы. Время — 10 минут.",
+   "text": "Kolmas aasta Tartus\n\nPortugallane Carlos tuli Tartusse kolm aastat tagasi ühe tarkvarafirma kutsel. «Firma aitas mul tööloa vormistada ja leidis esimeseks kuuks korteri. Paberimajandus oli lihtsam, kui ma kartsin,» meenutab ta.\n\nRaskemaks osutus hoopis kohanemine. Tööl räägiti inglise keelt, nii et esimesel aastal ei tundnud Carlos vajadust eesti keelt õppida. «Kolleegid olid sõbralikud, aga pärast tööd läksid kõik koju. Tundsin end üksildasena, eriti pimedal talvel,» räägib ta.\n\nMurrang toimus siis, kui Carlos hakkas mängima kohaliku jalgpalliklubi harrastajate võistkonnas. Treeningutel räägiti ainult eesti keelt ja ta pidi kiiresti õppima. Lisaks hakkas ta käima tasuta keelekursusel, mida riik pakub uussisserändajatele. Nüüd saab ta poes, arsti juures ja treeningul eesti keeles hakkama, kuigi tööl räägib endiselt peamiselt inglise keelt.\n\nCarlose sõnul võiksid tööandjad teha rohkem, et välistöötajad paremini lõimuksid. «Firma maksis minu lennupileti ja korteri, aga mitte keeletunde. Kui tööandja annaks keeleõppeks aega tööpäeva sees, õpiksid paljud palju kiiremini.»\n\nPraegu kaalub Carlos alalise elamisloa taotlemist. «Kui keegi küsib, miks ma siia jäin, vastan alati: inimeste ja looduse pärast. Kui eestlane on sinuga kord sõbraks saanud, on ta sõber kogu eluks.»",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Milline oli Carlose kogemus paberimajandusega?",
+     "options": [
+      "See oli lihtsam, kui ta kartis.",
+      "See võttis aasta.",
+      "Ta pidi kõik ise korraldama."
+     ],
+     "answer": 0,
+     "explain_ru": "«Paberimajandus oli lihtsam, kui ma kartsin» — фирма помогла с разрешением и квартирой."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei õppinud Carlos esimesel aastal eesti keelt?",
+     "options": [
+      "Tal ei olnud aega.",
+      "Kursused olid liiga kallid.",
+      "Tööl räägiti inglise keelt."
+     ],
+     "answer": 2,
+     "explain_ru": "«Tööl räägiti inglise keelt, nii et esimesel aastal ei tundnud Carlos vajadust eesti keelt õppida»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis aitas Carlosel eesti keelt õppida?",
+     "options": [
+      "eesti tüdruksõber",
+      "jalgpallitreeningud ja tasuta keelekursus",
+      "töö eesti keeles"
+     ],
+     "answer": 1,
+     "explain_ru": "«Treeningutel räägiti ainult eesti keelt» + «hakkas ta käima tasuta keelekursusel»."
+    },
+    {
+     "kind": "tf",
+     "q": "Nüüd räägib Carlos ka tööl peamiselt eesti keelt.",
+     "answer": false,
+     "explain_ru": "«kuigi tööl räägib endiselt peamiselt inglise keelt» — endiselt = по-прежнему."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida võiksid tööandjad Carlose arvates teha?",
+     "options": [
+      "maksta suuremat palka",
+      "anda keeleõppeks aega tööpäeva sees",
+      "palgata ainult eesti keelt oskajaid"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui tööandja annaks keeleõppeks aega tööpäeva sees, õpiksid paljud palju kiiremini»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 4,
+   "title": "Kordamine: 5. nädala grammatika",
+   "rule_ru": "Повторение тем недели: ma- и da-инфинитив, послелоги, падеж дополнения, причастия -nud/-tud, союзы, управление глаголов.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Kolmandal kuul hakkas Carlos eesti keelt ___.",
+     "answer": [
+      "õppima"
+     ],
+     "explain_ru": "hakkama + ma-инфинитив: hakkas õppima.",
+     "hint": "õppima"
+    },
+    {
+     "kind": "gap",
+     "q": "Paljud noored lahkusid kõrgemate palkade ___.",
+     "answer": [
+      "tõttu",
+      "pärast"
+     ],
+     "explain_ru": "Причина → родительный + tõttu (из-за более высоких зарплат)."
+    },
+    {
+     "kind": "mc",
+     "q": "Ma ei leidnud esimesel kuul sobivat ___.",
+     "options": [
+      "tööd",
+      "töö",
+      "töösse"
+     ],
+     "answer": 0,
+     "explain_ru": "Отрицание → объект всегда в партитиве: ei leidnud tööd."
+    },
+    {
+     "kind": "gap",
+     "q": "Eestisse ___ inimesed saavad tasuta nõustamist.",
+     "answer": [
+      "naasnud",
+      "tagasi tulnud"
+     ],
+     "explain_ru": "Люди вернулись сами → действительное -nud: naasma → naasnud.",
+     "hint": "naasma"
+    },
+    {
+     "kind": "mc",
+     "q": "___ tööl räägitakse inglise keelt, õppis Carlos eesti keele ära.",
+     "options": [
+      "Kuigi",
+      "Kuna",
+      "Et"
+     ],
+     "answer": 0,
+     "explain_ru": "Уступка «хотя на работе говорят по-английски» → kuigi."
+    },
+    {
+     "kind": "gap",
+     "q": "Palk sõltub töötaja ___.",
+     "answer": [
+      "kvalifikatsioonist"
+     ],
+     "explain_ru": "sõltuma millestki → элатив: kvalifikatsioon → kvalifikatsioonist.",
+     "hint": "kvalifikatsioon"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Tulemus",
+   "text": "Теперь откройте образцы и расшифровку. Проходной балл экзамена — 60% от общей суммы, и ни одна часть не может быть 0. Отметьте, в какой части результат ниже 60%: в следующем круге уделите ей больше внимания. Пятая неделя пройдена: энергетика, право, еда и сельское хозяйство, деревня, цифровое государство, искусство, рынок труда. Новые уроки приходят автоматически с обновлениями базы."
+  }
+ ],
+ "minutes": 40
+}

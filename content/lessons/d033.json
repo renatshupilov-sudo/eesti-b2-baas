@@ -1,0 +1,292 @@
+{
+ "id": "d033",
+ "day": 33,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "E-teenus ei töötanud",
+ "title_ru": "Электронная услуга не сработала",
+ "topic": "digiriik",
+ "goal_ru": "Официальное письмо (около 140 слов) в городскую управу о сбое электронной услуги. Грамматика — союзы в сложном предложении: kuna, kuigi, et, kuni, enne kui.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "e-teenus",
+     "ru": "электронная услуга",
+     "example": "Peaaegu kõiki riigi teenuseid saab kasutada e-teenusena.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/e-teenus/1",
+     "audio_file": "audio/ba5d12e7c92fa5c3.mp3",
+     "audio_file_m": "audio/ca1c4dc529900de0.mp3"
+    },
+    {
+     "et": "digiallkiri",
+     "ru": "цифровая подпись",
+     "example": "Lepingu saab allkirjastada digiallkirjaga kodust lahkumata.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/digiallkiri/1",
+     "audio_file": "audio/7abc51c750fa6c66.mp3",
+     "audio_file_m": "audio/0c3ea52c8a452348.mp3"
+    },
+    {
+     "et": "autentima",
+     "ru": "аутентифицировать, подтверждать личность",
+     "example": "Portaali sisenemiseks tuleb end ID-kaardiga autentida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/autentima/1",
+     "audio_file": "audio/75ff7b487ceee7c1.mp3",
+     "audio_file_m": "audio/8c3dd1c553a73bc0.mp3"
+    },
+    {
+     "et": "taotlus",
+     "ru": "заявление, ходатайство",
+     "example": "Taotlus tuleb esitada hiljemalt märtsi lõpuks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/taotlus/1",
+     "audio_file": "audio/2ddbc7f41e220432.mp3",
+     "audio_file_m": "audio/7f0e2dc61b2b7927.mp3"
+    },
+    {
+     "et": "tõrge",
+     "ru": "сбой",
+     "example": "Süsteemis tekkis tõrge ja teenus ei olnud mitu tundi kättesaadav.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%B5rge/1",
+     "audio_file": "audio/228cbbd43506db2c.mp3",
+     "audio_file_m": "audio/775eecdfb81bdf3f.mp3"
+    },
+    {
+     "et": "menetlema",
+     "ru": "рассматривать (заявление, дело)",
+     "example": "Ametnik menetleb taotlust kümne tööpäeva jooksul.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/menetlema/1",
+     "audio_file": "audio/7eb5990bc3f2aa49.mp3",
+     "audio_file_m": "audio/bd824a82e12f2b08.mp3"
+    },
+    {
+     "et": "andmekogu",
+     "ru": "база данных (государственная)",
+     "example": "Riigi andmekogudes hoitakse infot elanike kohta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/andmekogu/1",
+     "audio_file": "audio/c62790192a2be2b6.mp3",
+     "audio_file_m": "audio/094eec4559719b97.mp3"
+    },
+    {
+     "et": "pöörduma",
+     "ru": "обращаться",
+     "example": "Probleemi korral pöörduge klienditoe poole.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B6%C3%B6rduma/1",
+     "audio_file": "audio/0f73bc349fa93db5.mp3",
+     "audio_file_m": "audio/5d47e51486e78de5.mp3"
+    },
+    {
+     "et": "tähtaega pikendama",
+     "ru": "продлевать срок",
+     "example": "Linn otsustas taotluste tähtaega pikendada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%A4htaega%20pikendama/1",
+     "audio_file": "audio/8b514ac5c4cfb114.mp3",
+     "audio_file_m": "audio/4364d22ae23b5013.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Appi, ma sisestasin kolm korda vale PIN-koodi ja nüüd on ID-kaart lukus.\nNaine: Ära muretse, PUK-koodiga saad selle lahti. See on koodiümbrikus, mille said kaardiga koos.\nMees: Ümbrik on kuskil kodus sahtlis. Aga mul on vaja täna lepingule digiallkiri anda.\nNaine: Siis kasuta Smart-ID-d või Mobiil-ID-d. Kui sul neid ei ole, pead minema teenindusse ja uued koodid tellima.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks ei saa mees ID-kaarti kasutada?",
+     "options": [
+      "Kaart on aegunud.",
+      "Ta sisestas kolm korda vale PIN-koodi.",
+      "Ta kaotas kaardi."
+     ],
+     "answer": 1,
+     "explain_ru": "«ma sisestasin kolm korda vale PIN-koodi ja nüüd on ID-kaart lukus»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida on vaja kaardi lukust lahti tegemiseks?",
+     "options": [
+      "PUK-koodi",
+      "uut kaarti",
+      "pangakaarti"
+     ],
+     "answer": 0,
+     "explain_ru": "«PUK-koodiga saad selle lahti» — PUK-код в конверте с кодами."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peab mees täna tegema?",
+     "options": [
+      "minema arsti juurde",
+      "andma lepingule digiallkirja",
+      "uuendama passi"
+     ],
+     "answer": 1,
+     "explain_ru": "«mul on vaja täna lepingule digiallkiri anda»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/8a847a3ae5c7b730.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Sidesõnad: kuna, kuigi, et, kuni, enne kui",
+   "rule_ru": "kuna — так как (причина, часто в начале предложения): Kuna süsteemis oli tõrge, … (sest в начале предложения не ставится). kuigi — хотя: Kuigi proovisin mitu korda, … et — что / чтобы: Kirjutan, et küsida … kuni — пока (не), до тех пор пока: Oodake, kuni taotlus on menetletud. enne kui — прежде чем: Lugege tingimused läbi, enne kui nõustute. Перед придаточным всегда запятая.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "___ süsteemis oli tõrge, ei saanud ma taotlust esitada.",
+     "answer": [
+      "Kuna",
+      "kuna"
+     ],
+     "explain_ru": "Причина в начале предложения → kuna. «Sest» в начало предложения не ставится."
+    },
+    {
+     "kind": "gap",
+     "q": "Palun oodake, ___ teie taotlus on menetletud.",
+     "answer": [
+      "kuni"
+     ],
+     "explain_ru": "kuni — «пока не, до тех пор пока»: ждите, пока заявление не рассмотрят."
+    },
+    {
+     "kind": "mc",
+     "q": "___ proovisin mitu korda, ei õnnestunud mul sisse logida.",
+     "options": [
+      "Kuigi",
+      "Sest",
+      "Et"
+     ],
+     "answer": 0,
+     "explain_ru": "Уступка «хотя пробовал — не получилось» → kuigi."
+    },
+    {
+     "kind": "mc",
+     "q": "Lugege tingimused läbi, ___ nõusoleku annate.",
+     "options": [
+      "enne kui",
+      "pärast",
+      "kuni"
+     ],
+     "answer": 0,
+     "explain_ru": "«Прежде чем дадите согласие» → enne kui. «pärast» — послелог, придаточное им не вводят."
+    },
+    {
+     "kind": "mc",
+     "q": "Kirjutan teile, ___ küsida tähtaja pikendamist.",
+     "options": [
+      "et",
+      "kuna",
+      "kuigi"
+     ],
+     "answer": 0,
+     "explain_ru": "Цель «чтобы спросить» → et + da-инфинитив: et küsida."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "phrases",
+   "minutes": 5,
+   "title": "Ametliku kirja väljendid",
+   "instruction_ru": "Формулы официального письма: впишите или выберите — ответ проверится автоматически. Потом используйте их в письме. В официальном письме обращение «Teie» пишется с большой буквы.",
+   "phrases": [
+    "Lugupeetud … (Уважаемый …)",
+    "Pöördun Teie poole seoses … (Обращаюсь к Вам в связи с …)",
+    "Palun Teil … (Прошу Вас …)",
+    "Oleksin tänulik, kui … (Был(а) бы признателен/льна, если …)",
+    "Lisan kirjale … (Прилагаю к письму …)",
+    "Ootan Teie vastust. (Жду Вашего ответа.)",
+    "Lugupidamisega (С уважением)"
+   ],
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Pöördun Teie poole ___ kooli vastuvõtuga.",
+     "answer": [
+      "seoses"
+     ],
+     "explain_ru": "seoses + комитатив (-ga): seoses vastuvõtuga — в связи с приёмом."
+    },
+    {
+     "kind": "gap",
+     "q": "___ kirjale kuvatõmmise veateatest.",
+     "answer": [
+      "Lisan",
+      "lisan"
+     ],
+     "explain_ru": "Lisan kirjale … — прилагаю к письму …"
+    },
+    {
+     "kind": "gap",
+     "q": "Oleksin väga ___, kui saaksite mind aidata.",
+     "answer": [
+      "tänulik"
+     ],
+     "explain_ru": "Oleksin tänulik, kui … — вежливая просьба в условном наклонении."
+    },
+    {
+     "kind": "mc",
+     "q": "Milline lõpetus sobib ametlikku kirja?",
+     "options": [
+      "Lugupidamisega",
+      "Kallistades",
+      "Tsau!"
+     ],
+     "answer": 0,
+     "explain_ru": "Lugupidamisega — стандартное завершение официального письма. Kallistades — другу, Tsau — разговорное."
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 16,
+   "title": "Kirjutamine: ametlik kiri",
+   "prompt_et": "Te soovisite registreerida oma lapse esimesse klassi linna e-teenuse kaudu. Viimasel päeval tekkis süsteemis tõrge ja te ei saanud taotlust esitada. Kirjutage linnavalitsuse haridusosakonnale ametlik kiri. Kirjutage:\n• mis juhtus;\n• paluge võimalust taotlus hiljem esitada;\n• küsige, kuidas saab taotluse esitada muul viisil.",
+   "prompt_ru": "Первый текст письменной части — официальное письмо (около 140 слов). Обращение на «Вы» с большой буквы, без эмоций и разговорных слов. Опишите факты (дата, что именно не сработало), изложите просьбу и вопрос. Используйте хотя бы два союза из урока (kuna, kuigi, et).",
+   "words": {
+    "min": 120,
+    "max": 160
+   },
+   "checklist": [
+    "Официальное обращение: Lugupeetud …",
+    "Первое предложение называет повод письма (Pöördun Teie poole seoses …)",
+    "Факты: когда и что произошло, что вы пробовали сделать",
+    "Чёткая просьба (Palun Teil … / Oleksin tänulik, kui …)",
+    "Вопрос о другом способе подачи заявления",
+    "Хотя бы два союза: kuna, kuigi, et",
+    "Lugupidamisega + имя, 120–160 слов"
+   ],
+   "phrases": [
+    "Lugupeetud …",
+    "Pöördun Teie poole seoses …",
+    "Kuigi proovisin …, …",
+    "Kuna tähtaeg lõppes …, palun Teil …",
+    "Lisan kirjale …",
+    "Samuti sooviksin teada, kas …",
+    "Ootan Teie vastust."
+   ],
+   "model": "Lugupeetud haridusosakonna spetsialist\n\nPöördun Teie poole seoses esimesse klassi vastuvõtu taotlusega.\n\nSoovisin 31. märtsil registreerida oma poja Marteni kooli linna e-teenuse kaudu. Kuigi proovisin mitu korda nii hommikul kui ka õhtul, ilmus pärast ID-kaardiga sisselogimist veateade ja taotlust ei olnud võimalik esitada. Lisan kirjale kuvatõmmise veateatest.\n\nKuna taotluste esitamise tähtaeg lõppes samal päeval, palun Teil võimaldada mul taotlus esitada hiljem. Oleksin väga tänulik, kui minu poja taotlust saaks menetleda koos teiste taotlustega.\n\nSamuti sooviksin teada, kas taotlust on võimalik esitada digiallkirjastatult e-posti teel või paberil linnavalitsuse teenindussaalis.\n\nOotan Teie vastust.\n\nLugupidamisega\nNimi Perekonnanimi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните письмо с образцом по чек-листу. Официальное письмо строится по схеме: повод → факты → просьба → вопрос → вежливое завершение. Союзы делают текст связным: Kuigi proovisin …, Kuna tähtaeg lõppes …, et küsida … Не забывайте запятую перед придаточным. Слова цифрового государства: e-teenus, digiallkiri, autentima, tõrge, taotlust menetlema."
+  }
+ ],
+ "minutes": 40
+}

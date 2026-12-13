@@ -5,9 +5,10 @@ from lessons_01_07 import L as A
 from lessons_08_14 import L as B
 from lessons_15_21 import L as W3
 from lessons_22_28 import L as W4
+from lessons_29_35 import L as W5
 ROOT = sys.argv[1]
 C = os.path.join(ROOT, "content")
-lessons = A + B + W3 + W4
+lessons = A + B + W3 + W4 + W5
 from extras import EXPLAIN, GRAMMAR, ADVICE, REPLACE_MAIN, D014_INTRO
 from extras2 import VOCAB, PHRASE_TASKS, D001_GRAMMAR, JUPITER
 from extras3 import SHORT, D007
@@ -110,11 +111,11 @@ for l in lessons:
     entries.append({k: l[k] for k in ("id","day","version","skill","title","title_ru","topic","minutes")} | {"file": fn, "sha256": hashlib.sha256(data).hexdigest()})
 manifest = {
  "schemaVersion": "1.0",
- "contentVersion": "2026.12.06-1",
- "updatedAt": "2026-12-06",
+ "contentVersion": "2026.12.13-1",
+ "updatedAt": "2026-12-13",
  "language": "et", "level": "B2", "cycleDays": len(lessons),
  "dictionary": {"name": "EKI Sõnaveeb", "urlTemplate": SONAVEEB},
- "changelog": [{"version": "2026.12.06-1", "date": "2026-12-06", "ru": "Неделя 4: семь новых уроков (дни 22–28) — природа (крупные хищники), экология (Балтийское море), наука и данные о здоровье, культура и история (мызные школы), деньги и рассрочка, спорт (беговой бум), язык и многоязычие. Длинное радиоинтервью «Hunt, karu ja ilves meie kõrval» (около 6 минут), неофициальное письмо другу, мини-пробный экзамен в день 28. В план тем добавлены новые темы на следующие недели."},{"version": "2026.11.29-1", "date": "2026-11-29", "ru": "Неделя 3: семь новых уроков (дни 15–21) — экономика, политика и государство, СМИ, общество, безопасность и оборона, семья и демография, путешествия. Длинное радиоинтервью «Kuidas sünnib seadus?» (около 6 минут), короткие диалоги в каждом уроке, мини-пробный экзамен в день 21."},{"version": "2026.11.26-5", "date": "2026-11-26", "ru": "Вместо диктантов из отдельных предложений — короткие диалоги с вопросами. Урок 7: длинная лекция «Eesti mets» (около 5–6 минут). Выбор мужского или женского голоса, речь по умолчанию медленнее на 20%."},{"version": "2026.11.26-4", "date": "2026-11-26", "ru": "Слова заменены на лексику уровня B2. Связки и фразы проверяются автоматически. В уроке 1 вместо порядка слов — словообразование. Итог урока с советом. Ссылки на живое аудирование ERR Jupiter. План тем."},{"version": "2026.11.26-3", "date": "2026-11-26", "ru": "Настоящая эстонская озвучка (TartuNLP Neurokõne) для аудирования, диктантов и слов вместо голоса телефона."},{"version": "2026.11.26-2", "date": "2026-11-26", "ru": "Убрана устная часть. Уроки 4 и 9 заменены на аудирование и чтение. К словам добавлены ссылки на словарь EKI (Sõnaveeb)."},{"version": "2026.11.26-1", "date": "2026-11-26", "ru": "Первая версия: 14 уроков (2 недели), все 4 части экзамена + грамматика и мини-пробный экзамен."}],
+ "changelog": [{"version": "2026.12.13-1", "date": "2026-12-13", "ru": "Неделя 5: семь новых уроков (дни 29–35) — энергетика, право и суд (примирение), еда и сельское хозяйство, жизнь в деревне, цифровое государство (официальное письмо о сбое e-услуги), искусство (настенные росписи), рынок труда и миграция. Длинное радиоинтервью «Kust tuleb meie elekter homme?» (около 6 минут), чтение с соотнесением абзацев A–E, мини-пробный экзамен в день 35. В план тем добавлены новые темы на следующие недели."},{"version": "2026.12.06-1", "date": "2026-12-06", "ru": "Неделя 4: семь новых уроков (дни 22–28) — природа (крупные хищники), экология (Балтийское море), наука и данные о здоровье, культура и история (мызные школы), деньги и рассрочка, спорт (беговой бум), язык и многоязычие. Длинное радиоинтервью «Hunt, karu ja ilves meie kõrval» (около 6 минут), неофициальное письмо другу, мини-пробный экзамен в день 28. В план тем добавлены новые темы на следующие недели."},{"version": "2026.11.29-1", "date": "2026-11-29", "ru": "Неделя 3: семь новых уроков (дни 15–21) — экономика, политика и государство, СМИ, общество, безопасность и оборона, семья и демография, путешествия. Длинное радиоинтервью «Kuidas sünnib seadus?» (около 6 минут), короткие диалоги в каждом уроке, мини-пробный экзамен в день 21."},{"version": "2026.11.26-5", "date": "2026-11-26", "ru": "Вместо диктантов из отдельных предложений — короткие диалоги с вопросами. Урок 7: длинная лекция «Eesti mets» (около 5–6 минут). Выбор мужского или женского голоса, речь по умолчанию медленнее на 20%."},{"version": "2026.11.26-4", "date": "2026-11-26", "ru": "Слова заменены на лексику уровня B2. Связки и фразы проверяются автоматически. В уроке 1 вместо порядка слов — словообразование. Итог урока с советом. Ссылки на живое аудирование ERR Jupiter. План тем."},{"version": "2026.11.26-3", "date": "2026-11-26", "ru": "Настоящая эстонская озвучка (TartuNLP Neurokõne) для аудирования, диктантов и слов вместо голоса телефона."},{"version": "2026.11.26-2", "date": "2026-11-26", "ru": "Убрана устная часть. Уроки 4 и 9 заменены на аудирование и чтение. К словам добавлены ссылки на словарь EKI (Sõnaveeb)."},{"version": "2026.11.26-1", "date": "2026-11-26", "ru": "Первая версия: 14 уроков (2 недели), все 4 части экзамена + грамматика и мини-пробный экзамен."}],
  "exam": {
   "parts": [
    {"skill": "kirjutamine", "name": "Kirjutamine", "minutes": "80", "points": 25, "format_ru": "2 текста: письмо (около 140 слов) и рассуждение/мнение (около 180 слов)."},
@@ -156,13 +157,20 @@ manifest["topicPlan"] = [
  {"topic": "reisimine ja turism", "ru": "путешествия и туризм", "status": "done", "lessons": ["d021"]},
  {"topic": "sport ja liikumine", "ru": "спорт и движение", "status": "done", "lessons": ["d027"]},
  {"topic": "keel ja identiteet", "ru": "язык и идентичность", "status": "done", "lessons": ["d028"]},
- {"topic": "õigus ja kohus", "ru": "право и суд", "status": "planned", "lessons": []},
- {"topic": "energeetika", "ru": "энергетика", "status": "planned", "lessons": []},
- {"topic": "toit ja põllumajandus", "ru": "еда и сельское хозяйство", "status": "planned", "lessons": []},
- {"topic": "maaelu ja regioonid", "ru": "сельская жизнь и регионы", "status": "planned", "lessons": []},
- {"topic": "kunst ja looming", "ru": "искусство и творчество", "status": "planned", "lessons": []},
- {"topic": "tööturg ja ränne", "ru": "рынок труда и миграция", "status": "planned", "lessons": []},
- {"topic": "digiriik", "ru": "цифровое государство", "status": "planned", "lessons": []}
+ {"topic": "õigus ja kohus", "ru": "право и суд", "status": "done", "lessons": ["d030"]},
+ {"topic": "energeetika", "ru": "энергетика", "status": "done", "lessons": ["d029"]},
+ {"topic": "toit ja põllumajandus", "ru": "еда и сельское хозяйство", "status": "done", "lessons": ["d031"]},
+ {"topic": "maaelu ja regioonid", "ru": "сельская жизнь и регионы", "status": "done", "lessons": ["d032"]},
+ {"topic": "kunst ja looming", "ru": "искусство и творчество", "status": "done", "lessons": ["d034"]},
+ {"topic": "tööturg ja ränne", "ru": "рынок труда и миграция", "status": "done", "lessons": ["d035"]},
+ {"topic": "digiriik", "ru": "цифровое государство", "status": "done", "lessons": ["d033"]},
+ {"topic": "vabatahtlikkus ja kodanikuühiskond", "ru": "волонтёрство и гражданское общество", "status": "planned", "lessons": []},
+ {"topic": "vananemine ja hoolekanne", "ru": "старение и социальная помощь", "status": "planned", "lessons": []},
+ {"topic": "vaimne tervis", "ru": "психическое здоровье", "status": "planned", "lessons": []},
+ {"topic": "loomade heaolu", "ru": "благополучие животных", "status": "planned", "lessons": []},
+ {"topic": "muusika ja pärimus", "ru": "музыка и народные традиции", "status": "planned", "lessons": []},
+ {"topic": "meri ja saared", "ru": "море и острова", "status": "planned", "lessons": []},
+ {"topic": "tehisintellekt", "ru": "искусственный интеллект", "status": "planned", "lessons": []}
 ]
 json.dump(manifest, open(os.path.join(C, "manifest.json"), "w"), ensure_ascii=False, indent=1)
 print("lessons", len(lessons), "errors", errs)
