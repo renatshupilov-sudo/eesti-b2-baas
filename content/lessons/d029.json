@@ -1,0 +1,321 @@
+{
+ "id": "d029",
+ "day": 29,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Kust tuleb meie elekter homme?",
+ "title_ru": "Откуда завтра возьмётся наше электричество",
+ "topic": "energeetika",
+ "goal_ru": "Длинное аудирование (около 6 минут): радиоинтервью с экспертом по энергетике — ветер, солнце, хранение энергии, цены на бирже. Грамматика — ma-инфинитив или da-инфинитив после глагола.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "taastuvenergia",
+     "ru": "возобновляемая энергия",
+     "example": "Taastuvenergia osakaal Eesti elektritoodangus kasvab igal aastal.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/taastuvenergia/1",
+     "audio_file": "audio/c5400134f7bdd476.mp3",
+     "audio_file_m": "audio/e0c7f9c81f2140eb.mp3"
+    },
+    {
+     "et": "tuulepark",
+     "ru": "ветропарк",
+     "example": "Merele kavandatakse uut tuuleparki.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tuulepark/1",
+     "audio_file": "audio/318bf9bc352cb62d.mp3",
+     "audio_file_m": "audio/568c3868265c01bf.mp3"
+    },
+    {
+     "et": "põlevkivi",
+     "ru": "горючий сланец",
+     "example": "Ida-Virumaal kaevandatakse põlevkivi juba üle saja aasta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B5levkivi/1",
+     "audio_file": "audio/e26f5e9089b19217.mp3",
+     "audio_file_m": "audio/9e747440ac9faa90.mp3"
+    },
+    {
+     "et": "varustuskindlus",
+     "ru": "надёжность (бесперебойность) снабжения",
+     "example": "Varustuskindlus tähendab, et elektrit jätkub ka kõige külmemal päeval.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/varustuskindlus/1",
+     "audio_file": "audio/3fcf282201c017ff.mp3",
+     "audio_file_m": "audio/9dc98ad40739b978.mp3"
+    },
+    {
+     "et": "salvestama",
+     "ru": "накапливать, сохранять (энергию, данные)",
+     "example": "Päikeseenergiat saab salvestada koduakusse.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/salvestama/1",
+     "audio_file": "audio/e3373148e864339a.mp3",
+     "audio_file_m": "audio/2eefe4b5bb37b73c.mp3"
+    },
+    {
+     "et": "tipptund",
+     "ru": "час пик (потребления)",
+     "example": "Õhtusel tipptunnil on elekter kõige kallim.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tipptund/1",
+     "audio_file": "audio/afc820f4b440305a.mp3",
+     "audio_file_m": "audio/9edf79b0bbcf3831.mp3"
+    },
+    {
+     "et": "börsihind",
+     "ru": "биржевая цена",
+     "example": "Börsihind muutub iga tunni järel.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/b%C3%B6rsihind/1",
+     "audio_file": "audio/62bce0e16ecc0a9b.mp3",
+     "audio_file_m": "audio/5be70a6584180f30.mp3"
+    },
+    {
+     "et": "soojustama",
+     "ru": "утеплять",
+     "example": "Vana maja soojustamine vähendab küttekulusid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/soojustama/1",
+     "audio_file": "audio/435ab10d8919ed8f.mp3",
+     "audio_file_m": "audio/b4be314815cc24c5.mp3"
+    },
+    {
+     "et": "soojuspump",
+     "ru": "тепловой насос",
+     "example": "Paljud pered on vahetanud õlikatla soojuspumba vastu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/soojuspump/1",
+     "audio_file": "audio/8005356a0ffbc69f.mp3",
+     "audio_file_m": "audio/693c2dd2de99a3d1.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 22,
+   "title": "Raadiointervjuu: Eesti energia tulevik",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Длинный текст (около 6 минут): сначала 1–2 минуты на чтение вопросов. Во время первого прослушивания отмечайте ответы, во время второго — проверяйте. Вопросы идут в порядке текста.",
+   "transcript": "Saatejuht: Tere, head kuulajad! Selle nädala saates räägime energiast. Talvel, kui elektri hind tõuseb, muutub see teema paljude perede jaoks väga isiklikuks. Stuudios on energeetikaekspert Olga Kask. Tere tulemast!\nOlga: Tere! Mul on hea meel siin olla.\nSaatejuht: Alustame ajaloost. Kuidas on Eesti elektritootmine viimastel aastakümnetel muutunud?\nOlga: Väga palju. Veel paarkümmend aastat tagasi toodeti suurem osa meie elektrist põlevkivist Ida-Virumaal. See tagas küll varustuskindluse, kuid tekitas ka väga palju kasvuhoonegaase. Euroopa kliimaeesmärkide ja kallite heitmekvootide tõttu on põlevkivielekter muutunud kalliks ega ole enam konkurentsivõimeline. Nii on taastuvenergia osakaal järjest kasvanud. Tänapäeval tuleb märkimisväärne osa elektrist tuuleparkidest, päikesepaneelidest ja biomassist.\nSaatejuht: Kas see tähendab, et elekter muutub odavamaks?\nOlga: Pikas plaanis tõenäoliselt jah, sest tuul ja päike on tasuta. Probleem on aga selles, et neid ei ole alati saada. Tuul ei puhu iga päev ja talvel paistab päike meil vaid mõne tunni. Elektrit tuleb aga toota täpselt samal hetkel, kui seda tarbitakse. Seepärast kõigubki börsihind nii palju: tuulisel suvepäeval võib elekter olla peaaegu tasuta, aga vaiksel ja külmal talveõhtul väga kallis.\nSaatejuht: Mis on siis lahendus?\nOlga: Lahendusi on mitu ja ükski neist ei ole üksi piisav. Esiteks tuleb elektrit salvestada. Suured akupargid suudavad elektrit hoida mõne tunni, mis aitab üle saada õhtusest tipptunnist. Pikemaks ajaks on kavas rajada näiteks pumphüdroelektrijaam: seal pumbatakse vesi odava elektriga üles ja lastakse kalli elektri ajal turbiinide kaudu alla. Teiseks on oluline ühendus naaberriikidega. Kui meil tuult ei ole, võib see puhuda Soomes või Rootsis. Kolmandaks vajame juhitavat võimsust, näiteks gaasijaamu, mida saab vajaduse korral kiiresti käivitada.\nSaatejuht: Viimastel aastatel on palju räägitud ka tuumajaamast.\nOlga: Jah, see arutelu käib. Väike moodulreaktor annaks stabiilset elektrit ega tekitaks heitmeid. Samas on küsimusi palju: kui palju see maksab, kuhu panna radioaktiivsed jäätmed ja kas meil on piisavalt spetsialiste. Minu meelest on hea, et otsust ei tehta kiirustades. See on investeering, mis mõjutab Eestit vähemalt kuuskümmend aastat.\nSaatejuht: Räägime ka tavalisest tarbijast. Mida saab inimene ise teha?\nOlga: Üllatavalt palju. Kõige odavam on see energia, mida ei kasutata. Vana maja soojustamine võib küttearveid vähendada kolmandiku võrra. Kes on valinud börsihinnaga paketi, saab nihutada energiamahukad tegevused odavamatele tundidele: näiteks pesta pesu öösel või laadida elektriautot varahommikul. Paljud pered on juba vahetanud õlikatla soojuspumba vastu ja see on olnud väga mõistlik samm.\nSaatejuht: Aga kortermajas elav inimene ei saa ju endale soojuspumpa paigaldada.\nOlga: See on õige. Enamik kortermaju on liidetud kaugküttega ja seal sõltub arve suuresti sellest, millise kütusega katlamaja töötab. Hea uudis on see, et paljud linnad on vahetanud maagaasi kohaliku hakkpuidu vastu, mis on odavam ja keskkonnasõbralikum. Korteriühistu saab aga ise väga palju ära teha: maja soojustada, aknad välja vahetada ja paigaldada küttesüsteemi, mis reguleerib soojust vastavalt välistemperatuurile. Selliseid renoveerimistöid toetab ka riik.\nSaatejuht: Kas päikesepaneelid on eramaja omanikule tasuvad?\nOlga: Sageli on. Kuid ma soovitaksin enne arvutada. Paneelid toodavad kõige rohkem suvel, kui elekter on niigi odav. Kui suurem osa toodangust müüakse võrku madala hinnaga, võib tasuvusaeg venida pikemaks, kui müüja lubas. Seepärast tasub mõelda ka sellele, kuidas oma elektrit ise rohkem ära kasutada.\nSaatejuht: Tuuleparkide vastu protesteerivad aga sageli kohalikud elanikud.\nOlga: Nii see on ja nende muret tuleb võtta tõsiselt. Inimesed kardavad müra, maastiku muutumist ja kinnisvara hinna langust. Kogemus näitab, et vastuseis väheneb, kui kohalik kogukond saab tuulepargist otsest kasu: näiteks läheb osa tulust valla eelarvesse või saavad lähedal elavad pered soodsamat elektrit. Oluline on ka see, et elanikke kaasatakse juba planeerimise alguses, mitte siis, kui kõik on otsustatud.\nSaatejuht: Viimane küsimus: kas Eestis võib kunagi elekter otsa saada?\nOlga: Täiesti välistada ei saa midagi, aga tõenäosus on väike. Süsteemihaldur jälgib pidevalt, et tootmist ja ühendusi oleks piisavalt. Pigem tasub valmis olla lühemateks katkestusteks tormi ajal, nii nagu ikka. Taskulamp ja laetud akupank ei tee kodus kunagi halba.\nSaatejuht: Suur tänu, Olga Kask!\nOlga: Aitäh!",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kust tuli paarkümmend aastat tagasi suurem osa Eesti elektrist?",
+     "options": [
+      "tuuleparkidest",
+      "põlevkivist Ida-Virumaal",
+      "Soomest ja Rootsist"
+     ],
+     "answer": 1,
+     "explain_ru": "«Veel paarkümmend aastat tagasi toodeti suurem osa meie elektrist põlevkivist Ida-Virumaal»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei ole põlevkivielekter enam konkurentsivõimeline?",
+     "options": [
+      "Põlevkivi on otsa saanud.",
+      "Kliimaeesmärkide ja kallite heitmekvootide tõttu.",
+      "Elektrijaamad on liiga vanad."
+     ],
+     "answer": 1,
+     "explain_ru": "«Euroopa kliimaeesmärkide ja kallite heitmekvootide tõttu on põlevkivielekter muutunud kalliks» — … tõttu = из-за."
+    },
+    {
+     "kind": "tf",
+     "q": "Tänapäeval toodetakse kogu Eesti elekter taastuvatest allikatest.",
+     "answer": false,
+     "explain_ru": "Сказано «märkimisväärne osa» — значительная ЧАСТЬ, а не всё электричество."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks kõigub börsihind nii palju?",
+     "options": [
+      "Tuult ja päikest ei ole alati, aga elektrit tuleb toota tarbimise hetkel.",
+      "Börsil kaubeldakse ainult öösel.",
+      "Riik muudab hinda iga päev."
+     ],
+     "answer": 0,
+     "explain_ru": "«neid ei ole alati saada … Elektrit tuleb aga toota täpselt samal hetkel, kui seda tarbitakse»."
+    },
+    {
+     "kind": "mc",
+     "q": "Milleks sobivad Olga sõnul akupargid?",
+     "options": [
+      "elektri hoidmiseks mitu kuud",
+      "õhtusest tipptunnist üle saamiseks",
+      "elektri müümiseks Rootsi"
+     ],
+     "answer": 1,
+     "explain_ru": "«suudavad elektrit hoida mõne tunni, mis aitab üle saada õhtusest tipptunnist» — только несколько часов, не месяцы."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas töötab pumphüdroelektrijaam?",
+     "options": [
+      "Vett soojendatakse elektriga.",
+      "Vesi pumbatakse odava elektriga üles ja lastakse kalli elektri ajal alla.",
+      "Vett hoitakse maa all akudes."
+     ],
+     "answer": 1,
+     "explain_ru": "«pumbatakse vesi odava elektriga üles ja lastakse kalli elektri ajal turbiinide kaudu alla»."
+    },
+    {
+     "kind": "tf",
+     "q": "Olga arvates piisab, kui valida üks hea lahendus.",
+     "answer": false,
+     "explain_ru": "«Lahendusi on mitu ja ükski neist ei ole üksi piisav» — ни одно не достаточно само по себе."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida arvab Olga tuumajaama otsusest?",
+     "options": [
+      "Otsus tuleb teha kohe.",
+      "Tuumajaam on liiga ohtlik.",
+      "On hea, et otsust ei tehta kiirustades."
+     ],
+     "answer": 2,
+     "explain_ru": "«Minu meelest on hea, et otsust ei tehta kiirustades»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui palju võib maja soojustamine küttearveid vähendada?",
+     "options": [
+      "kolmandiku võrra",
+      "poole võrra",
+      "kümme protsenti"
+     ],
+     "answer": 0,
+     "explain_ru": "«võib küttearveid vähendada kolmandiku võrra» — kolmandik = треть."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida saab Olga sõnul teha korteriühistu?",
+     "options": [
+      "vahetada kaugkütte maagaasi vastu",
+      "maja renoveerida ja paigaldada nutika küttesüsteemi",
+      "paigaldada igasse korterisse soojuspumba"
+     ],
+     "answer": 1,
+     "explain_ru": "«Korteriühistu saab … maja soojustada, aknad välja vahetada ja paigaldada küttesüsteemi, mis reguleerib soojust vastavalt välistemperatuurile». Газ, наоборот, города заменяют местной щепой."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks võib päikesepaneelide tasuvusaeg venida?",
+     "options": [
+      "Paneelid lähevad kiiresti katki.",
+      "Paneelid toodavad kõige rohkem suvel, kui elekter on odav.",
+      "Paneelide eest tuleb maksta maksu."
+     ],
+     "answer": 1,
+     "explain_ru": "«Paneelid toodavad kõige rohkem suvel, kui elekter on niigi odav» — излишки продаются в сеть по низкой цене."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal väheneb kohalike elanike vastuseis tuuleparkidele?",
+     "options": [
+      "kui kogukond saab otsest kasu ja elanikke kaasatakse varakult",
+      "kui tuulepark ehitatakse kiiremini",
+      "kui riik maksab kõigile hüvitist"
+     ],
+     "answer": 0,
+     "explain_ru": "«vastuseis väheneb, kui kohalik kogukond saab tuulepargist otsest kasu» + «elanikke kaasatakse juba planeerimise alguses»."
+    },
+    {
+     "kind": "tf",
+     "q": "Olga sõnul on väga tõenäoline, et Eestis saab elekter otsa.",
+     "answer": false,
+     "explain_ru": "«Täiesti välistada ei saa midagi, aga tõenäosus on väike» — вероятность мала."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitab Olga kodus hoida?",
+     "options": [
+      "generaatorit",
+      "küünlaid ja tikke",
+      "taskulampi ja laetud akupanka"
+     ],
+     "answer": 2,
+     "explain_ru": "«Taskulamp ja laetud akupank ei tee kodus kunagi halba»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/fd7f940384e059e4.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Ma-tegevusnimi või da-tegevusnimi?",
+   "rule_ru": "После одних глаголов идёт ma-инфинитив, после других — da-инфинитив. ma-инфинитив: hakkama (начинать), pidama (быть должным), minema, tulema, jääma, õppima, kutsuma: Hinnad hakkavad tõusma. Pean arve maksma. da-инфинитив: tahtma, võima, saama (мочь), oskama, proovima, otsustama, soovitama, unustama, безличные tuleb, tasub, on vaja, on võimalik: Otsustasime katla vahetada. Tasub enne arvutada.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Talvel hakkavad elektrihinnad jälle ___.",
+     "answer": [
+      "tõusma"
+     ],
+     "explain_ru": "hakkama + ma-инфинитив: hakkavad tõusma.",
+     "hint": "tõusma"
+    },
+    {
+     "kind": "gap",
+     "q": "Me otsustasime vana õlikatla soojuspumba vastu ___.",
+     "answer": [
+      "vahetada"
+     ],
+     "explain_ru": "otsustama + da-инфинитив: otsustasime vahetada.",
+     "hint": "vahetama"
+    },
+    {
+     "kind": "gap",
+     "q": "Tarbija peab lepingu tingimused hoolikalt läbi ___.",
+     "answer": [
+      "lugema"
+     ],
+     "explain_ru": "pidama (быть должным) + ma-инфинитив: peab läbi lugema.",
+     "hint": "lugema"
+    },
+    {
+     "kind": "mc",
+     "q": "Pesumasinat tasub ___ öösel, kui elekter on odavam.",
+     "options": [
+      "käivitada",
+      "käivitama",
+      "käivitamas"
+     ],
+     "answer": 0,
+     "explain_ru": "tasub + da-инфинитив: tasub käivitada. Так же: tuleb teha, on vaja teha."
+    },
+    {
+     "kind": "mc",
+     "q": "Elektrik tuli meile päikesepaneele ___.",
+     "options": [
+      "paigaldada",
+      "paigaldama",
+      "paigaldamast"
+     ],
+     "answer": 1,
+     "explain_ru": "Глагол движения tulema + ma-инфинитив (цель): tuli paigaldama — пришёл устанавливать."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главные мысли интервью: сланцевое электричество подорожало; ветер и солнце дешёвые, но непостоянные, поэтому нужны накопители, связи с соседями и управляемые мощности; потребитель может экономить сам (утепление, перенос нагрузки на дешёвые часы). В длинном тексте ориентируйтесь по ключевым словам вопросов: akupargid, tuumajaam, soojustamine, päikesepaneelid. Грамматика: hakkama, pidama, tulema → ma (hakkab tõusma); tahtma, otsustama, tasub, tuleb → da (tasub arvutada)."
+  }
+ ],
+ "minutes": 36
+}

@@ -1,0 +1,311 @@
+{
+ "id": "d022",
+ "day": 22,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Hunt, karu ja ilves meie kõrval",
+ "title_ru": "Волк, медведь и рысь рядом с нами",
+ "topic": "loodus",
+ "goal_ru": "Длинное аудирование (около 6 минут): радиоинтервью с зоологом о крупных хищниках в Эстонии. Грамматика — причастия настоящего времени -v и -tav (kasvav, kaitstav).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "suurkiskja",
+     "ru": "крупный хищник",
+     "example": "Eestis elab kolm liiki suurkiskjaid: hunt, karu ja ilves.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/suurkiskja/1",
+     "audio_file": "audio/d93c4bee910c687e.mp3",
+     "audio_file_m": "audio/38a270a8e8cad0cb.mp3"
+    },
+    {
+     "et": "asurkond",
+     "ru": "популяция",
+     "example": "Hundi asurkond on viimastel aastatel püsinud stabiilsena.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/asurkond/1",
+     "audio_file": "audio/25969b108e95da20.mp3",
+     "audio_file_m": "audio/05b5eb15042025fe.mp3"
+    },
+    {
+     "et": "seire",
+     "ru": "мониторинг (природы)",
+     "example": "Seire põhjal saab hinnata, kui palju loomi metsas elab.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/seire/1",
+     "audio_file": "audio/8a1a2a39e7d19b0e.mp3",
+     "audio_file_m": "audio/9f4720618a6d5b8b.mp3"
+    },
+    {
+     "et": "küttima",
+     "ru": "добывать на охоте, отстреливать",
+     "example": "Igal aastal lubatakse küttida kindel arv hunte.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/k%C3%BCttima/1",
+     "audio_file": "audio/f44d4e55cfdac4d4.mp3",
+     "audio_file_m": "audio/595983ab81335df3.mp3"
+    },
+    {
+     "et": "murdma (looma)",
+     "ru": "задрать (о хищнике)",
+     "example": "Ilves murdis öösel kaks lammast.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/murdma/1",
+     "audio_file": "audio/adf64089f63d896a.mp3",
+     "audio_file_m": "audio/55aa1c1f0a917c8c.mp3"
+    },
+    {
+     "et": "hüvitis",
+     "ru": "компенсация",
+     "example": "Riik maksab loomapidajale hüvitist, kui kiskjad tekitavad kahju.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/h%C3%BCvitis/1",
+     "audio_file": "audio/c4cfdeafcb819a2e.mp3",
+     "audio_file_m": "audio/5ba4c8915a039623.mp3"
+    },
+    {
+     "et": "kaitsemeede",
+     "ru": "мера защиты",
+     "example": "Elektrikarjus on üks tõhusamaid kaitsemeetmeid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kaitsemeede/1",
+     "audio_file": "audio/1eb4b4c23f99ccf3.mp3",
+     "audio_file_m": "audio/42e967d4065e38a5.mp3"
+    },
+    {
+     "et": "pelglik",
+     "ru": "пугливый, осторожный",
+     "example": "Karu on tavaliselt pelglik ja väldib inimest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/pelglik/1",
+     "audio_file": "audio/3067260c7ce668b4.mp3",
+     "audio_file_m": "audio/80c2d97b3ea2a3f4.mp3"
+    },
+    {
+     "et": "arvukus",
+     "ru": "численность",
+     "example": "Metssigade arvukus on pärast haigust vähenenud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/arvukus/1",
+     "audio_file": "audio/4a8525d105a3170d.mp3",
+     "audio_file_m": "audio/5a9ed7634bb05d39.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 22,
+   "title": "Raadiointervjuu: suurkiskjad Eesti metsades",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Длинный текст (около 6 минут): сначала 1–2 минуты на чтение вопросов. Во время первого прослушивания отмечайте ответы, во время второго — проверяйте. Вопросы идут в порядке текста.",
+   "transcript": "Ajakirjanik: Tere, head kuulajad! Täna räägime loomadest, keda enamik meist pole looduses kunagi näinud, kuid kelle kohta on peaaegu igaühel oma arvamus. Stuudios on zooloog Andres Lepp, kes on suurkiskjaid uurinud üle kahekümne aasta. Tere tulemast!\nAndres: Tere! Aitäh kutsumast.\nAjakirjanik: Alustame lihtsast küsimusest. Millised suurkiskjad Eestis elavad?\nAndres: Meil on kolm liiki: hunt, pruunkaru ja ilves. Võrreldes paljude Lääne-Euroopa riikidega on meie olukord erakordne. Näiteks Saksamaal ja Prantsusmaal hävitati hundid juba ammu peaaegu täielikult ning alles viimastel aastakümnetel on nad sinna tagasi jõudnud. Eestis ei ole need loomad kunagi päris kadunud.\nAjakirjanik: Miks just Eestis?\nAndres: Peamiselt seetõttu, et meil on palju metsa ja inimasustus on hõre. Üle poole Eesti maismaast on metsa all. Lisaks on meil pikk jahipidamise traditsioon, nii et asurkondi on jälgitud juba pikka aega. Igal talvel loendatakse jälgi lumel, kogutakse jahimeeste vaatlusi ning osale loomadele pannakse ka GPS-kaelus. Selle seire põhjal otsustatakse, mitu looma võib järgmisel hooajal küttida.\nAjakirjanik: Paljud kuulajad küsivad, kas metsas on ohtlik käia.\nAndres: Lühike vastus on: ei ole. Karu on tegelikult väga pelglik loom. Ta kuuleb ja haistab inimest ammu enne, kui inimene teda märkab, ning lahkub tavaliselt vaikselt. Viimase poolsaja aasta jooksul on karu Eestis inimest rünnanud vaid üksikutel juhtudel ja peaaegu alati oli tegu kas emakaruga, kelle pojad olid lähedal, või haavatud loomaga. Hundid väldivad inimest veelgi rohkem. Kui liigute metsas rääkides ega hiili vaikselt, näete karu suure tõenäosusega ainult tema jälgede järgi.\nAjakirjanik: Ja kui siiski kohtute?\nAndres: Siis tuleb jääda rahulikuks. Ärge jookske, sest põgenemine võib äratada looma jahiinstinkti. Rääkige rahuliku häälega ja taganege aeglaselt sinnapoole, kust tulite. Karule ei tohi kunagi läheneda, isegi kui ta tundub sõbralik. Hea foto ei ole seda riski väärt.\nAjakirjanik: Kõige rohkem pingeid tekitavad aga hundid ja lambakasvatus.\nAndres: Täpselt nii. Viimastel aastatel on lambakasvatus Eestis laienenud, ja kui lambad on öösel karjamaal ilma kaitseta, on nad hundile kerge saak. Mõnes vallas murdsid hundid ühe suve jooksul mitusada lammast. Sellistel juhtudel on loomapidaja viha täiesti mõistetav.\nAjakirjanik: Mida saab teha?\nAndres: Riik maksab kahjude eest hüvitist, aga hüvitis ei ole lahendus, vaid pigem plaaster. Palju tõhusamad on ennetavad kaitsemeetmed. Kõige paremini toimib korralik elektrikarjus, mis on piisavalt kõrge ja mille alumine traat on maapinna lähedal, et hunt ei saaks alt läbi pugeda. Selle rajamiseks saab taotleda toetust. Mõnes riigis kasutatakse ka karjavalvekoeri, kes elavad koos lammastega ja peletavad kiskjad eemale. Eestis on neid koeri veel vähe, aga huvi kasvab.\nAjakirjanik: Kas ei oleks lihtsam hunte rohkem küttida?\nAndres: See tundub loogiline, aga mitmed uuringud näitavad, et alati see ei aita. Kui karjas lastakse maha kogenud vanaloomad, lagunevad hundikarjad. Noored hundid, kes pole veel õppinud metsloomi jahtima, ründavad siis sageli just kergemat saaki ehk koduloomi. Seega võib liigne küttimine probleemi hoopis süvendada. Küttimine on vajalik, et asurkond ei kasvaks liiga suureks, kuid see peab põhinema teadusandmetel, mitte emotsioonidel.\nAjakirjanik: Miks me üldse peaksime suurkiskjaid kaitsma?\nAndres: Neil on looduses oluline roll. Hundid ja ilvesed hoiavad kontrolli all metskitsede, põtrade ja metssigade arvukust. Kui sõralisi on liiga palju, söövad nad noori puid ja metsa uuenemine aeglustub. Hundid murravad sageli just haigeid ja nõrku loomi, mistõttu nad aitavad ka haiguste levikut piirata. Minu arvates on veel üks põhjus: need loomad on osa meie loodusest ja kultuurist. Mõelge, kui palju on eesti muinasjuttudes karusid ja hunte.\nAjakirjanik: Viimane küsimus. Mida peaks tavaline inimene meeles pidama?\nAndres: Kõige olulisem on mitte toita metsloomi ja hoida prügi kinni, eriti maakodudes. Kui karu harjub, et inimeste juures leidub kerget toitu, hakkab ta tulema üha lähemale ja siis tekivad tõesti probleemid. Ja kui näete hunti või karu, andke sellest teada keskkonnaametile. Iga vaatlus aitab teadlastel paremini mõista, kuidas need loomad meie kõrval elavad.\nAjakirjanik: Suur tänu, Andres Lepp!\nAndres: Aitäh!",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis teeb Eesti olukorra Lääne-Euroopaga võrreldes eriliseks?",
+     "options": [
+      "Eestis ei kütita suurkiskjaid.",
+      "Eestis ei ole suurkiskjad kunagi päris kadunud.",
+      "Eestisse on hundid toodud tagasi Saksamaalt."
+     ],
+     "answer": 1,
+     "explain_ru": "«Eestis ei ole need loomad kunagi päris kadunud» — в отличие от Германии и Франции, где волков почти истребили."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on suurkiskjad Eestis säilinud?",
+     "options": [
+      "Jahipidamine on keelatud.",
+      "Loomi toidetakse talvel.",
+      "Metsa on palju ja asustus on hõre."
+     ],
+     "answer": 2,
+     "explain_ru": "«meil on palju metsa ja inimasustus on hõre». Охота, наоборот, есть — и давно."
+    },
+    {
+     "kind": "tf",
+     "q": "Seire käigus pannakse mõnele loomale GPS-kaelus.",
+     "answer": true,
+     "explain_ru": "«osale loomadele pannakse ka GPS-kaelus» — osa = часть, некоторые."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida teeb karu tavaliselt, kui ta inimest kuuleb?",
+     "options": [
+      "Ta lahkub vaikselt.",
+      "Ta tuleb uudistama.",
+      "Ta jääb paigale."
+     ],
+     "answer": 0,
+     "explain_ru": "«Ta kuuleb ja haistab inimest … ning lahkub tavaliselt vaikselt»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millistel juhtudel on karu inimest rünnanud?",
+     "options": [
+      "kui inimene oli metsas üksi",
+      "kui emakaru pojad olid lähedal või loom oli haavatud",
+      "kui loomal oli talvel nälg"
+     ],
+     "answer": 1,
+     "explain_ru": "«peaaegu alati oli tegu kas emakaruga, kelle pojad olid lähedal, või haavatud loomaga»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida ei tohi karuga kohtudes teha?",
+     "options": [
+      "rääkida rahuliku häälega",
+      "aeglaselt taganeda",
+      "joosta"
+     ],
+     "answer": 2,
+     "explain_ru": "«Ärge jookske, sest põgenemine võib äratada looma jahiinstinkti». Говорить спокойно и медленно отступать — как раз советуют."
+    },
+    {
+     "kind": "tf",
+     "q": "Andrese arvates on lambakasvatajate viha arusaamatu.",
+     "answer": false,
+     "explain_ru": "«Sellistel juhtudel on loomapidaja viha täiesti mõistetav» — mõistetav = понятный."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida arvab Andres hüvitisest?",
+     "options": [
+      "See on liiga väike.",
+      "See ei lahenda probleemi.",
+      "Seda ei maksta kõigile."
+     ],
+     "answer": 1,
+     "explain_ru": "«hüvitis ei ole lahendus, vaid pigem plaaster» — заплатка, а не решение."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on Andrese sõnul kõige tõhusam kaitse?",
+     "options": [
+      "korralik elektrikarjus",
+      "öine valve",
+      "suurem küttimine"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõige paremini toimib korralik elektrikarjus»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks võib liigne küttimine probleemi süvendada?",
+     "options": [
+      "Hundid muutuvad julgemaks ja tulevad linna.",
+      "Hundid rändavad naaberriikidesse.",
+      "Karjad lagunevad ja noored hundid ründavad koduloomi."
+     ],
+     "answer": 2,
+     "explain_ru": "«lagunevad hundikarjad. Noored hundid, kes pole veel õppinud metsloomi jahtima, ründavad siis sageli … koduloomi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis juhtub, kui sõralisi on liiga palju?",
+     "options": [
+      "Metsa uuenemine aeglustub.",
+      "Hundid kaovad.",
+      "Ilveseid tuleb juurde."
+     ],
+     "answer": 0,
+     "explain_ru": "«söövad nad noori puid ja metsa uuenemine aeglustub» — sõralised = копытные (косули, лоси, кабаны)."
+    },
+    {
+     "kind": "tf",
+     "q": "Hundid murravad enamasti kõige tugevamaid loomi.",
+     "answer": false,
+     "explain_ru": "«Hundid murravad sageli just haigeid ja nõrku loomi» — больных и слабых, а не сильных."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peaks tavaline inimene tegema?",
+     "options": [
+      "toitma metsloomi talvel",
+      "hoidma prügi kinni ja teatama vaatlustest keskkonnaametile",
+      "vältima metsas käimist"
+     ],
+     "answer": 1,
+     "explain_ru": "«mitte toita metsloomi ja hoida prügi kinni … andke sellest teada keskkonnaametile»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/d69489862df54df1.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Olevikukesksõnad: -v ja -tav",
+   "rule_ru": "Причастие настоящего времени. -v (действительное, «который сам делает»): основа ma-инфинитива + -v: kasvama → kasvav (растущий), lahkuma → lahkuv, elama → elav. -tav/-dav (страдательное, «который делают / можно делать»): возьмите форму на -tud/-dud и замените окончание на -tav/-dav: kaitstud → kaitstav (охраняемый), tehtud → tehtav, söödud → söödav (съедобный), loetud → loetav. В роли определения причастие согласуется с существительным: kasvava asurkonna, kaitstavaid liike.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Ilves on Eestis ___ liik.",
+     "answer": [
+      "kaitstav"
+     ],
+     "explain_ru": "kaitsma → kaitstud → kaitstav: охраняемый (его охраняют) → страдательное -tav.",
+     "hint": "kaitsma"
+    },
+    {
+     "kind": "gap",
+     "q": "___ hundiasurkond tekitab lambakasvatajatele muret.",
+     "answer": [
+      "Kasvav",
+      "kasvav"
+     ],
+     "explain_ru": "kasvama → kasvav: растущая (сама растёт) → действительное -v.",
+     "hint": "kasvama"
+    },
+    {
+     "kind": "gap",
+     "q": "Metsas ___ inimene peaks olema tähelepanelik.",
+     "answer": [
+      "liikuv"
+     ],
+     "explain_ru": "liikuma → liikuv: движущийся, тот, кто ходит по лесу.",
+     "hint": "liikuma"
+    },
+    {
+     "kind": "mc",
+     "q": "Neid seeni võib süüa — need on ___ seened.",
+     "options": [
+      "söödavad",
+      "söövad",
+      "sööjad"
+     ],
+     "answer": 0,
+     "explain_ru": "söödud → söödav (съедобный), мн. ч. söödavad. «söövad» — глагол «едят», «sööjad» — «едоки»."
+    },
+    {
+     "kind": "mc",
+     "q": "Järgmisel aastal ___ tööd on juba planeeritud.",
+     "options": [
+      "tehtavad",
+      "tegevad",
+      "tehtud"
+     ],
+     "answer": 0,
+     "explain_ru": "tehtav — «которые будут делаться» (страдательное настоящего времени). tehtud — уже сделанные, что противоречит «järgmisel aastal»."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главные мысли интервью: крупные хищники в Эстонии не исчезали; медведь пуглив; лучшая защита овец — электроизгородь, а не только компенсации; бездумный отстрел может навредить. В длинном тексте ответы идут по порядку: отметьте ключевое слово вопроса (hüvitis, küttimine, sõralised) и ждите его в речи. Грамматика: -v — тот, кто делает сам (kasvav), -tav — то, что делают (kaitstav)."
+  }
+ ],
+ "minutes": 36
+}

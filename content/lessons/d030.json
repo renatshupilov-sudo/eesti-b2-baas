@@ -1,0 +1,306 @@
+{
+ "id": "d030",
+ "day": 30,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Kohtusse või kokkuleppele?",
+ "title_ru": "В суд или к соглашению?",
+ "topic": "õigus ja kohus",
+ "goal_ru": "Чтение статьи о примирении (медиации) в гражданских спорах. Грамматика — послелоги и предлоги: üle, tõttu, kohta, pärast, vaatamata.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "vaidlus",
+     "ru": "спор",
+     "example": "Naabrite vaidlus aia asukoha üle kestis kolm aastat.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vaidlus/1",
+     "audio_file": "audio/831b4de04d2e13b8.mp3",
+     "audio_file_m": "audio/b4c4649ca5739dcf.mp3"
+    },
+    {
+     "et": "hagi",
+     "ru": "иск",
+     "example": "Ettevõte esitas kohtule hagi lepingu rikkumise tõttu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hagi/1",
+     "audio_file": "audio/3003521756594241.mp3",
+     "audio_file_m": "audio/2fcd911b8c683414.mp3"
+    },
+    {
+     "et": "kohtuotsus",
+     "ru": "решение суда",
+     "example": "Kohtuotsuse peale saab esitada apellatsiooni.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kohtuotsus/1",
+     "audio_file": "audio/f795493c469d1161.mp3",
+     "audio_file_m": "audio/dcb8682c7212b3e4.mp3"
+    },
+    {
+     "et": "lepitus",
+     "ru": "примирение, медиация",
+     "example": "Lepitus on kohtumenetlusest tavaliselt kiirem ja odavam.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lepitus/1",
+     "audio_file": "audio/3b95f3544f62bc2e.mp3",
+     "audio_file_m": "audio/8ac879b0daed097d.mp3"
+    },
+    {
+     "et": "erapooletu",
+     "ru": "беспристрастный, нейтральный",
+     "example": "Lepitaja peab olema erapooletu ega tohi kumbagi poolt eelistada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/erapooletu/1",
+     "audio_file": "audio/7cc53c55448e7b02.mp3",
+     "audio_file_m": "audio/3896e73fcfaae63e.mp3"
+    },
+    {
+     "et": "pool (vaidluses)",
+     "ru": "сторона (в споре)",
+     "example": "Mõlemad pooled allkirjastasid kokkuleppe.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/pool/1",
+     "audio_file": "audio/a2238cf672e44319.mp3",
+     "audio_file_m": "audio/95c18d234a9ee32c.mp3"
+    },
+    {
+     "et": "konfidentsiaalne",
+     "ru": "конфиденциальный",
+     "example": "Lepitaja juures räägitu on konfidentsiaalne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/konfidentsiaalne/1",
+     "audio_file": "audio/ae3b61877787a7ba.mp3",
+     "audio_file_m": "audio/a600a34f9b512e84.mp3"
+    },
+    {
+     "et": "vaidlustama",
+     "ru": "оспаривать",
+     "example": "Trahvi saab vaidlustada kolmekümne päeva jooksul.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vaidlustama/1",
+     "audio_file": "audio/c412c29ef322cabf.mp3",
+     "audio_file_m": "audio/afc737fbafd74752.mp3"
+    },
+    {
+     "et": "kohtutäitur",
+     "ru": "судебный исполнитель",
+     "example": "Kui võlgnik ei maksa, pöördutakse kohtutäituri poole.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kohtut%C3%A4itur/1",
+     "audio_file": "audio/3ff10f0e61bd010c.mp3",
+     "audio_file_m": "audio/2eb1e681e32aa930.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kujuta ette, sain eile parkimistrahvi, kuigi olin parkimise äpis alustanud.\nNaine: Kas sul on sellest mingi tõend?\nMees: Jah, äpis on näha, et parkimine algas kell üheksa, aga trahv kirjutati välja viis minutit hiljem.\nNaine: Siis esita vaidlustus. Selleks on aega kolmkümmend päeva ja otsus tehakse tavaliselt paari nädalaga.\nMees: Hea mõte. Teen seda kohe täna õhtul.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks on mees trahvi pärast pahane?",
+     "options": [
+      "Ta ei näinud parkimismärki.",
+      "Ta oli parkimise äpis alustanud.",
+      "Trahv oli liiga suur."
+     ],
+     "answer": 1,
+     "explain_ru": "«sain eile parkimistrahvi, kuigi olin parkimise äpis alustanud» — kuigi = хотя."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis tõend mehel on?",
+     "options": [
+      "äpis on näha parkimise algusaeg",
+      "tunnistaja",
+      "foto parkimismärgist"
+     ],
+     "answer": 0,
+     "explain_ru": "«äpis on näha, et parkimine algas kell üheksa, aga trahv kirjutati välja viis minutit hiljem»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui palju aega on trahvi vaidlustamiseks?",
+     "options": [
+      "viis päeva",
+      "kaks nädalat",
+      "kolmkümmend päeva"
+     ],
+     "answer": 2,
+     "explain_ru": "«Selleks on aega kolmkümmend päeva». Paar nädalat — это срок принятия решения."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/061767609ad9b145.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "Сначала прочитайте текст целиком, затем отвечайте. Ответы идут в порядке текста. Следите за сравнениями «в суде — при примирении» и словами erinevalt, samas kui, siiski.",
+   "text": "Kohtusse või kokkuleppele?\n\nIgal aastal pöörduvad Eesti maakohtutesse kümned tuhanded inimesed ja ettevõtted, et lahendada tsiviilvaidlusi: naabritevahelisi tülisid, lepingurikkumisi ja pärimisküsimusi. Kohtumenetlus võib aga kesta kuid, mõnikord isegi aastaid, ning nõuab nii raha kui ka närve. Seepärast soovitavad juristid üha sagedamini kaaluda lepitust.\n\nLepitusmenetluses aitab erapooletu lepitaja pooltel jõuda kokkuleppele, mis sobib mõlemale. Erinevalt kohtunikust ei otsusta lepitaja, kellel on õigus. Tema ülesanne on juhtida vestlust nii, et pooled kuulaksid teineteist ja otsiksid koos lahendusi. «Kohtus on alati võitja ja kaotaja. Lepituses võivad võita mõlemad,» ütleb vandeadvokaat ja lepitaja Mart Kuusk.\n\nLepituse eelised on selged. See on tavaliselt kiirem ja odavam ning toimub konfidentsiaalselt, samas kui kohtuistung on enamasti avalik. Eriti oluline on see vaidlustes, kus pooled peavad ka edaspidi suhtlema, näiteks naabrite, äripartnerite või lahutatud vanemate vahel. Kuusk toob näiteks kaks naabrit, kes vaidlesid kolm aastat piirdeaia asukoha üle. «Kohtuotsus oleks lahendanud aia küsimuse, kuid mitte nende suhte. Lepitaja juures selgus, et tegelik probleem oli hoopis müras ja ühes ammuses solvangus.»\n\nLepitus ei sobi siiski igale juhule. Kui üks pool on teisest palju tugevam, näiteks perevägivalla korral, ei saa läbirääkimised olla võrdsed. Samuti pole sellel mõtet, kui üks pool ei soovi tegelikult kokkuleppele jõuda, vaid tahab protsessi venitada. Lepitus on vabatahtlik ja kumbki pool võib sellest igal ajal loobuda.\n\nOluline on teada, et lepituses sõlmitud kokkuleppe saab kinnitada kohtus. Siis on sellel samasugune jõud nagu kohtuotsusel ja kui üks pool seda ei täida, saab teine pool pöörduda kohtutäituri poole. Kuusk usub, et lepituse populaarsus kasvab aeglaselt, sest inimesed ei tea sellest piisavalt. «Paljud arvavad, et kohtusse minek on ainus võimalus õigust saada. Tegelikult peaks kohus olema viimane, mitte esimene samm.»",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks soovitavad juristid lepitust kaaluda?",
+     "options": [
+      "Kohtud ei võta enam tsiviilasju vastu.",
+      "Kohtumenetlus on pikk ning nõuab raha ja närve.",
+      "Lepitus on seadusega kohustuslik."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kohtumenetlus võib aga kesta kuid … ning nõuab nii raha kui ka närve. Seepärast soovitavad juristid …»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille poolest erineb lepitaja kohtunikust?",
+     "options": [
+      "Ta ei otsusta, kellel on õigus.",
+      "Ta võtab vähem raha.",
+      "Ta on alati jurist."
+     ],
+     "answer": 0,
+     "explain_ru": "«Erinevalt kohtunikust ei otsusta lepitaja, kellel on õigus» — erinevalt kellestki = в отличие от кого-то."
+    },
+    {
+     "kind": "tf",
+     "q": "Lepitus toimub nagu kohtuistung avalikult.",
+     "answer": false,
+     "explain_ru": "«toimub konfidentsiaalselt, samas kui kohtuistung on enamasti avalik» — samas kui = тогда как."
+    },
+    {
+     "kind": "mc",
+     "q": "Millistes vaidlustes on lepitus eriti kasulik?",
+     "options": [
+      "kus vaidluse summa on väga suur",
+      "kus pooled peavad ka edaspidi suhtlema",
+      "kus üks pool on ettevõte"
+     ],
+     "answer": 1,
+     "explain_ru": "«Eriti oluline on see vaidlustes, kus pooled peavad ka edaspidi suhtlema» — соседи, партнёры, разведённые родители."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis oli naabrite tegelik probleem?",
+     "options": [
+      "aia asukoht",
+      "müra ja ammune solvang",
+      "maa hind"
+     ],
+     "answer": 1,
+     "explain_ru": "«selgus, et tegelik probleem oli hoopis müras ja ühes ammuses solvangus». Забор был лишь поводом."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal lepitus ei sobi?",
+     "options": [
+      "kui üks pool on teisest palju tugevam",
+      "kui pooled on naabrid",
+      "kui vaidlus on kestnud üle aasta"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kui üks pool on teisest palju tugevam, näiteks perevägivalla korral, ei saa läbirääkimised olla võrdsed»."
+    },
+    {
+     "kind": "tf",
+     "q": "Kumbki pool võib lepitusest igal ajal loobuda.",
+     "answer": true,
+     "explain_ru": "«Lepitus on vabatahtlik ja kumbki pool võib sellest igal ajal loobuda» — kumbki = каждая из двух."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis juhtub, kui lepituses sõlmitud kokkulepe kinnitatakse kohtus?",
+     "options": [
+      "See muutub salajaseks.",
+      "Sellel on samasugune jõud nagu kohtuotsusel.",
+      "Seda ei saa enam muuta ega täita."
+     ],
+     "answer": 1,
+     "explain_ru": "«Siis on sellel samasugune jõud nagu kohtuotsusel» — при неисполнении можно обратиться к судебному исполнителю."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida arvab Mart Kuusk kohtust?",
+     "options": [
+      "Kohus peaks olema viimane samm.",
+      "Kohus on ainus võimalus õigust saada.",
+      "Kohtud on liiga aeglased ja tuleks kaotada."
+     ],
+     "answer": 0,
+     "explain_ru": "«Tegelikult peaks kohus olema viimane, mitte esimene samm». Мнение «единственная возможность» — это то, что думают «многие» (paljud arvavad)."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Kaassõnad: üle, tõttu, kohta, pärast, vaatamata",
+   "rule_ru": "Большинство послелогов требуют родительного падежа: aia ÜLE (о, по поводу — в спорах), haiguse TÕTTU (из-за), lepingu KOHTA (о, касательно), naabri VASTU (против). pärast: перед словом + партитив = «после» (pärast istungit); после слова + родительный = «из-за, ради» (sinu pärast). vaatamata + аллатив (-le): vaatamata raskustele — несмотря на трудности.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Naabrid vaidlesid kolm aastat aia asukoha ___.",
+     "answer": [
+      "üle"
+     ],
+     "explain_ru": "vaidlema millegi üle — спорить о чём-то: родительный + üle."
+    },
+    {
+     "kind": "gap",
+     "q": "Istung lükati edasi tunnistaja haiguse ___.",
+     "answer": [
+      "tõttu",
+      "pärast"
+     ],
+     "explain_ru": "Причина → родительный + tõttu (из-за болезни). Разговорно возможно и haiguse pärast."
+    },
+    {
+     "kind": "gap",
+     "q": "Vaatamata ___ jõudsid pooled kokkuleppele.",
+     "answer": [
+      "raskustele"
+     ],
+     "explain_ru": "vaatamata + аллатив: raskused → raskustele (несмотря на трудности).",
+     "hint": "raskused"
+    },
+    {
+     "kind": "mc",
+     "q": "Kas teil on küsimusi lepingu ___?",
+     "options": [
+      "kohta",
+      "üle",
+      "vastu"
+     ],
+     "answer": 0,
+     "explain_ru": "küsimus millegi kohta — вопрос о чём-то: lepingu kohta."
+    },
+    {
+     "kind": "mc",
+     "q": "«После обеда» — kuidas öelda?",
+     "options": [
+      "pärast lõunat",
+      "lõuna pärast",
+      "lõunat pärast"
+     ],
+     "answer": 0,
+     "explain_ru": "pärast + партитив = после: pärast lõunat. «lõuna pärast» — из-за обеда / ради обеда."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Логика статьи: проблема (суд долгий и дорогой) → решение (примирение) → преимущества → когда не подходит → юридическая сила соглашения. В вопросах часто проверяют сравнения: erinevalt kohtunikust, samas kui kohtuistung on avalik. Послелоги: vaidlus aia üle, haiguse tõttu, lepingu kohta; pärast lõunat (после) ≠ sinu pärast (из-за тебя); vaatamata raskustele."
+  }
+ ],
+ "minutes": 35
+}

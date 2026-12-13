@@ -1,0 +1,306 @@
+{
+ "id": "d034",
+ "day": 34,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Kui hallist seinast saab kunst",
+ "title_ru": "Когда серая стена становится искусством",
+ "topic": "kunst ja looming",
+ "goal_ru": "Чтение в формате экзамена: соотнести утверждения с абзацами A–E и ответить на вопросы. Тема — настенные росписи и уличное искусство. Грамматика — управление глаголов (osalema milleski, sõltuma millestki, keskenduma millelegi).",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "seinamaaling",
+     "ru": "настенная роспись, мурал",
+     "example": "Koolimaja otsaseinale valmis suur seinamaaling.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/seinamaaling/1",
+     "audio_file": "audio/779d158efa03e9a1.mp3",
+     "audio_file_m": "audio/b32f732bb1e14ccc.mp3"
+    },
+    {
+     "et": "tänavakunst",
+     "ru": "уличное искусство",
+     "example": "Tänavakunst toob kunsti välja muuseumide seinte vahelt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%A4navakunst/1",
+     "audio_file": "audio/1ec592fb33bf60e7.mp3",
+     "audio_file_m": "audio/699468fde84ac7e7.mp3"
+    },
+    {
+     "et": "avalik ruum",
+     "ru": "общественное пространство",
+     "example": "Linn soovib avalikku ruumi elavamaks muuta.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/avalik%20ruum/1",
+     "audio_file": "audio/d3bbb5251e665ed3.mp3",
+     "audio_file_m": "audio/cc989db64435ab9c.mp3"
+    },
+    {
+     "et": "teos",
+     "ru": "произведение",
+     "example": "Kunstniku uus teos sai palju tähelepanu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/teos/1",
+     "audio_file": "audio/7ecdd8a3dee84a73.mp3",
+     "audio_file_m": "audio/16c839ca97c8f58c.mp3"
+    },
+    {
+     "et": "kavand",
+     "ru": "эскиз, проект",
+     "example": "Elanikud said kavandite seast valida endale meelepärase.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kavand/1",
+     "audio_file": "audio/f2959ed86f300021.mp3",
+     "audio_file_m": "audio/6c5170ccc93867d0.mp3"
+    },
+    {
+     "et": "silmatorkav",
+     "ru": "бросающийся в глаза, заметный",
+     "example": "Kõige silmatorkavam muutus on toimunud väikelinnades.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/silmatorkav/1",
+     "audio_file": "audio/25ee6aae17c56117.mp3",
+     "audio_file_m": "audio/f5e5d27f2181053c.mp3"
+    },
+    {
+     "et": "ühetaoline",
+     "ru": "однообразный, одинаковый",
+     "example": "Sarnased pildid võivad muuta linnad ühetaoliseks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BChetaoline/1",
+     "audio_file": "audio/aced0a3f3c46af8a.mp3",
+     "audio_file_m": "audio/0c086e432347a571.mp3"
+    },
+    {
+     "et": "omanäoline",
+     "ru": "самобытный, своеобразный",
+     "example": "Igal linnaosal peaks olema oma omanäoline ilme.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/oman%C3%A4oline/1",
+     "audio_file": "audio/e2716e6a7d129d8f.mp3",
+     "audio_file_m": "audio/de2b2603cb8bf767.mp3"
+    },
+    {
+     "et": "kultuuripärand",
+     "ru": "культурное наследие",
+     "example": "Vanad seinamaalingud on osa linna kultuuripärandist.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kultuurip%C3%A4rand/1",
+     "audio_file": "audio/77656c91c0216745.mp3",
+     "audio_file_m": "audio/67c21940c1a27912.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa oled kunstimuuseumi uut näitust juba näinud?\nMees: Veel mitte. Kas see on see, kus on ainult videoinstallatsioonid?\nNaine: Jah, aga see on palju huvitavam, kui ma arvasin. Pühapäeval on tasuta giidituur. Kas tuled kaasa?\nMees: Pühapäeval ma ei saa, mul on õe sünnipäev. Aga reedel on muuseum lahti kella kaheksani, siis saaksime minna.\nNaine: Sobib, ainult et siis peame piletid ise ostma.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis on uuel näitusel?",
+     "options": [
+      "maalid",
+      "videoinstallatsioonid",
+      "fotod"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kas see on see, kus on ainult videoinstallatsioonid? — Jah»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei saa mees pühapäeval minna?",
+     "options": [
+      "Tal on trenn.",
+      "Tal on õe sünnipäev.",
+      "Muuseum on suletud."
+     ],
+     "answer": 1,
+     "explain_ru": "«Pühapäeval ma ei saa, mul on õe sünnipäev»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on reedel külastamise puudus?",
+     "options": [
+      "Muuseum sulgeb vara.",
+      "Giidituuri ei ole ja piletid tuleb ise osta.",
+      "Näitus on juba lõppenud."
+     ],
+     "answer": 1,
+     "explain_ru": "«ainult et siis peame piletid ise ostma» — бесплатная экскурсия только в воскресенье."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/5a2efbabf4064cc9.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege teksti. Millises lõigus (A–E) räägitakse järgmisest? Seejärel vastake küsimustele.",
+   "instruction_ru": "Задание как на экзамене: сначала быстро прочитайте все абзацы и для каждого сформулируйте главную мысль одним словом (история, деньги, критика, участие, срок жизни). Затем соотносите утверждения.",
+   "text": "Kui hallist seinast saab kunst\n\nA. Veel kümmekond aastat tagasi seostati tänavakunsti Eestis peamiselt grafitiga, mida peeti vandalismiks. Tänapäeval tellivad omavalitsused ise seinamaalinguid ja mitmes linnas on tekkinud terved vabaõhugaleriid. Eriti silmatorkav on muutus väikelinnades, kus nõukogudeaegsete korrusmajade hallid otsaseinad on muutunud värvikirevateks teosteks.\n\nB. Linnade jaoks on maalingud odav viis avalikku ruumi elavdada. Üks suur seinamaaling maksab tavaliselt vähem kui uus mänguväljak, kuid võib muuta terve tänava ilmet. Turismiettevõtjad on märganud, et maalinguid tullakse vaatama ka teistest linnadest, et neid pildistada ja sotsiaalmeediasse postitada. «Inimesed, kes muidu meie linnast lihtsalt läbi sõidaksid, peatuvad nüüd siin ja käivad ka kohvikus,» ütleb ühe väikelinna kultuurinõunik.\n\nC. Kõik ei ole siiski vaimustuses. Kriitikud leiavad, et maalingute valik sõltub liiga palju ametnike maitsest ja elanikelt küsitakse arvamust harva. Mõnikord ilmub kortermaja seinale teos, mis ei meeldi enamikule majaelanikest, kuigi just nemad näevad seda iga päev oma aknast. Kunstiajaloolane Eva Mets hoiatab ka, et liiga palju sarnaseid, «Instagrami jaoks tehtud» pilte võib muuta linna pigem ühetaoliseks kui omanäoliseks.\n\nD. Mitmes linnas on seetõttu hakatud elanikke kaasama juba kavandamise etapis. Kunstnikud tutvustavad oma kavandeid avalikel kohtumistel ja elanikud saavad hääletada, milline teos nende maja seinale tuleb. Ühes linnaosas maalisid kunstnikud seinale hoopis kohalike eakate lood, mille nad olid kogunud intervjuude käigus. Selline maaling ei ole lihtsalt kaunistus, vaid jutustab paiga ajaloost.\n\nE. Seinamaalingu eluiga on piiratud. Eesti kliimas pleegivad värvid päikese käes ja kooruvad külma tõttu ning paarikümne aasta pärast on enamik teoseid kadunud, kui neid ei restaureerita. Mõned kunstnikud peavad seda loomulikuks: tänavakunst ongi ajutine ja annab ruumi uutele autoritele. Teised leiavad, et väärtuslikumaid teoseid tuleks kaitsta samamoodi nagu muud kultuuripärandit.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millises lõigus räägitakse maalingute majanduslikust kasust linnale?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 1,
+     "explain_ru": "B: «odav viis avalikku ruumi elavdada», туристы останавливаются и заходят в кафе."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus kirjeldatakse, kuidas elanikud saavad teose valikus kaasa rääkida?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 3,
+     "explain_ru": "D: «elanikud saavad hääletada, milline teos nende maja seinale tuleb»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus on juttu sellest, et teosed ei säili igavesti?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 4,
+     "explain_ru": "E: «Seinamaalingu eluiga on piiratud … paarikümne aasta pärast on enamik teoseid kadunud»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus kirjeldatakse, kuidas suhtumine tänavakunsti on muutunud?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 0,
+     "explain_ru": "A: раньше граффити считали вандализмом, теперь самоуправления сами заказывают росписи."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus tuuakse välja maalingute kriitika?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 2,
+     "explain_ru": "C: «Kõik ei ole siiski vaimustuses. Kriitikud leiavad …»."
+    },
+    {
+     "kind": "tf",
+     "q": "Suur seinamaaling on tavaliselt kallim kui uus mänguväljak.",
+     "answer": false,
+     "explain_ru": "B: «maksab tavaliselt vähem kui uus mänguväljak» — дешевле."
+    },
+    {
+     "kind": "tf",
+     "q": "Eva Metsa arvates võivad sarnased maalingud muuta linna ühetaoliseks.",
+     "answer": true,
+     "explain_ru": "C: «võib muuta linna pigem ühetaoliseks kui omanäoliseks»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille poolest erines lõigus D kirjeldatud maaling teistest?",
+     "options": [
+      "See oli kõige suurem.",
+      "See põhines kohalike eakate lugudel.",
+      "Selle maalisid lapsed."
+     ],
+     "answer": 1,
+     "explain_ru": "D: «maalisid kunstnikud seinale hoopis kohalike eakate lood, mille nad olid kogunud intervjuude käigus»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Verbirektsioon: osalema milleski, sõltuma millestki",
+   "rule_ru": "Многие глаголы требуют определённого падежа, и он часто не совпадает с русским. Учите глагол сразу с вопросом: osalema milleski (участвовать в чём-то) — инессив -s; sõltuma millestki (зависеть от) — элатив -st; huvituma millestki (интересоваться чем) — элатив -st; keskenduma millelegi (сосредоточиться на) — аллатив -le; tutvuma millegagi (знакомиться с) — комитатив -ga; nõustuma millegagi (соглашаться с) — комитатив -ga.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Paljud elanikud osalesid kavandi ___.",
+     "answer": [
+      "arutelus"
+     ],
+     "explain_ru": "osalema milleski → инессив: arutelu → arutelus.",
+     "hint": "arutelu"
+    },
+    {
+     "kind": "gap",
+     "q": "Kunstnik keskendub oma töös ___.",
+     "answer": [
+      "loodusele"
+     ],
+     "explain_ru": "keskenduma millelegi → аллатив: loodus → loodusele.",
+     "hint": "loodus"
+    },
+    {
+     "kind": "gap",
+     "q": "Maalingu eluiga sõltub ___.",
+     "answer": [
+      "ilmast"
+     ],
+     "explain_ru": "sõltuma millestki → элатив: ilm → ilmast (по-русски «от погоды»).",
+     "hint": "ilm"
+    },
+    {
+     "kind": "mc",
+     "q": "Kas olete uue näitusega juba ___?",
+     "options": [
+      "tutvunud",
+      "huvitunud",
+      "osalenud"
+     ],
+     "answer": 0,
+     "explain_ru": "tutvuma millegagi — знакомиться с чем-то: näitusega tutvunud. huvituma и osalema требуют других падежей."
+    },
+    {
+     "kind": "mc",
+     "q": "Ta huvitub ___.",
+     "options": [
+      "tänavakunstist",
+      "tänavakunsti",
+      "tänavakunstile"
+     ],
+     "answer": 0,
+     "explain_ru": "huvituma millestki → элатив: tänavakunstist (интересуется уличным искусством)."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. В задании на соотнесение помогает «ярлык» для каждого абзаца: A — история, B — деньги и туризм, C — критика, D — участие жителей, E — срок жизни. Ищите в абзаце синонимы слов из утверждения: «ei säili igavesti» = «eluiga on piiratud». Управление глаголов: osalema arutelus, sõltuma ilmast, keskenduma loodusele, tutvuma näitusega, huvituma kunstist."
+  }
+ ],
+ "minutes": 35
+}

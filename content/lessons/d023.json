@@ -1,0 +1,307 @@
+{
+ "id": "d023",
+ "day": 23,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Läänemeri ootab tegusid",
+ "title_ru": "Балтийское море ждёт действий",
+ "topic": "keskkond ja kliima",
+ "goal_ru": "Чтение научно-популярной статьи о загрязнении Балтийского моря. Грамматика — отглагольные существительные на -mine и -us, типичные для газетного стиля.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "vetikaõitsemine",
+     "ru": "цветение водорослей",
+     "example": "Kuumal suvel algas rannikul ulatuslik vetikaõitsemine.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vetika%C3%B5itsemine/1",
+     "audio_file": "audio/e12be1c286272096.mp3",
+     "audio_file_m": "audio/2cf3265a13bf93c4.mp3"
+    },
+    {
+     "et": "reostus",
+     "ru": "загрязнение",
+     "example": "Põllumajandusest pärit reostus jõuab jõgede kaudu merre.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/reostus/1",
+     "audio_file": "audio/5610beed970adc14.mp3",
+     "audio_file_m": "audio/00a972187b70840c.mp3"
+    },
+    {
+     "et": "väetis",
+     "ru": "удобрение",
+     "example": "Liigne väetis uhutakse vihmaga põldudelt kraavidesse.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4etis/1",
+     "audio_file": "audio/91ff100f5e17d51d.mp3",
+     "audio_file_m": "audio/4d852ca5329998c8.mp3"
+    },
+    {
+     "et": "hapnikuvaegus",
+     "ru": "нехватка кислорода",
+     "example": "Merepõhjas on hapnikuvaegus tekitanud nn surnud tsoone.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hapnikuvaegus/1",
+     "audio_file": "audio/b0b9b8735455e846.mp3",
+     "audio_file_m": "audio/31df7a8c61ccf113.mp3"
+    },
+    {
+     "et": "reovesi",
+     "ru": "сточные воды",
+     "example": "Uus puhastusjaam puhastab kogu linna reovee.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/reovesi/1",
+     "audio_file": "audio/370a9bb554a492fd.mp3",
+     "audio_file_m": "audio/98fce4c21cea124f.mp3"
+    },
+    {
+     "et": "ökosüsteem",
+     "ru": "экосистема",
+     "example": "Läänemere ökosüsteem on väga tundlik.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%B6kos%C3%BCsteem/1",
+     "audio_file": "audio/f02987e0ce3c337b.mp3",
+     "audio_file_m": "audio/ecbd25acc2f40758.mp3"
+    },
+    {
+     "et": "taastuma",
+     "ru": "восстанавливаться",
+     "example": "Meri taastub aeglaselt, sest vesi vahetub harva.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/taastuma/1",
+     "audio_file": "audio/4595628af677fe80.mp3",
+     "audio_file_m": "audio/31b200ce2632500e.mp3"
+    },
+    {
+     "et": "piiriülene",
+     "ru": "трансграничный",
+     "example": "Mere kaitse on piiriülene probleem, mida üks riik üksi ei lahenda.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/piiri%C3%BClene/1",
+     "audio_file": "audio/9e5094965114055e.mp3",
+     "audio_file_m": "audio/f33f8a24dd6d2e43.mp3"
+    },
+    {
+     "et": "leevendama",
+     "ru": "смягчать, ослаблять",
+     "example": "Märgalade rajamine aitab reostust leevendada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/leevendama/1",
+     "audio_file": "audio/39fa8c2f2150db2f.mp3",
+     "audio_file_m": "audio/abe770d6aea3381a.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas sa lähed homme randa? Ilm tuleb jälle palav.\nMees: Tahtsin küll, aga terviseamet soovitab meie rannas praegu mitte ujuda. Vees on sinivetikad.\nNaine: Oi, kas need on ohtlikud?\nMees: Eriti lastele ja koertele. Need võivad tekitada nahalöövet ja kõhuhädasid. Kui vesi on roheline ja hägune, on parem mitte minna.\nNaine: Siis sõidame parem järve äärde. Seal oli vesi viimase proovi järgi puhas.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks ei soovitata homme rannas ujuda?",
+     "options": [
+      "Vesi on liiga külm.",
+      "Vees on sinivetikad.",
+      "Rand on remondis."
+     ],
+     "answer": 1,
+     "explain_ru": "«terviseamet soovitab meie rannas praegu mitte ujuda. Vees on sinivetikad»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kellele on sinivetikad mehe sõnul eriti ohtlikud?",
+     "options": [
+      "lastele ja koertele",
+      "eakatele",
+      "kaluritele"
+     ],
+     "answer": 0,
+     "explain_ru": "«Eriti lastele ja koertele»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida nad lõpuks otsustavad?",
+     "options": [
+      "jääda koju",
+      "minna basseini",
+      "sõita järve äärde"
+     ],
+     "answer": 2,
+     "explain_ru": "«Siis sõidame parem järve äärde» — там вода по последней пробе чистая."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/eb833e0a56b0c18a.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "Сначала прочитайте текст целиком, затем отвечайте. Ответы идут в порядке текста. Обращайте внимание на слова-противопоставления: ei … vaid, siiski, samas.",
+   "text": "Läänemeri ootab tegusid\n\nLäänemeri on üks maailma noorimaid ja samal ajal reostunumaid meresid. Kuna see on madal ja peaaegu suletud, vahetub vesi Taani väinade kaudu väga aeglaselt: kogu veemassi uuenemiseks kulub umbes kolmkümmend aastat. Seetõttu jääb kõik, mis merre jõuab, sinna pikaks ajaks.\n\nSuurim probleem ei ole tänapäeval naftareostus ega prügi, vaid liigsed toitained, eelkõige lämmastik ja fosfor. Need pärinevad peamiselt põllumajandusest ja asulate reoveest. Toitainete rohkus põhjustab vetikate vohamist. Kui vetikad surevad ja vajuvad põhja, kulub nende lagunemiseks palju hapnikku. Nii tekivad merepõhjas alad, kus kalad ja teised organismid elada ei saa. Teadlased nimetavad neid surnud tsoonideks ning nende pindala on viimase sajandi jooksul mitu korda suurenenud.\n\nHäid uudiseid on siiski ka. Pärast seda, kui Läänemere-äärsed riigid ehitasid kaasaegsed reoveepuhastid, on linnadest pärit reostus oluliselt vähenenud. Eesti suuremates linnades puhastatakse reovett tänapäeval nii põhjalikult, et sealt merre jõudva fosfori hulk on paarikümne aastaga kahanenud mitu korda. «Linnade osas oleme teinud suure töö. Nüüd on järg põllumajanduse käes,» ütleb mereökoloog Kadri Tamm.\n\nPõllumajanduses on lahendusi mitu. Väetist saab kasutada täpsemalt, arvestades mulla tegelikku vajadust. Põldude ja kraavide vahele saab jätta taimestatud puhvervööndi, mis seob osa toitainetest enne, kui need vette jõuavad. Ka väikeste märgalade rajamine aitab vett puhastada. Tamme sõnul on probleem selles, et need meetmed maksavad ja põllumees ei näe tulu kohe. «Seepärast peavad toetused olema üles ehitatud nii, et loodust säästev tegutsemine oleks ka majanduslikult mõistlik,» märgib ta.\n\nKliimamuutus teeb olukorra keerulisemaks. Soojemas vees kasvavad vetikad kiiremini ning sagedasemad paduvihmad uhuvad põldudelt jõgedesse rohkem toitaineid. Mõned teadlased hoiatavad, et isegi kui reostus lõpeks täna, kuluks mere taastumiseks aastakümneid.\n\nTamm ei pea olukorda siiski lootusetuks. «Läänemeri on näidanud, et ta suudab taastuda, kui talle selleks võimalus anda. Merikotkas ja hallhüljes olid kunagi väljasuremise äärel, nüüd on nende arvukus taas kasvanud. See näitab, et rahvusvaheline koostöö toimib.»",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks jääb reostus Läänemerre kauaks?",
+     "options": [
+      "Meri on väga sügav.",
+      "Meri on madal ja vesi vahetub aeglaselt.",
+      "Merre voolab vähe jõgesid."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kuna see on madal ja peaaegu suletud, vahetub vesi … väga aeglaselt» — около 30 лет."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on teksti järgi tänapäeval Läänemere suurim probleem?",
+     "options": [
+      "naftareostus",
+      "prügi",
+      "liigsed toitained"
+     ],
+     "answer": 2,
+     "explain_ru": "«Suurim probleem ei ole … naftareostus ega prügi, vaid liigsed toitained» — конструкция ei … ega …, vaid …"
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas tekivad surnud tsoonid?",
+     "options": [
+      "Surnud vetikate lagunemine kulutab põhjas hapnikku.",
+      "Kalu püütakse liiga palju.",
+      "Vesi muutub liiga soolaseks."
+     ],
+     "answer": 0,
+     "explain_ru": "«Kui vetikad surevad ja vajuvad põhja, kulub nende lagunemiseks palju hapnikku. Nii tekivad … alad»."
+    },
+    {
+     "kind": "tf",
+     "q": "Surnud tsoonide pindala on viimase saja aastaga vähenenud.",
+     "answer": false,
+     "explain_ru": "«nende pindala on viimase sajandi jooksul mitu korda suurenenud» — увеличилась, а не уменьшилась."
+    },
+    {
+     "kind": "tf",
+     "q": "Eesti linnadest merre jõudva fosfori hulk on märgatavalt vähenenud.",
+     "answer": true,
+     "explain_ru": "«merre jõudva fosfori hulk on paarikümne aastaga kahanenud mitu korda» — kahanema = уменьшаться."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tähendab Kadri Tamme lause «Nüüd on järg põllumajanduse käes»?",
+     "options": [
+      "Põllumajandus on probleemi juba lahendanud.",
+      "Nüüd peab oma osa tegema põllumajandus.",
+      "Põllumajandus ei saa midagi muuta."
+     ],
+     "answer": 1,
+     "explain_ru": "«järg on kellegi käes» — «теперь очередь за кем-то»: города своё сделали, теперь очередь сельского хозяйства."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei võta põllumehed meetmeid alati kasutusele?",
+     "options": [
+      "Meetmed on keelatud.",
+      "Nad ei tea meetmetest midagi.",
+      "Meetmed maksavad ja tulu ei tule kohe."
+     ],
+     "answer": 2,
+     "explain_ru": "«need meetmed maksavad ja põllumees ei näe tulu kohe»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas mõjutab kliimamuutus Läänemerd?",
+     "options": [
+      "Vetikad kasvavad kiiremini ja vihmad uhuvad rohkem toitaineid merre.",
+      "Meri muutub külmemaks.",
+      "Toitaineid jõuab merre vähem."
+     ],
+     "answer": 0,
+     "explain_ru": "«Soojemas vees kasvavad vetikad kiiremini ning sagedasemad paduvihmad uhuvad … rohkem toitaineid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida näitab merikotka ja hallhülge näide?",
+     "options": [
+      "et neid loomi tuleb küttida",
+      "et meri suudab taastuda ja koostöö toimib",
+      "et olukord on lootusetu"
+     ],
+     "answer": 1,
+     "explain_ru": "«nüüd on nende arvukus taas kasvanud. See näitab, et rahvusvaheline koostöö toimib»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 5,
+   "title": "Tegevusnimed: -mine ja -us",
+   "rule_ru": "В газетном и научном стиле вместо глагола часто используют существительное. -mine — сам процесс: основа ma-инфинитива + -mine: puhastama → puhastamine, kaitsma → kaitsmine, rajama → rajamine. Склонение: родительный -mise (kaitsmise), партитив -mist (rajamist). -us — чаще результат или явление: reostama → reostus (загрязнение), kasvama → kasv (рост), muutma → muutus (изменение).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Reovee ___ on Eesti linnades hästi korraldatud.",
+     "answer": [
+      "puhastamine"
+     ],
+     "explain_ru": "Процесс → -mine: puhastama → puhastamine. Это подлежащее, поэтому именительный падеж.",
+     "hint": "puhastama"
+    },
+    {
+     "kind": "gap",
+     "q": "Konverentsil räägiti mere ___ võimalustest.",
+     "answer": [
+      "kaitsmise"
+     ],
+     "explain_ru": "Возможности ЧЕГО → родительный: kaitsmine → kaitsmise (-mine → -mise).",
+     "hint": "kaitsma"
+    },
+    {
+     "kind": "gap",
+     "q": "Teadlased toetavad märgalade ___.",
+     "answer": [
+      "rajamist"
+     ],
+     "explain_ru": "toetama требует партитива (toetan ideed): rajamine → rajamist.",
+     "hint": "rajama"
+    },
+    {
+     "kind": "mc",
+     "q": "Läänemere ___ on suur probleem. (явление, результат)",
+     "options": [
+      "reostus",
+      "reostaja",
+      "reostav"
+     ],
+     "answer": 0,
+     "explain_ru": "reostus — загрязнение как явление. reostaja — загрязнитель (кто), reostav — загрязняющий (причастие)."
+    },
+    {
+     "kind": "mc",
+     "q": "Sõnast «kasutama» tuleb tegevusnimi:",
+     "options": [
+      "kasutamine",
+      "kasutumine",
+      "kasutmine"
+     ],
+     "answer": 0,
+     "explain_ru": "Основа ma-инфинитива сохраняется целиком: kasutama → kasuta- + -mine = kasutamine."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Логика статьи: проблема (лишние питательные вещества → водоросли → нехватка кислорода) → что уже сделано (очистка сточных вод) → что ещё нужно (сельское хозяйство) → осложнение (климат) → надежда (орлан и серый тюлень). Такую схему «проблема — решение — вывод» полезно узнавать в любом тексте экзамена. В газетном стиле много слов на -mine: reovee puhastamine, märgalade rajamine — учитесь видеть за ними глагол."
+  }
+ ],
+ "minutes": 34
+}

@@ -1,0 +1,322 @@
+{
+ "id": "d028",
+ "day": 28,
+ "version": 1,
+ "skill": "proovieksam",
+ "title": "Väike proovieksam: keel ja identiteet",
+ "title_ru": "Мини-пробный экзамен: язык и идентичность",
+ "topic": "keel ja identiteet",
+ "goal_ru": "Письмо, аудирование и чтение в сжатом виде по таймеру, тема — изучение языка и многоязычие. Итог четвёртой недели и повторение грамматики недели.",
+ "blocks": [
+  {
+   "type": "intro",
+   "minutes": 1,
+   "title": "Reeglid",
+   "text": "Работайте без словаря и подсказок, как на экзамене. Не открывайте расшифровку и образцы до конца урока. Порядок частей как на настоящем экзамене: письмо → аудирование → чтение. Аудиотекст звучит только один раз."
+  },
+  {
+   "type": "vocab",
+   "minutes": 4,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "emakeel",
+     "ru": "родной язык",
+     "example": "Tema emakeel on vene keel, aga tööl räägib ta eesti keelt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/emakeel/1",
+     "audio_file": "audio/5c81ce8ffa85c271.mp3",
+     "audio_file_m": "audio/a0a5c78b4d5b8146.mp3"
+    },
+    {
+     "et": "mitmekeelne",
+     "ru": "многоязычный",
+     "example": "Mitmekeelses peres räägitakse kodus mitut keelt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/mitmekeelne/1",
+     "audio_file": "audio/ceee6776b29cea67.mp3",
+     "audio_file_m": "audio/cdbcaaae5dc3d922.mp3"
+    },
+    {
+     "et": "keelekümblus",
+     "ru": "языковое погружение",
+     "example": "Keelekümblusklassis toimub suurem osa õppest eesti keeles.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/keelek%C3%BCmblus/1",
+     "audio_file": "audio/154c001d79c08359.mp3",
+     "audio_file_m": "audio/e4d7a321471dbb6e.mp3"
+    },
+    {
+     "et": "aktsent",
+     "ru": "акцент",
+     "example": "Kerge aktsent ei sega suhtlemist.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/aktsent/1",
+     "audio_file": "audio/cf976a8340cc84b4.mp3",
+     "audio_file_m": "audio/54cbf557a2e969b1.mp3"
+    },
+    {
+     "et": "lõimumine",
+     "ru": "интеграция",
+     "example": "Keeleoskus on lõimumise üks alustalasid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/l%C3%B5imumine/1",
+     "audio_file": "audio/d496f5ff9f9aed16.mp3",
+     "audio_file_m": "audio/181b5277607d6ab7.mp3"
+    },
+    {
+     "et": "omandama",
+     "ru": "усваивать, овладевать",
+     "example": "Lapsed omandavad hääldust kergemini kui täiskasvanud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/omandama/1",
+     "audio_file": "audio/857ef8cfd7ee1d18.mp3",
+     "audio_file_m": "audio/93a2ee0fada89394.mp3"
+    },
+    {
+     "et": "eakaaslane",
+     "ru": "сверстник",
+     "example": "Ta hakkas rääkima veidi hiljem kui eakaaslased.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eakaaslane/1",
+     "audio_file": "audio/2bf2f74f63aaaa9d.mp3",
+     "audio_file_m": "audio/e9478fbb10599674.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 11,
+   "title": "1. Kirjutamine (lühike)",
+   "prompt_et": "Te osalesite eile esimest korda keelekohvikus, kus eesti keele õppijad vestlevad eestlastega. Kirjutage korraldajale Kristile lühike kiri:\n• tänage ja kirjutage, mis teile meeldis;\n• tehke üks ettepanek;\n• küsige järgmise kohtumise kohta.",
+   "words": {
+    "min": 60,
+    "max": 90
+   },
+   "checklist": [
+    "Обращение: Tere, Kristi!",
+    "Благодарность и что именно понравилось",
+    "Предложение в условном наклонении (võiksime …)",
+    "Вопрос о следующей встрече",
+    "Прощание и подпись"
+   ],
+   "phrases": [
+    "Suur tänu … eest!",
+    "Mulle meeldis väga, et …",
+    "Mul on üks ettepanek: …",
+    "Kas oskate öelda, millal …?",
+    "Parimate soovidega"
+   ],
+   "model": "Tere, Kristi!\n\nSuur tänu eilse keelekohviku eest! Mulle meeldis väga, et saime rääkida väikestes rühmades ja igaüks sai sõna. Eriti huvitav oli arutelu eesti kommete üle.\n\nMul on üks ettepanek: võiksime iga kord eelnevalt teema valida, et saaksime kodus sõnavara ette valmistada.\n\nKas oskate öelda, millal toimub järgmine kohtumine ja kas sinna võib kaasa võtta ka sõbra?\n\nParimate soovidega\nNimi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "listening",
+   "minutes": 7,
+   "title": "2. Kuulamine",
+   "plays": 1,
+   "instruction_ru": "Как первое задание на экзамене — текст звучит только ОДИН раз. Сначала прочитайте вопросы (1 минута).",
+   "transcript": "Tere tulemast saatesse «Keelesild»! Täna räägime sellest, kuidas täiskasvanuna uut keelt õppida.\nPaljud arvavad, et täiskasvanud õpivad keeli halvemini kui lapsed. Uuringud näitavad aga, et see on vaid osaliselt tõsi. Lapsed omandavad küll hääldust kergemini, kuid täiskasvanud õpivad grammatikat ja sõnavara sageli kiiremini, sest nad oskavad kasutada õppimisstrateegiaid ja võrrelda uut keelt oma emakeelega.\nMis siis takistab? Kõige sagedamini nimetavad õppijad hirmu teha vigu. Paljud lähevad üle inglise keelele kohe, kui vestluskaaslane nende aktsenti märkab. Keeleõpetaja Tiina Lepp soovitab sellistel juhtudel paluda, et vestluskaaslane jätkaks eesti keeles. Tema sõnul on enamik eestlasi rõõmsad, kui keegi püüab nende keeles rääkida.\nTeine nõuanne: õppige korrapäraselt. Kakskümmend minutit iga päev annab rohkem kui kolm tundi korraga kord nädalas. Hea on siduda keel oma huvidega. Kui teile meeldib süüa teha, vaadake eestikeelseid toiduvideoid. Kui armastate sporti, lugege spordiuudiseid.\nJa lõpetuseks: ärge võrrelge end teistega. Igaühel on oma tempo.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Milles on lapsed täiskasvanutest paremad?",
+     "options": [
+      "grammatikas",
+      "häälduse omandamises",
+      "sõnavara õppimises"
+     ],
+     "answer": 1,
+     "explain_ru": "«Lapsed omandavad küll hääldust kergemini, kuid täiskasvanud õpivad grammatikat ja sõnavara sageli kiiremini»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks õpivad täiskasvanud grammatikat sageli kiiremini?",
+     "options": [
+      "Neil on rohkem vaba aega.",
+      "Neil on paremad õpikud.",
+      "Nad oskavad kasutada õpistrateegiaid ja võrrelda keelt emakeelega."
+     ],
+     "answer": 2,
+     "explain_ru": "«sest nad oskavad kasutada õppimisstrateegiaid ja võrrelda uut keelt oma emakeelega»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis takistab õppijaid kõige sagedamini?",
+     "options": [
+      "hirm teha vigu",
+      "raha puudus",
+      "keeruline grammatika"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõige sagedamini nimetavad õppijad hirmu teha vigu»."
+    },
+    {
+     "kind": "tf",
+     "q": "Tiina Lepp soovitab aktsendi märkamisel üle minna inglise keelele.",
+     "answer": false,
+     "explain_ru": "Наоборот: она советует попросить собеседника продолжать по-эстонски (paluda, et vestluskaaslane jätkaks eesti keeles)."
+    },
+    {
+     "kind": "mc",
+     "q": "Kumb on saate järgi tõhusam?",
+     "options": [
+      "kolm tundi korraga kord nädalas",
+      "kakskümmend minutit iga päev",
+      "mõlemad on võrdsed"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kakskümmend minutit iga päev annab rohkem kui kolm tundi korraga kord nädalas»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitatakse teha oma huvidega?",
+     "options": [
+      "siduda keeleõpe oma huvidega",
+      "loobuda neist õppimise ajaks",
+      "rääkida neist ainult emakeeles"
+     ],
+     "answer": 0,
+     "explain_ru": "«Hea on siduda keel oma huvidega» — например, эстонские кулинарные видео или спортивные новости."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/a2e185fdce033a1c.mp3",
+   "audio_file_m": "audio/684bbcda69b4da66.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 10,
+   "title": "3. Lugemine",
+   "instruction_ru": "Прочитайте текст и ответьте на вопросы. Время — 10 минут.",
+   "text": "Kodus kaks keelt\n\nTallinlanna Anna kasvas üles venekeelses peres, tema abikaasa Jaan on eestlane. Kui nende tütar Mia sündis, tekkis küsimus, mis keeles lapsega rääkida. «Sugulased andsid väga erinevaid nõuandeid. Vanaema kartis, et kaks keelt ajavad lapse segadusse ja ta hakkab hiljem rääkima,» meenutab Anna.\n\nPere otsustas järgida põhimõtet «üks vanem — üks keel»: Anna räägib tütrega vene, Jaan eesti keeles. Omavahel räägivad vanemad peamiselt eesti keelt. Nüüd on Mia kuueaastane ja räägib mõlemat keelt vabalt. Esimesed sõnad tulid tal küll paar kuud hiljem kui eakaaslastel, kuid logopeedi sõnul on see kakskeelsetel lastel tavaline ega tähenda arengu mahajäämust.\n\nKeeleteadlaste hinnangul on mitmekeelsusest lapsele pigem kasu. Kakskeelsed lapsed oskavad sageli paremini tähelepanu ühelt asjalt teisele viia ja mõistavad varem, et samal asjal võib olla mitu nimetust. Oluline on siiski, et laps kuuleks mõlemat keelt piisavalt palju ja et keeled oleksid seotud positiivsete kogemustega.\n\nKõik ei ole aga olnud lihtne. Lasteaias hakkas Mia mõnda aega vastama emale ainult eesti keeles. «Olin alguses kurb, aga siis hakkasime koos vaatama venekeelseid multifilme ja lugema raamatuid. Nüüd räägib ta jälle meelsasti mõlemat keelt,» ütleb Anna.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida kartis Mia vanaema?",
+     "options": [
+      "et laps ei õpi kunagi eesti keelt",
+      "et kaks keelt ajavad lapse segadusse ja ta hakkab hiljem rääkima",
+      "et laps unustab vene keele"
+     ],
+     "answer": 1,
+     "explain_ru": "«Vanaema kartis, et kaks keelt ajavad lapse segadusse ja ta hakkab hiljem rääkima»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis keeles räägivad vanemad omavahel?",
+     "options": [
+      "peamiselt eesti keeles",
+      "peamiselt vene keeles",
+      "inglise keeles"
+     ],
+     "answer": 0,
+     "explain_ru": "«Omavahel räägivad vanemad peamiselt eesti keelt»."
+    },
+    {
+     "kind": "tf",
+     "q": "Mia hakkas rääkima hiljem kui eakaaslased ja see näitab arengu mahajäämust.",
+     "answer": false,
+     "explain_ru": "«logopeedi sõnul on see kakskeelsetel lastel tavaline ega tähenda arengu mahajäämust» — не означает отставания."
+    },
+    {
+     "kind": "mc",
+     "q": "Millist kasu toob keeleteadlaste sõnul kakskeelsus?",
+     "options": [
+      "Lapsed hakkavad varem lugema.",
+      "Lapsed oskavad paremini tähelepanu vahetada.",
+      "Lapsed saavad koolis paremaid hindeid."
+     ],
+     "answer": 1,
+     "explain_ru": "«oskavad sageli paremini tähelepanu ühelt asjalt teisele viia» = переключать внимание."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tegi Anna, kui Mia hakkas talle vastama ainult eesti keeles?",
+     "options": [
+      "Ta pani Mia venekeelsesse lasteaeda.",
+      "Ta hakkas ka ise eesti keelt rääkima.",
+      "Nad hakkasid koos vaatama venekeelseid multifilme ja lugema raamatuid."
+     ],
+     "answer": 2,
+     "explain_ru": "«siis hakkasime koos vaatama venekeelseid multifilme ja lugema raamatuid»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 4,
+   "title": "Kordamine: 4. nädala grammatika",
+   "rule_ru": "Повторение тем недели: причастия -v/-tav, существительные на -mine, глаголы с частицей, прошедшие времена, условное прошедшее (oleksin + -nud), отрицание.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Esimesel korral ma keelekohvikus ___ kedagi.",
+     "answer": [
+      "ei tundnud"
+     ],
+     "explain_ru": "Отрицание прошедшего: ei + -nud: ei tundnud. В отрицании объект в партитиве — kedagi.",
+     "hint": "tundma"
+    },
+    {
+     "kind": "gap",
+     "q": "Kui ma ___ varem alustanud, räägiksin juba vabalt.",
+     "answer": [
+      "oleksin"
+     ],
+     "explain_ru": "Нереальное прошлое «если бы я раньше начал» → oleksin + -nud."
+    },
+    {
+     "kind": "gap",
+     "q": "Keele ___ nõuab aega ja julgust.",
+     "answer": [
+      "õppimine"
+     ],
+     "explain_ru": "Процесс как подлежащее → -mine: õppima → õppimine.",
+     "hint": "õppima"
+    },
+    {
+     "kind": "mc",
+     "q": "Õpetaja viis õppijate seas ___ küsitluse.",
+     "options": [
+      "välja",
+      "läbi",
+      "ette"
+     ],
+     "answer": 1,
+     "explain_ru": "läbi viima — проводить (опрос, исследование)."
+    },
+    {
+     "kind": "mc",
+     "q": "Eesti keelt praegu ___ inimeste arv kasvab.",
+     "options": [
+      "õppivate",
+      "õpitavate",
+      "õppinud"
+     ],
+     "answer": 0,
+     "explain_ru": "Люди, которые САМИ изучают сейчас → действительное -v: õppiv, мн. ч. родит. õppivate. õpitav — «изучаемый»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui me kohale jõudsime, ___ kohtumine juba alanud.",
+     "options": [
+      "on",
+      "olevat",
+      "oli"
+     ],
+     "answer": 2,
+     "explain_ru": "Встреча началась ДО того, как мы пришли → enneminevik: oli alanud."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Tulemus",
+   "text": "Теперь откройте образцы и расшифровку. Проходной балл экзамена — 60% от общей суммы, и ни одна часть не может быть 0. Отметьте, в какой части результат ниже 60%: в следующем круге уделите ей больше внимания. Четвёртая неделя пройдена: природа, экология, наука, культура и история, деньги, спорт, язык. Новые уроки приходят автоматически с обновлениями базы."
+  }
+ ],
+ "minutes": 40
+}
