@@ -1,0 +1,237 @@
+{
+ "id": "d039",
+ "day": 39,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kes vastutab loomade eest?",
+ "title_ru": "Кто отвечает за животных",
+ "topic": "loomade heaolu",
+ "goal_ru": "Письмо-рассуждение (около 180 слов) о благополучии животных: брошенные питомцы, содержание на фермах, ответственность государства и людей. Грамматика — совет и обязанность: peaks, tuleks, võiks, ei tohiks.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "loomapidaja",
+     "ru": "владелец (содержатель) животного",
+     "example": "Loomapidaja vastutab oma looma tervise eest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/loomapidaja/1",
+     "audio_file": "audio/fb61c17a31d7dc5a.mp3",
+     "audio_file_m": "audio/51e53ccf4cf14dc8.mp3"
+    },
+    {
+     "et": "varjupaik",
+     "ru": "приют (для животных)",
+     "example": "Varjupaigas ootab uut kodu üle saja kassi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/varjupaik/1",
+     "audio_file": "audio/312377a276546f5f.mp3",
+     "audio_file_m": "audio/8fb4fbb197de02bb.mp3"
+    },
+    {
+     "et": "hülgama",
+     "ru": "бросать, оставлять",
+     "example": "Igal suvel hüljatakse sadu lemmikloomi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/h%C3%BClgama/1",
+     "audio_file": "audio/f5864b4dd61770ed.mp3",
+     "audio_file_m": "audio/e58f11726a1b21c8.mp3"
+    },
+    {
+     "et": "kiibistama",
+     "ru": "чипировать",
+     "example": "Kõik koerad peavad olema kiibistatud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kiibistama/1",
+     "audio_file": "audio/1d6cd5b5ee9c88b5.mp3",
+     "audio_file_m": "audio/7d402c189846baf7.mp3"
+    },
+    {
+     "et": "puur",
+     "ru": "клетка",
+     "example": "Kanade pidamine kitsastes puurides on paljudes riikides keelatud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/puur/1",
+     "audio_file": "audio/d6616f8eff3fe606.mp3",
+     "audio_file_m": "audio/52a9a5a86581220e.mp3"
+    },
+    {
+     "et": "karusloomakasvatus",
+     "ru": "звероводство (разведение пушных зверей)",
+     "example": "Mitmes Euroopa riigis on karusloomakasvatus lõpetatud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/karusloomakasvatus/1",
+     "audio_file": "audio/235d510ed18ae63c.mp3",
+     "audio_file_m": "audio/007a31810c620eff.mp3"
+    },
+    {
+     "et": "julm",
+     "ru": "жестокий",
+     "example": "Looma julma kohtlemise eest võib saada trahvi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/julm/1",
+     "audio_file": "audio/4002e80a7f3bbd88.mp3",
+     "audio_file_m": "audio/cfc2cb86a5ae50f7.mp3"
+    },
+    {
+     "et": "vastutustundlik",
+     "ru": "ответственный",
+     "example": "Vastutustundlik omanik mõtleb enne looma võtmist hoolikalt läbi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vastutustundlik/1",
+     "audio_file": "audio/56df6132fbb62959.mp3",
+     "audio_file_m": "audio/9d55a7e38530021d.mp3"
+    },
+    {
+     "et": "loomkatse",
+     "ru": "опыт на животных",
+     "example": "Kosmeetikat ei tohi Euroopa Liidus loomkatsetega testida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/loomkatse/1",
+     "audio_file": "audio/ea32482221926376.mp3",
+     "audio_file_m": "audio/4ae60b499fa4dd41.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kas te võtsite lõpuks varjupaigast koera?\nMees: Jah, kolm nädalat tagasi. Ta on kaheaastane segavereline ja ta nimi on Muri.\nNaine: Kas tal oli alguses raske harjuda?\nMees: Esimestel päevadel ta peitis end voodi alla ja kartis kõiki mehi. Nüüd tuleb ta juba ise paitust küsima.\nNaine: Tore! Kas te pidite palju asju ostma?\nMees: Varjupaik oli ta juba kiibistanud ja vaktsineerinud, nii et ostsime ainult rihma ja aseme.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kust on koer pärit?",
+     "options": [
+      "kasvatajalt",
+      "varjupaigast",
+      "naabrilt"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kas te võtsite lõpuks varjupaigast koera? — Jah»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas Muri esimestel päevadel käitus?",
+     "options": [
+      "Ta haukus kogu aeg.",
+      "Ta peitis end ja kartis mehi.",
+      "Ta ei söönud midagi."
+     ],
+     "answer": 1,
+     "explain_ru": "«ta peitis end voodi alla ja kartis kõiki mehi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida pidid nad koerale ostma?",
+     "options": [
+      "rihma ja aseme",
+      "vaktsiini",
+      "kiibi"
+     ],
+     "answer": 0,
+     "explain_ru": "«Varjupaik oli ta juba kiibistanud ja vaktsineerinud, nii et ostsime ainult rihma ja aseme»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/3eecded35ed8cad9.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Soovitus ja kohustus: peaks, tuleks, võiks, ei tohiks",
+   "rule_ru": "В рассуждении советы и требования звучат мягче в условном наклонении. peaks (pidama) + ma-инфинитив — «следовало бы, должен»: Riik peaks farme kontrollima. Мн. ч.: omanikud peaksid. tuleks (безличное) + da-инфинитив — «нужно, следует»: Kõik loomad tuleks kiibistada. võiks + da-инфинитив — «мог бы, было бы хорошо»: Linn võiks varjupaika toetada. ei tohiks + da-инфинитив — «не следует, нельзя»: Koera ei tohiks palavaga autosse jätta.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Iga koeraomanik ___ oma koera kiibistama.",
+     "answer": [
+      "peaks"
+     ],
+     "explain_ru": "pidama в условном наклонении + ma-инфинитив: peaks kiibistama.",
+     "hint": "pidama"
+    },
+    {
+     "kind": "gap",
+     "q": "Enne looma võtmist ___ hoolikalt läbi mõelda, kas sul on tema jaoks aega.",
+     "answer": [
+      "tuleks"
+     ],
+     "explain_ru": "Безличное «следует» + da-инфинитив: tuleks läbi mõelda.",
+     "hint": "tulema"
+    },
+    {
+     "kind": "mc",
+     "q": "Koera ___ palava ilmaga autosse üksi jätta.",
+     "options": [
+      "ei tohiks",
+      "ei peaks",
+      "ei hakkaks"
+     ],
+     "answer": 0,
+     "explain_ru": "После пропуска стоит da-инфинитив jätta → подходит только ei tohiks (+ da). peaks и hakkaks требуют ma-инфинитива (jätma)."
+    },
+    {
+     "kind": "mc",
+     "q": "Linn ___ varjupaiku rohkem toetada.",
+     "options": [
+      "võiks",
+      "peaks",
+      "pidi"
+     ],
+     "answer": 0,
+     "explain_ru": "võima + da-инфинитив: võiks toetada. С peaks было бы toetama."
+    },
+    {
+     "kind": "gap",
+     "q": "Loomapidajad ___ teadma, et looma hülgamine on karistatav.",
+     "answer": [
+      "peaksid"
+     ],
+     "explain_ru": "Подлежащее во множественном числе → peaksid (+ ma-инфинитив teadma).",
+     "hint": "pidama"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: arvamuskirjutis",
+   "prompt_et": "Kirjutage arvamuskirjutis teemal «Kes vastutab loomade heaolu eest?» (umbes 180 sõna). Kirjutage:\n• miks on loomade heaolu oluline;\n• milliseid probleeme te näete (näiteks hüljatud lemmikloomad, loomade pidamine farmides);\n• mida peaksid tegema riik ja inimesed ise.",
+   "prompt_ru": "Второй текст письменной части (около 180 слов). Структура: вступление → почему это важно → проблемы → что делать (peaks, tuleks, võiks) → вывод. Не забудьте и о государстве, и о людях — это два разных адресата.",
+   "words": {
+    "min": 160,
+    "max": 200
+   },
+   "checklist": [
+    "Есть заголовок и вступление, где понятна тема",
+    "Раскрыты все три пункта задания, каждый — в отдельном абзаце",
+    "Минимум две причины, почему тема важна (Esiteks …, Teiseks …)",
+    "Названы конкретные проблемы с примером",
+    "Предложения и для государства, и для людей — с peaks/tuleks/võiks",
+    "Последний абзац — вывод (Kokkuvõtteks …)",
+    "160–200 слов"
+   ],
+   "phrases": [
+    "Ühiskonda saab hinnata selle järgi, kuidas …",
+    "Esiteks …, teiseks …",
+    "Kahjuks …",
+    "Riik peaks …",
+    "… tuleks …",
+    "Inimesed võiksid …",
+    "Kokkuvõtteks arvan, et …"
+   ],
+   "model": "Kes vastutab loomade heaolu eest?\n\nÜhiskonda saab hinnata selle järgi, kuidas see kohtleb nõrgemaid. Loomad ei saa enda eest rääkida, seepärast peame seda tegema meie.\n\nMinu arvates on loomade heaolu oluline kahel põhjusel. Esiteks tunnevad loomad valu ja hirmu samamoodi nagu inimesed. Teiseks mõjutab loomade halb kohtlemine ka meid endid: haiged farmiloomad võivad levitada haigusi ja hüljatud koerad tekitavad linnades probleeme.\n\nKahjuks on probleeme endiselt palju. Igal suvel tuuakse varjupaikadesse sadu kasse ja koeri, kellest omanikud on puhkuse ajaks lihtsalt loobunud. Samuti peetakse mõnes farmis loomi kitsastes puurides, kus nad ei saa vabalt liikuda.\n\nMida tuleks teha? Riik peaks farme rangemalt kontrollima ja julma kohtlemise eest karmimalt karistama. Kõik lemmikloomad tuleks kiibistada, et hülgajad oleks võimalik üles leida. Inimesed võiksid aga enne looma võtmist põhjalikult mõelda, kas neil on tema jaoks aega ja raha.\n\nKokkuvõtteks arvan, et vastutus on nii riigil kui ka igaühel meist. Vastutustundlik suhtumine loomadesse ei nõua suuri kulutusi, vaid eelkõige tähelepanu ja hoolivust.",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните текст с образцом по чек-листу. В рассуждении на тему «кто отвечает» важно назвать обоих адресатов — государство и людей — и дать каждому конкретное предложение. Грамматика: peaks + ma (peaks kontrollima), tuleks / võiks / ei tohiks + da (tuleks kiibistada, võiks toetada, ei tohiks jätta). Если чек-лист выполнен меньше чем на 80%, перепишите абзац с предложениями, используя все четыре формы."
+  }
+ ],
+ "minutes": 36
+}

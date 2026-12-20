@@ -1,0 +1,309 @@
+{
+ "id": "d040",
+ "day": 40,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Vanad laulud, uued lauljad",
+ "title_ru": "Старые песни, новые исполнители",
+ "topic": "muusika ja pärimus",
+ "goal_ru": "Чтение в формате экзамена: соотнести утверждения с абзацами A–E и ответить на вопросы. Тема — рунические песни (regilaul), фольклорные фестивали и передача традиций. Грамматика — краткий иллатив: majja, metsa, linna, koju.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "pärimusmuusika",
+     "ru": "традиционная (народная) музыка",
+     "example": "Pärimusmuusika festivalile tuleb igal suvel tuhandeid inimesi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%A4rimusmuusika/1",
+     "audio_file": "audio/b4b814df3589aee8.mp3",
+     "audio_file_m": "audio/721891bd354868e9.mp3"
+    },
+    {
+     "et": "regilaul",
+     "ru": "руническая песня (древняя эстонская песня)",
+     "example": "Regilaulus kordab koor eeslaulja rida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/regilaul/1",
+     "audio_file": "audio/7e6889c6265bdc08.mp3",
+     "audio_file_m": "audio/7359af03a007a7a8.mp3"
+    },
+    {
+     "et": "eeslaulja",
+     "ru": "запевала",
+     "example": "Eeslaulja laulab rea ette ja teised kordavad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eeslaulja/1",
+     "audio_file": "audio/b9bf4c5861e2dbdd.mp3",
+     "audio_file_m": "audio/632df31b880900b0.mp3"
+    },
+    {
+     "et": "kannel",
+     "ru": "каннель (эстонские гусли)",
+     "example": "Muusikatunnis õpivad lapsed kannelt mängima.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kannel/1",
+     "audio_file": "audio/6d982fa5b42b1eb3.mp3",
+     "audio_file_m": "audio/3a0b98ddb9e956a0.mp3"
+    },
+    {
+     "et": "rahvarõivad",
+     "ru": "народный костюм",
+     "example": "Laulupeol kannavad paljud rahvarõivaid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/rahvar%C3%B5ivad/1",
+     "audio_file": "audio/21344d7c74eecb97.mp3",
+     "audio_file_m": "audio/0d1928ccf9b71be7.mp3"
+    },
+    {
+     "et": "laulupidu",
+     "ru": "праздник песни",
+     "example": "Laulupeo proovid algavad juba talvel.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/laulupidu/1",
+     "audio_file": "audio/e69cc9939a4dde09.mp3",
+     "audio_file_m": "audio/0e08607b3d5a70cc.mp3"
+    },
+    {
+     "et": "põlvkond",
+     "ru": "поколение",
+     "example": "Laulud on kandunud põlvkonnalt põlvkonnale.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B5lvkond/1",
+     "audio_file": "audio/d5d05c57ebe0812f.mp3",
+     "audio_file_m": "audio/1c88f7c790daf552.mp3"
+    },
+    {
+     "et": "edasi andma",
+     "ru": "передавать (дальше)",
+     "example": "Vanaema andis oma teadmised edasi lapselastele.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/edasi%20andma/1",
+     "audio_file": "audio/8b7dfce37c6d1f26.mp3",
+     "audio_file_m": "audio/9379c8f024b8aad0.mp3"
+    },
+    {
+     "et": "seade",
+     "ru": "аранжировка",
+     "example": "Ansambel esitas vana laulu uues seades.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/seade/1",
+     "audio_file": "audio/51dd75c9bf5e5399.mp3",
+     "audio_file_m": "audio/0545424cdbc82bcc.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kas sa tuled sel suvel laulupeole?\nNaine: Muidugi! Meie koor on juba jaanuarist saati proovides käinud. Laulame kuut laulu.\nMees: Kas sa oled rahvarõivad juba valmis saanud?\nNaine: Seelik on valmis, aga vöö kudumine võtab veel aega. Vanaema lubas aidata.\nMees: Mina tulen pealtvaatajaks. Ostsin piletid juba novembris, muidu poleks häid kohti enam saanud.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mitut laulu naise koor laulab?",
+     "options": [
+      "kolme",
+      "kuut",
+      "kümmet"
+     ],
+     "answer": 1,
+     "explain_ru": "«Laulame kuut laulu»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on rahvarõivastest veel pooleli?",
+     "options": [
+      "seelik",
+      "vöö",
+      "pluus"
+     ],
+     "answer": 1,
+     "explain_ru": "«Seelik on valmis, aga vöö kudumine võtab veel aega»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal ostis mees piletid?",
+     "options": [
+      "jaanuaris",
+      "novembris",
+      "eile"
+     ],
+     "answer": 1,
+     "explain_ru": "«Ostsin piletid juba novembris». Jaanuar — это начало репетиций хора."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/d895c9b4a039dbe2.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege teksti. Millises lõigus (A–E) räägitakse järgmisest? Seejärel vastake küsimustele.",
+   "instruction_ru": "Задание как на экзамене: сначала быстро прочитайте все абзацы и дайте каждому «ярлык» одним словом (история, фестивали, эксперименты, спор, дети). Затем соотносите утверждения. Ответы на последние вопросы идут не по порядку абзацев.",
+   "text": "Vanad laulud, uued lauljad\n\nA. Regilaul on vanim teadaolev eesti laulutraditsioon. Seda lauldi tööd tehes, pulmades ja pühade ajal: eeslaulja laulis rea ette ja teised kordasid seda. Linnastumise ja uute riimiliste laulude levikuga hakkas regilaul aga 19. sajandil kaduma. Seda, et me neid laule tänapäeval üldse tunneme, võime tänada rahvaluulekogujaid, kes käisid külast külla ja panid kirja kümneid tuhandeid laule.\n\nB. Pikka aega peeti pärimusmuusikat eelkõige muuseumide ja arhiivide asjaks. Olukord muutus, kui hakkasid levima suvised folgifestivalid. Praegu tuleb neile kümneid tuhandeid kuulajaid ning mitu väikelinna on festivalide kaudu saanud tuntuks ka välismaal. Korraldajate sõnul ei tule inimesed ainult kontserte kuulama, vaid ka ise tantsima, laulma ja pillimängu õppima.\n\nC. Noored muusikud ei piirdu vanade laulude kordamisega. Mõni ansambel ühendab regilaulu elektroonilise muusikaga, teine mängib kannelt koos džässi- või rokkpillidega. Selliseid esitajaid kutsutakse esinema ka rahvusvahelistele festivalidele, kus kuulajad küll sõnadest aru ei saa, kuid tunnevad ära midagi erilist ja omanäolist.\n\nD. Kõik ei pea uusi seadeid siiski õnnestunuks. Osa rahvaluuleteadlasi leiab, et kui vana laulust tehakse moodne hitt, kaob sellest see, mis tegi selle väärtuslikuks: lihtsus ja ühine laulmine. Teised vastavad, et pärimus on alati muutunud ning ka meie esivanemad kohandasid laule oma aja järgi. «Elav pärimus ei ole muuseumieksponaat,» ütleb üks noor muusik.\n\nE. Selleks et traditsioon jätkuks, peab see jõudma ka lasteni. Mitmes koolis õpitakse muusikatunnis kannelt mängima ja regilaule laulma. Lasteaedades kasutatakse liisusalme ja ringmänge, mis on samuti osa pärimusest. Kõige olulisem on aga see, kas laulud kõlavad ka kodus. Uuringud näitavad, et lapsed, kelle vanemad laulavad, laulavad hiljem ka ise rohkem.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millises lõigus selgitatakse, kuidas vanad laulud säilisid?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 0,
+     "explain_ru": "A: «võime tänada rahvaluulekogujaid, kes … panid kirja kümneid tuhandeid laule»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus räägitakse pere rollist traditsiooni jätkumisel?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 4,
+     "explain_ru": "E: «Kõige olulisem on aga see, kas laulud kõlavad ka kodus … lapsed, kelle vanemad laulavad …»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus kirjeldatakse, kuidas vana ja uut muusikat kokku segatakse?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 2,
+     "explain_ru": "C: «ühendab regilaulu elektroonilise muusikaga, teine mängib kannelt koos džässi- või rokkpillidega»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus on juttu sellest, et pärimusmuusika tõi väikelinnadele tuntust?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 1,
+     "explain_ru": "B: «mitu väikelinna on festivalide kaudu saanud tuntuks ka välismaal»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus esitatakse kaks vastandlikku arvamust?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 3,
+     "explain_ru": "D: «Osa rahvaluuleteadlasi leiab … Teised vastavad …» — два противоположных мнения."
+    },
+    {
+     "kind": "tf",
+     "q": "Regilaulu laulis eeslaulja algusest lõpuni üksi.",
+     "answer": false,
+     "explain_ru": "A: «eeslaulja laulis rea ette ja teised kordasid seda» — остальные повторяли."
+    },
+    {
+     "kind": "tf",
+     "q": "Rahvusvahelistel festivalidel saavad kuulajad regilaulu sõnadest aru.",
+     "answer": false,
+     "explain_ru": "C: «kuulajad küll sõnadest aru ei saa, kuid tunnevad ära midagi erilist»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida kardavad osa rahvaluuleteadlasi?",
+     "options": [
+      "et noored ei laula enam üldse",
+      "et moodsas seades kaob laulu lihtsus ja ühine laulmine",
+      "et festivalid on liiga kallid"
+     ],
+     "answer": 1,
+     "explain_ru": "D: «kaob sellest see, mis tegi selle väärtuslikuks: lihtsus ja ühine laulmine»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Lühike sisseütlev: majja, metsa, linna, koju",
+   "rule_ru": "У многих частых слов есть краткий иллатив (куда?) — без -sse. Обе формы обычно правильные, но краткая звучит естественнее: linn → linna (linnasse), mets → metsa (metsasse), saun → sauna (saunasse), pood → poodi (poesse), maja → majja (majasse), raamatukogu → raamatukokku (raamatukogusse). kodu → только koju. Названия мест обычно с -sse: Tartusse, Viljandisse.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Pärast laulupidu sõitsime tagasi ___.",
+     "answer": [
+      "linna",
+      "linnasse"
+     ],
+     "explain_ru": "Куда? linn → linna (кратко) или linnasse.",
+     "hint": "linn"
+    },
+    {
+     "kind": "gap",
+     "q": "Lapsed jooksid ___ marju korjama.",
+     "answer": [
+      "metsa",
+      "metsasse"
+     ],
+     "explain_ru": "Куда? mets → metsa (кратко) или metsasse.",
+     "hint": "mets"
+    },
+    {
+     "kind": "gap",
+     "q": "Õhtul läheme ___.",
+     "answer": [
+      "sauna",
+      "saunasse"
+     ],
+     "explain_ru": "Куда? saun → sauna или saunasse.",
+     "hint": "saun"
+    },
+    {
+     "kind": "mc",
+     "q": "Pärast koori proovi läksin otse ___.",
+     "options": [
+      "koju",
+      "kodusse",
+      "kodule"
+     ],
+     "answer": 0,
+     "explain_ru": "«Домой» — всегда koju. kodusse встречается только в составных словах: hooldekodusse."
+    },
+    {
+     "kind": "mc",
+     "q": "Festivali järel kolisime ___.",
+     "options": [
+      "Viljandisse",
+      "Viljandi",
+      "Viljandile"
+     ],
+     "answer": 0,
+     "explain_ru": "Названия городов обычно получают -sse: Viljandisse. Краткая форма у них не используется."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. «Ярлыки» абзацев: A — история и сохранение песен, B — фестивали, C — эксперименты с жанрами, D — спор о новых аранжировках, E — дети и семья. Слова-сигналы: «Osa … leiab … Teised vastavad» = два мнения; «küll …, kuid …» = хотя …, но …. Краткий иллатив: linna, metsa, sauna, poodi, majja, raamatukokku; домой — только koju; города — Viljandisse."
+  }
+ ],
+ "minutes": 35
+}

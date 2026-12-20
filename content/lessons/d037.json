@@ -1,0 +1,236 @@
+{
+ "id": "d037",
+ "day": 37,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kui vanemad vajavad abi",
+ "title_ru": "Когда родителям нужна помощь",
+ "topic": "vananemine ja hoolekanne",
+ "goal_ru": "Официальное письмо в волостную управу (около 140 слов) о помощи пожилому отцу. Короткий диалог о уходе за мамой. Грамматика — безличная форма в прошедшем времени: tehti, on tehtud, oli tehtud.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "eakas",
+     "ru": "пожилой; пожилой человек",
+     "example": "Eakad elavad maal sageli üksi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eakas/1",
+     "audio_file": "audio/75b94db2e71535fa.mp3",
+     "audio_file_m": "audio/679f5b16a333303a.mp3"
+    },
+    {
+     "et": "hooldekodu",
+     "ru": "дом по уходу (дом престарелых)",
+     "example": "Hooldekodu koha eest tuleb maksta üle tuhande euro kuus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hooldekodu/1",
+     "audio_file": "audio/08c6e1f2b31cdb50.mp3",
+     "audio_file_m": "audio/2ffe201c4aeb0a03.mp3"
+    },
+    {
+     "et": "koduhooldus",
+     "ru": "уход (помощь) на дому",
+     "example": "Koduhooldus võimaldab inimesel jääda oma koju.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/koduhooldus/1",
+     "audio_file": "audio/9f6aac574bd86e6f.mp3",
+     "audio_file_m": "audio/98937544e2479836.mp3"
+    },
+    {
+     "et": "omastehooldaja",
+     "ru": "родственник, ухаживающий за близким",
+     "example": "Omastehooldajad vajavad ka ise puhkust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/omastehooldaja/1",
+     "audio_file": "audio/a3f0d9aa6df30831.mp3",
+     "audio_file_m": "audio/5e9173c63394ab25.mp3"
+    },
+    {
+     "et": "hoolduskoormus",
+     "ru": "нагрузка (бремя) по уходу за близким",
+     "example": "Riik soovib vähendada perede hoolduskoormust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hoolduskoormus/1",
+     "audio_file": "audio/9301b18c8b231869.mp3",
+     "audio_file_m": "audio/b5c316ba441d3558.mp3"
+    },
+    {
+     "et": "üksildus",
+     "ru": "одиночество",
+     "example": "Üksildus on eakate seas sama suur probleem kui haigused.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BCksildus/1",
+     "audio_file": "audio/1f969fce37dc9d61.mp3",
+     "audio_file_m": "audio/d68f16f24bfd6f06.mp3"
+    },
+    {
+     "et": "päevakeskus",
+     "ru": "дневной центр",
+     "example": "Päevakeskuses saavad eakad koos võimelda ja lõunat süüa.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%A4evakeskus/1",
+     "audio_file": "audio/4c8b1459440e8240.mp3",
+     "audio_file_m": "audio/865150a9d0be8b65.mp3"
+    },
+    {
+     "et": "abivahend",
+     "ru": "вспомогательное средство (трость, ходунки)",
+     "example": "Ratastooli ja muid abivahendeid saab rentida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/abivahend/1",
+     "audio_file": "audio/0f138f6534078746.mp3",
+     "audio_file_m": "audio/bd0e8e935e2ea340.mp3"
+    },
+    {
+     "et": "taotlus",
+     "ru": "заявление, ходатайство",
+     "example": "Taotluse võib esitada ka elektrooniliselt.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/taotlus/1",
+     "audio_file": "audio/2ddbc7f41e220432.mp3",
+     "audio_file_m": "audio/7f0e2dc61b2b7927.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Ema kukkus eile jälle köögis. Õnneks midagi hullu ei juhtunud, aga ma ei julge teda enam üksi jätta.\nMees: Kas ta oleks nõus hooldekodusse minema?\nNaine: Ei mingil juhul. Ta tahab oma kodus elada. Aga mina ei jõua iga päev Tartust Valka sõita.\nMees: Küsi vallast koduhooldust. Hooldaja käiks tal paar korda nädalas, aitaks poes käia ja koristada. Lisaks saab paigaldada häirenupu.\nNaine: Häirenupp on hea mõte. Helistan homme sotsiaaltöötajale.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis juhtus naise emaga?",
+     "options": [
+      "Ta jäi haigeks.",
+      "Ta kukkus köögis.",
+      "Ta eksis ära."
+     ],
+     "answer": 1,
+     "explain_ru": "«Ema kukkus eile jälle köögis» — jälle = снова, то есть не в первый раз."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei taha ema hooldekodusse minna?",
+     "options": [
+      "Hooldekodu on liiga kallis.",
+      "Ta tahab elada oma kodus.",
+      "Hooldekodus pole vabu kohti."
+     ],
+     "answer": 1,
+     "explain_ru": "«Ei mingil juhul. Ta tahab oma kodus elada» — ei mingil juhul = ни в коем случае."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida kavatseb naine kõigepealt teha?",
+     "options": [
+      "kolida ema juurde",
+      "helistada sotsiaaltöötajale",
+      "osta emale telefoni"
+     ],
+     "answer": 1,
+     "explain_ru": "«Helistan homme sotsiaaltöötajale»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/2e07147e4d67f5ce.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Umbisikuline tegumood minevikus: tehti, on tehtud, oli tehtud",
+   "rule_ru": "Безличная форма — когда важно действие, а не тот, кто его совершил (часто в новостях и официальных письмах). Её легко образовать от причастия на -tud/-dud: avatud → avati (прошедшее), on avatud (перфект), oli avatud (плюсквамперфект), ei avatud (отрицание). Ещё: tehtud → tehti, saadud → saadi, suurendatud → suurendati, hoolitsetud → hoolitseti. Если в предложении есть подлежащее (pere, vald), используйте обычную форму: Vald avas keskuse.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Eelmisel aastal ___ vallas uus päevakeskus.",
+     "answer": [
+      "avati"
+     ],
+     "explain_ru": "Кто открыл — неважно → безличное прошедшее: avatud → avati.",
+     "hint": "avama"
+    },
+    {
+     "kind": "gap",
+     "q": "Teie taotlus on ___ ja edastatud sotsiaaltöötajale.",
+     "answer": [
+      "registreeritud"
+     ],
+     "explain_ru": "Перфект безличной формы: on + -tud: on registreeritud.",
+     "hint": "registreerima"
+    },
+    {
+     "kind": "mc",
+     "q": "Kui ma koju jõudsin, ___ ema juba arsti juurde viidud.",
+     "options": [
+      "oli",
+      "on",
+      "oleks"
+     ],
+     "answer": 0,
+     "explain_ru": "Действие произошло до другого действия в прошлом → плюсквамперфект: oli viidud."
+    },
+    {
+     "kind": "gap",
+     "q": "Hooldekodude kohti ___ eelmisel aastal kahekümne võrra.",
+     "answer": [
+      "suurendati"
+     ],
+     "explain_ru": "Безличное прошедшее: suurendatud → suurendati.",
+     "hint": "suurendama"
+    },
+    {
+     "kind": "mc",
+     "q": "Vanasti ___ eakate eest peamiselt kodus.",
+     "options": [
+      "hoolitseti",
+      "hoolitses",
+      "hoolitsetud"
+     ],
+     "answer": 0,
+     "explain_ru": "Подлежащего нет → безличная форма: hoolitseti (заботились). hoolitses требует подлежащего (pere hoolitses), hoolitsetud — причастие без глагола."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: ametlik kiri",
+   "prompt_et": "Teie 84-aastane isa elab üksi maal ega tule enam igapäevaste toimetustega hästi toime. Kirjutage vallavalitsuse sotsiaalosakonnale kiri (umbes 140 sõna):\n• kirjeldage lühidalt isa olukorda;\n• küsige, milliseid teenuseid vald eakatele pakub;\n• küsige, kui palju teenused maksavad ja kuidas neid taotleda.",
+   "prompt_ru": "Первый текст письменной части — письмо (около 140 слов). Официальный стиль: обращение Lugupeetud …, вежливое «Teie» с большой буквы, условное наклонение в просьбах (sooviksin, kas oleks võimalik), подпись с контактами.",
+   "words": {
+    "min": 120,
+    "max": 160
+   },
+   "checklist": [
+    "Официальное обращение: Lugupeetud …",
+    "В первом предложении ясно, по какому делу вы пишете (Pöördun Teie poole … asjus)",
+    "Коротко описано положение отца: возраст, где живёт, что не может делать сам",
+    "Вопрос об услугах — вежливо, в условном наклонении (Sooviksin teada …, Kas oleks võimalik …)",
+    "Вопрос о цене и о том, как подать заявление",
+    "Прощание (Ette tänades / Lugupidamisega), имя и контакт",
+    "120–160 слов"
+   ],
+   "phrases": [
+    "Pöördun Teie poole … asjus.",
+    "Sooviksin teada, milliseid teenuseid …",
+    "Kas oleks võimalik …?",
+    "Palun teatage, …",
+    "Samuti palun selgitada, …",
+    "Ette tänades"
+   ],
+   "model": "Lugupeetud sotsiaalosakonna töötaja\n\nPöördun Teie poole oma isa Toomas Lepa asjus, kes elab üksinda Metsküla külas. Isa on 84-aastane ja tal on viimasel ajal tervisega raskusi. Pärast kukkumist kõnnib ta kepiga ega suuda enam ise poes käia ega maja kütta. Mina elan Tallinnas ja saan teda külastada ainult nädalavahetustel.\n\nSooviksin teada, milliseid teenuseid vald eakatele pakub. Kas oleks võimalik saada koduhooldust, näiteks abi poes käimisel ja koristamisel? Huvitaks ka, kas vald aitab paigaldada häirenuppu.\n\nPalun teatage, kui palju need teenused maksavad ja kas hind sõltub pensioni suurusest. Samuti palun selgitada, milliseid dokumente on taotluse esitamiseks vaja ja kas taotluse saab esitada ka elektrooniliselt.\n\nEtte tänades\nKati Lepp\ntel 5123 4567",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните письмо с образцом по чек-листу. В официальном письме главное — ясная цель в первом предложении, вежливые вопросы в условном наклонении и все три пункта задания. Безличное прошедшее: avati, suurendati, hoolitseti; перфект — on registreeritud; плюсквамперфект — oli viidud. Если чек-лист выполнен меньше чем на 80%, перепишите абзац с вопросами, используя Sooviksin teada … и Kas oleks võimalik …."
+  }
+ ],
+ "minutes": 36
+}
