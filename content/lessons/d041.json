@@ -1,0 +1,332 @@
+{
+ "id": "d041",
+ "day": 41,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Elu saarel",
+ "title_ru": "Жизнь на острове",
+ "topic": "meri ja saared",
+ "goal_ru": "Длинное аудирование (около 6 минут): радиоинтервью с жительницей маленького острова — паром и ледовая дорога, школа, услуги, туристы, штормы. Грамматика — падежи с названиями островов: Saaremaal, Kihnus, Vormsilt.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "püsielanik",
+     "ru": "постоянный житель",
+     "example": "Talvel on saarel ainult sada püsielanikku.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%BCsielanik/1",
+     "audio_file": "audio/c2e0ed8258a5ca89.mp3",
+     "audio_file_m": "audio/782a22d36dcdbfa0.mp3"
+    },
+    {
+     "et": "mander",
+     "ru": "материк",
+     "example": "Gümnaasiumi ajaks peavad noored mandrile kolima.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/mander/1",
+     "audio_file": "audio/0e5265dcbd69436f.mp3",
+     "audio_file_m": "audio/fd4fea5af28ac457.mp3"
+    },
+    {
+     "et": "praam",
+     "ru": "паром",
+     "example": "Praam sõidab suvel kolm korda päevas.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/praam/1",
+     "audio_file": "audio/5c114ddcd56bee28.mp3",
+     "audio_file_m": "audio/9e2605658f7a5c8d.mp3"
+    },
+    {
+     "et": "jäätee",
+     "ru": "ледовая дорога",
+     "example": "Jäätee avatakse alles siis, kui jää on piisavalt paks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/j%C3%A4%C3%A4tee/1",
+     "audio_file": "audio/dcf95966e2b1975f.mp3",
+     "audio_file_m": "audio/4011d2acb6c00b4c.mp3"
+    },
+    {
+     "et": "ära lõigatud",
+     "ru": "отрезан (от чего-то)",
+     "example": "Tormi ajal oli saar mitu päeva mandrist ära lõigatud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%A4ra%20l%C3%B5igatud/1",
+     "audio_file": "audio/85cafbad324d721f.mp3",
+     "audio_file_m": "audio/b9e76f019d85d380.mp3"
+    },
+    {
+     "et": "varud",
+     "ru": "запасы",
+     "example": "Igas majapidamises on varud vähemalt kaheks nädalaks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/varud/1",
+     "audio_file": "audio/6cc3b09950895f09.mp3",
+     "audio_file_m": "audio/2141a62a6b2181b6.mp3"
+    },
+    {
+     "et": "rannaniit",
+     "ru": "прибрежный луг",
+     "example": "Rannaniidul pesitsevad haruldased linnud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/rannaniit/1",
+     "audio_file": "audio/6fd15d3dc020ce9e.mp3",
+     "audio_file_m": "audio/267283507ea457fd.mp3"
+    },
+    {
+     "et": "pesitsusaeg",
+     "ru": "время гнездования",
+     "example": "Pesitsusajal tuleb koerad rihma otsas hoida.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/pesitsusaeg/1",
+     "audio_file": "audio/1fb3e84f2a3c42a0.mp3",
+     "audio_file_m": "audio/73c0b7a625562c12.mp3"
+    },
+    {
+     "et": "liitklass",
+     "ru": "объединённый класс (ученики разных классов вместе)",
+     "example": "Väikeses koolis õpivad lapsed liitklassides.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/liitklass/1",
+     "audio_file": "audio/e79e4ec7c08f1a86.mp3",
+     "audio_file_m": "audio/7689647e58e82735.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 22,
+   "title": "Raadiointervjuu: elu väikesel saarel",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Длинный текст (около 6 минут). Сначала 1–2 минуты на чтение вопросов. Во время первого прослушивания отмечайте ответы, во время второго — проверяйте. Вопросы идут в порядке текста; ключевые слова: praam, arst, kool, turistid, torm.",
+   "transcript": "Saatejuht: Tere, head kuulajad! Eestis on üle kahe tuhande saare, kuid püsielanikke on neist vaid vähestel. Täna räägime saareelust. Stuudios on Mari Kask, kes kolis kuus aastat tagasi Tallinnast väikesele saarele, kus elab talvel umbes sada inimest. Tere tulemast!\nMari: Tere! Aitäh kutsumast.\nSaatejuht: Alustame kõige lihtsamast küsimusest: miks te sinna kolisite?\nMari: Ausalt öeldes juhuslikult. Käisime abikaasaga saarel mitu suve järjest puhkamas ja ühel sügisel nägime, et müüakse vana kalurimaja. Mõtlesime, et teeme sellest suvekodu. Siis kolis töö koju arvuti taha ja ühel hetkel saime aru, et linna me enam tagasi ei taha.\nSaatejuht: Millega te saarel tegelete?\nMari: Mina töötan endiselt kaugtööl ühe Tallinna firma raamatupidajana. Abikaasa on kalur ja suviti peame väikest külalistemaja. Saarel on peaaegu kõigil mitu ametit. Meie naaber on näiteks samal ajal postiljon, vallavolikogu liige ja suvel ka giid.\nSaatejuht: Teie abikaasa on kalur. Kas kalapüügist saab saarel ära elada?\nMari: Ainult sellest ei piisa. Kala hind on madal ja püügikvoodid on väikesed. Seepärast müüb abikaasa suvel suitsukala otse turistidele ja talvel parandab ta naabrite paate. Paljud kalurid teevad samamoodi: kalapüük on pigem elustiil kui suur äri.\nSaatejuht: Kuidas on lood ühendusega mandriga?\nMari: Suvel sõidab praam kolm korda päevas ja kõik on lihtne. Talvel on keerulisem. Kui meri on jääs, ei saa praam sõita, aga vahel ei saa ka jääteed avada, sest jää ei ole piisavalt paks. Siis jääb üle ainult lennuk. Mõnel talvel oleme olnud nädal aega mandrist täiesti ära lõigatud. Seepärast on igas majapidamises sügavkülmik täis ja sahvris on varud vähemalt kaheks nädalaks.\nSaatejuht: Kas see ei tekita ärevust?\nMari: Esimesel talvel tekitas küll. Nüüd ma lausa naudin seda. Kui praam ei käi, kaob kiirustamine. Inimesed käivad üksteisel külas, mängitakse kaarte ja aidatakse naabreid.\nSaatejuht: Millest saareelanikud kõige rohkem puudust tunnevad?\nMari: Kõige suurem mure on teenused. Arst käib saarel kaks korda kuus, ülejäänud ajal tuleb hakkama saada perearsti nõuandetelefoni ja kohaliku õe abiga. Saarel on pood, kuid hinnad on kõrgemad kui mandril, sest kõik kaubad tuuakse praamiga. Paljud ostavad seepärast korraga suured kogused, kui mandrile asju ajama sõidavad.\nSaatejuht: Aga kool?\nMari: Meil on põhikool, kus õpib praegu kaksteist last. Õpetajaid on viis ja igaüks õpetab mitut ainet. Tunnid on sageli liitklassides: näiteks teise ja kolmanda klassi lapsed õpivad koos. Vanemad olid alguses mures, kuid tulemused on head, sest õpetajal on aega iga lapse jaoks. Raskem on gümnaasiumi ajal, sest siis peavad noored mandrile elama minema. Paljud neist hiljem tagasi ei tule.\nSaatejuht: Kas saare rahvaarv siis väheneb?\nMari: Pikka aega vähenes. Viimase kümne aastaga on aga meie saarele kolinud üheksa uut peret, enamasti noored inimesed, kes saavad töötada internetis. See on andnud kogukonnale uut hoogu. Taasavati lasteaiarühm ja külaseltsil on nüüd rohkem tegijaid kui kunagi varem.\nSaatejuht: Suvel tulevad saartele turistid. Kas see on pigem rõõm või mure?\nMari: Mõlemat. Turistid toovad raha: ilma nendeta ei oleks meil poodi ega kohvikut. Samas ei saa väike saar vastu võtta piiramatut hulka inimesi. Kõige rohkem kannatab loodus. Rannaniidud tallatakse ära, lindude pesitsusajal lastakse koerad lahti ja mõni jätab prügi metsa alla, sest prügikaste on vähe. Seepärast oleme kogukonnaga koostanud lihtsad reeglid, mis on kirjas sadamas ja külalistemajades.\nSaatejuht: Kuidas mõjutab saari kliimamuutus?\nMari: Seda on näha juba praegu. Talved on pehmemad ja jääd on vähem, mis tähendab küll rohkem praamisõite, kuid tormid on muutunud tugevamaks. Mõni aasta tagasi viis torm minema osa meie sadamakaist ja mõnes kohas on meri võtnud rannast mitu meetrit maad. Ka kalurid räägivad, et kalaliigid muutuvad: mõnda liiki on vähem, teisi on tulnud juurde.\nSaatejuht: Viimane küsimus. Mida soovitaksite inimesele, kes mõtleb saarele kolimisele?\nMari: Elage kõigepealt saarel üks talv. Suvi on ilus kõigile, aga talv näitab, kas saareelu teile sobib. Ja tulge kogukonda, mitte ainult loodusesse. Saarel ei saa elada teistest eraldi, sest varem või hiljem vajate naabri abi.\nSaatejuht: Suur tänu, Mari Kask!\nMari: Aitäh!",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kuidas jõudis Mari saarele elama?",
+     "options": [
+      "Ta sai saarel uue töö.",
+      "Suvekodust sai alaline kodu, kui töö kolis arvuti taha.",
+      "Ta on saarel sündinud."
+     ],
+     "answer": 1,
+     "explain_ru": "«Mõtlesime, et teeme sellest suvekodu. Siis kolis töö koju arvuti taha … linna me enam tagasi ei taha»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on Mari amet?",
+     "options": [
+      "kalur",
+      "raamatupidaja, kes töötab kaugtööl",
+      "õpetaja"
+     ],
+     "answer": 1,
+     "explain_ru": "«Mina töötan endiselt kaugtööl ühe Tallinna firma raamatupidajana». Kalur — её муж."
+    },
+    {
+     "kind": "tf",
+     "q": "Saarel on enamikul inimestel ainult üks töö.",
+     "answer": false,
+     "explain_ru": "«Saarel on peaaegu kõigil mitu ametit» — пример: сосед и почтальон, и депутат, и гид."
+    },
+    {
+     "kind": "tf",
+     "q": "Mari abikaasa elab ainult kalapüügist.",
+     "answer": false,
+     "explain_ru": "«Ainult sellest ei piisa … müüb abikaasa suvel suitsukala otse turistidele ja talvel parandab ta naabrite paate»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis juhtub talvel, kui jää on liiga õhuke?",
+     "options": [
+      "Praam sõidab tavapäraselt.",
+      "Praam ei sõida ja jääteed ei avata, jääb ainult lennuk.",
+      "Saarele saab autoga üle jää."
+     ],
+     "answer": 1,
+     "explain_ru": "«ei saa praam sõita, aga vahel ei saa ka jääteed avada, sest jää ei ole piisavalt paks. Siis jääb üle ainult lennuk»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on majapidamistes suured toiduvarud?",
+     "options": [
+      "Saarel ei ole poodi.",
+      "Saar võib olla mitu päeva mandrist ära lõigatud.",
+      "Toit on talvel odavam."
+     ],
+     "answer": 1,
+     "explain_ru": "«oleme olnud nädal aega mandrist täiesti ära lõigatud. Seepärast on … varud vähemalt kaheks nädalaks»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas suhtub Mari praegu talvisesse eraldatusse?",
+     "options": [
+      "Ta kardab seda.",
+      "Ta naudib seda.",
+      "Ta sõidab talveks linna."
+     ],
+     "answer": 1,
+     "explain_ru": "«Esimesel talvel tekitas küll [ärevust]. Nüüd ma lausa naudin seda»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kui sageli käib saarel arst?",
+     "options": [
+      "iga päev",
+      "kaks korda kuus",
+      "kord aastas"
+     ],
+     "answer": 1,
+     "explain_ru": "«Arst käib saarel kaks korda kuus»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on saare poes hinnad kõrgemad?",
+     "options": [
+      "Pood on eraomanduses.",
+      "Kaubad tuuakse praamiga.",
+      "Turistid maksavad rohkem."
+     ],
+     "answer": 1,
+     "explain_ru": "«hinnad on kõrgemad kui mandril, sest kõik kaubad tuuakse praamiga»."
+    },
+    {
+     "kind": "tf",
+     "q": "Saare koolis õpivad eri klasside lapsed mõnikord koos.",
+     "answer": true,
+     "explain_ru": "«Tunnid on sageli liitklassides: näiteks teise ja kolmanda klassi lapsed õpivad koos»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis probleem on seotud gümnaasiumiga?",
+     "options": [
+      "Gümnaasium on saarel liiga väike.",
+      "Noored peavad mandrile minema ja paljud ei tule tagasi.",
+      "Gümnaasiumis ei ole õpetajaid."
+     ],
+     "answer": 1,
+     "explain_ru": "«peavad noored mandrile elama minema. Paljud neist hiljem tagasi ei tule»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on viimase kümne aasta jooksul muutunud?",
+     "options": [
+      "Saarele on kolinud üheksa uut peret.",
+      "Kool on suletud.",
+      "Rahvaarv on kahanenud poole võrra."
+     ],
+     "answer": 0,
+     "explain_ru": "«Viimase kümne aastaga on aga meie saarele kolinud üheksa uut peret»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis kannatab Mari sõnul turistide tõttu kõige rohkem?",
+     "options": [
+      "kohalike rahakott",
+      "loodus",
+      "praamiliiklus"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kõige rohkem kannatab loodus» — вытоптанные луга, собаки без поводка, мусор."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas on kliimamuutus saart mõjutanud?",
+     "options": [
+      "Talved on külmemad ja jää paksem.",
+      "Tormid on tugevamad ja meri võtab rannast maad.",
+      "Kala on rohkem kui kunagi varem."
+     ],
+     "answer": 1,
+     "explain_ru": "«tormid on muutunud tugevamaks … meri võtnud rannast mitu meetrit maad». Зимы, наоборот, мягче."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida soovitab Mari saarele kolida tahtjale?",
+     "options": [
+      "osta kõigepealt paat",
+      "elada enne üks talv saarel",
+      "kolida ainult suveks"
+     ],
+     "answer": 1,
+     "explain_ru": "«Elage kõigepealt saarel üks talv … talv näitab, kas saareelu teile sobib»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/4acf09725a197504.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Saared ja kohakäänded: Saaremaal, Kihnus, Vormsilt",
+   "rule_ru": "У островов разные падежи — их, как и у городов, надо запомнить. Внешние падежи (-l, -le, -lt): saar → saarel, saarele, saarelt; Saaremaa → Saaremaal, Hiiumaa → Hiiumaale, Vormsi → Vormsil, Naissaar → Naissaarel, Prangli → Pranglilt. Внутренние падежи (-s, -sse, -st): Kihnu → Kihnus, Muhu → Muhus, Ruhnu → Ruhnust. Ср. mander → mandril, mandrile.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Suvel elame vanaema juures ___.",
+     "answer": [
+      "Saaremaal"
+     ],
+     "explain_ru": "Saaremaa (как и Hiiumaa) — внешние падежи: где? → Saaremaal.",
+     "hint": "Saaremaa"
+    },
+    {
+     "kind": "gap",
+     "q": "Praam ___ väljub Rohukülast.",
+     "answer": [
+      "Hiiumaale"
+     ],
+     "explain_ru": "Куда? Hiiumaa → Hiiumaale.",
+     "hint": "Hiiumaa"
+    },
+    {
+     "kind": "mc",
+     "q": "Kas oled kunagi ___ käinud?",
+     "options": [
+      "Kihnus",
+      "Kihnul",
+      "Kihnusse"
+     ],
+     "answer": 0,
+     "explain_ru": "Kihnu — внутренние падежи: где? → Kihnus (käima kus? — где)."
+    },
+    {
+     "kind": "mc",
+     "q": "Minu vanaisa on pärit ___.",
+     "options": [
+      "Vormsilt",
+      "Vormsist",
+      "Vormsile"
+     ],
+     "answer": 0,
+     "explain_ru": "Vormsi — внешние падежи: откуда? → Vormsilt."
+    },
+    {
+     "kind": "gap",
+     "q": "Nad kolisid linnast väikesele ___.",
+     "answer": [
+      "saarele"
+     ],
+     "explain_ru": "Куда? saar → saarele (внешний падеж, как и в тексте: «kolis … väikesele saarele»).",
+     "hint": "saar"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное из интервью: на остров переехали случайно; зимой паром не ходит, поэтому большие запасы; врач два раза в месяц, цены выше; в школе объединённые классы; приезжают молодые семьи; туристы приносят деньги, но страдает природа; штормы стали сильнее. Совет — сначала прожить на острове одну зиму. В длинном тексте вопросы часто проверяют контраст «раньше / теперь»: Esimesel talvel … Nüüd …; Pikka aega vähenes … Viimase kümne aastaga …. Острова: Saaremaal, Hiiumaale, Vormsilt, saarele — но Kihnus, Muhus, Ruhnust."
+  }
+ ],
+ "minutes": 36
+}

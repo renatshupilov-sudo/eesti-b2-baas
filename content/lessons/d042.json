@@ -1,0 +1,322 @@
+{
+ "id": "d042",
+ "day": 42,
+ "version": 1,
+ "skill": "proovieksam",
+ "title": "Väike proovieksam: tehisintellekt",
+ "title_ru": "Мини-пробный экзамен: искусственный интеллект",
+ "topic": "tehisintellekt",
+ "goal_ru": "Письмо, аудирование и чтение в сжатом виде по таймеру, тема — искусственный интеллект на работе и в школе. Итог шестой недели и повторение грамматики недели.",
+ "blocks": [
+  {
+   "type": "intro",
+   "minutes": 1,
+   "title": "Reeglid",
+   "text": "Работайте без словаря и подсказок, как на экзамене. Не открывайте расшифровку и образцы до конца урока. Порядок частей как на настоящем экзамене: письмо → аудирование → чтение. Аудиотекст звучит только один раз."
+  },
+  {
+   "type": "vocab",
+   "minutes": 4,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "tehisintellekt",
+     "ru": "искусственный интеллект",
+     "example": "Tehisintellekt aitab tõlkida ja kokkuvõtteid teha.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tehisintellekt/1",
+     "audio_file": "audio/86e7577cf31de678.mp3",
+     "audio_file_m": "audio/8bc74f245064e6dc.mp3"
+    },
+    {
+     "et": "keelemudel",
+     "ru": "языковая модель",
+     "example": "Keelemudelid oskavad eesti keelt üha paremini.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/keelemudel/1",
+     "audio_file": "audio/9bbf3e4a359b698f.mp3",
+     "audio_file_m": "audio/14e896b5bb2754d7.mp3"
+    },
+    {
+     "et": "andmekaitse",
+     "ru": "защита данных",
+     "example": "Andmekaitse reeglid kehtivad ka uutele tööriistadele.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/andmekaitse/1",
+     "audio_file": "audio/82935b60b7cc43fe.mp3",
+     "audio_file_m": "audio/445bb448c9ead469.mp3"
+    },
+    {
+     "et": "automatiseerima",
+     "ru": "автоматизировать",
+     "example": "Firma automatiseeris arvete sisestamise.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/automatiseerima/1",
+     "audio_file": "audio/6c2f0cc7f2409752.mp3",
+     "audio_file_m": "audio/464ff79c4e63878a.mp3"
+    },
+    {
+     "et": "usaldusväärne",
+     "ru": "надёжный, заслуживающий доверия",
+     "example": "Kas masina antud vastus on usaldusväärne?",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/usaldusv%C3%A4%C3%A4rne/1",
+     "audio_file": "audio/3bfd244c172c53d1.mp3",
+     "audio_file_m": "audio/6b57dfba099575ba.mp3"
+    },
+    {
+     "et": "süvavõltsing",
+     "ru": "дипфейк",
+     "example": "Valimiste eel levis sotsiaalmeedias süvavõltsingu video.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%BCvav%C3%B5ltsing/1",
+     "audio_file": "audio/f54973f4ad7fdc0e.mp3",
+     "audio_file_m": "audio/af96c0e10a98e622.mp3"
+    },
+    {
+     "et": "spikerdama",
+     "ru": "списывать (на экзамене)",
+     "example": "Kes spikerdab, see petab eelkõige iseennast.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/spikerdama/1",
+     "audio_file": "audio/5d56974a95bebc22.mp3",
+     "audio_file_m": "audio/ab46780dc1613e78.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 11,
+   "title": "1. Kirjutamine (lühike)",
+   "prompt_et": "Teie lapse kool kavatseb lubada tehisintellekti kasutamist kodutöödes. Kirjutage klassijuhataja Tiinale lühike kiri:\n• kirjutage, mida te sellest plaanist arvate;\n• nimetage üks mure;\n• küsige, kuidas kool kontrollib, et lapsed õpivad ise.",
+   "words": {
+    "min": 60,
+    "max": 90
+   },
+   "checklist": [
+    "Обращение: Tere, Tiina! / Lugupeetud Tiina",
+    "Ваше мнение о плане (Minu arvates …)",
+    "Одна конкретная тревога (Mind teeb murelikuks …)",
+    "Вопрос о проверке (Kuidas kool kontrollib, et …?)",
+    "Прощание и подпись"
+   ],
+   "phrases": [
+    "Lugesin kooli kirjast, et …",
+    "Minu arvates on see …",
+    "Mind teeb murelikuks see, et …",
+    "Kas oskaksite öelda, kuidas …?",
+    "Lugupidamisega"
+   ],
+   "model": "Tere, Tiina!\n\nLugesin kooli kirjast, et lapsed tohivad edaspidi kodutöödes tehisintellekti kasutada. Minu arvates on see mõistlik, sest neid tööriistu tuleb niikuinii õppida targalt kasutama.\n\nMind teeb siiski murelikuks see, et laps võib lasta masinal kogu töö ära teha ega õpi ise kirjutama.\n\nKas oskaksite öelda, kuidas kool kontrollib, et lapsed mõtlevad ja kirjutavad ka ise?\n\nLugupidamisega\nAnna Kivi",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "listening",
+   "minutes": 7,
+   "title": "2. Kuulamine",
+   "plays": 1,
+   "instruction_ru": "Как первое задание на экзамене — текст звучит только ОДИН раз. Сначала прочитайте вопросы (1 минута).",
+   "transcript": "Tere! Saates «Tööelu» räägime täna tehisintellektist. Ühe värske küsitluse järgi kasutab juba iga kolmas töötaja oma töös vähemalt kord nädalas mõnda tehisintellekti tööriista. Kõige sagedamini aitab see kirjutada e-kirju, tõlkida tekste ja teha koosolekutest kokkuvõtteid.\nTööandjad näevad selles võimalust aega kokku hoida. Ühe Tartu raamatupidamisbüroo juht rääkis, et arvete sisestamine, mis varem võttis terve päeva, võtab nüüd tunni. Töötajaid ta selle tõttu koondanud ei ole: vabanenud aeg kulub klientide nõustamisele.\nSamas tekitab uus tehnoloogia ka küsimusi. Andmekaitse eksperdid hoiatavad, et paljud töötajad sisestavad tasuta tööriistadesse konfidentsiaalseid andmeid, näiteks klientide nimesid ja lepinguid, mõtlemata sellele, kuhu need andmed jõuavad. Seepärast soovitavad nad ettevõtetel kehtestada selged reeglid.\nTeine mure puudutab vigu. Tehisintellekt kirjutab enesekindlalt ka siis, kui fakt on vale. Eksperdi sõnul peab iga olulist teksti enne saatmist inimene üle kontrollima. «Tehisintellekt on hea praktikant, aga halb ülemus,» ütles ta.\nEesti keele seisukohalt on hea uudis see, et keelemudelid oskavad eesti keelt üha paremini. Keeleteadlased rõhutavad siiski, et selleks peavad olemas olema head eestikeelsed tekstid, mille põhjal mudeleid õpetada.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Milleks kasutatakse tööl tehisintellekti kõige sagedamini?",
+     "options": [
+      "e-kirjade kirjutamiseks, tõlkimiseks ja kokkuvõteteks",
+      "raamatupidamiseks ja maksudeks",
+      "uute töötajate valimiseks"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kõige sagedamini aitab see kirjutada e-kirju, tõlkida tekste ja teha koosolekutest kokkuvõtteid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis muutus Tartu raamatupidamisbüroos?",
+     "options": [
+      "Büroo koondas pooled töötajad.",
+      "Arvete sisestamine võtab nüüd tunni, mitte terve päeva.",
+      "Büroo lõpetas klientide nõustamise."
+     ],
+     "answer": 1,
+     "explain_ru": "«arvete sisestamine, mis varem võttis terve päeva, võtab nüüd tunni»."
+    },
+    {
+     "kind": "tf",
+     "q": "Büroo juht koondas tehisintellekti tõttu töötajaid.",
+     "answer": false,
+     "explain_ru": "«Töötajaid ta selle tõttu koondanud ei ole: vabanenud aeg kulub klientide nõustamisele»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille eest hoiatavad andmekaitse eksperdid?",
+     "options": [
+      "et tööriistad on liiga kallid",
+      "et töötajad sisestavad tasuta tööriistadesse konfidentsiaalseid andmeid",
+      "et tööriistad ei oska eesti keelt"
+     ],
+     "answer": 1,
+     "explain_ru": "«sisestavad tasuta tööriistadesse konfidentsiaalseid andmeid … mõtlemata sellele, kuhu need andmed jõuavad»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tähendab ütlus «hea praktikant, aga halb ülemus»?",
+     "options": [
+      "Tehisintellekt võib aidata, kuid kontroll ja otsused peavad jääma inimesele.",
+      "Tehisintellekt sobib ainult praktikantidele.",
+      "Ülemused ei oska tehisintellekti kasutada."
+     ],
+     "answer": 0,
+     "explain_ru": "Перед этим: «iga olulist teksti peab enne saatmist inimene üle kontrollima» — помогать может, но решать должен человек."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida on keeleteadlaste sõnul vaja, et keelemudelid oskaksid eesti keelt?",
+     "options": [
+      "rohkem raha",
+      "häid eestikeelseid tekste",
+      "uusi seadusi"
+     ],
+     "answer": 1,
+     "explain_ru": "«peavad olemas olema head eestikeelsed tekstid, mille põhjal mudeleid õpetada»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/e1fcb02d9d20e72a.mp3",
+   "audio_file_m": "audio/64017a6e7b11bd02.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 10,
+   "title": "3. Lugemine",
+   "instruction_ru": "Прочитайте текст и ответьте на вопросы. Время — 10 минут.",
+   "text": "Kes kirjutas selle kirjandi?\n\nKui keelemudelid muutusid kõigile kättesaadavaks, olid paljud õpetajad ehmunud. Kodus kirjutatud kirjandid hakkasid järsku üksteist meenutama: sujuv keel ja korrektsed laused, kuid vähe isiklikke mõtteid. Ühe Tallinna gümnaasiumi eesti keele õpetaja Kadri Laan meenutab, et esimese hooga tahtis ta kodused kirjandid üldse ära keelata.\n\nPraeguseks on ta meelt muutnud. «Keelata on mõttetu, sest õpilased kasutavad neid tööriistu niikuinii. Palju kasulikum on õpetada, kuidas neid targalt kasutada,» ütleb ta. Laane tundides tohib tehisintellekti kasutada mõtete kogumiseks ja oma teksti kontrollimiseks, kuid mitte terve teksti kirjutamiseks. Iga õpilane peab lisama lühikese märkuse, milleks ta tööriista kasutas.\n\nKõige olulisemaks peab Laan aga seda, et suurem osa kirjutamisest toimub nüüd klassis. «Kui õpilane kirjutab tunnis käsitsi, näen ma tema tegelikku oskust. Kodus võib ta seda teksti parandada ja edasi arendada.»\n\nÕpilaste arvamused on erinevad. Mõni tunnistab, et kasutas alguses masinat ka siis, kui see oli keelatud, sest kartis halba hinnet. Teised leiavad, et masina kirjutatud tekst on igav, ja eelistavad ise kirjutada. Laan usub, et kirjutamisoskus jääb ka tulevikus vajalikuks: «Kes oskab ise mõelda ja kirjutada, see oskab ka masina tööd hinnata.»",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida märkasid õpetajad, kui keelemudelid levisid?",
+     "options": [
+      "Kirjandid muutusid lühemaks.",
+      "Kirjandid hakkasid üksteist meenutama ja isiklikke mõtteid oli vähe.",
+      "Õpilased lõpetasid kodutööde tegemise."
+     ],
+     "answer": 1,
+     "explain_ru": "«hakkasid järsku üksteist meenutama: sujuv keel ja korrektsed laused, kuid vähe isiklikke mõtteid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tahtis Kadri Laan alguses teha?",
+     "options": [
+      "kodused kirjandid ära keelata",
+      "osta kooli uued arvutid",
+      "lubada masinat kõigis töödes"
+     ],
+     "answer": 0,
+     "explain_ru": "«esimese hooga tahtis ta kodused kirjandid üldse ära keelata» — esimese hooga = сгоряча, сначала."
+    },
+    {
+     "kind": "mc",
+     "q": "Milleks tohib Laane tundides tehisintellekti kasutada?",
+     "options": [
+      "terve kirjandi kirjutamiseks",
+      "mõtete kogumiseks ja oma teksti kontrollimiseks",
+      "kontrolltöödes"
+     ],
+     "answer": 1,
+     "explain_ru": "«tohib … kasutada mõtete kogumiseks ja oma teksti kontrollimiseks, kuid mitte terve teksti kirjutamiseks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Õpilased ei pea kirjutama, milleks nad tööriista kasutasid.",
+     "answer": false,
+     "explain_ru": "«Iga õpilane peab lisama lühikese märkuse, milleks ta tööriista kasutas»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks kirjutatakse nüüd suurem osa tekstist klassis?",
+     "options": [
+      "Klassis on rohkem aega.",
+      "Nii näeb õpetaja õpilase tegelikku oskust.",
+      "Kodus ei ole arvutit."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui õpilane kirjutab tunnis käsitsi, näen ma tema tegelikku oskust»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 4,
+   "title": "Kordamine: 6. nädala grammatika",
+   "rule_ru": "Повторение тем недели: формы ma-инфинитива, безличное прошедшее, суффиксы прилагательных, peaks/tuleks, краткий иллатив, падежи островов.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Õpilased on praegu raamatukogus kirjandit ___.",
+     "answer": [
+      "kirjutamas"
+     ],
+     "explain_ru": "Где / в процессе → -mas: on kirjutamas.",
+     "hint": "kirjutama"
+    },
+    {
+     "kind": "gap",
+     "q": "Eelmisel aastal ___ koolis tehisintellekti kasutamiseks uued reeglid.",
+     "answer": [
+      "kehtestati"
+     ],
+     "explain_ru": "Безличное прошедшее: kehtestatud → kehtestati.",
+     "hint": "kehtestama"
+    },
+    {
+     "kind": "gap",
+     "q": "Õpetaja arvates on keelamine ___.",
+     "answer": [
+      "mõttetu"
+     ],
+     "explain_ru": "Без смысла → -tu: mõte → mõttetu (это слово есть в тексте).",
+     "hint": "mõte"
+    },
+    {
+     "kind": "mc",
+     "q": "Iga olulist teksti ___ enne saatmist üle kontrollida.",
+     "options": [
+      "tuleks",
+      "peaks",
+      "pidi"
+     ],
+     "answer": 0,
+     "explain_ru": "После пропуска da-инфинитив kontrollida → tuleks. С peaks было бы kontrollima."
+    },
+    {
+     "kind": "gap",
+     "q": "Pärast tundi läksid õpilased ___.",
+     "answer": [
+      "raamatukokku",
+      "raamatukogusse"
+     ],
+     "explain_ru": "Краткий иллатив: raamatukogu → raamatukokku (также raamatukogusse).",
+     "hint": "raamatukogu"
+    },
+    {
+     "kind": "mc",
+     "q": "Kooliekskursioon sõitis sel aastal ___.",
+     "options": [
+      "Hiiumaale",
+      "Hiiumaasse",
+      "Hiiumaal"
+     ],
+     "answer": 0,
+     "explain_ru": "Hiiumaa — внешние падежи: куда? → Hiiumaale."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Tulemus",
+   "text": "Теперь откройте образцы и расшифровку. Проходной балл экзамена — 60% от общей суммы, и ни одна часть не может быть 0. Отметьте, в какой части результат ниже 60%: в следующем круге уделите ей больше внимания. Шестая неделя пройдена: волонтёрство, старение и уход, психическое здоровье, животные, музыка и традиции, море и острова, искусственный интеллект. Новые уроки приходят автоматически с обновлениями базы."
+  }
+ ],
+ "minutes": 40
+}

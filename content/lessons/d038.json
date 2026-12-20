@@ -1,0 +1,319 @@
+{
+ "id": "d038",
+ "day": 38,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Kui mure ei lähe üle",
+ "title_ru": "Когда тревога не проходит",
+ "topic": "vaimne tervis",
+ "goal_ru": "Аудирование: короткий диалог коллег и радиопередача (около 2 минут) о психическом здоровье, выгорании и о том, куда обращаться за помощью. Грамматика — прилагательные на -lik, -line, -ne и -tu.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "vaimne tervis",
+     "ru": "психическое здоровье",
+     "example": "Vaimse tervise eest tuleb hoolitseda samamoodi nagu füüsilise eest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vaimne%20tervis/1",
+     "audio_file": "audio/50966905324ab3c5.mp3",
+     "audio_file_m": "audio/19e365e356197637.mp3"
+    },
+    {
+     "et": "läbipõlemine",
+     "ru": "выгорание",
+     "example": "Pikaajaline ületöötamine võib viia läbipõlemiseni.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/l%C3%A4bip%C3%B5lemine/1",
+     "audio_file": "audio/5b380a82847f340e.mp3",
+     "audio_file_m": "audio/66e86330187eec96.mp3"
+    },
+    {
+     "et": "ärevus",
+     "ru": "тревога, тревожность",
+     "example": "Enne eksamit tundis ta tugevat ärevust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%A4revus/1",
+     "audio_file": "audio/09a8ccd47d697d9f.mp3",
+     "audio_file_m": "audio/21c4803c33578d5d.mp3"
+    },
+    {
+     "et": "masendus",
+     "ru": "подавленность, депрессивное состояние",
+     "example": "Pimedal ajal kurdavad paljud masenduse üle.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/masendus/1",
+     "audio_file": "audio/3f64198985cb8933.mp3",
+     "audio_file_m": "audio/f6ce2c0b639a89bd.mp3"
+    },
+    {
+     "et": "pingeline",
+     "ru": "напряжённый",
+     "example": "Aasta lõpp on tööl kõige pingelisem aeg.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/pingeline/1",
+     "audio_file": "audio/9c1a560563983295.mp3",
+     "audio_file_m": "audio/2858fd2171bf7bb9.mp3"
+    },
+    {
+     "et": "häbimärgistamine",
+     "ru": "стигматизация",
+     "example": "Vaimsete probleemide häbimärgistamine on vähenenud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/h%C3%A4bim%C3%A4rgistamine/1",
+     "audio_file": "audio/cdc2477689107ebb.mp3",
+     "audio_file_m": "audio/6243f731e8625d5e.mp3"
+    },
+    {
+     "et": "pöörduma (kellegi poole)",
+     "ru": "обращаться (к кому-то)",
+     "example": "Kui uni on mitu nädalat halb, pöörduge perearsti poole.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/p%C3%B6%C3%B6rduma/1",
+     "audio_file": "audio/0f73bc349fa93db5.mp3",
+     "audio_file_m": "audio/5d47e51486e78de5.mp3"
+    },
+    {
+     "et": "ravijärjekord",
+     "ru": "очередь на лечение",
+     "example": "Psühhiaatri ravijärjekord võib olla mitu kuud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ravij%C3%A4rjekord/1",
+     "audio_file": "audio/5a3ade96d5bfd4a1.mp3",
+     "audio_file_m": "audio/a8f09e3c07579bcd.mp3"
+    },
+    {
+     "et": "nõustamine",
+     "ru": "консультирование",
+     "example": "Veebinõustamine on tasuta ja anonüümne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/n%C3%B5ustamine/1",
+     "audio_file": "audio/40155b802b413f9f.mp3",
+     "audio_file_m": "audio/d72222c95c76b4cd.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mari: Andres, sa näed väga väsinud välja. Kas kõik on korras?\nAndres: Ausalt öeldes mitte eriti. Juba kuu aega magan halvasti ja tööl ei suuda millelegi keskenduda.\nMari: Kas sa oled kellegagi sellest rääkinud?\nAndres: Ei. Mõtlesin, et see läheb puhkusel ise üle.\nMari: Meie firmas saab ju kolm korda aastas tasuta psühholoogi juures käia. Ma kasutasin seda eelmisel kevadel ja see aitas väga.\nAndres: Ma ei teadnudki. Uurin personaliosakonnast järele.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis Andrest vaevab?",
+     "options": [
+      "seljavalu",
+      "halb uni ja keskendumisraskused",
+      "konflikt ülemusega"
+     ],
+     "answer": 1,
+     "explain_ru": "«Juba kuu aega magan halvasti ja tööl ei suuda millelegi keskenduda»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida Andres seni lootis?",
+     "options": [
+      "et ülemus annab talle puhkust",
+      "et mure läheb puhkusel ise üle",
+      "et Mari aitab teda tööl"
+     ],
+     "answer": 1,
+     "explain_ru": "«Mõtlesin, et see läheb puhkusel ise üle»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida firma töötajatele pakub?",
+     "options": [
+      "tasuta psühholoogi kolm korda aastas",
+      "lisapuhkust",
+      "spordiklubi kaarti"
+     ],
+     "answer": 0,
+     "explain_ru": "«Meie firmas saab ju kolm korda aastas tasuta psühholoogi juures käia»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/26bb5b2e8ad82ce8.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 14,
+   "title": "Raadiosaade: vaimne tervis",
+   "plays": 2,
+   "instruction_et": "Kuulake raadiosaadet kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Текст около 2 минут. Сначала прочитайте вопросы, при первом прослушивании отмечайте ответы, при втором — проверяйте. Вопросы идут в порядке текста.",
+   "transcript": "Tere! Saates «Tervise teekond» räägime täna vaimsest tervisest.\nÜhe uuringu põhjal on peaaegu iga neljas täiskasvanu viimase aasta jooksul tundnud pikka aega ärevust või masendust. Kõige sagedamini kurdavad selle üle noored naised ja üksi elavad eakad. Paljud ei pöördu aga kellegi poole abi saamiseks. Psühholoogide sõnul on sellel kaks peamist põhjust: inimesed ei võta oma muret tõsiselt ja kardavad, et teised peavad neid nõrgaks.\nViimastel aastatel on häbimärgistamine siiski vähenenud. Tuntud inimesed räägivad avalikult oma läbipõlemisest ja noored arutavad vaimse tervise teemadel julgelt sotsiaalmeedias. Samas on tekkinud uus probleem: kui iga halba päeva nimetatakse depressiooniks, on raske aru saada, millal on päriselt vaja spetsialisti abi.\nKliiniline psühholoog Liis Tamm soovitab jälgida kolme märki. Kui meeleolu on halb rohkem kui kaks nädalat järjest, kui uni ja söömine on muutunud ning kui inimene ei tunne enam rõõmu asjadest, mis talle varem meeldisid, tasub abi otsida. Esimene samm võib olla jutuajamine perearstiga, kes saab suunata psühholoogi või psühhiaatri juurde.\nSuurim takistus on ravijärjekorrad. Psühhiaatri vastuvõtule tuleb mõnes maakonnas oodata mitu kuud. Seepärast on loodud veebipõhine nõustamine, kus saab spetsialistiga rääkida juba samal või järgmisel päeval. Paljud tööandjad pakuvad töötajatele ka tasuta psühholoogi konsultatsioone.\nLiis Tamm rõhutab, et vaimse tervise eest saab hoolitseda samamoodi nagu füüsilise tervise eest. Regulaarne liikumine, piisav uni ja suhtlemine lähedastega on tema sõnul sama olulised kui vitamiinid. «Luumurruga me ju ei oota, kuni see ise paraneb. Hingehaavaga ei tasu samuti oodata,» ütleb ta.\nKui olete kriisis või muretsete lähedase pärast, helistage tasuta usaldustelefonile, mis töötab ööpäev läbi.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Kes kurdavad ärevuse ja masenduse üle kõige sagedamini?",
+     "options": [
+      "keskealised mehed",
+      "noored naised ja üksi elavad eakad",
+      "koolilapsed"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kõige sagedamini kurdavad selle üle noored naised ja üksi elavad eakad»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei pöördu paljud abi saamiseks?",
+     "options": [
+      "Abi on liiga kallis.",
+      "Nad ei võta muret tõsiselt ja kardavad, et neid peetakse nõrgaks.",
+      "Nad ei tea, kuhu pöörduda."
+     ],
+     "answer": 1,
+     "explain_ru": "Две причины: «ei võta oma muret tõsiselt ja kardavad, et teised peavad neid nõrgaks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Vaimse tervise probleemide häbimärgistamine on viimastel aastatel kasvanud.",
+     "answer": false,
+     "explain_ru": "«häbimärgistamine siiski vähenenud» — уменьшилась, а не выросла."
+    },
+    {
+     "kind": "mc",
+     "q": "Millise uue probleemi on toonud kaasa avatum arutelu?",
+     "options": [
+      "Inimesed räägivad sellest liiga vähe.",
+      "Raske on aru saada, millal on päriselt vaja spetsialisti.",
+      "Psühholooge on liiga palju."
+     ],
+     "answer": 1,
+     "explain_ru": "«kui iga halba päeva nimetatakse depressiooniks, on raske aru saada, millal on päriselt vaja spetsialisti abi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal tasub Liis Tamme sõnul abi otsida?",
+     "options": [
+      "kohe pärast esimest halba päeva",
+      "kui halb meeleolu kestab üle kahe nädala ning uni, söömine ja rõõm on muutunud",
+      "ainult siis, kui töö kannatab"
+     ],
+     "answer": 1,
+     "explain_ru": "Три признака: «rohkem kui kaks nädalat järjest», «uni ja söömine on muutunud», «ei tunne enam rõõmu»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kelle poole võib pöörduda esimesena?",
+     "options": [
+      "perearsti",
+      "tööandja",
+      "politsei"
+     ],
+     "answer": 0,
+     "explain_ru": "«Esimene samm võib olla jutuajamine perearstiga, kes saab suunata psühholoogi või psühhiaatri juurde»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on saate järgi suurim takistus?",
+     "options": [
+      "kõrge hind",
+      "pikad ravijärjekorrad",
+      "spetsialistide vähene haridus"
+     ],
+     "answer": 1,
+     "explain_ru": "«Suurim takistus on ravijärjekorrad … tuleb mõnes maakonnas oodata mitu kuud»."
+    },
+    {
+     "kind": "tf",
+     "q": "Veebinõustamises saab spetsialistiga rääkida juba samal või järgmisel päeval.",
+     "answer": true,
+     "explain_ru": "«veebipõhine nõustamine, kus saab spetsialistiga rääkida juba samal või järgmisel päeval»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tahab Liis Tamm luumurru võrdlusega öelda?",
+     "options": [
+      "Vaimsed probleemid on harvemad kui luumurrud.",
+      "Ka hingehaavaga ei tasu oodata, et see ise paraneks.",
+      "Füüsiline tervis on olulisem."
+     ],
+     "answer": 1,
+     "explain_ru": "«Luumurruga me ju ei oota, kuni see ise paraneb. Hingehaavaga ei tasu samuti oodata» — душевную рану тоже не стоит оставлять без помощи."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/116044af4edb66c1.mp3",
+   "audio_file_m": "audio/0370496822b763bd.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Omadussõnad: -lik, -line, -ne ja -tu",
+   "rule_ru": "Суффиксы прилагательных помогают понять слово без словаря. -lik — «свойственный, похожий»: sõber → sõbralik (дружелюбный), ema → emalik. -line / -ne — «имеющий что-то, с чем-то»: pinge → pingeline (напряжённый), vihm → vihmane (дождливый), puu → puine. -tu — «без чего-то»: abi → abitu (беспомощный), lootus → lootusetu (безнадёжный), mõte → mõttetu (бессмысленный).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Tal on väga ___ töö: pidevad tähtajad ja koosolekud.",
+     "answer": [
+      "pingeline"
+     ],
+     "explain_ru": "Есть напряжение → -line: pinge → pingeline.",
+     "hint": "pinge"
+    },
+    {
+     "kind": "gap",
+     "q": "Pärast pikka haigust tundis ta end ___.",
+     "answer": [
+      "abituna",
+      "abitu"
+     ],
+     "explain_ru": "Без помощи → -tu: abitu (беспомощный); после tundma end — эссив abituna.",
+     "hint": "abi + без"
+    },
+    {
+     "kind": "mc",
+     "q": "Terve nädal oli ilm hall ja ___.",
+     "options": [
+      "vihmane",
+      "vihmalik",
+      "vihmatu"
+     ],
+     "answer": 0,
+     "explain_ru": "С дождём → vihmane. vihmatu — наоборот, без дождя."
+    },
+    {
+     "kind": "mc",
+     "q": "Psühholoog oli väga ___ ja kuulas mind tähelepanelikult.",
+     "options": [
+      "sõbralik",
+      "sõbratu",
+      "sõbrane"
+     ],
+     "answer": 0,
+     "explain_ru": "«Как друг, дружелюбный» → -lik: sõbralik."
+    },
+    {
+     "kind": "gap",
+     "q": "Olukord ei ole ___: abi on olemas.",
+     "answer": [
+      "lootusetu"
+     ],
+     "explain_ru": "Без надежды → -tu: lootus → lootusetu.",
+     "hint": "lootus"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное из передачи: проблемы встречаются часто, стигмы меньше, но легко перепутать плохой день и болезнь; три признака (больше двух недель, сон и аппетит, пропала радость); первый шаг — семейный врач, очереди длинные, поэтому есть онлайн-консультации. В аудировании ловите числа и перечисления: «kaks põhjust», «kolm märki». Суффиксы: -lik (sõbralik), -line/-ne (pingeline, vihmane), -tu (abitu, lootusetu)."
+  }
+ ],
+ "minutes": 33
+}

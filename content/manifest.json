@@ -1,15 +1,20 @@
 {
  "schemaVersion": "1.0",
- "contentVersion": "2026.12.13-1",
- "updatedAt": "2026-12-13",
+ "contentVersion": "2026.12.20-1",
+ "updatedAt": "2026-12-20",
  "language": "et",
  "level": "B2",
- "cycleDays": 35,
+ "cycleDays": 42,
  "dictionary": {
   "name": "EKI Sõnaveeb",
   "urlTemplate": "https://sonaveeb.ee/search/unif/dlall/dsall/{word}/1"
  },
  "changelog": [
+  {
+   "version": "2026.12.20-1",
+   "date": "2026-12-20",
+   "ru": "Неделя 6: семь новых уроков (дни 36–42) — волонтёрство и гражданское общество, старение и социальная помощь (официальное письмо в волость), психическое здоровье (радиопередача), благополучие животных (рассуждение), музыка и народные традиции (соотнесение абзацев A–E), море и острова, искусственный интеллект. Длинное радиоинтервью «Elu saarel» (около 6 минут), мини-пробный экзамен в день 42. В план тем добавлены новые темы на следующие недели."
+  },
   {
    "version": "2026.12.13-1",
    "date": "2026-12-13",
@@ -524,6 +529,90 @@
    "minutes": 40,
    "file": "lessons/d035.json",
    "sha256": "9132bd7eef9ad6e1aa291d21f92af7707007b33dd9df308f8e4cafe86f8930e7"
+  },
+  {
+   "id": "d036",
+   "day": 36,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Tasuta, aga mitte väärtusetu",
+   "title_ru": "Бесплатно, но не бесценно",
+   "topic": "vabatahtlikkus ja kodanikuühiskond",
+   "minutes": 35,
+   "file": "lessons/d036.json",
+   "sha256": "5e6caaaacce90780d1ddaf455d3eb083c9da860a8a738588f6253ddb42565664"
+  },
+  {
+   "id": "d037",
+   "day": 37,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kui vanemad vajavad abi",
+   "title_ru": "Когда родителям нужна помощь",
+   "topic": "vananemine ja hoolekanne",
+   "minutes": 36,
+   "file": "lessons/d037.json",
+   "sha256": "dd2d849f4a952b50718d60dd6eaa14cf1778c6e7b14658b314c61e03080c749c"
+  },
+  {
+   "id": "d038",
+   "day": 38,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Kui mure ei lähe üle",
+   "title_ru": "Когда тревога не проходит",
+   "topic": "vaimne tervis",
+   "minutes": 33,
+   "file": "lessons/d038.json",
+   "sha256": "8e3566dc94b268585e7188e9d5a16aca4dd7eb144e8900ba5885e1b36262df5f"
+  },
+  {
+   "id": "d039",
+   "day": 39,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kes vastutab loomade eest?",
+   "title_ru": "Кто отвечает за животных",
+   "topic": "loomade heaolu",
+   "minutes": 36,
+   "file": "lessons/d039.json",
+   "sha256": "eb624e41b457db5cb5445b64a8297a886c418bd8d718eb2c4680e9e08fde53b8"
+  },
+  {
+   "id": "d040",
+   "day": 40,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Vanad laulud, uued lauljad",
+   "title_ru": "Старые песни, новые исполнители",
+   "topic": "muusika ja pärimus",
+   "minutes": 35,
+   "file": "lessons/d040.json",
+   "sha256": "80c4e6e088e6d11635999b82417d31ec6162698c797e0b214b9a1a0e23de98bd"
+  },
+  {
+   "id": "d041",
+   "day": 41,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Elu saarel",
+   "title_ru": "Жизнь на острове",
+   "topic": "meri ja saared",
+   "minutes": 36,
+   "file": "lessons/d041.json",
+   "sha256": "9b212119c8a64471672b47763f3238bd863173c62510246cdac24d71bcca7b51"
+  },
+  {
+   "id": "d042",
+   "day": 42,
+   "version": 1,
+   "skill": "proovieksam",
+   "title": "Väike proovieksam: tehisintellekt",
+   "title_ru": "Мини-пробный экзамен: искусственный интеллект",
+   "topic": "tehisintellekt",
+   "minutes": 40,
+   "file": "lessons/d042.json",
+   "sha256": "b0062ea94f39816f164bf5ababc719cc57a5aa46f258b87a316124cb6f5f79c7"
   }
  ],
  "modules": [
@@ -825,6 +914,55 @@
      "title": "Sõnavara",
      "topic": "tööturg ja ränne",
      "minutes": 4
+    },
+    {
+     "lesson": "d036",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "vabatahtlikkus ja kodanikuühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d037",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "vananemine ja hoolekanne",
+     "minutes": 5
+    },
+    {
+     "lesson": "d038",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "vaimne tervis",
+     "minutes": 5
+    },
+    {
+     "lesson": "d039",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "loomade heaolu",
+     "minutes": 5
+    },
+    {
+     "lesson": "d040",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "muusika ja pärimus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d041",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "meri ja saared",
+     "minutes": 5
+    },
+    {
+     "lesson": "d042",
+     "block": 1,
+     "title": "Sõnavara",
+     "topic": "tehisintellekt",
+     "minutes": 4
     }
    ]
   },
@@ -1119,6 +1257,62 @@
      "title": "2. Kuulamine",
      "topic": "tööturg ja ränne",
      "minutes": 7
+    },
+    {
+     "lesson": "d036",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "vabatahtlikkus ja kodanikuühiskond",
+     "minutes": 5
+    },
+    {
+     "lesson": "d037",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "vananemine ja hoolekanne",
+     "minutes": 5
+    },
+    {
+     "lesson": "d038",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "vaimne tervis",
+     "minutes": 5
+    },
+    {
+     "lesson": "d038",
+     "block": 2,
+     "title": "Raadiosaade: vaimne tervis",
+     "topic": "vaimne tervis",
+     "minutes": 14
+    },
+    {
+     "lesson": "d039",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "loomade heaolu",
+     "minutes": 5
+    },
+    {
+     "lesson": "d040",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "muusika ja pärimus",
+     "minutes": 5
+    },
+    {
+     "lesson": "d041",
+     "block": 1,
+     "title": "Raadiointervjuu: elu väikesel saarel",
+     "topic": "meri ja saared",
+     "minutes": 22
+    },
+    {
+     "lesson": "d042",
+     "block": 3,
+     "title": "2. Kuulamine",
+     "topic": "tehisintellekt",
+     "minutes": 7
     }
    ]
   },
@@ -1371,6 +1565,55 @@
      "title": "Kordamine: 5. nädala grammatika",
      "topic": "tööturg ja ränne",
      "minutes": 4
+    },
+    {
+     "lesson": "d036",
+     "block": 3,
+     "title": "Ma-tegevusnime vormid: -mas, -mast, -ma, -mata",
+     "topic": "vabatahtlikkus ja kodanikuühiskond",
+     "minutes": 6
+    },
+    {
+     "lesson": "d037",
+     "block": 2,
+     "title": "Umbisikuline tegumood minevikus: tehti, on tehtud, oli tehtud",
+     "topic": "vananemine ja hoolekanne",
+     "minutes": 6
+    },
+    {
+     "lesson": "d038",
+     "block": 3,
+     "title": "Omadussõnad: -lik, -line, -ne ja -tu",
+     "topic": "vaimne tervis",
+     "minutes": 6
+    },
+    {
+     "lesson": "d039",
+     "block": 2,
+     "title": "Soovitus ja kohustus: peaks, tuleks, võiks, ei tohiks",
+     "topic": "loomade heaolu",
+     "minutes": 6
+    },
+    {
+     "lesson": "d040",
+     "block": 3,
+     "title": "Lühike sisseütlev: majja, metsa, linna, koju",
+     "topic": "muusika ja pärimus",
+     "minutes": 6
+    },
+    {
+     "lesson": "d041",
+     "block": 2,
+     "title": "Saared ja kohakäänded: Saaremaal, Kihnus, Vormsilt",
+     "topic": "meri ja saared",
+     "minutes": 6
+    },
+    {
+     "lesson": "d042",
+     "block": 5,
+     "title": "Kordamine: 6. nädala grammatika",
+     "topic": "tehisintellekt",
+     "minutes": 4
     }
    ]
   },
@@ -1483,6 +1726,27 @@
      "title": "3. Lugemine",
      "topic": "tööturg ja ränne",
      "minutes": 10
+    },
+    {
+     "lesson": "d036",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "vabatahtlikkus ja kodanikuühiskond",
+     "minutes": 16
+    },
+    {
+     "lesson": "d040",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "muusika ja pärimus",
+     "minutes": 16
+    },
+    {
+     "lesson": "d042",
+     "block": 4,
+     "title": "3. Lugemine",
+     "topic": "tehisintellekt",
+     "minutes": 10
     }
    ]
   },
@@ -1580,6 +1844,27 @@
      "block": 2,
      "title": "1. Kirjutamine (lühike)",
      "topic": "tööturg ja ränne",
+     "minutes": 11
+    },
+    {
+     "lesson": "d037",
+     "block": 3,
+     "title": "Kirjutamine: ametlik kiri",
+     "topic": "vananemine ja hoolekanne",
+     "minutes": 17
+    },
+    {
+     "lesson": "d039",
+     "block": 3,
+     "title": "Kirjutamine: arvamuskirjutis",
+     "topic": "loomade heaolu",
+     "minutes": 17
+    },
+    {
+     "lesson": "d042",
+     "block": 2,
+     "title": "1. Kirjutamine (lühike)",
+     "topic": "tehisintellekt",
      "minutes": 11
     }
    ]
@@ -1798,42 +2083,98 @@
   {
    "topic": "vabatahtlikkus ja kodanikuühiskond",
    "ru": "волонтёрство и гражданское общество",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d036"
+   ]
   },
   {
    "topic": "vananemine ja hoolekanne",
    "ru": "старение и социальная помощь",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d037"
+   ]
   },
   {
    "topic": "vaimne tervis",
    "ru": "психическое здоровье",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d038"
+   ]
   },
   {
    "topic": "loomade heaolu",
    "ru": "благополучие животных",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d039"
+   ]
   },
   {
    "topic": "muusika ja pärimus",
    "ru": "музыка и народные традиции",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d040"
+   ]
   },
   {
    "topic": "meri ja saared",
    "ru": "море и острова",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d041"
+   ]
   },
   {
    "topic": "tehisintellekt",
    "ru": "искусственный интеллект",
+   "status": "done",
+   "lessons": [
+    "d042"
+   ]
+  },
+  {
+   "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+   "ru": "Евросоюз и международное сотрудничество",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "arhitektuur ja linnaruum",
+   "ru": "архитектура и городское пространство",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "film ja teater",
+   "ru": "кино и театр",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "ilm ja ilmastikuohud",
+   "ru": "погода и стихийные явления",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "pühad ja kombed",
+   "ru": "праздники и обычаи",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "raamatud ja lugemine",
+   "ru": "книги и чтение",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "kosmos ja tulevikutehnoloogia",
+   "ru": "космос и технологии будущего",
    "status": "planned",
    "lessons": []
   }

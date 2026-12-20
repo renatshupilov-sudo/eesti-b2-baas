@@ -1,0 +1,307 @@
+{
+ "id": "d036",
+ "day": 36,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Tasuta, aga mitte väärtusetu",
+ "title_ru": "Бесплатно, но не бесценно",
+ "topic": "vabatahtlikkus ja kodanikuühiskond",
+ "goal_ru": "Чтение статьи о волонтёрстве и гражданском обществе: толоки, продовольственный банк, «микроволонтёрство». Грамматика — формы ma-инфинитива: -mas, -mast, -ma, -mata.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "vabatahtlik",
+     "ru": "волонтёр; добровольный",
+     "example": "Vabatahtlikud aitasid kevadel rannast prügi koristada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vabatahtlik/1",
+     "audio_file": "audio/e6de58fa21fbd750.mp3",
+     "audio_file_m": "audio/478d03edd4851942.mp3"
+    },
+    {
+     "et": "talgud",
+     "ru": "толока, коллективная безвозмездная работа",
+     "example": "Külaselts kutsub kõiki laupäeval talgutele.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/talgud/1",
+     "audio_file": "audio/7f2d37f0ae4c62cd.mp3",
+     "audio_file_m": "audio/66415bb0aa871674.mp3"
+    },
+    {
+     "et": "mittetulundusühing (MTÜ)",
+     "ru": "некоммерческое объединение",
+     "example": "Varjupaika peab väike mittetulundusühing.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/mittetulundus%C3%BChing/1",
+     "audio_file": "audio/c2e255a907d69553.mp3",
+     "audio_file_m": "audio/d8fbc22be05d3733.mp3"
+    },
+    {
+     "et": "annetus",
+     "ru": "пожертвование",
+     "example": "Toidupank elab peamiselt annetustest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/annetus/1",
+     "audio_file": "audio/f536bf9e5b1949fa.mp3",
+     "audio_file_m": "audio/4b489cf41419903e.mp3"
+    },
+    {
+     "et": "kodanikuühiskond",
+     "ru": "гражданское общество",
+     "example": "Tugev kodanikuühiskond ei oota, et riik kõik ise lahendaks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kodaniku%C3%BChiskond/1",
+     "audio_file": "audio/b836afeab699c151.mp3",
+     "audio_file_m": "audio/92261ce9dfca4534.mp3"
+    },
+    {
+     "et": "heategevus",
+     "ru": "благотворительность",
+     "example": "Kontserdi tulu läheb heategevuseks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/heategevus/1",
+     "audio_file": "audio/ee953b9803219775.mp3",
+     "audio_file_m": "audio/294b3e2b0cfb6a1f.mp3"
+    },
+    {
+     "et": "panustama",
+     "ru": "вносить вклад, вкладываться",
+     "example": "Igaüks saab panustada nii palju, kui tal aega on.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/panustama/1",
+     "audio_file": "audio/f8f4b8ac62c6d03b.mp3",
+     "audio_file_m": "audio/8236e8543dcfe096.mp3"
+    },
+    {
+     "et": "eestvedaja",
+     "ru": "руководитель, инициатор",
+     "example": "Ühingu eestvedaja on ise ka vabatahtlik.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/eestvedaja/1",
+     "audio_file": "audio/74f26f02e8fe7db2.mp3",
+     "audio_file_m": "audio/6410b7477b34112e.mp3"
+    },
+    {
+     "et": "kohustus",
+     "ru": "обязанность, обязательство",
+     "example": "Paljud ei taha võtta pikaajalist kohustust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kohustus/1",
+     "audio_file": "audio/52b1c28bd9a261e9.mp3",
+     "audio_file_m": "audio/6c78ba7fd7ac80ed.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kas sa tuled laupäeval rannatalgutele?\nNaine: Millal need algavad?\nMees: Kell kümme parkla juures. Prügikotid ja kindad saab kohapeal, aga kummikud võta ise kaasa.\nNaine: Hommikul ma ei jõua, mul on lapsega ujumistrenn. Kas võin keskpäeval tulla?\nMees: Muidugi. Töö kestab kella kolmeni ja lõpus on ühine supisöök.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida peab naine ise kaasa võtma?",
+     "options": [
+      "prügikotid",
+      "kummikud",
+      "kindad"
+     ],
+     "answer": 1,
+     "explain_ru": "«Prügikotid ja kindad saab kohapeal, aga kummikud võta ise kaasa» — kotid ja kindad antakse kohapeal."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei saa naine hommikul tulla?",
+     "options": [
+      "Tal on tööl koosolek.",
+      "Tal on lapsega ujumistrenn.",
+      "Ta on haige."
+     ],
+     "answer": 1,
+     "explain_ru": "«Hommikul ma ei jõua, mul on lapsega ujumistrenn»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis toimub talgute lõpus?",
+     "options": [
+      "ühine supisöök",
+      "kontsert",
+      "auhindade jagamine"
+     ],
+     "answer": 0,
+     "explain_ru": "«lõpus on ühine supisöök»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/e06b85ea26297156.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "Сначала прочитайте текст целиком, затем отвечайте. Ответы идут в порядке текста. Обращайте внимание на слова-противопоставления: ometi, samas, siiski, vaid.",
+   "text": "Tasuta, aga mitte väärtusetu\n\nÜhe uuringu järgi on viimase aasta jooksul vabatahtlikuna tegutsenud ligi pooled Eesti täiskasvanutest. Paljud ei pea end seejuures üldse vabatahtlikuks: nad aitavad korraldada kooli jõulupidu, osalevad kevadistel talgutel või hoiavad naabri koera, kui too on haiglas. Sotsioloogide sõnul ongi just selline igapäevane abi kodanikuühiskonna kõige kindlam alus.\n\nKõige nähtavam on vabatahtlikkus kriiside ajal. Kui Eestisse saabus ootamatult tuhandeid sõjapõgenikke, olid esimesed abistajad sageli hoopis tavalised inimesed. Nad kogusid riideid, pakkusid ajutist peavarju ja tõlkisid ametiasutustes. Riik ja omavalitsused jõudsid oma süsteemid käivitada alles mõne nädala pärast.\n\nOmeti tunnistavad mittetulundusühingute eestvedajad, et vabatahtlike leidmine pikemaks ajaks on muutunud raskemaks. Inimesed on valmis aitama ühel päeval, kuid ei taha võtta kohustust käia kohal iga nädal. «Laupäeviti on toidupanga laos alati rahvast täis, aga kolmapäeva hommikul, kui toit tuleb poodidest ära tuua, ei ole meil kedagi,» räägib ühe toidupanga juht Helen Saar. Tema hinnangul ei ole põhjus mugavuses, vaid ajapuuduses: paljud töötavad kahel kohal või hoolitsevad laste ja eakate vanemate eest.\n\nSeetõttu otsivad organisatsioonid uusi lahendusi. Üha populaarsemaks muutub nn mikrovabatahtlikkus — ülesanded, mida saab teha paari tunniga ja sageli kodust lahkumata, näiteks tõlkida voldikut või kujundada plakatit. Ka mõned ettevõtted pakuvad töötajatele aastas üht või kahte vabatahtliku töö päeva, mille eest makstakse tavalist palka.\n\nVabatahtlikkus ei ole siiski ainult teiste aitamine. Uuringud näitavad, et vabatahtlikuna tegutsevad inimesed on keskmiselt oma eluga rahulolevamad ja tunnevad end harvem üksikuna. Noorte jaoks on see ka võimalus saada töökogemust ja leida uusi tutvusi. «Kui keegi küsib, mida ma vabatahtlikuna olen saanud, vastan alati: rohkem, kui olen andnud,» ütleb Saar.",
+   "tasks": [
+    {
+     "kind": "tf",
+     "q": "Kõik, kes teisi aitavad, peavad end vabatahtlikuks.",
+     "answer": false,
+     "explain_ru": "«Paljud ei pea end seejuures üldse vabatahtlikuks» — многие помогают, но волонтёрами себя не считают."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peavad sotsioloogid kodanikuühiskonna kõige kindlamaks aluseks?",
+     "options": [
+      "suuri heategevusorganisatsioone",
+      "igapäevast abi, mida inimesed üksteisele osutavad",
+      "riigi toetusi"
+     ],
+     "answer": 1,
+     "explain_ru": "«Sotsioloogide sõnul ongi just selline igapäevane abi kodanikuühiskonna kõige kindlam alus» — «selline» = школьный праздник, толоки, соседская собака."
+    },
+    {
+     "kind": "mc",
+     "q": "Kes aitasid sõjapõgenikke kõige esimesena?",
+     "options": [
+      "omavalitsused",
+      "riigiasutused",
+      "tavalised inimesed"
+     ],
+     "answer": 2,
+     "explain_ru": "«olid esimesed abistajad sageli hoopis tavalised inimesed … Riik ja omavalitsused jõudsid … alles mõne nädala pärast»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on mittetulundusühingute praegune mure?",
+     "options": [
+      "Vabatahtlikke on liiga palju.",
+      "Raske on leida inimesi, kes aitaksid regulaarselt.",
+      "Annetusi on vähem."
+     ],
+     "answer": 1,
+     "explain_ru": "«vabatahtlike leidmine pikemaks ajaks on muutunud raskemaks … ei taha võtta kohustust käia kohal iga nädal»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal on toidupangal abilistest puudus?",
+     "options": [
+      "laupäeval",
+      "kolmapäeva hommikul",
+      "pühade ajal"
+     ],
+     "answer": 1,
+     "explain_ru": "«kolmapäeva hommikul, kui toit tuleb poodidest ära tuua, ei ole meil kedagi». В субботу, наоборот, «rahvast täis»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on Helen Saare arvates peamine põhjus?",
+     "options": [
+      "inimeste mugavus",
+      "ajapuudus",
+      "vähene teave"
+     ],
+     "answer": 1,
+     "explain_ru": "«ei ole põhjus mugavuses, vaid ajapuuduses» — konstruktsioon «ei … vaid …» = не …, а …."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on mikrovabatahtlikkus?",
+     "options": [
+      "vabatahtlik töö välismaal",
+      "lühikesed ülesanded, mida saab teha sageli kodus",
+      "väikeste laste abistamine"
+     ],
+     "answer": 1,
+     "explain_ru": "«ülesanded, mida saab teha paari tunniga ja sageli kodust lahkumata» — kodust lahkumata = не выходя из дома."
+    },
+    {
+     "kind": "tf",
+     "q": "Ettevõtete vabatahtliku töö päevade eest töötajad palka ei saa.",
+     "answer": false,
+     "explain_ru": "«mille eest makstakse tavalist palka» — обычную зарплату платят."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida näitavad uuringud vabatahtlike kohta?",
+     "options": [
+      "Nad on oma eluga rahulolevamad.",
+      "Nad teenivad rohkem.",
+      "Nad on sagedamini väsinud."
+     ],
+     "answer": 0,
+     "explain_ru": "«on keskmiselt oma eluga rahulolevamad ja tunnevad end harvem üksikuna»."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Ma-tegevusnime vormid: -mas, -mast, -ma, -mata",
+   "rule_ru": "Форма на -ma отвечает на вопрос «куда / зачем?»: Lähen talgutele aitama. Lapsed jäid õue mängima. -mas — «где, в процессе чего?»: Helen on laos kaupa sorteerimas (сейчас занята сортировкой). -mast — «откуда, после какого занятия?»: Tulime rannast prügi koristamast. -mata — «не делая, без»: kodust lahkumata (не выходя из дома).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Helen ei ole kontoris, ta on laos toitu ___.",
+     "answer": [
+      "sorteerimas"
+     ],
+     "explain_ru": "Где / в процессе → -mas: on sorteerimas.",
+     "hint": "sorteerima"
+    },
+    {
+     "kind": "gap",
+     "q": "Me tulime just rannast prügi ___.",
+     "answer": [
+      "koristamast"
+     ],
+     "explain_ru": "Откуда, после какого занятия → -mast: tulime koristamast.",
+     "hint": "koristama"
+    },
+    {
+     "kind": "gap",
+     "q": "Laupäeval lähen toidupanka ___.",
+     "answer": [
+      "aitama"
+     ],
+     "explain_ru": "Куда / с какой целью после глагола движения → -ma: lähen aitama.",
+     "hint": "aitama"
+    },
+    {
+     "kind": "mc",
+     "q": "Pärast talguid jäid lapsed randa ___.",
+     "options": [
+      "mängima",
+      "mängimas",
+      "mängimast"
+     ],
+     "answer": 0,
+     "explain_ru": "jääma + -ma: jäid mängima — остались играть. Ср. olid mängimas — были заняты игрой."
+    },
+    {
+     "kind": "mc",
+     "q": "Mikrovabatahtlikuna saab aidata kodust ___.",
+     "options": [
+      "lahkumata",
+      "lahkumas",
+      "lahkuma"
+     ],
+     "answer": 0,
+     "explain_ru": "«не выходя из дома» → -mata: kodust lahkumata (это выражение есть в тексте)."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Структура статьи: волонтёров много, но многие так себя не называют → помощь в кризисе → проблема: трудно найти людей на постоянной основе → решения (микроволонтёрство, оплачиваемые дни) → польза для самих волонтёров. Вопросы с «ei … vaid …» проверяют, заметили ли вы вторую часть: ei mugavus, vaid ajapuudus. Грамматика: on sorteerimas (где), tulime koristamast (откуда), lähen aitama (куда), kodust lahkumata (не выходя)."
+  }
+ ],
+ "minutes": 35
+}
