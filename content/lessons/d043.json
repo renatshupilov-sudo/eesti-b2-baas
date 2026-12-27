@@ -1,0 +1,296 @@
+{
+ "id": "d043",
+ "day": 43,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Mida on Euroopa Liit meile andnud?",
+ "title_ru": "Что нам дал Евросоюз",
+ "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+ "goal_ru": "Чтение статьи о Евросоюзе в повседневной жизни: свобода передвижения, поддержка, критика, программы обмена. Грамматика — даты и порядковые числительные: 2004. aastal, 1. mail, 15. märtsini.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "liikmesriik",
+     "ru": "государство-член (союза)",
+     "example": "Euroopa Liidus on kakskümmend seitse liikmesriiki.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/liikmesriik/1",
+     "audio_file": "audio/e96bb79f796f0d9a.mp3",
+     "audio_file_m": "audio/09cca47a328c45ad.mp3"
+    },
+    {
+     "et": "ühinema (millega?)",
+     "ru": "присоединяться (к чему-то)",
+     "example": "Eesti ühines Euroopa Liiduga 2004. aastal.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BChinema/1",
+     "audio_file": "audio/50a4843cbe3787c5.mp3",
+     "audio_file_m": "audio/5e3aa9e2d73f3d30.mp3"
+    },
+    {
+     "et": "liitlane",
+     "ru": "союзник",
+     "example": "Väike riik vajab läbirääkimistel liitlasi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/liitlane/1",
+     "audio_file": "audio/a5147a0afe03f496.mp3",
+     "audio_file_m": "audio/6a3ae75730310109.mp3"
+    },
+    {
+     "et": "läbirääkimised",
+     "ru": "переговоры",
+     "example": "Läbirääkimised kestsid hiliste öötundideni.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/l%C3%A4bir%C3%A4%C3%A4kimised/1",
+     "audio_file": "audio/7200855e8cecebec.mp3",
+     "audio_file_m": "audio/b16bcc063de79f8e.mp3"
+    },
+    {
+     "et": "iseenesestmõistetav",
+     "ru": "само собой разумеющийся",
+     "example": "Noortele on vaba reisimine iseenesestmõistetav.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/iseenesestm%C3%B5istetav/1",
+     "audio_file": "audio/e9e6aab9a954943d.mp3",
+     "audio_file_m": "audio/3a515cd5620e7b4b.mp3"
+    },
+    {
+     "et": "vahetusprogramm",
+     "ru": "программа обмена",
+     "example": "Vahetusprogrammi kaudu saab õppida semestri välismaal.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/vahetusprogramm/1",
+     "audio_file": "audio/76c9f3176e601b57.mp3",
+     "audio_file_m": "audio/50cae59a38bff959.mp3"
+    },
+    {
+     "et": "välispoliitika",
+     "ru": "внешняя политика",
+     "example": "Välispoliitikas otsitakse sageli kompromisse.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/v%C3%A4lispoliitika/1",
+     "audio_file": "audio/d4fb2792dcf9ab15.mp3",
+     "audio_file_m": "audio/a019e200ad318f4d.mp3"
+    },
+    {
+     "et": "esindaja",
+     "ru": "представитель",
+     "example": "Igal riigil on nõukogus oma esindaja.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/esindaja/1",
+     "audio_file": "audio/cc85134b624e1041.mp3",
+     "audio_file_m": "audio/aa88e4985738364a.mp3"
+    },
+    {
+     "et": "loobuma (millest?)",
+     "ru": "отказываться (от чего-то)",
+     "example": "Ettevõtja loobus taotlusest, sest pabereid oli liiga palju.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/loobuma/1",
+     "audio_file": "audio/f93cd664a7af3afa.mp3",
+     "audio_file_m": "audio/c45dbce90a774345.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kuulsin, et sa kandideerid vahetusprogrammi. Kuhu sa minna tahad?\nMees: Esimene valik on Portugal, teine Iirimaa. Vastus tuleb märtsi lõpus.\nNaine: Kas stipendiumist elamiseks piisab?\nMees: Üüri katab see ära, aga toidu jaoks pean ise raha koguma. Sellepärast töötangi praegu õhtuti kohvikus.\nNaine: Ja mis keeles seal õpetatakse?\nMees: Loengud on inglise keeles, aga enne semestri algust on kahenädalane portugali keele kursus.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millal saab mees teada, kas ta valiti programmi?",
+     "options": [
+      "semestri alguses",
+      "märtsi lõpus",
+      "kahe nädala pärast"
+     ],
+     "answer": 1,
+     "explain_ru": "«Vastus tuleb märtsi lõpus». Две недели — это длительность языкового курса."
+    },
+    {
+     "kind": "mc",
+     "q": "Milleks mees praegu õhtuti töötab?",
+     "options": [
+      "et koguda raha toidu jaoks",
+      "et maksta keelekursuse eest",
+      "et katta välismaal üür"
+     ],
+     "answer": 0,
+     "explain_ru": "«toidu jaoks pean ise raha koguma. Sellepärast töötangi praegu õhtuti kohvikus». Аренду покроет стипендия."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis toimub enne semestri algust?",
+     "options": [
+      "inglise keele eksam",
+      "tutvumisreis Iirimaale",
+      "portugali keele kursus"
+     ],
+     "answer": 2,
+     "explain_ru": "«enne semestri algust on kahenädalane portugali keele kursus»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/53006d0d22b29925.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege artiklit ja vastake küsimustele.",
+   "instruction_ru": "Сначала прочитайте текст целиком, затем отвечайте. Ответы идут в порядке текста. Следите, кому принадлежит мнение: политологу, предпринимателю или студенту.",
+   "text": "Mida on Euroopa Liit meile andnud?\n\nEesti ühines Euroopa Liiduga 2004. aasta 1. mail koos üheksa teise riigiga. Tänased gümnaasiumiõpilased ei oska enam ette kujutada aega, mil piiril tuli seista järjekorras ja enne reisi raha vahetada. Politoloog Marten Raua sõnul on see liidu suurim edu, kuid samal ajal ka nõrkus: mida iseenesestmõistetavam miski tundub, seda vähem osatakse seda hinnata.\n\nKõige paremini märgatakse seda, mis on silmaga nähtav. Eurotoetuste abil on ehitatud teid, renoveeritud koolimaju ja puhastatud järvi. Vähem räägitakse sellest, et liikmesriigi kodanik võib teises liikmesriigis õppida, töötada või ettevõtte asutada ilma eraldi loata. Ka telefoniarve ei kasva reisil enam ootamatult suureks, sest liidu sees saab üldjuhul helistada koduse hinnaga.\n\nSamas kuuleb sageli nurinat, et «Brüssel otsustab kõik meie eest». Raua arvates on see ekslik arusaam. Seadusi arutavad otse valitud Euroopa Parlament ja liikmesriikide ministrid, seega osalevad otsustamises ka Eesti esindajad. «Väikese riigi hääl ei ole tugev siis, kui ta räägib kõige valjemini, vaid siis, kui ta leiab õigel ajal liitlased,» selgitab ta.\n\nKriitikaks on siiski ka põhjust. Kahekümne seitsme riigi vahel kokkuleppele jõudmine võtab aega ja mõnes küsimuses, näiteks välispoliitikas, peavad kõik olema ühel meelel. Üksainus vastuhääl võib otsuse peatada. Ettevõtjad kurdavad omakorda, et toetuse taotlemine nõuab liiga palju pabereid. Võrumaa puidutöökoja omanik Eve Kallas loobus taotlusest poole peal: «Selle ajaga, mis kulus vormide täitmisele, oleksin valmis teinud kümme lauda.»\n\nNoorte seas on toetus liidule kõige suurem. Üks põhjus on vahetusprogrammid. Tudeng Kaur Mets, kes õppis ühe semestri Portugalis, ütleb, et loengud ei olnudki kõige tähtsamad. «Õppisin seal eelkõige seda, kuidas teha koostööd inimestega, kes mõtlevad teisiti kui mina.»",
+   "tasks": [
+    {
+     "kind": "tf",
+     "q": "Eesti oli ainus riik, mis 2004. aasta mais Euroopa Liiduga ühines.",
+     "answer": false,
+     "explain_ru": "«ühines Euroopa Liiduga 2004. aasta 1. mail koos üheksa teise riigiga» — вместе с девятью другими странами."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks nimetab Marten Raud liidu edu ka selle nõrkuseks?",
+     "options": [
+      "Muutused on toimunud liiga kiiresti.",
+      "Harjumuspäraseid asju ei osata enam hinnata.",
+      "Noored ei taha enam reisida."
+     ],
+     "answer": 1,
+     "explain_ru": "«mida iseenesestmõistetavam miski tundub, seda vähem osatakse seda hinnata» — mida …, seda … = чем …, тем …."
+    },
+    {
+     "kind": "mc",
+     "q": "Millest räägitakse autori sõnul vähem?",
+     "options": [
+      "renoveeritud koolidest",
+      "uutest teedest",
+      "õigusest töötada teises liikmesriigis"
+     ],
+     "answer": 2,
+     "explain_ru": "«Vähem räägitakse sellest, et liikmesriigi kodanik võib teises liikmesriigis õppida, töötada või ettevõtte asutada». Дороги и школы — это то, что заметно всем."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida arvab Raud väitest, et Brüssel otsustab kõik meie eest?",
+     "options": [
+      "See on vale, sest otsustamises osalevad ka Eesti esindajad.",
+      "See on õige, sest Eesti on väike riik.",
+      "See oli õige ainult esimestel aastatel."
+     ],
+     "answer": 0,
+     "explain_ru": "«Raua arvates on see ekslik arusaam … osalevad otsustamises ka Eesti esindajad» — ekslik = ошибочный."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal on väikese riigi hääl Raua sõnul tugev?",
+     "options": [
+      "kui ta räägib teistest valjemini",
+      "kui ta leiab õigel ajal toetajad",
+      "kui ta hääletab alati vastu"
+     ],
+     "answer": 1,
+     "explain_ru": "«ei ole tugev siis, kui ta räägib kõige valjemini, vaid siis, kui ta leiab õigel ajal liitlased» — конструкция ei …, vaid …."
+    },
+    {
+     "kind": "tf",
+     "q": "Mõnes küsimuses piisab otsuse peatamiseks ühest vastuhäälest.",
+     "answer": true,
+     "explain_ru": "«Üksainus vastuhääl võib otsuse peatada» — например, во внешней политике, где нужно согласие всех."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks Eve Kallas toetusest loobus?",
+     "options": [
+      "Toetus oli liiga väike.",
+      "Tema töökoda läks pankrotti.",
+      "Vormide täitmine võttis liiga palju aega."
+     ],
+     "answer": 2,
+     "explain_ru": "«Selle ajaga, mis kulus vormide täitmisele, oleksin valmis teinud kümme lauda» — за время, ушедшее на анкеты, она сделала бы десять столов."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peab Kaur Mets vahetussemestri juures kõige väärtuslikumaks?",
+     "options": [
+      "koostööoskust teistsuguste inimestega",
+      "huvitavaid loenguid",
+      "uut töökohta"
+     ],
+     "answer": 0,
+     "explain_ru": "«loengud ei olnudki kõige tähtsamad. … Õppisin seal eelkõige seda, kuidas teha koostööd inimestega, kes mõtlevad teisiti kui mina» — eelkõige = прежде всего."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Kuupäevad ja aastad: 1. mail 2004. aastal",
+   "rule_ru": "Точка после цифры означает порядковое числительное: 1. = esimene, 2004. = kahe tuhande neljas. Когда? — падеж на -l: 1. mail (esimesel mail), 2004. aastal (kahe tuhande neljandal aastal). До какого числа? — kuni 15. märtsini. С какого? — alates 15. märtsist. К какому сроку? — 15. märtsiks. Порядковое числительное согласуется с месяцем: üheksas mai → üheksandal mail, kahekümnes mai → kahekümnendal mail.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Eesti võttis euro kasutusele 1. ___ 2011.",
+     "answer": [
+      "jaanuaril"
+     ],
+     "explain_ru": "Когда? → падеж на -l: 1. jaanuaril (esimesel jaanuaril).",
+     "hint": "jaanuar"
+    },
+    {
+     "kind": "gap",
+     "q": "Euroopa päeva tähistatakse ___ mail.",
+     "answer": [
+      "üheksandal"
+     ],
+     "explain_ru": "Порядковое числительное согласуется с месяцем: üheksas → üheksandal mail.",
+     "hint": "üheksas"
+    },
+    {
+     "kind": "mc",
+     "q": "Taotlusi saab esitada kuni ___.",
+     "options": [
+      "15. märtsil",
+      "15. märtsist",
+      "15. märtsini"
+     ],
+     "answer": 2,
+     "explain_ru": "kuni + падеж на -ni: kuni 15. märtsini (viieteistkümnenda märtsini) — до 15 марта включительно."
+    },
+    {
+     "kind": "mc",
+     "q": "Euroopa üliõpilaste vahetusprogramm sai alguse ___.",
+     "options": [
+      "1987. aastal",
+      "1987. aastat",
+      "1987. aastaks"
+     ],
+     "answer": 0,
+     "explain_ru": "Когда? → 1987. aastal. aastaks означало бы «к 1987 году»."
+    },
+    {
+     "kind": "gap",
+     "q": "Kohtumine toimub ___ oktoobril.",
+     "answer": [
+      "kahekümnendal"
+     ],
+     "explain_ru": "kahekümnes → kahekümnendal oktoobril: основа порядкового числительного на -nda- + -l.",
+     "hint": "kahekümnes"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Структура статьи: выгоды стали привычными → что видно (дороги, школы) и о чём говорят меньше (право работать и учиться) → миф «Брюссель решает за нас» → обоснованная критика (долгие решения, бумаги) → взгляд молодёжи. Обратите внимание на конструкции: mida …, seda … (чем …, тем …) и ei …, vaid … (не …, а …). Даты: 1. mail, 2004. aastal, kuni 15. märtsini, alates 15. märtsist, 15. märtsiks."
+  }
+ ],
+ "minutes": 35
+}

@@ -1,0 +1,311 @@
+{
+ "id": "d046",
+ "day": 46,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Kui torm tuleb",
+ "title_ru": "Когда приходит шторм",
+ "topic": "ilm ja ilmastikuohud",
+ "goal_ru": "Длинное аудирование (около 6 минут): радиоинтервью с синоптиком — как делают прогнозы, предупреждения, шторм, гроза, гололёд, жара. Грамматика — наречия и их степени сравнения: tugevasti, tugevamini, kõige tugevamini.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "sünoptik",
+     "ru": "синоптик",
+     "example": "Sünoptik ennustab nädalavahetuseks lund.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%BCnoptik/1",
+     "audio_file": "audio/cd56d885956463f2.mp3",
+     "audio_file_m": "audio/760704fd3d9797b3.mp3"
+    },
+    {
+     "et": "ilmaennustus",
+     "ru": "прогноз погоды",
+     "example": "Kolme päeva ilmaennustus on üsna täpne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ilmaennustus/1",
+     "audio_file": "audio/3f43b5b014c86ff4.mp3",
+     "audio_file_m": "audio/0b8d53fe517d7dbd.mp3"
+    },
+    {
+     "et": "hoiatus",
+     "ru": "предупреждение",
+     "example": "Rannikule anti tormi tõttu punane hoiatus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hoiatus/1",
+     "audio_file": "audio/69f66931949f611b.mp3",
+     "audio_file_m": "audio/66d64b8352fd9f77.mp3"
+    },
+    {
+     "et": "äike",
+     "ru": "гроза",
+     "example": "Äikese ajal ei tohi järves ujuda.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%A4ike/1",
+     "audio_file": "audio/b2bcad8ffdaad5ab.mp3",
+     "audio_file_m": "audio/8c804e16a2e77305.mp3"
+    },
+    {
+     "et": "üleujutus",
+     "ru": "наводнение",
+     "example": "Üleujutus kahjustas rannaäärseid maju.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/%C3%BCleujutus/1",
+     "audio_file": "audio/c7f38cead1389098.mp3",
+     "audio_file_m": "audio/3c60e231f7b56cde.mp3"
+    },
+    {
+     "et": "tuuleiil",
+     "ru": "порыв ветра",
+     "example": "Tugev tuuleiil murdis puu pooleks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tuuleiil/1",
+     "audio_file": "audio/078ebb54354adf8e.mp3",
+     "audio_file_m": "audio/42b64c760d98892a.mp3"
+    },
+    {
+     "et": "kuumalaine",
+     "ru": "волна жары",
+     "example": "Kuumalaine kestis kaks nädalat.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kuumalaine/1",
+     "audio_file": "audio/25031382b95e0e87.mp3",
+     "audio_file_m": "audio/bf2768947251f8af.mp3"
+    },
+    {
+     "et": "sademed",
+     "ru": "осадки",
+     "example": "Lähipäevil on oodata sademeid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sademed/1",
+     "audio_file": "audio/51da6de059e6c860.mp3",
+     "audio_file_m": "audio/7949d6b777ed36bc.mp3"
+    },
+    {
+     "et": "kiilasjää",
+     "ru": "голый лёд, гололедица",
+     "example": "Hommikul katab kõnniteid kiilasjää.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kiilasj%C3%A4%C3%A4/1",
+     "audio_file": "audio/3f96de1482493704.mp3",
+     "audio_file_m": "audio/22777beced3850ac.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 22,
+   "title": "Raadiointervjuu: sünoptiku töö",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Длинный текст (около 6 минут). Сначала 1–2 минуты на чтение вопросов. Во время первого прослушивания отмечайте ответы, во время второго — проверяйте. Вопросы идут в порядке текста; ключевые слова: täpsus, hoiatus, torm, äike, libedus, kuumus.",
+   "transcript": "Saatejuht: Tere, head kuulajad! Ilmast räägivad kõik, aga vähesed teavad, kuidas ilmaennustus tegelikult sünnib. Täna on meil külas sünoptik Andres Kuusk, kes on seda tööd teinud üle viieteistkümne aasta. Tere tulemast!\nAndres: Tere! Rõõm siin olla.\nSaatejuht: Kuidas teie tööpäev välja näeb?\nAndres: Töötame vahetustega, sest ilm ei maga. Minu vahetus algab tavaliselt kell seitse õhtul ja lõpeb hommikul. Kõigepealt räägin kolleegiga, kes enne mind tööl oli, siis vaatan satelliidipilte, radarit ja vaatlusjaamade andmeid. Alles pärast seda avan arvutimudelid.\nSaatejuht: Kas arvuti ei tee siis kogu tööd ära?\nAndres: Arvuti teeb väga suure osa. Aga mudeleid on mitu ja sageli annavad need erineva vastuse. Üks lubab lund, teine vihma. Sünoptik peab teadma, milline mudel konkreetses olukorras paremini töötab. Näiteks mere lähedal eksivad mudelid sügisel sagedamini, sest vesi on siis õhust palju soojem.\nSaatejuht: Kui täpne on ilmaennustus tänapäeval?\nAndres: Homse ilma kohta eksime harva. Kuni viie päeva ennustus on samuti üsna usaldusväärne. Kui vaatame rohkem kui kümme päeva ette, saab rääkida ainult üldisest suunast, näiteks kas tuleb tavalisest soojem või külmem nädal. Kui keegi lubab teile juba mais täpselt öelda, kas jaanipäeval sajab, siis ärge teda uskuge.\nSaatejuht: Inimesed kurdavad ikka, et ilmajaam valetas.\nAndres: Seda kuulen isegi oma emalt. Tihti on asi selles, et inimene vaatab telefonist ainult väikest pilti. Kui seal on pilv ja vihmapiisk, arvab ta, et sajab terve päeva. Tegelikult võib see tähendada, et pärastlõunal tuleb üks lühike hoog ja sedagi mitte igal pool. Soovitan alati lugeda ka teksti, mitte ainult vaadata pilti.\nSaatejuht: Räägime ohtlikust ilmast. Millal te hoiatuse välja annate?\nAndres: Meil on kolm taset: kollane, oranž ja punane. Kollane tähendab: ole tähelepanelik. Oranž ütleb, et ilm on ohtlik ja plaanid tuleks üle vaadata. Punast kasutame harva, siis on oht juba inimeste elule. Hoiatuse andmine on raske otsus. Kui hoiatame liiga sageli, ei pööra inimesed sellele enam tähelepanu. Kui jätame hoiatamata, võib juhtuda õnnetus.\nSaatejuht: Millist tormi te ise kõige paremini mäletate?\nAndres: Kahe tuhande viienda aasta jaanuaritormi. Olin siis alles tudeng. Pärnus tõusis meri ligi kolm meetrit üle tavalise taseme ja vesi jõudis kesklinna tänavatele. Inimesi viidi kodudest ära paatidega. Just siis otsustasin, et tahan saada sünoptikuks.\nSaatejuht: Mida peaks inimene tegema, kui on oodata tormi?\nAndres: Lihtsaid asju, aga õigel ajal. Tooge õuest tuppa kõik, mis võib lendu minna: aiatoolid, batuudi, lillepotid. Ärge parkige autot puude alla. Laadige telefon täis, sest elekter võib mitmeks tunniks ära minna. Ja kõige tähtsam: ärge minge randa laineid pildistama. Igal aastal on keegi, kes tahab ilusat fotot ja satub ohtu.\nSaatejuht: Aga suvine äike?\nAndres: Äike on Eestis salakavalam kui torm, sest see tekib kiiresti. Lugege sekundeid välgu ja müristamise vahel. Kui jõuate lugeda vähem kui kolmkümmend, on äike nii lähedal, et tuleb minna majja või autosse. Üksiku puu alla varjuda ei tohi. Ja tuppa tuleks jääda veel pooleks tunniks pärast viimast müristamist.\nSaatejuht: Mis on teie arvates kõige alahinnatum ilmaoht?\nAndres: Kindlasti libedus. Torm jõuab uudistesse, kiilasjää mitte. Aga ühel libedal hommikul satub traumapunkti rohkem inimesi kui suure tormi ajal. Teine alahinnatud oht on kuumus. Kui öösel ei lähe jahedamaks, ei saa keha puhata ning eriti raske on see eakatele ja südamehaigetele.\nSaatejuht: Kas ilm on teie karjääri jooksul muutunud?\nAndres: Ilm on alati muutlik, aga kliima muutub samuti. Kuumalaineid on rohkem ja lumi püsib lühemat aega. Kõige selgemini näeb seda vihmasadude puhul: enne sadas mitu päeva tasapisi, nüüd tuleb sageli kuu sademete hulk vähem kui paari tunniga. Linnade torud ei ole selleks ehitatud.\nSaatejuht: Viimane küsimus. Kas te vaatate vabal päeval ilmaennustust?\nAndres: Ei vaata, ma vaatan aknast välja. Abikaasa ütleb, et ma olen ainus inimene meie peres, kes unustab alati vihmavarju koju.\nSaatejuht: Aitäh, Andres Kuusk!\nAndres: Aitäh teile!",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida teeb Andres vahetuse alguses kõige esimesena?",
+     "options": [
+      "Ta avab arvutimudelid.",
+      "Ta räägib kolleegiga.",
+      "Ta helistab vaatlusjaamadesse."
+     ],
+     "answer": 1,
+     "explain_ru": "«Kõigepealt räägin kolleegiga, kes enne mind tööl oli … Alles pärast seda avan arvutimudelid»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on arvutimudelite kõrval vaja sünoptikut?",
+     "options": [
+      "Mudelid annavad sageli erineva vastuse.",
+      "Mudelid töötavad ainult päeval.",
+      "Mudelid ei arvesta lund."
+     ],
+     "answer": 0,
+     "explain_ru": "«mudeleid on mitu ja sageli annavad need erineva vastuse» — специалист решает, какой модели верить."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida saab öelda ilma kohta rohkem kui kümme päeva ette?",
+     "options": [
+      "täpset temperatuuri",
+      "seda, kas mingil päeval sajab",
+      "ainult üldist suunda"
+     ],
+     "answer": 2,
+     "explain_ru": "«Kui vaatame rohkem kui kümme päeva ette, saab rääkida ainult üldisest suunast»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks arvavad inimesed Andrese sõnul tihti, et ennustus oli vale?",
+     "options": [
+      "Nad vaatavad ainult pilti ega loe teksti.",
+      "Nad kuulavad vana ennustust.",
+      "Nende telefonid on aeglased."
+     ],
+     "answer": 0,
+     "explain_ru": "«inimene vaatab telefonist ainult väikest pilti … Soovitan alati lugeda ka teksti, mitte ainult vaadata pilti»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tähendab oranž hoiatus?",
+     "options": [
+      "Tuleb olla lihtsalt tähelepanelik.",
+      "Ilm on ohtlik ja plaanid tuleks üle vaadata.",
+      "Inimesed viiakse kodudest ära."
+     ],
+     "answer": 1,
+     "explain_ru": "«Oranž ütleb, et ilm on ohtlik ja plaanid tuleks üle vaadata». «Будь внимателен» — это жёлтый уровень."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei saa hoiatusi anda liiga sageli?",
+     "options": [
+      "See on liiga kallis.",
+      "Seadus ei luba seda.",
+      "Inimesed ei pööraks neile enam tähelepanu."
+     ],
+     "answer": 2,
+     "explain_ru": "«Kui hoiatame liiga sageli, ei pööra inimesed sellele enam tähelepanu»."
+    },
+    {
+     "kind": "tf",
+     "q": "2005. aasta jaanuaritormi ajal töötas Andres juba sünoptikuna.",
+     "answer": false,
+     "explain_ru": "«Olin siis alles tudeng … Just siis otsustasin, et tahan saada sünoptikuks»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida peab Andres tormi puhul kõige tähtsamaks?",
+     "options": [
+      "laadida telefon täis",
+      "parkida auto garaaži",
+      "mitte minna randa pildistama"
+     ],
+     "answer": 2,
+     "explain_ru": "«Ja kõige tähtsam: ärge minge randa laineid pildistama»."
+    },
+    {
+     "kind": "tf",
+     "q": "Tuppa tuleb minna siis, kui välgu ja müristamise vahele jääb alla kolmekümne sekundi.",
+     "answer": true,
+     "explain_ru": "«Kui jõuate lugeda vähem kui kolmkümmend, on äike nii lähedal, et tuleb minna majja või autosse»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks on libedus Andrese arvates alahinnatud oht?",
+     "options": [
+      "Sellest räägitakse uudistes vähe, kuid vigastatuid on palju.",
+      "Seda esineb Eestis väga harva.",
+      "Seda ei ole võimalik ennustada."
+     ],
+     "answer": 0,
+     "explain_ru": "«Torm jõuab uudistesse, kiilasjää mitte. Aga ühel libedal hommikul satub traumapunkti rohkem inimesi kui suure tormi ajal»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal on kuumus Andrese sõnul eriti raske?",
+     "options": [
+      "kui sajab vihma",
+      "kui ka öösel ei lähe jahedamaks",
+      "kui tuul on tugev"
+     ],
+     "answer": 1,
+     "explain_ru": "«Kui öösel ei lähe jahedamaks, ei saa keha puhata»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas on vihmasadu muutunud?",
+     "options": [
+      "Vihma sajab harva ja vähe.",
+      "Vihma sajab mitu päeva tasapisi.",
+      "Sageli sajab lühikese ajaga väga palju."
+     ],
+     "answer": 2,
+     "explain_ru": "«enne sadas mitu päeva tasapisi, nüüd tuleb sageli kuu sademete hulk vähem kui paari tunniga» — «enne … nüüd …», второй вариант описывает прошлое."
+    },
+    {
+     "kind": "tf",
+     "q": "Vabal päeval jälgib Andres ilmaennustust eriti hoolikalt.",
+     "answer": false,
+     "explain_ru": "«Ei vaata, ma vaatan aknast välja» — и поэтому сам забывает зонт."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/94b4d24d82d27117.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Määrsõnad ja võrdlus: tugevasti, tugevamini, kõige tugevamini",
+   "rule_ru": "Наречие отвечает на вопрос «как?» и часто оканчивается на -lt или -sti: selge → selgelt / selgesti, ootamatu → ootamatult, kiire → kiiresti. Сравнительная степень — -mini: kiiremini, tugevamini, täpsemini; превосходная — kõige + -mini: kõige kiiremini. Особые формы: hästi → paremini, palju → rohkem (enam), halvasti → halvemini. Не путайте с прилагательным: tugev tuul (какой?), но tuul puhub tugevasti (как?).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Eile puhus tuul palju ___ kui täna.",
+     "answer": [
+      "tugevamini",
+      "tugevamalt"
+     ],
+     "explain_ru": "Как дул? + сравнение с kui → tugevamini (возможно и tugevamalt).",
+     "hint": "tugev"
+    },
+    {
+     "kind": "gap",
+     "q": "Vihm algas nii ___, et keegi ei jõudnud varju minna.",
+     "answer": [
+      "ootamatult"
+     ],
+     "explain_ru": "Как начался? ootamatu → ootamatult (неожиданно).",
+     "hint": "ootamatu"
+    },
+    {
+     "kind": "mc",
+     "q": "Äikese ajal tuleb käituda ___.",
+     "options": [
+      "mõistlik",
+      "mõistlikult",
+      "mõistlikku"
+     ],
+     "answer": 1,
+     "explain_ru": "käituma как? → наречие mõistlikult (разумно)."
+    },
+    {
+     "kind": "mc",
+     "q": "Kõige ___ sadas eile Lõuna-Eestis.",
+     "options": [
+      "palju",
+      "paljum",
+      "rohkem"
+     ],
+     "answer": 2,
+     "explain_ru": "palju → rohkem → kõige rohkem (больше всего)."
+    },
+    {
+     "kind": "gap",
+     "q": "Kolme päeva ilma oskavad sünoptikud ennustada ___ kui kümne päeva oma.",
+     "answer": [
+      "paremini"
+     ],
+     "explain_ru": "hästi → paremini: особая форма сравнительной степени.",
+     "hint": "hästi"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное из интервью: модели расходятся, поэтому нужен синоптик; надёжно — до пяти дней; три уровня предупреждений; перед штормом убрать вещи и не ходить фотографировать волны; гроза — меньше 30 секунд между молнией и громом; недооценённые опасности — гололёд и жара; дожди стали короче и сильнее. В длинном тексте ловите маркеры порядка и важности: kõigepealt, alles pärast seda, kõige tähtsam. Наречия: selgelt, ootamatult, tugevamini, paremini, kõige rohkem."
+  }
+ ],
+ "minutes": 36
+}

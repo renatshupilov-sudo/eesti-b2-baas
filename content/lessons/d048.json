@@ -1,0 +1,317 @@
+{
+ "id": "d048",
+ "day": 48,
+ "version": 1,
+ "skill": "lugemine",
+ "title": "Kas raamat jääb ellu?",
+ "title_ru": "Выживет ли книга?",
+ "topic": "raamatud ja lugemine",
+ "goal_ru": "Чтение в формате экзамена: соотнести утверждения с абзацами A–E и ответить на вопросы. Тема — как меняется чтение: аудиокниги, библиотеки, книжные клубы, дети. Грамматика — неопределённые местоимения: keegi, miski, mõni, mingi, ükski.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "ilukirjandus",
+     "ru": "художественная литература",
+     "example": "Talvel loen peamiselt ilukirjandust.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ilukirjandus/1",
+     "audio_file": "audio/16e6844ff67644ed.mp3",
+     "audio_file_m": "audio/7d9c6459581c434b.mp3"
+    },
+    {
+     "et": "audioraamat",
+     "ru": "аудиокнига",
+     "example": "Audioraamatut saab kuulata ka autoroolis.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/audioraamat/1",
+     "audio_file": "audio/9d4bcdff03102097.mp3",
+     "audio_file_m": "audio/c364b68488456ff8.mp3"
+    },
+    {
+     "et": "laenutama",
+     "ru": "брать (выдавать) на время в библиотеке",
+     "example": "Raamatukogust saab laenutada ka lauamänge.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/laenutama/1",
+     "audio_file": "audio/77f0f8251327fc06.mp3",
+     "audio_file_m": "audio/7782951f7a29ece3.mp3"
+    },
+    {
+     "et": "kirjastus",
+     "ru": "издательство",
+     "example": "Kirjastus annab aastas välja nelikümmend raamatut.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kirjastus/1",
+     "audio_file": "audio/6135b6373b4027f6.mp3",
+     "audio_file_m": "audio/4fb9bae6d913f2f0.mp3"
+    },
+    {
+     "et": "trükiarv",
+     "ru": "тираж",
+     "example": "Luulekogu trükiarv oli ainult kolmsada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tr%C3%BCkiarv/1",
+     "audio_file": "audio/a62a52b060ec9539.mp3",
+     "audio_file_m": "audio/db404b377ef397cf.mp3"
+    },
+    {
+     "et": "süvenema (millesse?)",
+     "ru": "углубляться, вникать (во что-то)",
+     "example": "Telefoni kõrval on raske raamatusse süveneda.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%BCvenema/1",
+     "audio_file": "audio/e37b35a4f23c8854.mp3",
+     "audio_file_m": "audio/3509e831756eed82.mp3"
+    },
+    {
+     "et": "sõnavara",
+     "ru": "словарный запас",
+     "example": "Lugemine rikastab lapse sõnavara.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%B5navara/1",
+     "audio_file": "audio/b8660c96debe63e9.mp3",
+     "audio_file_m": "audio/1f546ee27053e261.mp3"
+    },
+    {
+     "et": "tõlkija",
+     "ru": "переводчик",
+     "example": "Tõlkija töötas romaani kallal kaks aastat.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%B5lkija/1",
+     "audio_file": "audio/3cb56120d73ab50d.mp3",
+     "audio_file_m": "audio/9e29b0e0e454ee4d.mp3"
+    },
+    {
+     "et": "lugemisklubi",
+     "ru": "книжный клуб",
+     "example": "Lugemisklubi koguneb iga kuu esimesel teisipäeval.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lugemisklubi/1",
+     "audio_file": "audio/596a8050dfa72516.mp3",
+     "audio_file_m": "audio/6273b316073f5868.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Tere! Ma sooviksin selle raamatu laenutust pikendada.\nMees: Kahjuks seda pikendada ei saa. Raamatule on järjekord, kuus inimest ootab.\nNaine: Oi, mul on veel sada lehekülge lugeda. Millal ma pean selle tagasi tooma?\nMees: Tähtaeg on reedel. Aga e-raamatuna on see praegu vaba.\nNaine: Telefonist ma lugeda ei viitsi, silmad väsivad ära.\nMees: Meilt saab laenutada ka e-lugeri. Selle ekraan silmi ei väsita.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks ei saa laenutust pikendada?",
+     "options": [
+      "Raamat on katki.",
+      "Teised lugejad ootavad seda raamatut.",
+      "Naisel on tasumata viivis."
+     ],
+     "answer": 1,
+     "explain_ru": "«Raamatule on järjekord, kuus inimest ootab» — на книгу очередь."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei taha naine telefonist lugeda?",
+     "options": [
+      "Silmad väsivad.",
+      "Telefon on vana.",
+      "E-raamat on kallis."
+     ],
+     "answer": 0,
+     "explain_ru": "«Telefonist ma lugeda ei viitsi, silmad väsivad ära»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida mees lõpuks pakub?",
+     "options": [
+      "tuua raamat järgmisel nädalal",
+      "osta raamat poest",
+      "laenutada e-luger"
+     ],
+     "answer": 2,
+     "explain_ru": "«Meilt saab laenutada ka e-lugeri» — e-luger = электронная книга (устройство)."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/81c041c0637d0795.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 16,
+   "title": "Lugemine",
+   "instruction_et": "Lugege teksti. Millises lõigus (A–E) räägitakse järgmisest? Seejärel vastake küsimustele.",
+   "instruction_ru": "Задание как на экзамене: сначала быстро прочитайте все абзацы и дайте каждому короткий «ярлык». Затем соотносите утверждения. Последние вопросы идут не по порядку абзацев.",
+   "text": "Kas raamat jääb ellu?\n\nA. Raamatu surma on ennustatud juba palju kordi: siis, kui tuli raadio, siis, kui tuli televiisor, ja muidugi siis, kui tuli internet. Ometi ilmub Eestis igal aastal tuhandeid uusi raamatuid, mida on nii väikese rahva kohta väga palju. Muutunud on hoopis trükiarvud. Kui nelikümmend aastat tagasi võis romaani trükkida kümneid tuhandeid eksemplare, siis nüüd peab kirjastus tuhandet müüdud raamatut juba heaks tulemuseks.\n\nB. Sotsiaaltöötaja Riina Oja ei olnud kümme aastat ühtegi romaani lõpuni lugenud. «Õhtul olin nii väsinud, et jäin teisel leheküljel magama,» tunnistab ta. Nüüd kuulab ta raamatuid tööle sõites ja nõusid pestes ning on aastaga läbi saanud kakskümmend teost. Mõni tuttav on talle öelnud, et kuulamine ei ole päris lugemine. Riinat see ei häiri: lugu jääb meelde ühtemoodi hästi.\n\nC. Ajuteadlased on kahe viisi erinevust uurinud. Lihtsa jutustuse puhul ei ole suurt vahet, kas inimene loeb või kuulab. Keerulise teabeteksti puhul saavad aga lugejad sisust paremini aru, sest nad võivad peatuda ja raske koha juurde tagasi minna. Samuti on leitud, et paberilt loetakse pikki tekste tähelepanelikumalt kui ekraanilt, kus pilk kipub ridadest üle libisema.\n\nD. Raamatukogud on ajaga kaasa läinud. Seal saab töötada, mängida lauamänge, laenutada matkavarustust või õmblusmasinat ja osaleda lugemisklubis. Mõni püsikunde nuriseb, et vaikust on jäänud vähemaks. Raamatukoguhoidjad vastavad, et maja, kuhu keegi ei tule, ei aita ka raamatut. Pealegi lahkub suur osa neist, kes tulid õmblusmasina järele, siiski ka raamatuga.\n\nE. Kõige rohkem tehakse muret laste pärast. Õpetajate sõnul on klassis üha rohkem õpilasi, kes ei suuda süveneda pikemasse teksti kui paar lehekülge. Keelamisest ja sundimisest on aga vähe kasu. Palju paremini mõjub see, kui lapsele loetakse ette ka siis, kui ta juba ise lugeda oskab, ning kui ta tohib raamatu ise valida. Pole midagi halba selles, kui valituks osutub koomiks.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millises lõigus antakse nõu, kuidas lugemishuvi äratada?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 4,
+     "explain_ru": "E: «Palju paremini mõjub see, kui lapsele loetakse ette … ning kui ta tohib raamatu ise valida»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus võrreldakse lugemist ja kuulamist uuringute põhjal?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 2,
+     "explain_ru": "C: «Ajuteadlased on kahe viisi erinevust uurinud». В B тоже говорится об аудиокнигах, но это личный опыт, а не исследование."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus on juttu sellest, et ühte raamatut trükitakse ja müüakse varasemast vähem?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 0,
+     "explain_ru": "A: «Muutunud on hoopis trükiarvud … nüüd peab kirjastus tuhandet müüdud raamatut juba heaks tulemuseks»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus kirjeldab inimene, kuidas ta leidis tee tagasi raamatute juurde?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 1,
+     "explain_ru": "B: Риина десять лет не дочитывала романы, а теперь «on aastaga läbi saanud kakskümmend teost»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millises lõigus räägitakse asutusest, mille roll on laienenud?",
+     "options": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+     ],
+     "answer": 3,
+     "explain_ru": "D: «Raamatukogud on ajaga kaasa läinud. Seal saab töötada, mängida lauamänge, laenutada matkavarustust …»."
+    },
+    {
+     "kind": "tf",
+     "q": "Eestis ilmub igal aastal üha vähem uusi raamatuid, praegu ainult mõnisada.",
+     "answer": false,
+     "explain_ru": "A: «Ometi ilmub Eestis igal aastal tuhandeid uusi raamatuid». Уменьшились тиражи, а не число названий."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks saavad lugejad keerulisest tekstist paremini aru kui kuulajad?",
+     "options": [
+      "Nad saavad peatuda ja tagasi minna.",
+      "Nad loevad vaikses kohas.",
+      "Neil on parem haridus."
+     ],
+     "answer": 0,
+     "explain_ru": "C: «sest nad võivad peatuda ja raske koha juurde tagasi minna»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kuidas vastavad raamatukoguhoidjad kriitikale?",
+     "options": [
+      "Nad lubavad vaikuse taastada.",
+      "Nad soovitavad lugeda kodus.",
+      "Nad ütlevad, et tühi raamatukogu ei aita ka raamatut."
+     ],
+     "answer": 2,
+     "explain_ru": "D: «maja, kuhu keegi ei tule, ei aita ka raamatut»."
+    },
+    {
+     "kind": "tf",
+     "q": "Autori arvates ei tohiks lapsed koomikseid lugeda.",
+     "answer": false,
+     "explain_ru": "E: «Pole midagi halba selles, kui valituks osutub koomiks» — в комиксе нет ничего плохого."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Keegi, miski, mõni, mingi, ükski",
+   "rule_ru": "keegi — кто-то, miski — что-то; с отрицанием — никто, ничто: Keegi ei tulnud. Частица -gi/-ki стоит после падежного окончания: kellegi, kedagi, kellelegi; millegi, midagi, millestki. mõni (мн. ч. mõned) — некоторый, иной. mingi — какой-то (неизвестно какой): mingi raamat, mingist raamatust. ükski — ни один, только с отрицанием; партитив ühtegi: Ma ei lugenud ühtegi raamatut.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Kas ___ on minu raamatukogukaarti näinud?",
+     "answer": [
+      "keegi"
+     ],
+     "explain_ru": "Кто-нибудь (подлежащее) → keegi.",
+     "hint": "кто-нибудь"
+    },
+    {
+     "kind": "gap",
+     "q": "Lugemissaalis ei olnud ___, kellelt nõu küsida.",
+     "answer": [
+      "kedagi"
+     ],
+     "explain_ru": "Отрицание ei olnud + партитив: keegi → kedagi.",
+     "hint": "keegi"
+    },
+    {
+     "kind": "mc",
+     "q": "Ma ei ole lugenud ___ selle autori raamatut.",
+     "options": [
+      "mõnda",
+      "ühtegi",
+      "kedagi"
+     ],
+     "answer": 1,
+     "explain_ru": "«Ни одной книги» → отрицание + ühtegi. mõnda употребляется в утвердительных предложениях, kedagi — о людях."
+    },
+    {
+     "kind": "mc",
+     "q": "___ lapsed loevad iga päev, teised peaaegu üldse mitte.",
+     "options": [
+      "Mõned",
+      "Keegi",
+      "Ükski"
+     ],
+     "answer": 0,
+     "explain_ru": "«Некоторые …, другие …» → mõned …, teised …."
+    },
+    {
+     "kind": "gap",
+     "q": "Sõber rääkis vaimustusega ___ uuest romaanist, aga ma ei mäleta pealkirja.",
+     "answer": [
+      "mingist"
+     ],
+     "explain_ru": "rääkima millest? → mingi + -st: mingist uuest romaanist.",
+     "hint": "mingi"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. «Ярлыки» абзацев: A — тиражи, B — личный опыт с аудиокнигами, C — исследования, D — новая роль библиотек, E — дети. Ловушка этого задания: об аудиокнигах говорят и B, и C, но только в C есть исследования. Читайте формулировку до конца (uuringute põhjal). Местоимения: Keegi ei tulnud, ei olnud kedagi, ei lugenud ühtegi raamatut, mõned …, teised …, mingist romaanist."
+  }
+ ],
+ "minutes": 35
+}
