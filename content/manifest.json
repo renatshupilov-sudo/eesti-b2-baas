@@ -1,15 +1,20 @@
 {
  "schemaVersion": "1.0",
- "contentVersion": "2026.12.20-1",
- "updatedAt": "2026-12-20",
+ "contentVersion": "2026.12.27-1",
+ "updatedAt": "2026-12-27",
  "language": "et",
  "level": "B2",
- "cycleDays": 42,
+ "cycleDays": 49,
  "dictionary": {
   "name": "EKI Sõnaveeb",
   "urlTemplate": "https://sonaveeb.ee/search/unif/dlall/dsall/{word}/1"
  },
  "changelog": [
+  {
+   "version": "2026.12.27-1",
+   "date": "2026-12-27",
+   "ru": "Неделя 7: семь новых уроков (дни 43–49) — Евросоюз, архитектура и городская среда (рассуждение), кино и театр (интервью), погода и стихийные явления, праздники и обычаи (письмо другу), книги и чтение (соотнесение абзацев A–E), космос. Длинное радиоинтервью с синоптиком (около 6 минут), мини-пробный экзамен в день 49. В план тем добавлены новые темы на следующие недели."
+  },
   {
    "version": "2026.12.20-1",
    "date": "2026-12-20",
@@ -613,6 +618,90 @@
    "minutes": 40,
    "file": "lessons/d042.json",
    "sha256": "b0062ea94f39816f164bf5ababc719cc57a5aa46f258b87a316124cb6f5f79c7"
+  },
+  {
+   "id": "d043",
+   "day": 43,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Mida on Euroopa Liit meile andnud?",
+   "title_ru": "Что нам дал Евросоюз",
+   "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+   "minutes": 35,
+   "file": "lessons/d043.json",
+   "sha256": "0454b36ed6dcff4c0b85450f7a33b9253f097b7a7202040c47e45214d20730b1"
+  },
+  {
+   "id": "d044",
+   "day": 44,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Kas säilitada või lammutada?",
+   "title_ru": "Сохранить или снести?",
+   "topic": "arhitektuur ja linnaruum",
+   "minutes": 36,
+   "file": "lessons/d044.json",
+   "sha256": "f3a7b3d233a91500735ebd139197f4d8b63234f3ecef42929806e08af34be83a"
+  },
+  {
+   "id": "d045",
+   "day": 45,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Teater tuleb külla",
+   "title_ru": "Театр приезжает в гости",
+   "topic": "film ja teater",
+   "minutes": 33,
+   "file": "lessons/d045.json",
+   "sha256": "27487d0a5f00ae9787db2b3683158b1307c62d141bd0068baac38fc488f3b122"
+  },
+  {
+   "id": "d046",
+   "day": 46,
+   "version": 1,
+   "skill": "kuulamine",
+   "title": "Kui torm tuleb",
+   "title_ru": "Когда приходит шторм",
+   "topic": "ilm ja ilmastikuohud",
+   "minutes": 36,
+   "file": "lessons/d046.json",
+   "sha256": "441d81885e1a0053c9644eb43ad286340de60d4b6e249367aaa5ec9061d4267a"
+  },
+  {
+   "id": "d047",
+   "day": 47,
+   "version": 1,
+   "skill": "kirjutamine",
+   "title": "Tule meile jaanipäevaks!",
+   "title_ru": "Приезжай к нам на Янов день!",
+   "topic": "pühad ja kombed",
+   "minutes": 35,
+   "file": "lessons/d047.json",
+   "sha256": "24afd012a7efd13595c2a7cdbf935cfb1ef93c762854dba861300e1186a14a20"
+  },
+  {
+   "id": "d048",
+   "day": 48,
+   "version": 1,
+   "skill": "lugemine",
+   "title": "Kas raamat jääb ellu?",
+   "title_ru": "Выживет ли книга?",
+   "topic": "raamatud ja lugemine",
+   "minutes": 35,
+   "file": "lessons/d048.json",
+   "sha256": "d6809c71268860a77ba8340193b39cc018c5e9544eb7bbbbf0680ce0b07c6e8a"
+  },
+  {
+   "id": "d049",
+   "day": 49,
+   "version": 1,
+   "skill": "proovieksam",
+   "title": "Väike proovieksam: kosmos",
+   "title_ru": "Мини-пробный экзамен: космос",
+   "topic": "kosmos ja tulevikutehnoloogia",
+   "minutes": 40,
+   "file": "lessons/d049.json",
+   "sha256": "c2d750a52413633acca7da7f9eaa232673c9f24e94fa3d97742658f6b6299007"
   }
  ],
  "modules": [
@@ -962,6 +1051,55 @@
      "block": 1,
      "title": "Sõnavara",
      "topic": "tehisintellekt",
+     "minutes": 4
+    },
+    {
+     "lesson": "d043",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+     "minutes": 5
+    },
+    {
+     "lesson": "d044",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "arhitektuur ja linnaruum",
+     "minutes": 5
+    },
+    {
+     "lesson": "d045",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "film ja teater",
+     "minutes": 5
+    },
+    {
+     "lesson": "d046",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "ilm ja ilmastikuohud",
+     "minutes": 5
+    },
+    {
+     "lesson": "d047",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "pühad ja kombed",
+     "minutes": 5
+    },
+    {
+     "lesson": "d048",
+     "block": 0,
+     "title": "Sõnavara",
+     "topic": "raamatud ja lugemine",
+     "minutes": 5
+    },
+    {
+     "lesson": "d049",
+     "block": 1,
+     "title": "Sõnavara",
+     "topic": "kosmos ja tulevikutehnoloogia",
      "minutes": 4
     }
    ]
@@ -1313,6 +1451,62 @@
      "title": "2. Kuulamine",
      "topic": "tehisintellekt",
      "minutes": 7
+    },
+    {
+     "lesson": "d043",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+     "minutes": 5
+    },
+    {
+     "lesson": "d044",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "arhitektuur ja linnaruum",
+     "minutes": 5
+    },
+    {
+     "lesson": "d045",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "film ja teater",
+     "minutes": 5
+    },
+    {
+     "lesson": "d045",
+     "block": 2,
+     "title": "Intervjuu: rändteater",
+     "topic": "film ja teater",
+     "minutes": 14
+    },
+    {
+     "lesson": "d046",
+     "block": 1,
+     "title": "Raadiointervjuu: sünoptiku töö",
+     "topic": "ilm ja ilmastikuohud",
+     "minutes": 22
+    },
+    {
+     "lesson": "d047",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "pühad ja kombed",
+     "minutes": 5
+    },
+    {
+     "lesson": "d048",
+     "block": 1,
+     "title": "Lühidialoog",
+     "topic": "raamatud ja lugemine",
+     "minutes": 5
+    },
+    {
+     "lesson": "d049",
+     "block": 3,
+     "title": "2. Kuulamine",
+     "topic": "kosmos ja tulevikutehnoloogia",
+     "minutes": 7
     }
    ]
   },
@@ -1614,6 +1808,55 @@
      "title": "Kordamine: 6. nädala grammatika",
      "topic": "tehisintellekt",
      "minutes": 4
+    },
+    {
+     "lesson": "d043",
+     "block": 3,
+     "title": "Kuupäevad ja aastad: 1. mail 2004. aastal",
+     "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+     "minutes": 6
+    },
+    {
+     "lesson": "d044",
+     "block": 2,
+     "title": "Mitmuse käänded: majades, akende, peredele",
+     "topic": "arhitektuur ja linnaruum",
+     "minutes": 6
+    },
+    {
+     "lesson": "d045",
+     "block": 3,
+     "title": "Kaudne kõne: ütles, et …; küsis, kas …; palus teha",
+     "topic": "film ja teater",
+     "minutes": 6
+    },
+    {
+     "lesson": "d046",
+     "block": 2,
+     "title": "Määrsõnad ja võrdlus: tugevasti, tugevamini, kõige tugevamini",
+     "topic": "ilm ja ilmastikuohud",
+     "minutes": 6
+    },
+    {
+     "lesson": "d047",
+     "block": 2,
+     "title": "Soovid: olgu, toogu, elagu, las",
+     "topic": "pühad ja kombed",
+     "minutes": 6
+    },
+    {
+     "lesson": "d048",
+     "block": 3,
+     "title": "Keegi, miski, mõni, mingi, ükski",
+     "topic": "raamatud ja lugemine",
+     "minutes": 6
+    },
+    {
+     "lesson": "d049",
+     "block": 5,
+     "title": "Kordamine: 7. nädala grammatika",
+     "topic": "kosmos ja tulevikutehnoloogia",
+     "minutes": 4
     }
    ]
   },
@@ -1747,6 +1990,27 @@
      "title": "3. Lugemine",
      "topic": "tehisintellekt",
      "minutes": 10
+    },
+    {
+     "lesson": "d043",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "Euroopa Liit ja rahvusvaheline koostöö",
+     "minutes": 16
+    },
+    {
+     "lesson": "d048",
+     "block": 2,
+     "title": "Lugemine",
+     "topic": "raamatud ja lugemine",
+     "minutes": 16
+    },
+    {
+     "lesson": "d049",
+     "block": 4,
+     "title": "3. Lugemine",
+     "topic": "kosmos ja tulevikutehnoloogia",
+     "minutes": 10
     }
    ]
   },
@@ -1865,6 +2129,27 @@
      "block": 2,
      "title": "1. Kirjutamine (lühike)",
      "topic": "tehisintellekt",
+     "minutes": 11
+    },
+    {
+     "lesson": "d044",
+     "block": 3,
+     "title": "Kirjutamine: arvamuskirjutis",
+     "topic": "arhitektuur ja linnaruum",
+     "minutes": 17
+    },
+    {
+     "lesson": "d047",
+     "block": 3,
+     "title": "Kirjutamine: kiri sõbrale",
+     "topic": "pühad ja kombed",
+     "minutes": 16
+    },
+    {
+     "lesson": "d049",
+     "block": 2,
+     "title": "1. Kirjutamine (lühike)",
+     "topic": "kosmos ja tulevikutehnoloogia",
      "minutes": 11
     }
    ]
@@ -2139,42 +2424,98 @@
   {
    "topic": "Euroopa Liit ja rahvusvaheline koostöö",
    "ru": "Евросоюз и международное сотрудничество",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d043"
+   ]
   },
   {
    "topic": "arhitektuur ja linnaruum",
    "ru": "архитектура и городское пространство",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d044"
+   ]
   },
   {
    "topic": "film ja teater",
    "ru": "кино и театр",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d045"
+   ]
   },
   {
    "topic": "ilm ja ilmastikuohud",
    "ru": "погода и стихийные явления",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d046"
+   ]
   },
   {
    "topic": "pühad ja kombed",
    "ru": "праздники и обычаи",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d047"
+   ]
   },
   {
    "topic": "raamatud ja lugemine",
    "ru": "книги и чтение",
-   "status": "planned",
-   "lessons": []
+   "status": "done",
+   "lessons": [
+    "d048"
+   ]
   },
   {
    "topic": "kosmos ja tulevikutehnoloogia",
    "ru": "космос и технологии будущего",
+   "status": "done",
+   "lessons": [
+    "d049"
+   ]
+  },
+  {
+   "topic": "ettevõtlus ja idufirmad",
+   "ru": "предпринимательство и стартапы",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "mood ja tekstiil",
+   "ru": "мода и текстиль",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "sõltuvused ja noored",
+   "ru": "зависимости и молодёжь",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "aiandus ja linnaaiad",
+   "ru": "садоводство и городские огороды",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "mälu ja muuseumid",
+   "ru": "память и музеи",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "suhtlemine ja konfliktid",
+   "ru": "общение и конфликты",
+   "status": "planned",
+   "lessons": []
+  },
+  {
+   "topic": "liiklus ja ohutus",
+   "ru": "дорожное движение и безопасность",
    "status": "planned",
    "lessons": []
   }

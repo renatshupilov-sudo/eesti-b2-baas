@@ -1,0 +1,312 @@
+{
+ "id": "d049",
+ "day": 49,
+ "version": 1,
+ "skill": "proovieksam",
+ "title": "Väike proovieksam: kosmos",
+ "title_ru": "Мини-пробный экзамен: космос",
+ "topic": "kosmos ja tulevikutehnoloogia",
+ "goal_ru": "Письмо, аудирование и чтение в сжатом виде по таймеру, тема — космос и технологии будущего. Итог седьмой недели и повторение грамматики недели.",
+ "blocks": [
+  {
+   "type": "intro",
+   "minutes": 1,
+   "title": "Reeglid",
+   "text": "Работайте без словаря и подсказок, как на экзамене. Не открывайте расшифровку и образцы до конца урока. Порядок частей как на настоящем экзамене: письмо → аудирование → чтение. Аудиотекст звучит только один раз."
+  },
+  {
+   "type": "vocab",
+   "minutes": 4,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "orbiit",
+     "ru": "орбита",
+     "example": "Satelliit jõudis edukalt orbiidile.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/orbiit/1",
+     "audio_file": "audio/61512f35e21073af.mp3",
+     "audio_file_m": "audio/5a2b22ba56a89a13.mp3"
+    },
+    {
+     "et": "tiirlema",
+     "ru": "вращаться, обращаться (вокруг)",
+     "example": "Kuu tiirleb ümber Maa.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/tiirlema/1",
+     "audio_file": "audio/35f3de3142a4f592.mp3",
+     "audio_file_m": "audio/cdbfbc3560716f0c.mp3"
+    },
+    {
+     "et": "kosmoseprügi",
+     "ru": "космический мусор",
+     "example": "Kosmoseprügi ohustab töötavaid satelliite.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kosmosepr%C3%BCgi/1",
+     "audio_file": "audio/11d4313371abcbcb.mp3",
+     "audio_file_m": "audio/3fd3af27816c206d.mp3"
+    },
+    {
+     "et": "kokkupõrge",
+     "ru": "столкновение",
+     "example": "Kokkupõrge purustas mõlemad satelliidid.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kokkup%C3%B5rge/1",
+     "audio_file": "audio/2e9c50a0e82ac7de.mp3",
+     "audio_file_m": "audio/cec1094e9dc024ab.mp3"
+    },
+    {
+     "et": "teadlaskond",
+     "ru": "научное сообщество",
+     "example": "Teadlaskond on selles küsimuses üksmeelne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/teadlaskond/1",
+     "audio_file": "audio/4f901c6374300e6c.mp3",
+     "audio_file_m": "audio/f7a422c9e8cd57c8.mp3"
+    },
+    {
+     "et": "katsetama",
+     "ru": "испытывать, пробовать",
+     "example": "Tudengid katsetavad uut kaamerat.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/katsetama/1",
+     "audio_file": "audio/20d4a6c1dd1c95fc.mp3",
+     "audio_file_m": "audio/54b774824d8f58a4.mp3"
+    },
+    {
+     "et": "kaugseire",
+     "ru": "дистанционное зондирование",
+     "example": "Kaugseire näitab, kus mets on haige.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kaugseire/1",
+     "audio_file": "audio/c3117d997bf655f8.mp3",
+     "audio_file_m": "audio/f195214aa3cf7f49.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "writing",
+   "minutes": 11,
+   "title": "1. Kirjutamine (lühike)",
+   "prompt_et": "Teie linna teaduskeskuses avatakse kosmosenäitus. Soovite sinna minna kursusekaaslastega. Kirjutage keskuse töötajale lühike kiri:\n• tutvustage oma rühma ja öelge, millal soovite tulla;\n• küsige giidi ja hinna kohta;\n• küsige, kas näitusel tohib pildistada.",
+   "words": {
+    "min": 60,
+    "max": 90
+   },
+   "checklist": [
+    "Официальное обращение: Lugupeetud … / Tere!",
+    "Кто вы, сколько вас и когда хотите прийти",
+    "Вопросы об экскурсоводе и цене",
+    "Вопрос о фотосъёмке",
+    "Прощание, имя и контакт"
+   ],
+   "phrases": [
+    "Sooviksime külastada …",
+    "Meie rühmas on … inimest.",
+    "Kas oleks võimalik tellida …?",
+    "Kui palju maksab …?",
+    "Kas näitusel tohib …?",
+    "Ette tänades"
+   ],
+   "model": "Tere!\n\nÕpin täiskasvanute gümnaasiumis ja sooviksin koos kursusekaaslastega külastada Teie uut kosmosenäitust. Meie rühmas on kaksteist inimest ja meile sobiks kõige paremini reede, 12. veebruar, pärast kella viit.\n\nKas oleks võimalik tellida eestikeelne giid? Palun teatage ka, kui palju maksab ekskursioon ja kas rühmale on piletid soodsamad.\n\nLisaks sooviksin teada, kas näitusel tohib pildistada, sest teeme sellest kursuse lehele loo.\n\nEtte tänades\nOleg Ivanov\ntel 5123 4567",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "listening",
+   "minutes": 7,
+   "title": "2. Kuulamine",
+   "plays": 1,
+   "instruction_ru": "Как первое задание на экзамене — текст звучит только ОДИН раз. Сначала прочитайте вопросы (1 минута).",
+   "transcript": "Tere! Saates «Teadusminutid» räägime täna sellest, mida on kosmosest kasu inimesel, kes elab maa peal. Paljud peavad kosmoseuuringuid kalliks lõbuks, kuid tegelikult kasutame nende tulemusi iga päev. Ilma satelliitideta ei töötaks telefoni kaardirakendus ega oleks ilmaennustus nii täpne.\nEestis kasutatakse satelliidipilte näiteks põllumajanduses. Varem sõitis ametnik ise kohale, et kontrollida, kas heinamaa on niidetud. Nüüd on see enamasti satelliidipildilt näha ja kohale minnakse ainult siis, kui pilt jääb ebaselgeks. Nii hoitakse kokku nii aega kui ka kütust.\nMetsateadlased jälgivad piltide abil, kus puud on kuivamas. Haige mets paistab kosmosest teist värvi juba enne, kui inimene seda metsas märkab. Satelliidil on siiski üks nõrk koht: tavaline kaamera ei näe läbi pilvede. Eesti sügises on see tõsine mure, seepärast kasutatakse lisaks ka radarit.\nKosmosetehnoloogiaga tegelevad ka tudengid. Tartus ehitasid nad satelliidi, mis kaalus umbes ühe kilogrammi. Juhendajate sõnul ei olnud kõige väärtuslikum mitte satelliit ise, vaid inimesed, kes seda ehitades õppisid. Mitu endist tudengit on hiljem asutanud oma ettevõtte.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mida arvavad paljud inimesed kosmoseuuringutest?",
+     "options": [
+      "Need on ohtlikud.",
+      "Need on kallis lõbu.",
+      "Need on igapäevaelus vajalikud."
+     ],
+     "answer": 1,
+     "explain_ru": "«Paljud peavad kosmoseuuringuid kalliks lõbuks, kuid tegelikult …» — после kuid идёт уже мнение автора."
+    },
+    {
+     "kind": "mc",
+     "q": "Millal sõidab ametnik nüüd ise heinamaad vaatama?",
+     "options": [
+      "kui satelliidipilt on ebaselge",
+      "igal kevadel",
+      "kui talunik seda palub"
+     ],
+     "answer": 0,
+     "explain_ru": "«kohale minnakse ainult siis, kui pilt jääb ebaselgeks»."
+    },
+    {
+     "kind": "tf",
+     "q": "Metsas kõndiv inimene märkab haigeid puid varem kui satelliit.",
+     "answer": false,
+     "explain_ru": "«Haige mets paistab kosmosest teist värvi juba enne, kui inimene seda metsas märkab» — наоборот, со спутника видно раньше."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks kasutatakse lisaks kaamerale radarit?",
+     "options": [
+      "Radar on odavam.",
+      "Radar kaalub vähem.",
+      "Kaamera ei näe läbi pilvede."
+     ],
+     "answer": 2,
+     "explain_ru": "«tavaline kaamera ei näe läbi pilvede … seepärast kasutatakse lisaks ka radarit»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis oli juhendajate arvates tudengite satelliidi juures kõige väärtuslikum?",
+     "options": [
+      "satelliidi väike kaal",
+      "inimesed, kes ehitades õppisid",
+      "satelliidi tehtud pildid"
+     ],
+     "answer": 1,
+     "explain_ru": "«kõige väärtuslikum mitte satelliit ise, vaid inimesed, kes seda ehitades õppisid»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/8c76cac97c8d6f1e.mp3",
+   "audio_file_m": "audio/4865fbf1758eb1f7.mp3"
+  },
+  {
+   "type": "reading",
+   "minutes": 10,
+   "title": "3. Lugemine",
+   "instruction_ru": "Прочитайте текст и ответьте на вопросы. Время — 10 минут.",
+   "text": "Kes koristab kosmose ära?\n\nKui räägitakse prügist, mõtleme tavaliselt metsa alla visatud kilekottidele. Prügi on aga ka meie peade kohal. Ümber Maa tiirleb kümneid tuhandeid suuremaid esemeid, millest ei ole enam kellelegi kasu: vanad satelliidid, raketiosad ja kokkupõrgetes tekkinud tükid. Väiksemaid osakesi on miljoneid.\n\nEsmapilgul tundub, et kosmoses on ruumi piisavalt. Häda on aga kiiruses. Orbiidil liiguvad esemed nii kiiresti, et isegi sentimeetrine metallitükk võib satelliidi rikkuda. Iga kokkupõrge tekitab omakorda uusi tükke, mis suurendavad järgmise kokkupõrke ohtu. Teadlased kardavad, et ühel hetkel ei saa mõnda orbiiti enam üldse kasutada.\n\nLahendusi otsitakse kahes suunas. Esiteks püütakse uut prügi vältida: satelliit peab pärast töö lõppu alla tulema ja atmosfääris ära põlema. Teiseks katsetatakse seadmeid, mis püüaksid vanad esemed kinni võrgu, magneti või robotkäe abil. Tehniliselt on see võimalik, kuid väga kallis.\n\nVeel keerulisem on küsimus, kes peaks maksma. «Igaüks tahab kosmost kasutada, aga keegi ei taha seda koristada,» ütleb kosmoseõiguse ekspert Piret Lill. Pealegi kuulub vana satelliit endiselt riigile, kes selle üles saatis, ja teised ei tohi seda ilma loata puutuda. Lille arvates aitaks sama põhimõte, mis kehtib pudelite puhul: kes saadab midagi üles, maksab tagatisraha ja saab selle tagasi siis, kui on enda järelt koristanud.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Miks on ka väike metallitükk orbiidil ohtlik?",
+     "options": [
+      "See liigub väga kiiresti.",
+      "See on väga kuum.",
+      "See kukub maa peale."
+     ],
+     "answer": 0,
+     "explain_ru": "«Orbiidil liiguvad esemed nii kiiresti, et isegi sentimeetrine metallitükk võib satelliidi rikkuda»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida teadlased kardavad?",
+     "options": [
+      "et prügi langeb linnadele",
+      "et satelliidid lähevad kallimaks",
+      "et mõni orbiit muutub kasutuskõlbmatuks"
+     ],
+     "answer": 2,
+     "explain_ru": "«ühel hetkel ei saa mõnda orbiiti enam üldse kasutada» — kasutuskõlbmatu = непригодный."
+    },
+    {
+     "kind": "tf",
+     "q": "Vanade esemete kinnipüüdmine on tehniliselt võimatu.",
+     "answer": false,
+     "explain_ru": "«Tehniliselt on see võimalik, kuid väga kallis»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks ei tohi vana satelliiti lihtsalt ära koristada?",
+     "options": [
+      "See võib plahvatada.",
+      "See kuulub endiselt riigile, kes selle üles saatis.",
+      "Keegi ei tea, kus see asub."
+     ],
+     "answer": 1,
+     "explain_ru": "«kuulub vana satelliit endiselt riigile, kes selle üles saatis, ja teised ei tohi seda ilma loata puutuda»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millise lahenduse pakub Piret Lill?",
+     "options": [
+      "keelata uute satelliitide saatmine",
+      "anda kogu töö ühele riigile",
+      "küsida tagatisraha nagu pudelite puhul"
+     ],
+     "answer": 2,
+     "explain_ru": "«sama põhimõte, mis kehtib pudelite puhul: kes saadab midagi üles, maksab tagatisraha» — tagatisraha = залог."
+    }
+   ],
+   "module": "lugemine",
+   "advice_ru": "Если ошибок больше двух: не ищите в тексте те же слова, что в вопросе, — ищите синонимы и смысл абзаца. Перечитайте первое и последнее предложение каждого абзаца: там обычно главная мысль."
+  },
+  {
+   "type": "grammar",
+   "minutes": 4,
+   "title": "Kordamine: 7. nädala grammatika",
+   "rule_ru": "Повторение тем недели: даты, падежи множественного числа, косвенная речь, наречия, пожелания на -gu, неопределённые местоимения.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Tartu tudengite satelliit saadeti orbiidile 7. ___ 2013.",
+     "answer": [
+      "mail"
+     ],
+     "explain_ru": "Когда? → 7. mail (seitsmendal mail).",
+     "hint": "mai"
+    },
+    {
+     "kind": "gap",
+     "q": "Vanade ___ osad tiirlevad endiselt ümber Maa.",
+     "answer": [
+      "satelliitide"
+     ],
+     "explain_ru": "Чьи части? → генитив мн. ч.: vanade satelliitide osad.",
+     "hint": "satelliit"
+    },
+    {
+     "kind": "mc",
+     "q": "Õpilane küsis giidilt, ___ Marsil on vett.",
+     "options": [
+      "et",
+      "kuna",
+      "kas"
+     ],
+     "answer": 2,
+     "explain_ru": "Вопрос «да/нет» в косвенной речи → kas."
+    },
+    {
+     "kind": "gap",
+     "q": "Uus kaamera pildistab palju ___ kui vana.",
+     "answer": [
+      "täpsemini",
+      "täpsemalt"
+     ],
+     "explain_ru": "Как? + сравнение: täpselt → täpsemini (или täpsemalt).",
+     "hint": "täpne"
+    },
+    {
+     "kind": "gap",
+     "q": "___ see lend teile palju uusi teadmisi!",
+     "answer": [
+      "toogu"
+     ],
+     "explain_ru": "Пожелание для 3-го лица: tooma → toogu.",
+     "hint": "tooma"
+    },
+    {
+     "kind": "mc",
+     "q": "Praegu ei ela Marsil mitte ___.",
+     "options": [
+      "keegi",
+      "mõni",
+      "igaüks"
+     ],
+     "answer": 0,
+     "explain_ru": "«Никто» → отрицание + (mitte) keegi."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Tulemus",
+   "text": "Теперь откройте образцы и расшифровку. Проходной балл экзамена — 60% от общей суммы, и ни одна часть не может быть 0. Отметьте, в какой части результат ниже 60%: в следующем круге уделите ей больше внимания. Седьмая неделя пройдена: Евросоюз, архитектура, кино и театр, погода, праздники, книги, космос. Новые уроки приходят автоматически с обновлениями базы."
+  }
+ ],
+ "minutes": 40
+}

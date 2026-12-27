@@ -1,0 +1,236 @@
+{
+ "id": "d047",
+ "day": 47,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Tule meile jaanipäevaks!",
+ "title_ru": "Приезжай к нам на Янов день!",
+ "topic": "pühad ja kombed",
+ "goal_ru": "Неофициальное письмо другу (около 140 слов): рассказать об эстонском Яновом дне и пригласить в гости. Короткий диалог о рождественских подарках. Грамматика — пожелания: olgu, toogu, elagu, las.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "komme",
+     "ru": "обычай",
+     "example": "Vana komme on hüpata üle jaanitule.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/komme/1",
+     "audio_file": "audio/78e4ba6ed5800fd7.mp3",
+     "audio_file_m": "audio/0449217fdac0309c.mp3"
+    },
+    {
+     "et": "tähistama",
+     "ru": "праздновать, отмечать",
+     "example": "Jaanipäeva tähistatakse enamasti maal.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%A4histama/1",
+     "audio_file": "audio/19366669249a3b2d.mp3",
+     "audio_file_m": "audio/51e2014ee8380bfb.mp3"
+    },
+    {
+     "et": "jaanilõke",
+     "ru": "костёр на Янов день",
+     "example": "Jaanilõke süüdatakse õhtul kella üheksa paiku.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/jaanil%C3%B5ke/1",
+     "audio_file": "audio/6df10c71f4631b96.mp3",
+     "audio_file_m": "audio/527dde3a73151d55.mp3"
+    },
+    {
+     "et": "ebausk",
+     "ru": "суеверие",
+     "example": "Vanaema peab seda tarkuseks, mina ebausuks.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/ebausk/1",
+     "audio_file": "audio/403c149d0520d241.mp3",
+     "audio_file_m": "audio/cd131bd73a5154e6.mp3"
+    },
+    {
+     "et": "rahvakalender",
+     "ru": "народный календарь",
+     "example": "Rahvakalendris on igal kuul oma tähtpäevad.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/rahvakalender/1",
+     "audio_file": "audio/9b49b3d27a22612c.mp3",
+     "audio_file_m": "audio/ec44e611847aa12e.mp3"
+    },
+    {
+     "et": "tähtpäev",
+     "ru": "памятная дата, праздник",
+     "example": "Mardipäev on sügisene tähtpäev.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%A4htp%C3%A4ev/1",
+     "audio_file": "audio/eaba50c1a5e0951e.mp3",
+     "audio_file_m": "audio/2294c333e3bae94d.mp3"
+    },
+    {
+     "et": "sant (mardi-, kadrisant)",
+     "ru": "ряженый (на Мартинов или Катеринин день)",
+     "example": "Mardisandid laulavad ja soovivad perele head õnne.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sant/1",
+     "audio_file": "audio/dc8ac07004179a5a.mp3",
+     "audio_file_m": "audio/991397b8aaf3c63e.mp3"
+    },
+    {
+     "et": "sugulane",
+     "ru": "родственник",
+     "example": "Jõulude ajal külastame sugulasi.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sugulane/1",
+     "audio_file": "audio/6a3f1bc8b1ee3b42.mp3",
+     "audio_file_m": "audio/83b897370631331f.mp3"
+    },
+    {
+     "et": "pidulik",
+     "ru": "праздничный, торжественный",
+     "example": "Aastavahetuseks kaetakse pidulik laud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/pidulik/1",
+     "audio_file": "audio/ceae7821bc785313.mp3",
+     "audio_file_m": "audio/c6ca5228a3f1c61c.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Kuidas te sel aastal jõulukinkidega teete?\nMees: Me loosime. Igaüks tõmbab ühe nime ja teeb kingituse ainult sellele inimesele.\nNaine: Hea mõte! Meil ostavad kõik kõigile ja jaanuaris on rahakott tühi.\nMees: Meil oli varem samamoodi. Nüüd on hinnapiir kolmkümmend eurot ja lapsed saavad kingitusi ka vanavanematelt.\nNaine: Ja kes jõulutoidu teeb?\nMees: Igaüks toob midagi kaasa. Mina hautan kapsaid, ema küpsetab piparkooke.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mitmele inimesele teeb kingituse iga pereliige mehe peres?",
+     "options": [
+      "kõigile",
+      "ühele",
+      "kolmele"
+     ],
+     "answer": 1,
+     "explain_ru": "«Igaüks tõmbab ühe nime ja teeb kingituse ainult sellele inimesele»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille üle naine kurdab?",
+     "options": [
+      "Ta ei oska kinke valida.",
+      "Tema lapsed saavad liiga vähe kinke.",
+      "Pärast jõule ei ole tal enam raha."
+     ],
+     "answer": 2,
+     "explain_ru": "«Meil ostavad kõik kõigile ja jaanuaris on rahakott tühi»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida teeb mees jõululauale?",
+     "options": [
+      "kapsaid",
+      "piparkooke",
+      "praadi"
+     ],
+     "answer": 0,
+     "explain_ru": "«Mina hautan kapsaid, ema küpsetab piparkooke» — hautama = тушить. Пипаркооки печёт мама."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/ecb5ac1db56a8604.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Soovid: olgu, toogu, elagu, las",
+   "rule_ru": "Пожелания и разрешения для третьего лица — форма на -gu / -ku: olema → olgu, tooma → toogu, saama → saagu, tulema → tulgu, elama → elagu, jätma → jätku. Olgu uus aasta rahulik! — Пусть новый год будет спокойным! Отрицание — ärgu: Keegi ärgu muretsegu. В разговорной речи — las + обычная форма: Las lapsed mängivad (пусть дети играют).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "___ uus aasta teile palju rõõmu!",
+     "answer": [
+      "toogu"
+     ],
+     "explain_ru": "Пожелание для 3-го лица: tooma → toogu (пусть принесёт).",
+     "hint": "tooma"
+    },
+    {
+     "kind": "gap",
+     "q": "Kes tahab sauna tulla, see ___ kohe!",
+     "answer": [
+      "tulgu"
+     ],
+     "explain_ru": "tulema → tulgu: пусть идёт сразу.",
+     "hint": "tulema"
+    },
+    {
+     "kind": "mc",
+     "q": "___ lapsed mängivad veel natuke!",
+     "options": [
+      "Ärgu",
+      "Olgu",
+      "Las"
+     ],
+     "answer": 2,
+     "explain_ru": "Дальше обычная форма mängivad → las. После ärgu была бы форма mängigu."
+    },
+    {
+     "kind": "mc",
+     "q": "Keegi ___ jätku lõket valveta!",
+     "options": [
+      "ärgu",
+      "ära",
+      "ei"
+     ],
+     "answer": 0,
+     "explain_ru": "Запрет для 3-го лица: ärgu + форма на -gu/-ku: ärgu jätku."
+    },
+    {
+     "kind": "gap",
+     "q": "Pere ja sõprade terviseks! ___ sõprus!",
+     "answer": [
+      "elagu"
+     ],
+     "explain_ru": "elama → elagu: «Да здравствует!»",
+     "hint": "elama"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 16,
+   "title": "Kirjutamine: kiri sõbrale",
+   "prompt_et": "Teie sõber Jonas elab Saksamaal ja õpib eesti keelt. Ta küsis, kuidas Eestis jaanipäeva tähistatakse. Kirjutage talle kiri (umbes 140 sõna):\n• kirjeldage, mida jaaniõhtul tehakse;\n• selgitage ühte vana kommet;\n• kutsuge ta jaanipäevaks külla ja andke nõu, mida kaasa võtta.",
+   "prompt_ru": "Первый текст письменной части — письмо (около 140 слов), здесь неофициальное. Обращение на «sina» (sa, sind, sulle), живой тон, но полные предложения. Все три пункта обязательны: за пропущенный пункт снимают баллы.",
+   "words": {
+    "min": 120,
+    "max": 160
+   },
+   "checklist": [
+    "Дружеское обращение: Tere, Jonas! / Hei, Jonas!",
+    "Первое предложение связано с его вопросом (Küsisid, kuidas …)",
+    "Описано, что делают вечером 23 июня (костёр, еда, песни, танцы)",
+    "Объяснён один старый обычай и его смысл",
+    "Приглашение с датой и планом",
+    "Совет, что взять с собой (Võta kindlasti kaasa …)",
+    "Прощание (Ootan su vastust! / Kallistan) и имя; 120–160 слов"
+   ],
+   "phrases": [
+    "Küsisid, kuidas …",
+    "Kõige tähtsam on …",
+    "Vanasti usuti, et …",
+    "Tahaksin sind külla kutsuda.",
+    "Võta kindlasti kaasa …",
+    "Anna teada, kas …"
+   ],
+   "model": "Tere, Jonas!\n\nAitäh kirja eest! Küsisid, kuidas meil jaanipäeva tähistatakse. See on suve kõige oodatum püha ja linnad jäävad siis peaaegu tühjaks, sest kõik sõidavad maale.\n\nPidu algab juba 23. juuni õhtul. Inimesed grillivad liha, laulavad, tantsivad ja istuvad varahommikuni lõkke ääres. Pimedaks ei lähegi, sest ööd on sel ajal väga lühikesed.\n\nVanasti usuti, et jaanituli kaitseb inimesi ja põlde õnnetuste eest. Seepärast hüpatakse veel tänapäevalgi üle lõkke, et aasta oleks õnnelik. Ära karda, hüpatakse alles siis, kui tuli on väikeseks jäänud!\n\nTahaksin sind sel aastal külla kutsuda. Sõidame 22. juunil koos minu vanaema juurde Võrumaale ja jääme sinna kolmeks päevaks. Võta kindlasti kaasa soe kampsun, kummikud ja sääsetõrjevahend, sest öösel on jahe ja sääski on palju.\n\nAnna teada, kas saad tulla!\n\nKallistan\nAnna",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните письмо с образцом по чек-листу: в дружеском письме важны личное обращение, ответ на вопрос друга и все три пункта задания. Для обычаев удобна безличная форма: tähistatakse, hüpatakse, vanasti usuti, et …. Пожелания: Olgu …!, Toogu …!, Elagu …!, запрет — ärgu jätku, в разговоре — las lapsed mängivad. Если чек-лист выполнен меньше чем на 80%, перепишите абзац про обычай: что делают и что это значило раньше."
+  }
+ ],
+ "minutes": 35
+}

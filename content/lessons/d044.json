@@ -1,0 +1,238 @@
+{
+ "id": "d044",
+ "day": 44,
+ "version": 1,
+ "skill": "kirjutamine",
+ "title": "Kas säilitada või lammutada?",
+ "title_ru": "Сохранить или снести?",
+ "topic": "arhitektuur ja linnaruum",
+ "goal_ru": "Письмо-рассуждение (около 180 слов): что делать со старыми зданиями в городе — сохранять или строить новые. Короткий диалог о новой площади. Грамматика — падежи во множественном числе: majades, akende, peredele.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "linnaruum",
+     "ru": "городское пространство, городская среда",
+     "example": "Hea linnaruum kutsub inimesi jalutama.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/linnaruum/1",
+     "audio_file": "audio/fb586d5f607e09da.mp3",
+     "audio_file_m": "audio/97694c7503f9a932.mp3"
+    },
+    {
+     "et": "lammutama",
+     "ru": "сносить (здание)",
+     "example": "Vana tehas otsustati lammutada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lammutama/1",
+     "audio_file": "audio/1bb444edb57c748d.mp3",
+     "audio_file_m": "audio/dcdc076e174655c4.mp3"
+    },
+    {
+     "et": "säilitama",
+     "ru": "сохранять",
+     "example": "Ajaloolise hoone fassaad tuleb säilitada.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/s%C3%A4ilitama/1",
+     "audio_file": "audio/eb09d729a3a295c8.mp3",
+     "audio_file_m": "audio/e1604f506384e5a4.mp3"
+    },
+    {
+     "et": "hoonestus",
+     "ru": "застройка",
+     "example": "Puidust hoonestus annab linnaosale oma näo.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/hoonestus/1",
+     "audio_file": "audio/57b8bf2170e73f0b.mp3",
+     "audio_file_m": "audio/8725ad46fd9f57a2.mp3"
+    },
+    {
+     "et": "detailplaneering",
+     "ru": "детальная планировка",
+     "example": "Detailplaneeringu avalik arutelu toimub raekojas.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/detailplaneering/1",
+     "audio_file": "audio/2c22d857c546396f.mp3",
+     "audio_file_m": "audio/65c9b0b670eac1d7.mp3"
+    },
+    {
+     "et": "haljasala",
+     "ru": "зелёная зона",
+     "example": "Elanikud soovivad parkla asemele haljasala.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/haljasala/1",
+     "audio_file": "audio/1820c83e82a477a0.mp3",
+     "audio_file_m": "audio/cda418d8c073570e.mp3"
+    },
+    {
+     "et": "kõrghoone",
+     "ru": "высотное здание",
+     "example": "Kõrghoone varjab naabermajade eest päikese.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/k%C3%B5rghoone/1",
+     "audio_file": "audio/121a442548eee0eb.mp3",
+     "audio_file_m": "audio/a1ade95645c501b6.mp3"
+    },
+    {
+     "et": "tühjalt seisma",
+     "ru": "пустовать",
+     "example": "Hoone on kümme aastat tühjalt seisnud.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/t%C3%BChjalt%20seisma/1",
+     "audio_file": "audio/bf2d76ac96669338.mp3",
+     "audio_file_m": "audio/9fccc5fbf10d4257.mp3"
+    },
+    {
+     "et": "sobituma (millega?)",
+     "ru": "вписываться, сочетаться (с чем-то)",
+     "example": "Uus maja sobitub hästi ümbritsevate hoonetega.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/sobituma/1",
+     "audio_file": "audio/077d63db7a5ea00d.mp3",
+     "audio_file_m": "audio/fe65870828421c37.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Mees: Kas sa oled uuel keskväljakul juba käinud?\nNaine: Käisin pühapäeval lastega. Purskkaev meeldis neile väga, aga varju pole seal üldse.\nMees: Puud on ju istutatud.\nNaine: On küll, aga need on alles väikesed. Läheb kümme aastat, enne kui nende all istuda saab.\nMees: Mind häirib rohkem see, et parkimiskohti jäi poole vähemaks.\nNaine: Minu meelest on see just hea. Väljak peab olema inimeste, mitte autode jaoks.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Millest tunneb naine väljakul puudust?",
+     "options": [
+      "mänguväljakust",
+      "varjust",
+      "purskkaevust"
+     ],
+     "answer": 1,
+     "explain_ru": "«Purskkaev meeldis neile väga, aga varju pole seal üldse» — vari = тень."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida ütleb naine puude kohta?",
+     "options": [
+      "Need on veel väikesed.",
+      "Neid ei ole istutatud.",
+      "Need tuleks maha võtta."
+     ],
+     "answer": 0,
+     "explain_ru": "«aga need on alles väikesed. Läheb kümme aastat, enne kui nende all istuda saab»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille poolest nende arvamused lahknevad?",
+     "options": [
+      "Mees peab väljakut liiga kalliks.",
+      "Naine ei taha väljakul lapsi näha.",
+      "Mees kurdab parkimiskohtade üle, naise meelest on see muutus hea."
+     ],
+     "answer": 2,
+     "explain_ru": "Мужчина: «parkimiskohti jäi poole vähemaks». Женщина: «Minu meelest on see just hea»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/f61b7e368a6e940d.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Mitmuse käänded: majades, akende, peredele",
+   "rule_ru": "Падежи множественного числа строятся от генитива мн. ч. (на -de или -te): majade → majades, majadest, majadele, majadega. Полезные основы: aken → akende, hoone → hoonete, inimene → inimeste, tänav → tänavate, pere → perede, linnaelanik → linnaelanike. Прилагательное согласуется: vanades majades, noortele peredele. Но с -ga, -ta, -ni, -na прилагательное остаётся в генитиве: vanade majadega.",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "gap",
+     "q": "Nendes vanades ___ on elanud mitu põlvkonda.",
+     "answer": [
+      "majades",
+      "majus"
+     ],
+     "explain_ru": "Где? majade → majades, как и nendes vanades.",
+     "hint": "maja"
+    },
+    {
+     "kind": "gap",
+     "q": "Uus haljasala meeldib eelkõige noortele ___.",
+     "answer": [
+      "peredele"
+     ],
+     "explain_ru": "Кому нравится? noortele → peredele (perede + -le).",
+     "hint": "pere"
+    },
+    {
+     "kind": "gap",
+     "q": "Suurte ___ ees on talvel külm istuda.",
+     "answer": [
+      "akende"
+     ],
+     "explain_ru": "Послелог ees требует генитива: suurte akende ees.",
+     "hint": "aken"
+    },
+    {
+     "kind": "mc",
+     "q": "Arhitekt tutvustas oma ideed ___ ees.",
+     "options": [
+      "linnaelanikud",
+      "linnaelanike",
+      "linnaelanikke"
+     ],
+     "answer": 1,
+     "explain_ru": "ees + генитив множественного числа: linnaelanike ees."
+    },
+    {
+     "kind": "mc",
+     "q": "Uus maja peaks sobituma ___.",
+     "options": [
+      "vanade hoonetega",
+      "vanadega hoonetega",
+      "vanad hooned"
+     ],
+     "answer": 0,
+     "explain_ru": "sobituma + -ga; прилагательное перед -ga остаётся в генитиве: vanade hoonetega."
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "writing",
+   "minutes": 17,
+   "title": "Kirjutamine: arvamuskirjutis",
+   "prompt_et": "Teie linna keskel seisab tühjalt vana tehasehoone. Osa elanikke tahab selle säilitada, teised eelistaksid uut kaubanduskeskust. Kirjutage kohalikule ajalehele arvamuskirjutis (umbes 180 sõna):\n• miks on vanad hooned linnale olulised;\n• milliseid probleeme nende säilitamine tekitab;\n• mida peaks linn Teie arvates tehasega tegema ja miks.",
+   "prompt_ru": "Второй текст письменной части (около 180 слов). Структура: ситуация → зачем нужны старые здания → честно о проблемах → ваше предложение с обоснованием → вывод. Хорошее рассуждение признаёт аргументы другой стороны (Tõsi on see, et …), а потом отвечает на них (Siiski …).",
+   "words": {
+    "min": 160,
+    "max": 200
+   },
+   "checklist": [
+    "Есть заголовок и вступление, где понятно, о каком здании речь",
+    "Минимум две причины, почему старые здания важны",
+    "Названы проблемы сохранения (цена, состояние, безопасность)",
+    "Признан аргумент другой стороны и дан ответ на него (Tõsi on see, et … Siiski …)",
+    "Конкретное предложение, что сделать с фабрикой",
+    "Последний абзац — вывод (Kokkuvõttes …)",
+    "160–200 слов"
+   ],
+   "phrases": [
+    "Vanad hooned annavad linnale …",
+    "Tõsi on see, et …",
+    "Siiski …",
+    "Minu arvates tuleks …",
+    "Nii saaks …",
+    "Ühest küljest …, teisest küljest …",
+    "Kokkuvõttes leian, et …"
+   ],
+   "model": "Andkem vanale tehasele uus elu\n\nMeie linna keskel on juba kümme aastat tühjalt seisnud vana tehas. Nüüd arutatakse, kas hoone lammutada ja ehitada selle asemele kaubanduskeskus. Mina olen selle vastu.\n\nVanad hooned annavad linnale oma näo. Kaubanduskeskused on igal pool ühesugused, aga meie punastest tellistest tehast ei ole mitte kusagil mujal. Pealegi on see osa kohalike perede ajaloost, sest seal töötasid paljude linnaelanike vanavanemad.\n\nTõsi on see, et säilitamine ei ole lihtne. Katus laseb vett läbi, aknad on katki ja remont maksab palju. Praegusel kujul on hoone lastele isegi ohtlik. Siiski ei tähenda see, et ainus lahendus on lammutamine.\n\nMinu arvates tuleks tehas samm-sammult korda teha. Alumisele korrusele sobiksid kohvik ja väikesed poed, ülemistele korrustele aga töötoad ja korterid. Nii saaks linn üüritulu ja noored ettevõtjad leiaksid soodsad ruumid. Osa rahast võiks tulla erainvestoritelt, kellele linn seab selged tingimused.\n\nKokkuvõttes leian, et vana ja uus ei pea olema vastandid. Lammutatud maja ei saa enam tagasi tuua, kuid korda tehtud hoone võib linna teenida veel sada aastat.",
+   "module": "kirjutamine"
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Сравните текст с образцом по чек-листу. Сильное место образца — абзац «Tõsi on see, et … Siiski …»: автор признаёт проблемы и только потом защищает своё мнение. Грамматика: majades, akende ees, noortele peredele, но vanade hoonetega (перед -ga прилагательное в генитиве). Если чек-лист выполнен меньше чем на 80%, перепишите абзац с предложением: что сделать, кто заплатит, кому это полезно."
+  }
+ ],
+ "minutes": 36
+}

@@ -1,0 +1,305 @@
+{
+ "id": "d045",
+ "day": 45,
+ "version": 1,
+ "skill": "kuulamine",
+ "title": "Teater tuleb külla",
+ "title_ru": "Театр приезжает в гости",
+ "topic": "film ja teater",
+ "goal_ru": "Аудирование: короткий диалог о кино и интервью (около 2 минут) с руководительницей маленького передвижного театра. Грамматика — косвенная речь: ütles, et …; küsis, kas …; palus + da-инфинитив.",
+ "blocks": [
+  {
+   "type": "vocab",
+   "minutes": 5,
+   "title": "Sõnavara",
+   "instruction_ru": "Нажмите на слово, чтобы услышать его. Перевод скрыт: нажмите на него, чтобы открыть или снова скрыть.",
+   "items": [
+    {
+     "et": "lavastaja",
+     "ru": "режиссёр (в театре)",
+     "example": "Lavastaja muutis näidendi lõppu.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/lavastaja/1",
+     "audio_file": "audio/bfa3b12e170d1c63.mp3",
+     "audio_file_m": "audio/138ca65357f5eef7.mp3"
+    },
+    {
+     "et": "näidend",
+     "ru": "пьеса",
+     "example": "Näidend räägib kolmest õest.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/n%C3%A4idend/1",
+     "audio_file": "audio/25708321356cca39.mp3",
+     "audio_file_m": "audio/25ae0b59b449620f.mp3"
+    },
+    {
+     "et": "peaosa",
+     "ru": "главная роль",
+     "example": "Peaosa mängib noor näitleja Viljandist.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/peaosa/1",
+     "audio_file": "audio/6bd0bcf29ba0a150.mp3",
+     "audio_file_m": "audio/555f95e2320ea413.mp3"
+    },
+    {
+     "et": "publik",
+     "ru": "публика, зрители",
+     "example": "Publik plaksutas püsti seistes.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/publik/1",
+     "audio_file": "audio/c3af29df30fe1ccb.mp3",
+     "audio_file_m": "audio/ed0b3cdea8b7e32e.mp3"
+    },
+    {
+     "et": "rändteater",
+     "ru": "передвижной театр",
+     "example": "Rändteater annab etendusi väikestes külades.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/r%C3%A4ndteater/1",
+     "audio_file": "audio/f9bd944f78565e58.mp3",
+     "audio_file_m": "audio/9fd9f9dad4c875c3.mp3"
+    },
+    {
+     "et": "linastuma",
+     "ru": "выходить на экраны, демонстрироваться",
+     "example": "Film linastub kinodes jaanuaris.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/linastuma/1",
+     "audio_file": "audio/83d1a70288a858c8.mp3",
+     "audio_file_m": "audio/133459465eba5f4d.mp3"
+    },
+    {
+     "et": "arvustus",
+     "ru": "рецензия",
+     "example": "Ajalehes ilmus filmi kohta terav arvustus.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/arvustus/1",
+     "audio_file": "audio/42fb246f8140d1c4.mp3",
+     "audio_file_m": "audio/8b3d70223af94efd.mp3"
+    },
+    {
+     "et": "stsenaarium",
+     "ru": "сценарий",
+     "example": "Stsenaarium põhineb tõsielul.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/stsenaarium/1",
+     "audio_file": "audio/dfa39d70ca6a7cdb.mp3",
+     "audio_file_m": "audio/d2347f0e215d9280.mp3"
+    },
+    {
+     "et": "kaasa elama (kellele?)",
+     "ru": "сопереживать (кому-то)",
+     "example": "Vaatajad elasid peategelasele kaasa.",
+     "dict": "https://sonaveeb.ee/search/unif/dlall/dsall/kaasa%20elama/1",
+     "audio_file": "audio/0abc15f24ac261c4.mp3",
+     "audio_file_m": "audio/f8cb9c6bf0b9d005.mp3"
+    }
+   ],
+   "module": "sonavara"
+  },
+  {
+   "type": "listening",
+   "minutes": 5,
+   "title": "Lühidialoog",
+   "plays": 2,
+   "instruction_ru": "Короткий диалог (30–40 секунд), как в первых заданиях экзамена. Сначала прочитайте вопросы, потом слушайте. Расшифровку откройте только после проверки.",
+   "transcript": "Naine: Noh, kuidas film meeldis?\nMees: Näitlejad olid suurepärased, aga lugu ise venis. Kaks ja pool tundi on liiga palju.\nNaine: Mina ei pannud aega tähelegi. Lõpus oli mul lausa pisar silmas.\nMees: Raamatus on lõpp hoopis teistsugune. Seal jääb isa ellu.\nNaine: Tõesti? Siis pean raamatu ka läbi lugema. Kas sul on see olemas?\nMees: Praegu on see õe käes, aga ma küsin nädalavahetusel tagasi.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis mehele filmi juures ei meeldinud?",
+     "options": [
+      "näitlejate mäng",
+      "filmi pikkus",
+      "muusika"
+     ],
+     "answer": 1,
+     "explain_ru": "«lugu ise venis. Kaks ja pool tundi on liiga palju» — venima = тянуться. Актёры ему понравились."
+    },
+    {
+     "kind": "mc",
+     "q": "Mille poolest erineb raamat filmist?",
+     "options": [
+      "Raamatul on teistsugune lõpp.",
+      "Raamatus ei ole isa.",
+      "Raamat on kurvem."
+     ],
+     "answer": 0,
+     "explain_ru": "«Raamatus on lõpp hoopis teistsugune. Seal jääb isa ellu»."
+    },
+    {
+     "kind": "mc",
+     "q": "Kus on raamat praegu?",
+     "options": [
+      "raamatukogus",
+      "mehe kodus",
+      "mehe õe juures"
+     ],
+     "answer": 2,
+     "explain_ru": "«Praegu on see õe käes» — книга сейчас у сестры."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/d0ad1a07c260e922.mp3"
+  },
+  {
+   "type": "listening",
+   "minutes": 14,
+   "title": "Intervjuu: rändteater",
+   "plays": 2,
+   "instruction_et": "Kuulake intervjuud kaks korda ja vastake küsimustele.",
+   "instruction_ru": "Текст около 2 минут. Сначала прочитайте вопросы, при первом прослушивании отмечайте ответы, при втором — проверяйте. Вопросы идут в порядке текста.",
+   "transcript": "Ajakirjanik: Olga Saar, teie juhite väikest rändteatrit, mis mängib külamajades, koolides ja isegi küünides. Kuidas see idee sündis?\nOlga: Töötasin viisteist aastat suures teatris. Ühel õhtul tuli minu juurde eakas naine ja ütles, et ta sõitis etendusele kolm tundi bussiga ja peab nüüd linnas ööbima, sest tagasi enam bussi ei lähe. Siis mõtlesin, et võib-olla peaks hoopis teater tema juurde sõitma.\nAjakirjanik: Mis on väikeses kohas mängides teistmoodi?\nOlga: Kõik on lähemal. Suurel laval ma publiku nägusid ei näe, külamajas aga istub esimene rida meetri kaugusel. Kui inimestel on igav, saan sellest kohe aru. Alguses see hirmutas mind, nüüd peaksin suures saalis mängimist juba imelikuks.\nAjakirjanik: Kas dekoratsioonid mahuvad autosse?\nOlga: Peavad mahtuma! Meil on üks kaubik, neli näitlejat ja kaks kohvrit. Näitlejad panevad ise lava üles ja teevad ise ka valgust. Piirangud sunnivad meid leidlikumaks: ühest redelist võib saada nii laev kui ka kirikutorn.\nAjakirjanik: Kuidas te rahaliselt hakkama saate?\nOlga: Piletitulu katab umbes kolmandiku kuludest. Ülejäänu tuleb kultuurkapitalilt ja valdadelt. Kõige raskem on see, et toetust antakse ainult üheks aastaks korraga. Pikemaid plaane on nii võimatu teha.\nAjakirjanik: Räägitakse, et noored eelistavad teatrile voogedastust. Kas teie kogemus kinnitab seda?\nOlga: Ei kinnita. Noored tulevad küll sageli kooliga ja näevad alguses üsna tüdinud välja. Aga pärast etendust jäävad just nemad meiega kõige kauemaks rääkima. Ekraanilt tulev lugu on alati ühesugune, meie etendus on iga kord natuke erinev.\nAjakirjanik: Mida te järgmisena lavale toote?\nOlga: Loo külapoest, mis suletakse. Kogusime selleks kevadel inimestelt mälestusi ja kasutame etenduses nende endi sõnu. Esietendus on augustis ühes päris vanas poes.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Mis andis Olgale idee rändteater luua?",
+     "options": [
+      "kohtumine eaka vaatajaga",
+      "tüli suure teatri juhiga",
+      "reis välismaale"
+     ],
+     "answer": 0,
+     "explain_ru": "К ней подошла пожилая женщина: «ta sõitis etendusele kolm tundi bussiga … võib-olla peaks hoopis teater tema juurde sõitma»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida tunneb Olga praegu väikeses saalis mängides?",
+     "options": [
+      "Ta kardab publikut endiselt.",
+      "Ta igatseb suurt lava.",
+      "Ta on publiku lähedusega harjunud."
+     ],
+     "answer": 2,
+     "explain_ru": "«Alguses see hirmutas mind, nüüd peaksin suures saalis mängimist juba imelikuks» — сначала пугало, теперь странным казался бы большой зал."
+    },
+    {
+     "kind": "tf",
+     "q": "Lava ülespanekuga tegelevad teatris eraldi töötajad.",
+     "answer": false,
+     "explain_ru": "«Näitlejad panevad ise lava üles ja teevad ise ka valgust»."
+    },
+    {
+     "kind": "mc",
+     "q": "Miks räägib Olga redelist?",
+     "options": [
+      "Redel kukkus etenduse ajal ümber.",
+      "Ta toob näite, kuidas vähestest vahenditest palju teha.",
+      "Redel ei mahtunud autosse."
+     ],
+     "answer": 1,
+     "explain_ru": "«Piirangud sunnivad meid leidlikumaks: ühest redelist võib saada nii laev kui ka kirikutorn» — ограничения развивают изобретательность."
+    },
+    {
+     "kind": "tf",
+     "q": "Suurem osa teatri rahast tuleb piletite müügist.",
+     "answer": false,
+     "explain_ru": "«Piletitulu katab umbes kolmandiku kuludest» — только около трети."
+    },
+    {
+     "kind": "mc",
+     "q": "Mis on rahastamise juures kõige raskem?",
+     "options": [
+      "Vallad ei toeta teatrit üldse.",
+      "Piletid on liiga kallid.",
+      "Toetust saab ainult üheks aastaks korraga."
+     ],
+     "answer": 2,
+     "explain_ru": "«toetust antakse ainult üheks aastaks korraga. Pikemaid plaane on nii võimatu teha»."
+    },
+    {
+     "kind": "mc",
+     "q": "Mida ütleb Olga noorte kohta?",
+     "options": [
+      "Nad lahkuvad sageli enne lõppu.",
+      "Pärast etendust jäävad nad kõige kauemaks vestlema.",
+      "Nad ei käi teatris peaaegu kunagi."
+     ],
+     "answer": 1,
+     "explain_ru": "«pärast etendust jäävad just nemad meiega kõige kauemaks rääkima»."
+    },
+    {
+     "kind": "mc",
+     "q": "Millel põhineb uus etendus?",
+     "options": [
+      "inimeste mälestustel",
+      "vanal näidendil",
+      "tuntud filmil"
+     ],
+     "answer": 0,
+     "explain_ru": "«Kogusime selleks kevadel inimestelt mälestusi ja kasutame etenduses nende endi sõnu»."
+    }
+   ],
+   "module": "kuulamine",
+   "advice_ru": "Если ошибок больше двух: перед прослушиванием подчёркивайте в вопросах ключевые слова (кто? когда? почему?). Откройте расшифровку и прослушайте ещё раз, следя по тексту.",
+   "audio_file": "audio/ad3e56d79eae8ced.mp3"
+  },
+  {
+   "type": "grammar",
+   "minutes": 6,
+   "title": "Kaudne kõne: ütles, et …; küsis, kas …; palus teha",
+   "rule_ru": "Пересказ чужих слов. Утверждение: «Olen väsinud.» → Ta ütles, et ta on väsinud (меняется лицо, время обычно остаётся). Вопрос да/нет: → küsis, kas …; вопрос с вопросительным словом: küsis, millal / miks / kus …. Просьба и приказ: palus / käskis / soovitas + da-инфинитив (Ta palus meil oodata) или palus, et + условное наклонение (Ta palus, et me ootaksime).",
+   "instruction_ru": "Короткое напоминание правила — сразу переходите к упражнениям. Ответ проверяется автоматически.",
+   "tasks": [
+    {
+     "kind": "mc",
+     "q": "Näitleja ütles: «Olen väsinud.» → Näitleja ütles, ___.",
+     "options": [
+      "kas ta on väsinud",
+      "et olen väsinud",
+      "et ta on väsinud"
+     ],
+     "answer": 2,
+     "explain_ru": "Утверждение → et; лицо меняется: olen → ta on."
+    },
+    {
+     "kind": "gap",
+     "q": "«Kas piletiraha tagastatakse?» → Vaataja küsis, ___ piletiraha tagastatakse.",
+     "answer": [
+      "kas"
+     ],
+     "explain_ru": "Вопрос с ответом «да/нет» в косвенной речи сохраняет kas."
+    },
+    {
+     "kind": "gap",
+     "q": "Lavastaja palus näitlejatel valjemini ___.",
+     "answer": [
+      "rääkida"
+     ],
+     "explain_ru": "palus (kellel?) + da-инфинитив: palus rääkida.",
+     "hint": "rääkima"
+    },
+    {
+     "kind": "mc",
+     "q": "Enne etendust kästi meil telefonid välja ___.",
+     "options": [
+      "lülitama",
+      "lülitada",
+      "lülitanud"
+     ],
+     "answer": 1,
+     "explain_ru": "käskima + da-инфинитив: kästi välja lülitada."
+    },
+    {
+     "kind": "gap",
+     "q": "«Tulge varem!» → Olga palus, et me ___ varem.",
+     "answer": [
+      "tuleksime"
+     ],
+     "explain_ru": "palus, et + условное наклонение: me tuleksime.",
+     "hint": "tulema"
+    }
+   ],
+   "module": "grammatika",
+   "advice_ru": "Ошибки в этом блоке — главный источник потерь баллов в письме. Прочитайте пояснения к неверным ответам и составьте с каждой формой своё предложение."
+  },
+  {
+   "type": "external",
+   "minutes": 10,
+   "optional": true,
+   "title": "Lisaks: päris raadio (ERR Jupiter)",
+   "url": "https://jupiter.err.ee",
+   "instruction_ru": "Необязательно, если есть время. Откройте ERR Jupiter → Raadio → Vikerraadio и включите короткий выпуск новостей «Päevakaja» или любую передачу по теме урока. Послушайте 5–10 минут без субтитров и запишите 3 факта, которые вы поняли. Затем прослушайте ещё раз и проверьте себя. Автопроверки здесь нет: это тренировка на живой речи с нормальной скоростью."
+  },
+  {
+   "type": "review",
+   "minutes": 3,
+   "title": "Kokkuvõte",
+   "text": "Итог урока. Главное из интервью: идея родилась после разговора со зрительницей; близость публики сначала пугала; актёры всё делают сами; билеты покрывают около трети расходов, а поддержка только на год; молодёжь остаётся поговорить; новая постановка — о закрывающемся магазине. Вопросы часто проверяют перемену: Alguses … , nüüd …. Косвенная речь: ütles, et …; küsis, kas …; palus / käskis + da-инфинитив; palus, et me tuleksime."
+  }
+ ],
+ "minutes": 33
+}
